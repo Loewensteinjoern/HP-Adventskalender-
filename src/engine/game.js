@@ -443,7 +443,7 @@ const G = {
   },
   // Dialogtext mit Platzhaltern
   lines(id) {
-    return DATA.dialogs[id].map(([sp, tx, taste]) => [sp, tx.replace(/\{tage\}/g, String(this.daysLeft())).replace(/\{tag\}/g, String(this.day)).replace(/\{schmuck\}/g, String(this.schmuckZahl())), taste]);
+    return DATA.dialogs[id].map(([sp, tx, taste]) => [sp, tx.replace(/\{tage\}/g, String(this.daysLeft())).replace(/\{tag\}/g, String(this.day)).replace(/\{schmuck\}/g, String(this.schmuckZahl())).replace(/\{kerzenrunde\}/g, String(Math.min(4, (this.save.flags.kerzen_runde || 0) + 1))), taste]);
   },
   // Schritt-Flags aller offenen Aufgaben, die noch fehlen: { flag: 'tag' | 'neben' }
   offeneSchritte() {
@@ -761,6 +761,17 @@ const G = {
     PROLOG_FLAGS.forEach(k => { s.flags[k] = true; });
     s.flags.diego_dabei = true; s.followers = ['joern', 'diego'];
     s.tag = this.testDay - 1; s.tagEnde = true; s.seenDay = s.tag;
+    // Die Türchen davor gelten als gespielt, damit man nur sieht, was an diesem Tag neu ist
+    // (für die Rauchtests: ?testtag=N&vorher=offen lässt sie offen)
+    if (!/vorher=offen/.test(location.search)) {
+      questIds().forEach(id => {
+        const q = DATA.quests[id];
+        if (q.neben || q.day >= this.testDay) return;
+        q.steps.forEach(st => stepFlags(st).forEach(f => { s.flags[f] = true; }));
+        s.done.push(id); s.fragments.push(id);
+      });
+      if (this.testDay > 1) s.flags.erklaert_schmuck = true;
+    }
     return s;
   },
   menuOptions() {

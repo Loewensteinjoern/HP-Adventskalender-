@@ -148,7 +148,7 @@ const SHOTS = process.argv[2] || null;
   }
 
   // 4b) Q04: Drei Frosträder bewachen das Zahnrad im geheimen Turmzimmer (Restauro wirkt)
-  await page.goto(FILE + '?testtag=7'); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(400);
+  await page.goto(FILE + '?testtag=7&vorher=offen'); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(400);
   await key('ArrowRight'); await key('Enter'); await wait(400); await drain();
   await flags({ diego_dabei: true, zauber_luxa: true, zauber_restauro: true, q04_pendel: true, geheimgang_uhr: true });
   await go('uhrenturm', 12, 7, 'right');

@@ -475,7 +475,7 @@
  "spieluhr_q02": [
   [
    "",
-   "Die Spieluhr spielt eine Melodie. Bei jedem Ton leuchtet eine der vier Kerzen kurz auf."
+   "Die Spieluhr spielt die Melodie für Durchgang {kerzenrunde} von 4. Bei jedem Ton leuchtet eine der vier Kerzen kurz auf."
   ]
  ],
  "spieluhr_danach": [
@@ -503,7 +503,7 @@
   ],
   [
    "federleicht",
-   "Uff. Dieser Durchgang noch einmal von vorn. Die Spieluhr hilft dir gern."
+   "Uff. Durchgang {kerzenrunde} noch einmal von vorn – hör gut hin, die Spieluhr spielt ihn dir gleich noch einmal vor."
   ]
  ],
  "q02_geschafft": [
@@ -2893,7 +2893,7 @@
   ],
   [
    "federleicht",
-   "Noch nicht ganz! Hör gut hin – die Spieluhr spielt dir jetzt eine längere Melodie vor. Manche Kerze kommt mehrmals dran."
+   "Noch nicht ganz! Jetzt kommt Durchgang {kerzenrunde} von 4 – die Spieluhr spielt dir eine längere Melodie vor. Manche Kerze kommt mehrmals dran."
   ]
  ],
  "q04_waechter": [

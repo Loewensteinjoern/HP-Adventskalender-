@@ -37,7 +37,7 @@ const SHOTS = process.argv[2] || null;
     if (Math.abs(dx) + Math.abs(dy) === 1) { await key(dx > 0 ? 'ArrowRight' : dx < 0 ? 'ArrowLeft' : dy > 0 ? 'ArrowDown' : 'ArrowUp', 1, 900); await drain(); }
     else if ((dx || dy) && versuch < 3) { await wait(600); return walk(x, y, versuch + 1); }   // jemand stand im Weg
   };
-  const start = async t => { await page.goto(FILE + '?testtag=' + t); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(500); await key('ArrowRight'); await key('Enter'); await wait(500); await drain(); await wait(300); await drain(); };
+  const start = async t => { await page.goto(FILE + '?testtag=' + t + '&vorher=offen'); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(500); await key('ArrowRight'); await key('Enter'); await wait(500); await drain(); await wait(300); await drain(); };
 
   // --- Teil 1: Tag 1 beenden → Phönixlied taut auf → Haken 1 → Hinweis aufs nächste Türchen ---
   await start(1);
@@ -192,6 +192,10 @@ const SHOTS = process.argv[2] || null;
   { const mk = (await ex()).marken; if (mk.join() !== 'lotte') errors.push('„!“ falsch in der Halle (nur Lotte, Q01 ist hier offen): ' + mk.join()); }
   await key('ArrowDown', 2); await key('Enter'); await wait(300); await shot('w7_lied'); await key('Escape');
 
+  // Testsprung ohne „vorher=offen“: Türchen davor gelten als gespielt, kein erneuter Schmuck-Vortrag
+  await page.goto(FILE + '?testtag=3'); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(500);
+  await key('ArrowRight'); await key('Enter'); await wait(500); await drain();
+  { const s3 = await st(); if (s3.done.join() !== 'Q01,Q02' || !s3.flags.zauber_luxa || !s3.flags.erklaert_schmuck) errors.push('Testsprung Tag 3: Türchen 1–2 nicht als gespielt markiert (' + s3.done.join() + ')'); }
   await browser.close();
   if (errors.length) { console.error('WOCHE-1-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
   console.log('Woche-1-Test ok: Phönixlied am Abend, Haken 1–4, Rückblicke, Kerze 4, Nebenaufgaben N02–N04, Tagesschmuck, keine Konsolenfehler.');

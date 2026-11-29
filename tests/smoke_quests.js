@@ -25,7 +25,7 @@ const SHOTS = process.argv[2] || null;
   const cast = async z => { await key('Enter', 1, 200); if ((await st()).mode !== 'zauber') { errors.push('Zaubermenü öffnet sich nicht'); return; } await page.evaluate(n => window.__pickSpell(n), z); await key('Enter', 1, 200); };
   const sniffAndFind = async () => { await key('x'); await wait(1300); if (!(await st()).trail) errors.push('Keine Spur beim Schnüffeln'); await talk(); };
 
-  await page.goto(FILE + '?testtag=4'); await wait(500);
+  await page.goto(FILE + '?testtag=4&vorher=offen'); await wait(500);
   await key('ArrowRight'); await key('Enter'); await wait(500); await drain(); await wait(300); await drain();
   await flags({ diego_dabei: true, q01_daune: true, q01_wort_1: true, q01_wort_2: true, q01_wort_3: true, q01_echt: true, q01_brunnen: true, q01_feder: true });
 

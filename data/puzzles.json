@@ -14,7 +14,8 @@
    "sound": "fund"
   },
   "fail": {
-   "dialog": "kerzen_falsch"
+   "dialog": "kerzen_falsch",
+   "demo": "kerzen"
   },
   "failSound": "jaul",
   "focus": [
