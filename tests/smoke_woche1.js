@@ -176,7 +176,7 @@ const SHOTS = process.argv[2] || null;
   for (const [m, x, y, f] of [['bibliothek', 16, 7, 'stern_1'], ['treppenhaus', 13, 14, 'stern_2'], ['wendeltreppe', 9, 5, 'stern_3'], ['arkadengang', 15, 4, 'stern_4']]) {
     await go(m, x, y, 'up'); if (f === 'stern_1') await shot('w4_zimtstern'); await key('Enter', 1, 150); await drain(); await expect(f, 'N04: ' + f);
   }
-  await go('eulenstiege', 2, 10, 'left'); await secret('stern_stiege'); await expect('stern_5', 'N04: stern_5');
+  await go('innenhof', 3, 5, 'up'); await key('x'); await wait(1400); { const e = await ex(); if (e.ziele.join() !== 'stern_hof') errors.push('N04: Diego führt im Innenhof nicht zum Zimtstern (' + e.ziele.join() + ')'); } await secret('stern_hof'); await expect('stern_5', 'N04: stern_5');
   await go('gemeinschaftsraum', 14, 4, 'up'); await key('Enter', 1, 150); await drain(); await expect('finn_aufgetaut', 'N04: aufgetaut');
   await go('gemeinschaftsraum', 4, 9, 'up'); await npc('finn'); await expect('finn_fertig', 'N04: fertig');
 

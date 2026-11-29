@@ -190,22 +190,6 @@
    }
   },
   {
-   "id": "stern_stiege",
-   "x": 1,
-   "y": 10,
-   "if": [
-    "flag:finn_auftrag",
-    "!flag:stern_5"
-   ],
-   "found": {
-    "dialog": "stern_fund_diego",
-    "sound": "fund",
-    "set": [
-     "stern_5"
-    ]
-   }
-  },
-  {
    "id": "schmuck_eule",
    "x": 8,
    "y": 6,

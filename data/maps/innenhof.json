@@ -382,6 +382,22 @@
     ],
     "sound": "fund"
    }
+  },
+  {
+   "id": "stern_hof",
+   "x": 2,
+   "y": 4,
+   "if": [
+    "flag:finn_auftrag",
+    "!flag:stern_5"
+   ],
+   "found": {
+    "dialog": "stern_fund_diego",
+    "sound": "fund",
+    "set": [
+     "stern_5"
+    ]
+   }
   }
  ],
  "doors": [
