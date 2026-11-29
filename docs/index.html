@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Die Reise zum Winterphönix</title>
-<!-- Version 0.12 · Woche 1 neu erzählt · gebaut 2026-11-29 19:04 UTC · Entwickelt und erstellt von Jörn Löwenstein mit Hilfe von künstlicher Intelligenz (Claude) -->
+<!-- Version 0.12 · Woche 1 neu erzählt · gebaut 2026-11-29 20:19 UTC · Entwickelt und erstellt von Jörn Löwenstein mit Hilfe von künstlicher Intelligenz (Claude) -->
 <style>
 html,body{margin:0;height:100%;background:#120c1c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{position:fixed;inset:0;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -4968,7 +4968,7 @@ const G = {
       return;
     }
     if (this.mode === 'kampf') KB.draw(time);
-    else { R.world(this, time); UI.waermeHud(this); UI.ortName(this, time); }
+    else { R.world(this, time); UI.ortName(this, time); }   // Wärme, Energie und Kakao stehen nur im Kampf (Jörn 29.11.)
     SZ.draw(time);
     UI.testBadge(this);
     UI.banner(this, time);

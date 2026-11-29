@@ -816,7 +816,7 @@ const G = {
       return;
     }
     if (this.mode === 'kampf') KB.draw(time);
-    else { R.world(this, time); UI.waermeHud(this); UI.ortName(this, time); }
+    else { R.world(this, time); UI.ortName(this, time); }   // Wärme, Energie und Kakao stehen nur im Kampf (Jörn 29.11.)
     SZ.draw(time);
     UI.testBadge(this);
     UI.banner(this, time);
