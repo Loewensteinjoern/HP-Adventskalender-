@@ -1,0 +1,11 @@
+# Private Vorlagen (z. B. Jörns Fotos als Zeichenvorlage) - nie ins Repo
+/vorlage-privat/
+
+# Editor- und Systemdateien
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Falls doch mal Pakete nötig werden
+node_modules/
