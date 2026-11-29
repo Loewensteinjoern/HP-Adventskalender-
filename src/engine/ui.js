@@ -179,6 +179,20 @@ const UI = {
     R.text('TEST · Tag ' + G.testDay, 10, 16, { size: 10, weight: 700, color: '#ffffff', shadow: false });
   },
 
+  // Name des Ortes oben links; nach einem Raumwechsel leuchtet er kurz auf
+  ortName(G, time) {
+    if (SZ.balken > 0.05 || G.hidePlayer) return;
+    const m = DATA.maps[G.mapId]; if (!m || !m.name) return;
+    const c = R.ctx, y = G.testDay === null ? 4 : 23;
+    c.font = '700 12px ' + R.SERIF; const w = Math.ceil(c.measureText(m.name).width) + 22;
+    const neu = clamp(1 - (time - (G.ortT || 0)) / 1.6, 0, 1);
+    c.fillStyle = 'rgba(20,12,24,0.82)'; c.fillRect(4, y, w, 19);
+    c.fillStyle = '#e09a2c'; c.fillRect(4, y, w, 1); c.fillRect(4, y + 18, w, 1); c.fillRect(4, y, 1, 19); c.fillRect(3 + w, y, 1, 19);
+    if (neu > 0) { c.fillStyle = 'rgba(255,211,106,' + (0.35 * neu).toFixed(3) + ')'; c.fillRect(5, y + 1, w - 2, 17); }
+    c.fillStyle = '#ffd36a'; c.fillRect(9, y + 8, 3, 3);
+    R.text(m.name, 16, y + 14, { size: 12, weight: 700, serif: true, color: '#f4e4c0' });
+  },
+
   // --- Auswahlliste (Menü, Nachfragen) ---
   list(title, opts, time) {
     // lange Listen: Fenster mit höchstens 10 Einträgen um die Auswahl

@@ -241,7 +241,7 @@ const G = {
   banner(text) { this.bannerMsg = { text, t0: this.time }; },
 
   enterMap(mid, x, y, dir) {
-    if (mid !== this.mapId) this.seqPos = {};   // Kerzen-Fortschritt gilt nur, solange man im Raum bleibt
+    if (mid !== this.mapId) { this.seqPos = {}; this.ortT = this.time; }   // Kerzen-Fortschritt gilt nur, solange man im Raum bleibt
     this.mapId = mid; this.bubble = null; this.autoPath = null;   // ein angefangener Weg gilt nur im alten Raum
     this.player = { x, y, fx: x, fy: y, dir, t: 1, moving: false, par: 0 };
     const back = DIRS[dir] ? [-DIRS[dir][0], -DIRS[dir][1]] : [0, 1], m = DATA.maps[mid];
@@ -816,7 +816,7 @@ const G = {
       return;
     }
     if (this.mode === 'kampf') KB.draw(time);
-    else { R.world(this, time); UI.waermeHud(this); }
+    else { R.world(this, time); UI.waermeHud(this); UI.ortName(this, time); }
     SZ.draw(time);
     UI.testBadge(this);
     UI.banner(this, time);
