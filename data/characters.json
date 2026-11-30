@@ -43,6 +43,20 @@
    },
    {
     "if": [
+     "quest:Q05",
+     "!flag:q05_sternbilder"
+    ],
+    "dialog": "joern_q05_tip"
+   },
+   {
+    "if": [
+     "quest:Q06",
+     "!flag:q06_ordnung"
+    ],
+    "dialog": "joern_q06_tip"
+   },
+   {
+    "if": [
      "day<1"
     ],
     "dialog": [
@@ -302,5 +316,62 @@
  "raureif": {
   "name": "Raureif",
   "sprite": "raureif"
+ },
+ "rosalind": {
+  "name": "Lady Rosalind Rahmenreich"
+ },
+ "bogenstein": {
+  "name": "Meister Alwin Bogenstein"
+ },
+ "moosbrunn": {
+  "name": "Ansgar Moosbrunn",
+  "sprite": "moosbrunn",
+  "blasen": [
+   "Ruhig, Mailo.",
+   "Der See trägt noch nicht überall."
+  ],
+  "talk": [
+   {
+    "if": [
+     "quest:Q07",
+     "flag:q07_kampf",
+     "!flag:q07_mailo"
+    ],
+    "dialog": "moosbrunn_q07",
+    "set": [
+     "q07_mailo"
+    ],
+    "sound": "wuff"
+   },
+   {
+    "if": [
+     "quest:Q07",
+     "!flag:q07_kampf"
+    ],
+    "dialog": "moosbrunn_q07_warte"
+   },
+   {
+    "dialog": [
+     "moosbrunn_1",
+     "moosbrunn_2"
+    ]
+   }
+  ]
+ },
+ "mailo": {
+  "name": "Mailo",
+  "sprite": "mailo",
+  "talk": [
+   {
+    "dialog": [
+     "mailo_1",
+     "mailo_2"
+    ]
+   }
+  ],
+  "blasen": [
+   "Wuff?",
+   "*schnuppert*"
+  ]
  }
 }

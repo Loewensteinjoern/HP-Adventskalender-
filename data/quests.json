@@ -115,6 +115,110 @@
   ],
   "haken": "haken_4"
  },
+ "Q05": {
+  "day": 5,
+  "title": "Die verlorene Sternenuhr",
+  "start": "q05_start",
+  "steps": [
+   {
+    "flag": "q05_kakao",
+    "text": "Hinter dem Regal im Gemeinschaftsraum steht eine vereiste Sternenuhr. Jörn hat vielleicht eine Idee (A an der Uhr)."
+   },
+   {
+    "flag": "q05_frieda",
+    "text": "Frag Frieda, ob ihr Laufrad der Sternenuhr Schwung geben kann."
+   },
+   {
+    "flag": "q05_sternbilder",
+    "text": "Die Sternenuhr ist bereit. Stell die Sternbilder richtig ein (A an der Uhr)."
+   }
+  ],
+  "haken": "haken_5"
+ },
+ "Q06": {
+  "day": 6,
+  "title": "Das Flüstern der Porträts",
+  "start": "q06_start",
+  "steps": [
+   {
+    "flags": [
+     "q06_bogenstein",
+     "q06_rosalind",
+     "q06_ottokar"
+    ],
+    "text": "In der Porträtgalerie flüstern drei halb erstarrte Porträts je einen Halbsatz ({n}/3). Sprich mit allen."
+   },
+   {
+    "flag": "q06_ordnung",
+    "text": "Welcher Satz ergibt sich, wenn man die drei Halbsätze richtig ordnet? Sprich noch einmal mit einem der Porträts."
+   },
+   {
+    "flag": "zauber_flammula",
+    "text": "Direktorin Sternwald schenkt dir zum Nikolaus den Feuerzauber Flammula."
+   }
+  ],
+  "haken": "haken_6"
+ },
+ "Q07": {
+  "day": 7,
+  "title": "Schnee über dem Spiegelsee",
+  "start": "q07_start",
+  "steps": [
+   {
+    "flag": "q07_kampf",
+    "text": "Ein Frostwicht bewacht das Eis des Spiegelsees. Wirke Flammula gegen ihn."
+   },
+   {
+    "flag": "q07_mailo",
+    "text": "Geh weiter zur Wildhüterhütte und sprich mit dem Wildhüter."
+   },
+   {
+    "flag": "q07_tuch",
+    "text": "Auf der Werkbank in der Hütte liegt etwas unter einem Tuch."
+   }
+  ],
+  "haken": "haken_7"
+ },
+ "N05": {
+  "day": 5,
+  "neben": true,
+  "teilweise": true,
+  "title": "Friedas Lieblingskörner",
+  "steps": [
+   {
+    "flags": [
+     "korn_1",
+     "korn_2",
+     "korn_3",
+     "korn_4"
+    ],
+    "text": "Frieda liebt besondere Körner, die überall im Schloss versteckt sind ({n}/4 – es gibt noch mehr)."
+   }
+  ]
+ },
+ "N06": {
+  "day": 6,
+  "neben": true,
+  "title": "Geschenke für die Porträts",
+  "steps": [
+   {
+    "flags": [
+     "n06_kissen_gefunden",
+     "n06_spiegel_gefunden",
+     "n06_bleistift_gefunden"
+    ],
+    "text": "Jedes Porträt in der Galerie wünscht sich etwas: Ottokar ein Kissen, Rosalind einen Spiegel, Bogenstein einen Bleistift ({n}/3)."
+   },
+   {
+    "flags": [
+     "n06_ottokar_dank",
+     "n06_rosalind_dank",
+     "n06_bogenstein_dank"
+    ],
+    "text": "Bring jedem Porträt sein Geschenk ({n}/3)."
+   }
+  ]
+ },
  "N_knarz": {
   "day": 1,
   "neben": true,

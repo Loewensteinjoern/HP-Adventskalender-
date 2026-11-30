@@ -314,6 +314,22 @@
  ],
  "secrets": [
   {
+   "id": "n06_bleistift",
+   "x": 12,
+   "y": 9,
+   "if": [
+    "quest:N06",
+    "!flag:n06_bleistift_gefunden"
+   ],
+   "found": {
+    "dialog": "n06_bleistift_fund",
+    "sound": "fund",
+    "set": [
+     "n06_bleistift_gefunden"
+    ]
+   }
+  },
+  {
    "id": "geheimgang_uhr",
    "x": 10,
    "y": 7,

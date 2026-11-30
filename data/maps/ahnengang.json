@@ -1,0 +1,131 @@
+{
+ "name": "Ahnengang",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.44,
+  "tint": "34,20,38",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWT",
+  "TggggggggggggT",
+  "T............T",
+  "T............T",
+  "<............>",
+  "T............T",
+  "T............T",
+  "TTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "gemaelde",
+   "x": 2,
+   "y": 1,
+   "v": "landschaft",
+   "talk": [
+    {
+     "dialog": "bild_landschaft"
+    }
+   ]
+  },
+  {
+   "type": "gemaelde_gross",
+   "x": 5,
+   "y": 1,
+   "v": "obst",
+   "talk": [
+    {
+     "dialog": "bild_obst"
+    }
+   ]
+  },
+  {
+   "type": "gemaelde",
+   "x": 9,
+   "y": 1,
+   "v": "hund",
+   "talk": [
+    {
+     "dialog": "bild_hund"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 11,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  },
+  {
+   "type": "bank",
+   "x": 4,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "bank"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 11,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "korn_4",
+   "x": 7,
+   "y": 6,
+   "if": [
+    "flag:n05_start",
+    "!flag:korn_4"
+   ],
+   "found": {
+    "dialog": "geheim_korn_4",
+    "sound": "fund",
+    "set": [
+     "korn_4"
+    ]
+   }
+  },
+  {
+   "id": "glut_ahnengang",
+   "x": 2,
+   "y": 6,
+   "found": {
+    "dialog": "glut_ahnengang",
+    "sound": "fund",
+    "glut": "ahnengang"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 13,
+   "y": 5,
+   "to": "treppenhaus",
+   "tx": 1,
+   "ty": 12,
+   "dir": "right"
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "to": "portraetgalerie",
+   "tx": 14,
+   "ty": 6,
+   "dir": "left"
+  }
+ ]
+}

@@ -2927,5 +2927,513 @@
    "",
    "Charly hat das Zahnrad gefunden."
   ]
+ ],
+ "q05_start": [
+  [
+   "",
+   "Hinter dem großen Bücherregal im Gemeinschaftsraum steht etwas, das vorher niemand bemerkt hat: eine alte Sternenuhr, ganz von innen vereist."
+  ],
+  [
+   "joern",
+   "Die war bestimmt schon ewig da. Schau nur, wie sie glitzert."
+  ]
+ ],
+ "sternenuhr_kalt": [
+  [
+   "charly",
+   "Von innen ist alles vereist. Die Zeiger stecken fest."
+  ],
+  [
+   "joern",
+   "Warte – ich hab noch warmen Kakao."
+  ],
+  [
+   "",
+   "Jörn gießt vorsichtig etwas Kakao über das Gehäuse. Das Eis knackt, bleibt aber hart."
+  ],
+  [
+   "joern",
+   "Das allein reicht nicht. Sie braucht wohl noch etwas, das sich ständig bewegt."
+  ]
+ ],
+ "sternenuhr_warte_frieda": [
+  [
+   "",
+   "Die Sternenuhr tropft leise. Irgendetwas muss sie noch in Schwung bringen."
+  ]
+ ],
+ "frieda_q05": [
+  [
+   "joern",
+   "Frieda, könntest du der Sternenuhr mit deinem Laufrad Schwung geben?"
+  ],
+  [
+   "",
+   "Frieda quiekt aufgeregt und rennt los, als hätte sie nur darauf gewartet. Ein feiner Draht führt vom Laufrad bis zur Uhr."
+  ],
+  [
+   "",
+   "Nebenbei fällt dir auf: Frieda liebt noch etwas anderes – besondere Körner, die überall im Schloss verstreut liegen."
+  ]
+ ],
+ "sternenuhr_erwacht": [
+  [
+   "",
+   "Mit Friedas Schwung beginnt sich das Zifferblatt zu drehen. Zwischen den Rissen im Eis blitzen Sternbilder auf."
+  ],
+  [
+   "joern",
+   "Jetzt oder nie, Charly!"
+  ]
+ ],
+ "sternenuhr_geloest": [
+  [
+   "",
+   "Die Sternbilder rasten ein, eins nach dem anderen. Das Eis springt klirrend ab."
+  ],
+  [
+   "",
+   "Auf dem Zifferblatt steht ein einziges Datum – und es ist dieser Heiligabend."
+  ],
+  [
+   "joern",
+   "Das ist ja … schon in ein paar Wochen."
+  ]
+ ],
+ "sternenuhr_fertig": [
+  [
+   "",
+   "Die Sternenuhr tickt jetzt ruhig und zeigt beharrlich auf denselben Tag."
+  ]
+ ],
+ "sternenuhr_staubig": [
+  [
+   "",
+   "Eine verstaubte alte Uhr mit einem Zifferblatt voller Sterne. Sie scheint seit Jahren stillzustehen."
+  ]
+ ],
+ "frieda_trick_1": [
+  [
+   "",
+   "Frieda hält kurz an, macht einen kleinen Salto in ihrem Laufrad und quiekt stolz."
+  ],
+  [
+   "joern",
+   "Ein Kunststück! Sie hat sich bestimmt noch mehr Körner verdient."
+  ]
+ ],
+ "n06_kissen_fund": [
+  [
+   "",
+   "Unter dem Sofa liegt ein weiches, besticktes Kissen mit einem kleinen Fuchs darauf. Eines der Porträts würde sich bestimmt freuen."
+  ]
+ ],
+ "geheim_korn_2": [
+  [
+   "",
+   "Zwischen zwei Buchrücken klemmt ein goldenes Korn. Frieda würde es bestimmt gern haben."
+  ]
+ ],
+ "n06_spiegel_fund": [
+  [
+   "",
+   "In einer Schublade liegt ein kleiner Handspiegel mit Silberrand – leicht angelaufen, aber noch ganz."
+  ]
+ ],
+ "geheim_korn_3": [
+  [
+   "",
+   "Hinter einer Rüstung liegt ein weiteres goldenes Korn im Staub."
+  ]
+ ],
+ "n06_bleistift_fund": [
+  [
+   "",
+   "Neben Pendels Werkzeug liegt ein kurzer, abgekauter Bleistift. Genau so etwas, wie man zum Zeichnen braucht."
+  ]
+ ],
+ "bild_landschaft": [
+  [
+   "",
+   "Ein Gemälde von sanften grünen Hügeln unter einem viel zu blauen Himmel. Kein bisschen Schnee."
+  ]
+ ],
+ "bild_hund": [
+  [
+   "",
+   "Ein zottliger Jagdhund blickt treu aus dem Rahmen. Irgendwie erinnert er Charly an jemanden."
+  ]
+ ],
+ "geheim_korn_4": [
+  [
+   "",
+   "In einer Ritze zwischen den Dielen glänzt ein goldenes Korn."
+  ]
+ ],
+ "glut_ahnengang": [
+  [
+   "",
+   "Unter einem der alten Gemälde liegt, fast übersehen, ein Glutsplitter."
+  ]
+ ],
+ "q06_start": [
+  [
+   "",
+   "Heute ist Nikolaustag. Im Ahnengang führt eine schmale Tür zu einer Galerie, die Charly noch nie aufgefallen ist."
+  ],
+  [
+   "joern",
+   "Porträts, so viele. Die haben bestimmt alle was zu sagen."
+  ]
+ ],
+ "q06_bogenstein": [
+  [
+   "bogenstein",
+   "Mein Rahmen ist so kalt … hört zu, solange ich noch sprechen kann:"
+  ],
+  [
+   "bogenstein",
+   "„Einer der Gründer schwieg –“"
+  ],
+  [
+   "",
+   "Dann erstarrt Bogensteins Mund wieder zu einem steinernen Strich."
+  ]
+ ],
+ "q06_rosalind": [
+  [
+   "rosalind",
+   "Der Frost kriecht mir bis in die Farbe. Nur ein Stück, Charly:"
+  ],
+  [
+   "rosalind",
+   "„… und der Frost kam“"
+  ],
+  [
+   "",
+   "Rosalinds Augen werden glasig und starr."
+  ]
+ ],
+ "q06_ottokar": [
+  [
+   "ottokar",
+   "*schnarch* … was? Ach … hört …"
+  ],
+  [
+   "ottokar",
+   "„… durch seine Tür.“"
+  ],
+  [
+   "",
+   "Sir Ottokar schnarcht sofort weiter, als wäre nichts gewesen."
+  ]
+ ],
+ "q06_lauschen": [
+  [
+   "",
+   "Charly schließt die Augen und lässt sich die drei Stimmen noch einmal durch den Kopf gehen. In welcher Reihenfolge klangen sie?"
+  ]
+ ],
+ "q06_falsch": [
+  [
+   "",
+   "Das ergibt keinen Sinn. Charly hört noch einmal genau hin."
+  ]
+ ],
+ "q06_geloest": [
+  [
+   "",
+   "„Einer der Gründer schwieg – und der Frost kam durch seine Tür.“ Der ganze Satz hängt nun kalt im Raum."
+  ],
+  [
+   "joern",
+   "Einer der Gründer … schwieg? Wovor nur?"
+  ],
+  [
+   "",
+   "Am Abend berichtet Charly es Direktorin Sternwald. Sie wird blass – und schenkt ihr zum Nikolaus etwas sehr Warmes: den Feuerzauber Flammula."
+  ]
+ ],
+ "bogenstein_dank_still": [
+  [
+   "",
+   "Bogenstein scheint zufrieden. Der Bleistift lehnt jetzt am Rahmen, als könnte er jeden Moment weiterzeichnen."
+  ]
+ ],
+ "bogenstein_1": [
+  [
+   "",
+   "Bogenstein schweigt und starrt stur geradeaus, als würde er an alten Bauplänen tüfteln."
+  ]
+ ],
+ "rosalind_dank_still": [
+  [
+   "",
+   "Rosalind hält den Spiegel schräg ins Licht und lächelt zufrieden."
+  ]
+ ],
+ "rosalind_1": [
+  [
+   "",
+   "Rosalind blickt mit hochgezogener Augenbraue aus ihrem Rahmen, als wäre Charlys Schal nicht ganz standesgemäß."
+  ]
+ ],
+ "n06_bogenstein_dank": [
+  [
+   "charly",
+   "Für Sie, Meister Bogenstein – ein Bleistift."
+  ],
+  [
+   "bogenstein",
+   "Endlich. Jetzt kann ich wieder planen."
+  ]
+ ],
+ "n06_rosalind_dank": [
+  [
+   "charly",
+   "Lady Rosalind, ein kleiner Spiegel für Sie."
+  ],
+  [
+   "rosalind",
+   "Reizend. Jetzt sehe ich endlich, wie zerzaust der Frost mich gemacht hat."
+  ]
+ ],
+ "n06_ottokar_dank": [
+  [
+   "charly",
+   "Ein Kissen, Sir Ottokar. Für Ihren Rahmen."
+  ],
+  [
+   "ottokar",
+   "*schnarch* … danke …"
+  ],
+  [
+   "",
+   "Er schläft weiter, jetzt deutlich bequemer."
+  ]
+ ],
+ "schmuck_6": [
+  [
+   "",
+   "Zwischen zwei Rahmen hängt, fast unsichtbar, ein kleiner Glasengel. Tagesschmuck für den Baum!"
+  ]
+ ],
+ "geheim_galerie": [
+  [
+   "",
+   "Mit allen drei Geschenken beschenkt, rückt Bogensteins Rahmen ein kleines Stück zur Seite. Dahinter: ein schmaler, dunkler Spalt."
+  ],
+  [
+   "",
+   "Zu eng, um hindurchzugehen – aber gerade genug, dass Diego etwas Glänzendes herausholt."
+  ]
+ ],
+ "wegweiser_see": [
+  [
+   "",
+   "Ein windschiefes Schild: „Zum Spiegelsee →“ und, kleiner darunter, „Zur Hütte des Wildhüters“."
+  ]
+ ],
+ "glut_seeweg": [
+  [
+   "",
+   "Im Schnee neben dem Weg glüht ein kleiner Splitter."
+  ]
+ ],
+ "geheim_pfotenabdruck": [
+  [
+   "",
+   "Große, unbekannte Pfotenabdrücke führen quer über den Weg. Diego schnüffelt aufgeregt daran."
+  ]
+ ],
+ "schilf": [
+  [
+   "",
+   "Trockenes Schilf raschelt im Wind. Darunter ist alles schon gefroren."
+  ]
+ ],
+ "q07_start": [
+  [
+   "",
+   "Der Weg führt heute weiter als sonst: durch den Innenhof, einen schmalen Pfad entlang, bis zum zugefrorenen Spiegelsee."
+  ],
+  [
+   "joern",
+   "Da vorne glitzert's komisch. Lass uns vorsichtig sein."
+  ]
+ ],
+ "q07_kampf_start": [
+  [
+   "",
+   "Mitten auf dem Eis steht ein Frostwicht, als würde er seit Ewigkeiten darauf warten."
+  ],
+  [
+   "joern",
+   "Der war hier doch noch nie, oder?"
+  ],
+  [
+   "charly",
+   "Flammula!"
+  ]
+ ],
+ "q07_kampf_sieg": [
+  [
+   "",
+   "Der Frostwicht zerrinnt zu einer kleinen Pfütze. Unter dem klaren Eis schimmert für einen Moment etwas Goldenes."
+  ],
+  [
+   "joern",
+   "Da war mal was. Vor sehr langer Zeit."
+  ]
+ ],
+ "q07_kampf_ohne_flammula": [
+  [
+   "",
+   "Ein Frostwicht steht auf dem Eis. Ohne Flammula kommt Charly besser nicht näher."
+  ]
+ ],
+ "geheim_phoenixzeichen": [
+  [
+   "",
+   "Tief unter dem klaren Eis liegt ein verblasstes Zeichen: ein Phönix mit ausgebreiteten Schwingen."
+  ],
+  [
+   "",
+   "„Am Spiegelsee lag einst sein Nest“, murmelt Charly die alte Zeile."
+  ]
+ ],
+ "schmuck_7": [
+  [
+   "",
+   "Im Schilf hängt, halb vom Schnee verdeckt, eine kleine gläserne Eule. Tagesschmuck für den Baum!"
+  ]
+ ],
+ "kamin_huette": [
+  [
+   "",
+   "Ein kleines, gemütliches Feuer knackt im Kamin der Hütte. Es riecht nach Harz und nassem Fell."
+  ]
+ ],
+ "q07_werkbank_tuch": [
+  [
+   "",
+   "Über der Werkbank liegt ein Tuch, hastig darübergeworfen. Moosbrunn zieht es schnell glatt, als Charly näherkommt."
+  ],
+  [
+   "moosbrunn",
+   "Nur altes Holz. Nichts Interessantes."
+  ],
+  [
+   "",
+   "Mailo schnuppert neugierig am Tuch, bis Moosbrunn sie wegruft."
+  ]
+ ],
+ "werkbank_leer": [
+  [
+   "",
+   "Eine Werkbank voller Holzspäne und kleiner Werkzeuge."
+  ]
+ ],
+ "glut_huette": [
+  [
+   "",
+   "Neben dem Kaminholz liegt ein Glutsplitter, fast übersehen."
+  ]
+ ],
+ "geheim_initialen_huette": [
+  [
+   "",
+   "In den Holzbalken sind kleine Initialen eingeritzt: A. M. – und darunter ein kleiner Hundepfotenabdruck."
+  ]
+ ],
+ "moosbrunn_q07": [
+  [
+   "moosbrunn",
+   "Ihr habt die Frostwichte vertrieben? Die waren seit 300 Jahren nicht mehr hier."
+  ],
+  [
+   "moosbrunn",
+   "Ich bin Ansgar Moosbrunn, der Wildhüter. Und das hier ist Mailo."
+  ],
+  [
+   "",
+   "Mailo und Diego beschnuppern sich neugierig – und sind sich sofort einig: Freunde."
+  ]
+ ],
+ "moosbrunn_q07_warte": [
+  [
+   "moosbrunn",
+   "Vorsicht am See, Charly. Da ist gerade etwas sehr Altes aufgewacht."
+  ]
+ ],
+ "moosbrunn_1": [
+  [
+   "moosbrunn",
+   "Mailo riecht Dinge, die ich nicht mal sehe."
+  ]
+ ],
+ "moosbrunn_2": [
+  [
+   "moosbrunn",
+   "Der Wald ist ruhig heute. Zu ruhig."
+  ]
+ ],
+ "mailo_1": [
+  [
+   "",
+   "Mailo legt den Kopf schief und wedelt mit dem Schwanz."
+  ]
+ ],
+ "mailo_2": [
+  [
+   "",
+   "Mailo schnuppert kurz an Charlys Hand und knufft Diego freundlich an."
+  ]
+ ],
+ "haken_5": [
+  [
+   "",
+   "Die Sternenuhr springt zurück auf ihr altes Datum, als wäre nichts gewesen. Nur das Glitzern in Charlys Augen bleibt."
+  ]
+ ],
+ "haken_6_stimme": [
+  [
+   "ottokar",
+   "Morgen … am See …"
+  ],
+  [
+   "ottokar",
+   "… pass auf … den Hund auf …"
+  ]
+ ],
+ "haken_6": [
+  [
+   "",
+   "Sir Ottokar schläft längst wieder tief und fest. Nur sein letztes Wort hängt noch in der Luft."
+  ]
+ ],
+ "haken_7": [
+  [
+   "",
+   "Unter dem Eis öffnet sich für einen Lidschlag ein Auge aus reinem Frost – und schließt sich wieder. Mailo winselt leise."
+  ]
+ ],
+ "ordnen_abbruch": [
+  [
+   "",
+   "Charly überlegt es sich noch einmal und lauscht den Stimmen später erneut."
+  ]
+ ],
+ "joern_q05_tip": [
+  [
+   "joern",
+   "Vielleicht braucht die Uhr nur etwas, das sich ständig bewegt …"
+  ]
+ ],
+ "joern_q06_tip": [
+  [
+   "joern",
+   "Drei Satzteile … was, wenn du einfach laut ausprobierst, wie sie zusammen klingen?"
+  ]
  ]
 }

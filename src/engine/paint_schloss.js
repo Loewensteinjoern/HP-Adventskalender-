@@ -644,4 +644,52 @@ Object.assign(PAINT_OBJ, {
     p.r(13, 19, 6, 3, '#a0602a'); p.r(15, 17, 2, 7, '#a0602a'); p.r(15, 20, 2, 1, '#fff8e8');
     p.px(10 + (f % 2) * 10, 16, '#ffffff'); p.px(21 - (f % 2) * 8, 25, '#ffffff');
   },
+  // Sternenuhr: Messing-Astrolabium auf hölzernem Fuß, hinter dem Regal verstaubt
+  sternenuhr(p, f) {
+    p.r(18, 50, 28, 10, '#4a2c18'); p.r(18, 50, 28, 2, '#6a4428');
+    p.r(28, 20, 8, 32, '#4a2c18'); p.r(28, 20, 2, 32, '#6a4428');
+    p.circ(32, 20, 20, '#8a6a2a'); p.circ(32, 20, 17, '#c8a040'); p.circ(32, 20, 14, '#1a2458');
+    for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; p.px(Math.round(32 + Math.cos(a) * 12), Math.round(20 + Math.sin(a) * 12), '#eef4ff'); }
+    const ang = f ? 0.6 : -0.6, zx = Math.round(32 + Math.cos(ang) * 10), zy = Math.round(20 + Math.sin(ang) * 10);
+    p.line(32, 20, zx, zy, '#ffd36a'); p.px(32, 20, '#ffd36a');
+    p.r(16, 6, 32, 3, 'rgba(180,180,190,0.35)');
+  },
+  // Lady Rosalind Rahmenreich: hochgesteckte Haare, Handspiegel
+  portraet_rosalind(p, f) {
+    p.r(4, 2, 56, 58, '#c8a040'); p.r(4, 2, 56, 2, '#f0d070'); p.r(4, 58, 56, 2, '#8a6a20');
+    p.r(9, 7, 46, 48, '#3a2a4a');
+    p.ell(32, 26, 11, 13, '#f0cdae');
+    p.r(18, 8, 28, 20, '#5a2a5e'); p.r(16, 20, 4, 14, '#5a2a5e'); p.r(44, 20, 4, 14, '#5a2a5e'); p.r(26, 10, 12, 6, '#5a2a5e');
+    p.r(27, 24, 3, 2, '#2a1a14'); p.r(34, 24, 3, 2, '#2a1a14'); p.r(29, 30, 5, 2, '#b86a5a');
+    p.r(20, 40, 24, 18, '#7a2a3a'); p.r(20, 40, 24, 2, '#c8c0d8');
+    const sx = f ? 44 : 42;
+    p.circ(sx, 44, 5, '#c8a040'); p.circ(sx, 44, 3, '#eef4ff'); p.r(sx - 1, 49, 2, 7, '#8a6a20');
+    p.r(27, 5, 10, 3, '#e8c050');
+  },
+  // Meister Alwin Bogenstein, der Baumeister: Bart, graue Haare, Bauplan in der Hand
+  portraet_bogenstein(p, f) {
+    p.r(4, 2, 56, 58, '#c8a040'); p.r(4, 2, 56, 2, '#f0d070'); p.r(4, 58, 56, 2, '#8a6a20');
+    p.r(9, 7, 46, 48, '#4a3a28');
+    p.ell(32, 24, 10, 12, '#e4c0a0');
+    p.r(21, 10, 22, 8, '#8a8a92'); p.r(19, 12, 4, 10, '#8a8a92'); p.r(41, 12, 4, 10, '#8a8a92');
+    p.r(24, 30, 16, 6, '#c8c0b4'); p.r(26, 22, 3, 2, '#2a1a14'); p.r(35, 22, 3, 2, '#2a1a14');
+    p.r(20, 38, 24, 20, '#4a3a28'); p.r(20, 38, 24, 2, '#8a6a4a');
+    const x2 = f ? 44 : 42;
+    p.r(x2 - 3, 42, 6, 14, '#e8dcc0'); p.r(x2 - 3, 42, 6, 1, '#ffffff'); p.px(x2 - 1, 46, '#5a4a3a'); p.px(x2 + 1, 50, '#5a4a3a');
+    p.px(14, 10, '#c8a040'); p.px(50, 10, '#c8a040');
+  },
+  // Schilf am Ufer des Spiegelsees
+  schilf(p, f) {
+    for (let i = 0; i < 4; i++) { const x = 6 + i * 7 + (f ? 1 : 0); p.r(x, 10, 1, 20, '#8a7a4a'); p.ell(x, 9, 2, 4, '#c8a858'); }
+  },
+});
+
+Object.assign(PAINT_TILE, {
+  // Zugefrorener Spiegelsee: Eisfläche mit feinen Rissen
+  eis(p, R) {
+    p.r(0, 0, 32, 32, '#bfe0f2');
+    for (let i = 0; i < 5; i++) p.px((R() * 30) | 0, (R() * 30) | 0, '#eaf6ff');
+    if (R() < 0.5) p.line(2 + ((R() * 6) | 0), 2 + ((R() * 6) | 0), 20 + ((R() * 8) | 0), 18 + ((R() * 10) | 0), 'rgba(140,180,210,0.5)');
+    p.r(0, 0, 32, 3, 'rgba(255,255,255,0.25)');
+  },
 });

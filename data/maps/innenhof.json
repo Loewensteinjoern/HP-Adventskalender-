@@ -22,7 +22,7 @@
   "YnnnnnnnnnwwnnnnNNNNNY",
   "YnnnnnnnnnwwnnnnNNNNNY",
   "YnnnnnnnnnwwnnnnNNNNNY",
-  "YYYYYYYYYYYYYYYYYYYYYY"
+  "YYYYYYYYYYOOYYYYYYYYYY"
  ],
  "objects": [
   {
@@ -424,6 +424,22 @@
    "tx": 4,
    "ty": 12,
    "dir": "up"
+  },
+  {
+   "x": 10,
+   "y": 15,
+   "to": "seeweg",
+   "tx": 5,
+   "ty": 3,
+   "dir": "down"
+  },
+  {
+   "x": 11,
+   "y": 15,
+   "to": "seeweg",
+   "tx": 6,
+   "ty": 3,
+   "dir": "down"
   }
  ],
  "npcs": [

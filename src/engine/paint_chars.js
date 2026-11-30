@@ -30,6 +30,9 @@ const LOOKS = {
     robe: '#3e5624', robeD: '#2c3f18', robeL: '#5a7432', trim: '#e09a2c', eye: '#2a1a12' },
   wurzelgruen: { hair: '#9a4a2a', hairD: '#6a2e18', hairL: '#c8704a', long: false, bun: true, skin: '#f2cdb0', skinD: '#dca888',
     robe: '#4a6a2a', robeD: '#34501c', robeL: '#62863a', trim: '#e09a2c', eye: '#4a6a3a', hat: '#3e5a22', hatBand: '#e09a2c' },
+  // Ansgar Moosbrunn, der Wildhüter: wettergegerbt, Bart, Jägerkleidung in Moosgrün
+  moosbrunn: { hair: '#6a5a3a', hairD: '#4a3e22', hairL: '#8a7a54', long: false, beard: '#7a6a48', skin: '#d8ac82', skinD: '#c08e62',
+    robe: '#3a4a28', robeD: '#283418', robeL: '#546a38', trim: '#6a4a2a', eye: '#3a2a1e' },
   // Raureif, der Winterkönig: blass, silberweißes Haar, Eiskrone, nachtblauer Umhang mit Frostsaum, lange Finger
   raureif: { hair: '#e4ecf8', hairD: '#a8b8d4', hairL: '#ffffff', long: true, skin: '#c8d8ec', skinD: '#9cb0cc',
     robe: '#1a2448', robeD: '#0e1430', robeL: '#2c3a6a', trim: '#9ad0ff', eye: '#5ab8ff', krone: true, krallen: true, kalt: true },
@@ -151,8 +154,10 @@ function drawHuman(L, dir, fr) {
 
 // Diego: Straßenhund, kniehoch, blond mit schwarzbraunen Flecken
 const DOG = { base: '#e3bd78', light: '#f4dcaa', shadeC: '#c49a58', patch: '#3e2a1c', patchL: '#5a4030', nose: '#1a1210' };
-function drawDog(dir, fr, pose) {
-  const c = mkCanvas(32, 32), p = Pen(c.getContext('2d')), D = DOG;
+// Mailo: Moosbrunns grauer Jagdhund
+const MAILO = { base: '#9aa0a8', light: '#c8ccd2', shadeC: '#7a8088', patch: '#4a4e56', patchL: '#62666e', nose: '#1a1210' };
+function drawDog(dir, fr, pose, pal) {
+  const c = mkCanvas(32, 32), p = Pen(c.getContext('2d')), D = pal || DOG;
   const st = fr === 1 ? 1 : fr === 2 ? -1 : 0;
   if (pose === 'schlaf') {
     p.ell(15, 24, 12, 6, D.base); p.ell(15, 22, 10, 4, D.light);
@@ -254,7 +259,7 @@ function drawRobin(dir, fr) {
   if (dir === 'left') { const m = mkCanvas(32, 32), g = m.getContext('2d'); g.translate(32, 0); g.scale(-1, 1); g.drawImage(c, 0, 0); outline(m, '#2a1a12'); return m; }
   outline(c, '#2a1a12'); return c;
 }
-const ANIMALS = { diego: drawDog, pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin };
+const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin };
 
 // Sprite-Speicher: SPR.get('charly', 'down', 0, pose)
 const SPR = {

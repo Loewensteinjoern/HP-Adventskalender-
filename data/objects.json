@@ -209,6 +209,40 @@
   "frames": 2,
   "fps": 1
  },
+ "portraet_rosalind": {
+  "paint": "portraet_rosalind",
+  "w": 2,
+  "h": 2,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "frames": 2,
+  "fps": 1
+ },
+ "portraet_bogenstein": {
+  "paint": "portraet_bogenstein",
+  "w": 2,
+  "h": 2,
+  "up": 0,
+  "solid": true,
+  "wall": true
+ },
+ "sternenuhr": {
+  "paint": "sternenuhr",
+  "w": 2,
+  "h": 2,
+  "up": 0,
+  "solid": true,
+  "frames": 2,
+  "fps": 1
+ },
+ "schilf": {
+  "paint": "schilf",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": false
+ },
  "wandkerze": {
   "paint": "wandkerze",
   "w": 1,

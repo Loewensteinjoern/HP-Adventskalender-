@@ -408,6 +408,38 @@
    }
   },
   {
+   "id": "korn_2",
+   "x": 5,
+   "y": 9,
+   "if": [
+    "flag:n05_start",
+    "!flag:korn_2"
+   ],
+   "found": {
+    "dialog": "geheim_korn_2",
+    "sound": "fund",
+    "set": [
+     "korn_2"
+    ]
+   }
+  },
+  {
+   "id": "n06_spiegel",
+   "x": 14,
+   "y": 9,
+   "if": [
+    "quest:N06",
+    "!flag:n06_spiegel_gefunden"
+   ],
+   "found": {
+    "dialog": "n06_spiegel_fund",
+    "sound": "fund",
+    "set": [
+     "n06_spiegel_gefunden"
+    ]
+   }
+  },
+  {
    "id": "leseseite",
    "x": 17,
    "y": 11,

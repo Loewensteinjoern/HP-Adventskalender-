@@ -228,6 +228,33 @@
    "y": 10,
    "talk": [
     {
+     "if": [
+      "quest:Q05",
+      "flag:q05_kakao",
+      "!flag:q05_frieda"
+     ],
+     "dialog": "frieda_q05",
+     "set": [
+      "q05_frieda",
+      "n05_start"
+     ],
+     "sound": "piep"
+    },
+    {
+     "if": [
+      "flag:korn_1",
+      "flag:korn_2",
+      "flag:korn_3",
+      "flag:korn_4",
+      "!flag:n05_trick_1"
+     ],
+     "dialog": "frieda_trick_1",
+     "set": [
+      "n05_trick_1"
+     ],
+     "sound": "fund"
+    },
+    {
      "dialog": "frieda",
      "sound": "piep"
     }
@@ -280,6 +307,60 @@
    "talk": [
     {
      "dialog": "buecher"
+    }
+   ]
+  },
+  {
+   "type": "sternenuhr",
+   "x": 1,
+   "y": 8,
+   "talk": [
+    {
+     "if": [
+      "quest:Q05",
+      "!flag:q05_kakao"
+     ],
+     "dialog": "sternenuhr_kalt",
+     "set": [
+      "q05_kakao"
+     ],
+     "sound": "kochen"
+    },
+    {
+     "if": [
+      "quest:Q05",
+      "flag:q05_kakao",
+      "!flag:q05_frieda"
+     ],
+     "dialog": "sternenuhr_warte_frieda"
+    },
+    {
+     "if": [
+      "quest:Q05",
+      "flag:q05_frieda",
+      "!flag:q05_sternbilder"
+     ],
+     "dialog": "sternenuhr_erwacht",
+     "minigame": {
+      "type": "uhr",
+      "raetsel": "sternenuhr"
+     },
+     "win": {
+      "dialog": "sternenuhr_geloest",
+      "set": [
+       "q05_sternbilder"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "if": [
+      "flag:q05_sternbilder"
+     ],
+     "dialog": "sternenuhr_fertig"
+    },
+    {
+     "dialog": "sternenuhr_staubig"
     }
    ]
   },
@@ -593,6 +674,22 @@
     "sound": "fund",
     "set": [
      "korn_1"
+    ]
+   }
+  },
+  {
+   "id": "n06_kissen",
+   "x": 16,
+   "y": 9,
+   "if": [
+    "quest:N06",
+    "!flag:n06_kissen_gefunden"
+   ],
+   "found": {
+    "dialog": "n06_kissen_fund",
+    "sound": "fund",
+    "set": [
+     "n06_kissen_gefunden"
     ]
    }
   },

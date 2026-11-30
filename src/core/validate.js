@@ -22,6 +22,7 @@ function validateData() {
     if (a.zauber && !DATA.zauber[a.zauber]) E(where + ': Zauber „' + a.zauber + '“ fehlt');
     if (a.seq && !DATA.puzzles[a.seq]) E(where + ': Rätsel „' + a.seq + '“ fehlt');
     if (a.demo && !DATA.puzzles[a.demo]) E(where + ': Rätsel „' + a.demo + '“ fehlt');
+    if (a.ordnen && !(DATA.puzzles[a.ordnen] || {}).teile) E(where + ': Ordnen-Rätsel „' + a.ordnen + '“ fehlt');
     if (a.kampf) {
       if (!DATA.kampf.gruppen[a.kampf]) E(where + ': Kampf-Gruppe „' + a.kampf + '“ fehlt');
       else kampfRegel(a.kampf, a.if, null, where);
@@ -165,6 +166,17 @@ function validateData() {
       if (!Array.isArray(P.notes) || P.notes.length < Math.max.apply(null, [].concat.apply([], P.runden))) E('Rätsel ' + id + ': zu wenige Töne');
       if (!P.fertig) E('Rätsel ' + id + ': Fertig-Flag fehlt');
       checkAction(P.weiter, 'Rätsel ' + id + ' weiter'); checkAction(P.win, 'Rätsel ' + id + ' Sieg'); checkAction(P.fail, 'Rätsel ' + id + ' Fehler');
+      if (P.win && (P.win.set || []).indexOf(P.fertig) < 0) E('Rätsel ' + id + ': Sieg muss das Fertig-Flag setzen');
+      return;
+    }
+    if (P.teile) {
+      const ids = P.teile.map(t => t.id);
+      if (!Array.isArray(P.teile) || P.teile.length < 2) E('Rätsel ' + id + ': zu wenige Teile');
+      if (new Set(ids).size !== ids.length) E('Rätsel ' + id + ': Teile-ids doppelt');
+      P.teile.forEach((t, i) => { if (!t.id || !t.label) E('Rätsel ' + id + ' Teil ' + (i + 1) + ': id oder label fehlt'); });
+      if (!Array.isArray(P.order) || P.order.length !== ids.length || P.order.some(o => ids.indexOf(o) < 0) || new Set(P.order).size !== P.order.length) E('Rätsel ' + id + ': Reihenfolge passt nicht zu den Teilen');
+      if (!P.fertig) E('Rätsel ' + id + ': Fertig-Flag fehlt');
+      checkAction(P.win, 'Rätsel ' + id + ' Sieg'); checkAction(P.fail, 'Rätsel ' + id + ' Fehler');
       if (P.win && (P.win.set || []).indexOf(P.fertig) < 0) E('Rätsel ' + id + ': Sieg muss das Fertig-Flag setzen');
       return;
     }

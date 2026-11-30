@@ -1,5 +1,14 @@
 # STATUS
 
+## Stand (30.11.2026)
+- **S4 gebaut (Version 0.13): Q05–Q07 (Tag 5–7), Woche 1 damit komplett.** `npm run check` grün (110 Kern-Tests, alle 5 Rauchtests inkl. neuem Woche-1-Test für Tag 5–7). Noch **nicht** von Jörn getestet – Türchen 5 öffnet erst am 5.12., also Zeit dafür.
+  - **Q05 Die verlorene Sternenuhr** (Gemeinschaftsraum, Geheimecke hinter dem Regal): Jörns Kakao + Friedas Laufrad tauen sie auf, dann **6 neue Denkaufgaben** (Oberstufe: Modulo, Winkel, Potenzen, Gauß-Summe) am Sternenkranz-Zifferblatt (gleiche Technik wie der Uhrmeister, eigene, nachgerechnete Aufgaben). Ergebnis: Die Wiederkehr ist dieser Heiligabend.
+  - **Q06 Das Flüstern der Porträts** (neue Orte Ahnengang → Porträtgalerie, Übergang von Treppenhaus): drei halb erstarrte Porträts (Bogenstein, Rosalind, der umgezogene Ottokar aus dem Kellergang) geben je einen Halbsatz; **neues generisches Rätsel „ordnen“** (Reihenfolge durch Auswahl, Jörn fragt nur) setzt sie zur Warnung zusammen. Lohn: Flammula (von Sternwald zu Nikolaus).
+  - **Q07 Schnee über dem Spiegelsee** (neue Orte Seeweg → Spiegelsee/Wildhüterhütte, Übergang von Innenhof): erster richtiger Kampf – ein **Frostwicht-Wächter** (eigene, schwächere Kampfwerte, Schwäche Flammula, Stufe 1 zu 100 % gewinnbar, Kern-Test rechnet das nach), danach Moosbrunn und Mailo an der Hütte, Jörns Spur (Tuch über der Werkbank).
+  - **N05 Friedas Lieblingskörner** (teilweise, 4 von 12 Körnern – Rest folgt in späteren Updates) und **N06 Geschenke für die Porträts** (Kissen/Spiegel/Bleistift verteilt im Schloss, Lohn: Geheimgang in der Galerie).
+  - Haken 5–7 (Rückblicke „Die fremde Krone“, „Sir Ottokars Warnung“, „Das Auge im Eis“), Tagesschmuck 6–7.
+  - Technik: Mailo (neue Tierfigur, Moosbrunns Jagdhund) und Moosbrunn (Wildhüter) neu in `paint_chars.js`; Eis-Kachel für den Spiegelsee; Sternenuhr/Porträt-Bilder neu in `paint_schloss.js`.
+
 ## Stand (29.11.2026)
 - **Woche 1 (Prolog, Türchen 1–4, Nebenaufgaben Knarz, Oskar, Ida, Finn) von Jörn komplett getestet und abgenommen (29.11.).** Stand auf `main`.
 
@@ -97,4 +106,4 @@
 5. Kampfwerte: Es gelten die Werte in `data/kampf.json` (Stand 0.6: Pixie 10, Frostwicht 14, Energie, begrenzter Kakao, Stufen mit Wahl Kraft/Lebenspunkte, Mindest-Stufen für Zufallskämpfe). Story-Bibel V2 Abschnitt 8 ist nur der Rahmen; „kein Stufen-Sammeln“ ist durch Jörns Entscheidung (19.11.) überholt.
 
 ## Nächster Schritt
-**S4 – Q05–Q07 (Tag 5–7), war fällig 29.11. – jetzt dringend (Türchen 5 öffnet am 5.12.):** nach Story-Bibel V2 Woche 1 (Tabelle Tag 5–7, Wendung Woche 1 in Q07) und dem **Rätsel- und Quest-Standard in `CLAUDE.md`**. Haken 5–7 mit Rückblick-Titel, Tagesschmuck 5–7, N05 Friedas Körner (Flag `korn_1` gibt es schon im Gemeinschaftsraum), N06 Porträt-Geschenke. Neue Orte (Sternwarte, Porträtgalerie, Spiegelsee …) je mit Übergang, Kartenlage, `icon` und 2 Geheimnissen. Testsprung `?testtag=N` markiert Türchen davor als gespielt; Rauchtests nutzen `&vorher=offen`. Danach S5 Generalprobe.
+**Jörn: S4 (Q05–Q07) spielen und freigeben**, am besten mit `?testtag=5`, `?testtag=6`, `?testtag=7` (jeweils als eigener neuer Spielstand, Vortage gelten dann als gespielt). Besonders prüfen: die 6 Denkaufgaben der Sternenuhr (Q05), das Ordnen-Rätsel der drei Porträts (Q06) und der erste richtige Kampf am Spiegelsee (Q07, zu leicht/schwer?). Danach **S5 Generalprobe** (iPad + iPhone, echter Spielstand, Sicherheits-Check, Freigabe zum Verschenken) – Türchen 5 öffnet am 5.12., also noch Zeit. Für spätere Updates: N05 braucht noch 8 weitere Körner (Woche 2–3, neue Orte).

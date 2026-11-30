@@ -905,6 +905,174 @@
    "balken": false
   }
  ],
+ "haken_5": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "gemeinschaftsraum",
+    "kamera": [
+     2,
+     8
+    ],
+    "nacht": true,
+    "musik": "frost"
+   }
+  },
+  {
+   "warte": 1.3
+  },
+  {
+   "ton": "zahnrad"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 2,
+    "y": 8,
+    "w": 2,
+    "zeit": 3
+   }
+  },
+  {
+   "warte": 0.9
+  },
+  {
+   "fx": {
+    "art": "schrift",
+    "x": 2,
+    "y": 7.4,
+    "text": "Eine Krone.",
+    "zeit": 2.6
+   }
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "haken_5"
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "haken_6": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "portraetgalerie",
+    "kamera": [
+     10,
+     2
+    ],
+    "nacht": true,
+    "musik": "frost"
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "ton": "schnarch"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "ton": "schnarch"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "haken_6_stimme"
+  },
+  {
+   "ton": "schnarch"
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "sag": "haken_6"
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "haken_7": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "spiegelsee",
+    "kamera": [
+     6,
+     7
+    ],
+    "nacht": true,
+    "musik": "frost"
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 6.5,
+    "y": 6.5,
+    "w": 2,
+    "zeit": 3.5
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "Wuff!"
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "haken_7"
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
  "haken_4": [
   {
    "balken": true

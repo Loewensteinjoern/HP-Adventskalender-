@@ -1,0 +1,221 @@
+{
+ "name": "Porträtgalerie",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.46,
+  "tint": "36,20,42",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWWWT",
+  "TggggggggggggggT",
+  "T..............T",
+  "T..............T",
+  "T..............T",
+  "T..............>",
+  "T..............T",
+  "T..............T",
+  "T..............T",
+  "TTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 1,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  },
+  {
+   "type": "portraet_bogenstein",
+   "x": 2,
+   "y": 1,
+   "talk": [
+    {
+     "if": [
+      "flag:n06_bleistift_gefunden",
+      "!flag:n06_bogenstein_dank"
+     ],
+     "dialog": "n06_bogenstein_dank",
+     "set": [
+      "n06_bogenstein_dank"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "flag:n06_bogenstein_dank"
+     ],
+     "dialog": "bogenstein_dank_still"
+    },
+    {
+     "if": [
+      "flag:q06_bogenstein",
+      "flag:q06_rosalind",
+      "flag:q06_ottokar",
+      "!flag:q06_ordnung"
+     ],
+     "dialog": "q06_lauschen",
+     "ordnen": "portraets"
+    },
+    {
+     "if": [
+      "quest:Q06",
+      "!flag:q06_bogenstein"
+     ],
+     "dialog": "q06_bogenstein",
+     "set": [
+      "q06_bogenstein"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "bogenstein_1"
+    }
+   ]
+  },
+  {
+   "type": "portraet_rosalind",
+   "x": 6,
+   "y": 1,
+   "talk": [
+    {
+     "if": [
+      "flag:n06_spiegel_gefunden",
+      "!flag:n06_rosalind_dank"
+     ],
+     "dialog": "n06_rosalind_dank",
+     "set": [
+      "n06_rosalind_dank"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "flag:n06_rosalind_dank"
+     ],
+     "dialog": "rosalind_dank_still"
+    },
+    {
+     "if": [
+      "quest:Q06",
+      "!flag:q06_rosalind"
+     ],
+     "dialog": "q06_rosalind",
+     "set": [
+      "q06_rosalind"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "rosalind_1"
+    }
+   ]
+  },
+  {
+   "type": "portraet_ottokar",
+   "x": 10,
+   "y": 1,
+   "talk": [
+    {
+     "if": [
+      "flag:n06_kissen_gefunden",
+      "!flag:n06_ottokar_dank"
+     ],
+     "dialog": "n06_ottokar_dank",
+     "set": [
+      "n06_ottokar_dank"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q06",
+      "!flag:q06_ottokar"
+     ],
+     "dialog": "q06_ottokar",
+     "set": [
+      "q06_ottokar"
+     ],
+     "sound": "schnarch"
+    },
+    {
+     "dialog": "ottokar",
+     "sound": "schnarch"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 14,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  },
+  {
+   "type": "teppich",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "kronleuchter",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "bank",
+   "x": 6,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "bank"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "schmuck_6",
+   "x": 12,
+   "y": 8,
+   "if": [
+    "day>=6"
+   ],
+   "found": {
+    "dialog": "schmuck_6",
+    "sound": "fund",
+    "schmuck": "6"
+   }
+  },
+  {
+   "id": "geheimgang_galerie",
+   "x": 3,
+   "y": 8,
+   "if": [
+    "done:N06"
+   ],
+   "found": {
+    "dialog": "geheim_galerie",
+    "sound": "spur",
+    "glut": "galerie"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 15,
+   "y": 6,
+   "to": "ahnengang",
+   "tx": 1,
+   "ty": 5,
+   "dir": "right"
+  }
+ ]
+}

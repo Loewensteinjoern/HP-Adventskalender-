@@ -96,5 +96,8 @@
   "N": {
     "paint": "tiefschnee",
     "kampf": true
+  },
+  "I": {
+    "paint": "eis"
   }
 }

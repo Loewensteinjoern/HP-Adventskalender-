@@ -1,0 +1,135 @@
+{
+ "name": "Wildhüterhütte",
+ "music": "kamin",
+ "ambient": {
+  "dark": 0.4,
+  "tint": "40,22,18",
+  "particles": "funken"
+ },
+ "tiles": [
+  "TTTTTTTTTTTT",
+  "TWWWWWWWWWWT",
+  "T..........T",
+  "T..........T",
+  "T..........T",
+  "<..........T",
+  "T..........T",
+  "T..........T",
+  "TTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "kamin",
+   "x": 4,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "kamin_huette"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 1,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  },
+  {
+   "type": "werkbank",
+   "x": 8,
+   "y": 4,
+   "talk": [
+    {
+     "if": [
+      "quest:Q07",
+      "!flag:q07_tuch"
+     ],
+     "dialog": "q07_werkbank_tuch",
+     "set": [
+      "q07_tuch"
+     ]
+    },
+    {
+     "dialog": "werkbank"
+    }
+   ]
+  },
+  {
+   "type": "bank",
+   "x": 2,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "bank"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 9,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "moosbrunn",
+   "x": 6,
+   "y": 6,
+   "dir": "down",
+   "wander": 1,
+   "if": [
+    "flag:q07_kampf"
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 5,
+   "y": 6,
+   "dir": "down",
+   "wander": 2,
+   "if": [
+    "flag:q07_kampf"
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_huette",
+   "x": 10,
+   "y": 2,
+   "found": {
+    "dialog": "glut_huette",
+    "sound": "fund",
+    "glut": "huette"
+   }
+  },
+  {
+   "id": "initialen_huette",
+   "x": 2,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_initialen_huette",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 5,
+   "to": "seeweg",
+   "tx": 10,
+   "ty": 5,
+   "dir": "left"
+  }
+ ]
+}
