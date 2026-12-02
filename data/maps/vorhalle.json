@@ -245,6 +245,34 @@
    "if": [
     "flag:hand_da"
    ]
+  },
+  {
+   "type": "schneetroll_duo",
+   "x": 6,
+   "y": 6,
+   "bump": true,
+   "if": [
+    "flag:tag2_troll_da",
+    "!flag:tag2_troll_sieg"
+   ],
+   "talk": [
+    {
+     "if": [
+      "day>=2",
+      "flag:zauber_luxa"
+     ],
+     "dialog": "tag2_troll_kampf",
+     "kampf": "schneetroll_duo",
+     "win": {
+      "dialog": "tag2_troll_sieg_dialog",
+      "sound": "fund",
+      "set": [
+       "tag2_troll_sieg"
+      ],
+      "szene": "tag2_troll_sieg"
+     }
+    }
+   ]
   }
  ],
  "npcs": [
@@ -367,6 +395,16 @@
    "if": [
     "flag:prolog_tour",
     "!flag:prolog_tor"
+   ]
+  },
+  {
+   "char": "sternwald",
+   "x": 9,
+   "y": 2,
+   "dir": "down",
+   "if": [
+    "flag:tag2_troll_sieg",
+    "day<3"
    ]
   },
   {

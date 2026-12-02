@@ -110,6 +110,31 @@
    "frost": "{name} sprüht Eisstaub – Charlys Hände frieren fest! Sie muss eine Runde aussetzen.",
    "betaeubt": "Es klemmt!",
    "ep": 4
+  },
+  "schneetroll": {
+   "name": "Schneetroll",
+   "kraft": 6,
+   "angriff": [
+    0,
+    1,
+    2
+   ],
+   "ausweichen": 0,
+   "schwaeche": "luxa",
+   "angriffe": [
+    "{name} schwingt eine riesige Pranke voll Schnee!",
+    "{name} stapft dröhnend auf und ab.",
+    "{name} brüllt eine Wolke aus Eisstaub!"
+   ],
+   "ausgewichen": "{name} ist zu schwer zum Ausweichen – trifft aber trotzdem nicht.",
+   "treffer": "Grelles Licht! {name} brummt und schwankt benommen.",
+   "aussetzen": "{name} schüttelt langsam den dicken Kopf.",
+   "hinweis": "Diego schnüffelt: {name} riecht nach Mondlicht und altem Schnee – helles Licht blendet ihn.",
+   "besiegt": "{name} sackt in sich zusammen und zerschmilzt zu einem harmlosen Schneehaufen.",
+   "frieren": 0.12,
+   "frost": "{name} pustet eine eisige Wolke – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
+   "betaeubt": "Er blinzelt verwirrt!",
+   "ep": 7
   }
  },
  "gruppen": {
@@ -150,6 +175,13 @@
    ],
    "flucht": false,
    "kulisse": "turm"
+  },
+  "schneetroll_duo": {
+   "gegner": [
+    "schneetroll",
+    "schneetroll"
+   ],
+   "flucht": false
   }
  }
 }

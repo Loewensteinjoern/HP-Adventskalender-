@@ -1371,5 +1371,115 @@
   {
    "balken": false
   }
+ ],
+ "tag2_trolle": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    19,
+    5
+   ],
+   "zeit": 1.0
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "schnee",
+    "x": 19,
+    "y": 5,
+    "w": 1,
+    "h": 3,
+    "zeit": 2.2,
+    "vx": -80
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "knurren"
+  },
+  {
+   "sag": "tag2_troll_1"
+  },
+  {
+   "aktion": {
+    "set": [
+     "tag2_troll_da"
+    ]
+   }
+  },
+  {
+   "kamera": [
+    7,
+    6
+   ],
+   "zeit": 1.1
+  },
+  {
+   "sag": "tag2_troll_2"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "tag2_troll_sieg": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    3
+   ],
+   "zeit": 0.9
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "figur": {
+    "char": "sternwald",
+    "nach": [
+     9,
+     3
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "sag": "tag2_troll_sieg_1"
+  },
+  {
+   "blick": {
+    "char": "sternwald",
+    "dir": "right"
+   }
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 19,
+    "y": 5,
+    "w": 1,
+    "zeit": 1.3
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "tag2_troll_sieg_2"
+  },
+  {
+   "balken": false
+  }
  ]
 }

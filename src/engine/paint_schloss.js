@@ -474,6 +474,23 @@ Object.assign(PAINT_OBJ, {
     p.r(6, 28, 22, 6, '#8a5a34'); p.r(2, 29, 4, 4, '#8a5a34'); p.r(4, 16, 24, 2, '#eef4ff');
     p.r(7, 21, 14, 1, '#3a2418'); p.r(9, 31, 14, 1, '#3a2418');
   },
+  // Zwei Schneetrolle, die den Weg blockieren (dieselbe Form wie im Kampf, Seite an Seite)
+  schneetroll_duo(p, f) {
+    const b = f % 2 ? 1 : 0;
+    const troll = (ox, oy) => {
+      p.r(ox + 7, oy + 37, 7, 3, '#a8b8cc'); p.r(ox + 18, oy + 37, 7, 3, '#a8b8cc');
+      p.ell(ox + 16, oy + 29 + b, 13, 11, '#dfe8f4'); p.ell(ox + 16, oy + 27 + b, 11, 9, '#eef4fb');
+      p.ell(ox + 11, oy + 23 + b, 4, 4, '#ffffff'); p.ell(ox + 22, oy + 24 + b, 3, 3, '#ffffff');
+      p.r(ox + 1, oy + 24 + b, 6, 5, '#dfe8f4'); p.r(ox + 25, oy + 24 + b, 6, 5, '#dfe8f4');
+      p.ell(ox + 16, oy + 13 + b, 10, 8, '#eef4fb'); p.ell(ox + 16, oy + 12 + b, 9, 7, '#f6fafe');
+      p.r(ox + 11, oy + 12 + b, 3, 2, '#2a3a52'); p.r(ox + 19, oy + 12 + b, 3, 2, '#2a3a52');
+      p.px(ox + 11, oy + 12 + b, '#9cc0e8'); p.px(ox + 19, oy + 12 + b, '#9cc0e8');
+      p.ell(ox + 16, oy + 16 + b, 3, 2, '#c4d2e4');
+      [[9, 5], [13, 2], [17, 2], [21, 5]].forEach(([x, y]) => p.r(ox + x, oy + y + b, 2, 4, '#cfeaff'));
+      p.r(ox + 8, oy + 8 + b, 17, 2, '#9cc8ec');
+    };
+    troll(0, 16); troll(32, 16 - (f % 2 ? 0 : 2));
+  },
   raureif(p, f) {
     // Abdruck mit langen Fingern: bläulicher Rand, heller Kern – sichtbar auf hellem Marmor und dunklem Holz
     const g = (x, y) => {

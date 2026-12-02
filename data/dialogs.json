@@ -2927,5 +2927,61 @@
    "",
    "Charly hat das Zahnrad gefunden."
   ]
+ ],
+ "tag2_troll_1": [
+  [
+   "",
+   "Ein dumpfer Krachlaut hallt durchs Haupttor – Eis und Schnee wirbeln herein."
+  ],
+  [
+   "joern",
+   "Was war das denn?!"
+  ]
+ ],
+ "tag2_troll_2": [
+  [
+   "",
+   "Zwei Schneetrolle stapfen durch die Vorhalle, grob wie frisch gefallener Schnee und doppelt so breit."
+  ],
+  [
+   "joern",
+   "Die wollen ganz offensichtlich nicht wieder raus. Zeig's ihnen mit Luxa, Charly!"
+  ]
+ ],
+ "tag2_troll_kampf": [
+  [
+   "",
+   "Die Schneetrolle stampfen heran und blockieren den Weg."
+  ]
+ ],
+ "tag2_troll_sieg_dialog": [
+  [
+   "",
+   "Mit einem letzten Lichtblitz sacken die beiden Schneetrolle in sich zusammen und zerschmelzen zu zwei harmlosen Schneehaufen."
+  ],
+  [
+   "joern",
+   "Geschafft! Ich glaub, die wollten nur mal ins Warme."
+  ]
+ ],
+ "tag2_troll_sieg_1": [
+  [
+   "sternwald",
+   "Schneetrolle, mitten in der Vorhalle? Das Haupttor muss offengestanden haben."
+  ],
+  [
+   "sternwald",
+   "Gut gemacht, Charly. Lass mich das Tor noch einmal ordentlich sichern."
+  ]
+ ],
+ "tag2_troll_sieg_2": [
+  [
+   "",
+   "Direktorin Sternwald murmelt einen Spruch über die Türangeln. Das Tor liegt fest und ruhig in seinen Scharnieren."
+  ],
+  [
+   "sternwald",
+   "So. Die beiden finden heute Nacht sicher einen gemütlicheren Schneehaufen."
+  ]
  ]
 }
