@@ -1,5 +1,8 @@
 # STATUS
 
+## Stand (02.12.2026)
+- **Fehler behoben: Q02 (Tag 2) blieb bei „Spieluhr anhören“ stecken, obwohl die Kerzen schon fertig waren.** Ursache: Wer in der Großen Halle direkt zu den Kerzen ging und sie entzündete (Luxa reicht dafür), ohne vorher mit der Spieluhr zu sprechen, bekam `q02_kerzen`, aber `q02_melodie` wurde nie gesetzt – die Bedingung an der Spieluhr verlangte `!flag:q02_kerzen`, was danach für immer falsch war. Jetzt setzt die Spieluhr `q02_melodie` auch noch, wenn die Kerzen schon fertig sind. Betrifft auch schon laufende Spielstände: einmal erneut mit der Spieluhr sprechen reicht, keine Migration nötig. `npm run check` grün (108 Kern-Tests + alle Rauchtests).
+
 ## Stand (29.11.2026)
 - **Woche 1 (Prolog, Türchen 1–4, Nebenaufgaben Knarz, Oskar, Ida, Finn) von Jörn komplett getestet und abgenommen (29.11.).** Stand auf `main`.
 

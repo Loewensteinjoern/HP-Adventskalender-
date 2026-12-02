@@ -113,7 +113,18 @@
      "if": [
       "quest:Q02",
       "flag:zauber_luxa",
-      "!flag:q02_kerzen"
+      "flag:q02_kerzen"
+     ],
+     "dialog": "spieluhr_danach",
+     "set": [
+      "q02_melodie"
+     ],
+     "demo": "kerzen"
+    },
+    {
+     "if": [
+      "quest:Q02",
+      "flag:zauber_luxa"
      ],
      "dialog": "spieluhr_q02",
      "set": [
