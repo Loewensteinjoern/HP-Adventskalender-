@@ -460,6 +460,22 @@
  ],
  "secrets": [
   {
+   "id": "korn_3",
+   "x": 2,
+   "y": 7,
+   "if": [
+    "flag:n05_start",
+    "!flag:korn_3"
+   ],
+   "found": {
+    "dialog": "geheim_korn_3",
+    "sound": "fund",
+    "set": [
+     "korn_3"
+    ]
+   }
+  },
+  {
    "id": "glut_ruestung",
    "x": 10,
    "y": 7,

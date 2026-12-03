@@ -1,0 +1,124 @@
+{
+ "name": "Seeweg",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.34,
+  "tint": "18,26,66",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "YYYYYYYYYYYY",
+  "YYYYYYYYYYYY",
+  "YYYYYOOYYYYY",
+  "YnnnnwwnnnnY",
+  "YnnnnwwnnnnY",
+  "Ynnnnwwnnnn>",
+  "YnnnnwwnnnnY",
+  "YYYYYddYYYYY"
+ ],
+ "objects": [
+  {
+   "type": "tanne",
+   "x": 1,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 9,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 2,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "wegweiser",
+   "x": 9,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "wegweiser_see"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_seeweg",
+   "x": 3,
+   "y": 6,
+   "found": {
+    "dialog": "glut_seeweg",
+    "sound": "fund",
+    "glut": "seeweg"
+   }
+  },
+  {
+   "id": "pfotenabdruck",
+   "x": 8,
+   "y": 6,
+   "found": {
+    "dialog": "geheim_pfotenabdruck",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 2,
+   "to": "innenhof",
+   "tx": 10,
+   "ty": 14,
+   "dir": "up"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "to": "innenhof",
+   "tx": 11,
+   "ty": 14,
+   "dir": "up"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "to": "wildhuetterhuette",
+   "tx": 1,
+   "ty": 5,
+   "dir": "right"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "to": "spiegelsee",
+   "tx": 5,
+   "ty": 3,
+   "dir": "down"
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "to": "spiegelsee",
+   "tx": 6,
+   "ty": 3,
+   "dir": "down"
+  }
+ ]
+}

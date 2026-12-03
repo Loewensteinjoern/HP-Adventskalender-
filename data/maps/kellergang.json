@@ -17,17 +17,6 @@
  ],
  "objects": [
   {
-   "type": "portraet_ottokar",
-   "x": 4,
-   "y": 1,
-   "talk": [
-    {
-     "dialog": "ottokar",
-     "sound": "schnarch"
-    }
-   ]
-  },
-  {
    "type": "wandkerze",
    "x": 3,
    "y": 2,

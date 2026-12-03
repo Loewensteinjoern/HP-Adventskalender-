@@ -1,0 +1,140 @@
+{
+ "name": "Spiegelsee",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.36,
+  "tint": "16,26,70",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "YYYYYYYYYYYYYY",
+  "YYYYYYYYYYYYYY",
+  "YYYYYOOYYYYYYY",
+  "YnnnnnnnnnnnnY",
+  "YnnnnnnnnnnnnY",
+  "YnnIIIIIIIInnY",
+  "YnnIIIIIIIInnY",
+  "YnnIIIIIIIInnY",
+  "YnnIIIIIIIInnY",
+  "YnnnnnnnnnnnnY",
+  "YnnnnnnnnnnnnY",
+  "YYYYYYYYYYYYYY"
+ ],
+ "objects": [
+  {
+   "type": "schilf",
+   "x": 1,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "schilf"
+    }
+   ]
+  },
+  {
+   "type": "schilf",
+   "x": 12,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "schilf"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 1,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 12,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  }
+ ],
+ "spots": [
+  {
+   "x": 6,
+   "y": 6,
+   "if": [
+    "quest:Q07",
+    "!flag:q07_kampf"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:zauber_flammula"
+     ],
+     "dialog": "q07_kampf_start",
+     "kampf": "see",
+     "win": {
+      "dialog": "q07_kampf_sieg",
+      "set": [
+       "q07_kampf"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q07_kampf_ohne_flammula"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "phoenixzeichen",
+   "x": 7,
+   "y": 7,
+   "if": [
+    "flag:q07_mailo"
+   ],
+   "found": {
+    "dialog": "geheim_phoenixzeichen",
+    "sound": "spur",
+    "glut": "see"
+   }
+  },
+  {
+   "id": "schmuck_7",
+   "x": 11,
+   "y": 9,
+   "if": [
+    "day>=7"
+   ],
+   "found": {
+    "dialog": "schmuck_7",
+    "sound": "fund",
+    "schmuck": "7"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 2,
+   "to": "seeweg",
+   "tx": 5,
+   "ty": 6,
+   "dir": "up"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "to": "seeweg",
+   "tx": 6,
+   "ty": 6,
+   "dir": "up"
+  }
+ ]
+}

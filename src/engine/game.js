@@ -495,12 +495,32 @@ const G = {
       this.applyAction(t);
       if (t.demo) { this.demo = { id: t.demo, t0: this.time + 0.4, played: -1 }; this.seqPos = Object.assign({}, this.seqPos, { [t.demo]: 0 }); }
       if (t.minigame) this.startMini(t.minigame, () => this.runTalk(t.win));
+      if (t.ordnen) this.ordnenStart(t.ordnen);
       if (t.kampf) this.startFight(t.kampf, t);
       if (t.szene) SZ.start(t.szene);
       if (t.tagende) { this.tagEndeFrage(); return true; }
     };
     if (id) this.say(id, apply);
-    else if (!apply() && !t.szene && !t.kampf && !t.minigame) this.next();
+    else if (!apply() && !t.szene && !t.kampf && !t.minigame && !t.ordnen) this.next();
+  },
+  // --- Reihenfolge durch Auswahl (z. B. Porträts): Jörn verrät nie, nur Fragen zum Einordnen ---
+  ordnenStart(id) {
+    this.ordnenPicks = []; this.ordnenRest = DATA.puzzles[id].teile.slice();
+    this.ordnenFrage(id);
+  },
+  ordnenFrage(id) {
+    const rest = this.ordnenRest;
+    if (!rest.length) return this.ordnenEnde(id);
+    this.frageStellen(this.ordnenPicks.length ? 'Und dann?' : 'In welcher Reihenfolge erklang es?', rest.map(t => t.label), r => {
+      if (r < 0) return this.say('ordnen_abbruch');
+      this.ordnenPicks.push(rest[r].id); rest.splice(r, 1); this.ordnenFrage(id);
+    });
+  },
+  ordnenEnde(id) {
+    const P = DATA.puzzles[id], f = this.save.flags;
+    if (f[P.fertig]) return;
+    if (this.ordnenPicks.join() === P.order.join()) this.runTalk(P.win);
+    else { AU.sfx(P.failSound || 'jaul'); this.runTalk(P.fail); }
   },
   // --- Reihenfolge-Rätsel (z. B. singende Kerzen) ---
   // Aktuelle Folge eines Rätsels (bei mehreren Durchgängen die des laufenden Durchgangs)

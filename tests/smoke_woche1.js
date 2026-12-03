@@ -1,4 +1,4 @@
-// Rauchtest S3: Woche 1 – Tagesende mit Phönixlied, Haken 1–4, Rückblicke, Nebenaufgaben N02–N04, Tagesschmuck, Kerze 4
+// Rauchtest S3/S4: Woche 1 – Tagesende mit Phönixlied, Haken 1–7, Rückblicke, Nebenaufgaben N02–N06, Tagesschmuck, Kerze 4, Q05–Q07
 // Aufruf: node tests/smoke_woche1.js [ordner-für-bilder]
 'use strict';
 const path = require('path');
@@ -38,6 +38,8 @@ const SHOTS = process.argv[2] || null;
     else if ((dx || dy) && versuch < 3) { await wait(600); return walk(x, y, versuch + 1); }   // jemand stand im Weg
   };
   const start = async t => { await page.goto(FILE + '?testtag=' + t + '&vorher=offen'); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(500); await key('ArrowRight'); await key('Enter'); await wait(500); await drain(); await wait(300); await drain(); };
+  // Ohne "vorher=offen": Türchen 1–4 gelten als gespielt (Q01–Q04 fertig), damit der Kamin am 5. nicht noch von Q01 blockiert wird
+  const startClean = async t => { await page.goto(FILE + '?testtag=' + t); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(500); await key('ArrowRight'); await key('Enter'); await wait(500); await drain(); await wait(300); await drain(); };
 
   // --- Teil 1: Tag 1 beenden → Phönixlied taut auf → Haken 1 → Hinweis aufs nächste Türchen ---
   await start(1);
@@ -196,7 +198,119 @@ const SHOTS = process.argv[2] || null;
   await page.goto(FILE + '?testtag=3'); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(500);
   await key('ArrowRight'); await key('Enter'); await wait(500); await drain();
   { const s3 = await st(); if (s3.done.join() !== 'Q01,Q02' || !s3.flags.zauber_luxa || !s3.flags.erklaert_schmuck) errors.push('Testsprung Tag 3: Türchen 1–2 nicht als gespielt markiert (' + s3.done.join() + ')'); }
+  // --- Teil 3: Tag 5–7 (S4) – Sternenuhr, Porträts, Spiegelsee, N05 (teilweise), N06, Haken 5–7 ---
+  const tagEnde = async (haken) => {
+    await go('gemeinschaftsraum', 14, 4, 'up'); await key('Enter', 1, 300);
+    if (!(await tag()).frage) errors.push('Kamin fragt nicht nach dem Tagesende (' + haken + ')');
+    await key('Enter', 1, 300);
+    for (let i = 0; i < 80 && (await st()).mode !== 'lied'; i++) { await key('Enter', 1, 120); }
+    if ((await st()).mode === 'lied') {
+      await wait(1400); await key('Enter', 1, 300);
+      if ((await st()).mode === 'lied') { await wait(400); await key('Enter', 1, 300); }
+    }
+    let sah = false;
+    for (let i = 0; i < 60; i++) { if ((await tag()).szene === haken) { sah = true; break; } await wait(150); }
+    await wait(3200); await drain(); await wait(400); await drain(); await wait(400); await drain();
+    if (!sah && !(await st()).flags['gesehen_' + haken]) errors.push(haken + ' startet nicht');
+  };
+  // Jeder Tag 5–7 startet unabhängig per Testsprung: frühere Türchen gelten dann als gespielt
+  // (testSprung markiert sie, kalender bleibt aber auf dem Testtag stehen – kein Tagessprung innerhalb einer Sitzung).
+  await startClean(5);
+  if ((await tag()).tag !== 5) errors.push('Testsprung: Tag 5 erwartet');
+  // Q05: Sternenuhr hinter dem Regal – Kakao, Friedas Laufrad, dann das Sternbilder-Rätsel
+  await go('gemeinschaftsraum', 2, 9, 'up'); await talk(); await expect('q05_kakao', 'Q05: Kakao auf die Sternenuhr');
+  await go('gemeinschaftsraum', 17, 11, 'up'); await talk(); await expect('q05_frieda', 'Q05: Frieda hilft'); await expect('n05_start', 'N05: gestartet');
+  await go('gemeinschaftsraum', 2, 9, 'up'); await key('Enter', 1, 200); await drain();
+  let m;
+  for (let r = 0; r < 6; r++) {
+    for (let i = 0; i < 30; i++) { m = await page.evaluate(() => window.__mini()); if (m && m.round === r && m.phase === 'frage') break; await wait(150); }
+    if (!m || m.type !== 'uhr') { errors.push('Q05: Sternenuhr-Rätsel startet nicht (Runde ' + r + ')'); break; }
+    for (let i = 0; i < 12 && (await page.evaluate(() => window.__mini())).hour !== m.ziel; i++) await key('ArrowRight', 1, 90);
+    await key('Enter', 1, 300); await wait(1800);
+  }
+  await drain(); await drain();
+  await expect('q05_sternbilder', 'Q05: Sternbilder gelöst');
+  if ((await st()).done.indexOf('Q05') < 0) errors.push('Q05 nicht abgeschlossen');
+  // N05: die ersten vier Körner (teilweise – mehr kommen in späteren Updates)
+  await secret('korn_regal'); await expect('korn_1', 'N05: korn_1');
+  await go('bibliothek', 5, 9, 'up'); await secret('korn_2'); await expect('korn_2', 'N05: korn_2');
+  await go('vorhalle', 2, 7, 'up'); await secret('korn_3'); await expect('korn_3', 'N05: korn_3');
+  await go('ahnengang', 7, 6, 'up'); await secret('korn_4'); await expect('korn_4', 'N05: korn_4');
+  await go('gemeinschaftsraum', 17, 11, 'up'); await talk(); await expect('n05_trick_1', 'N05: Laufrad-Trick nach vier Körnern');
+  await shot('w8_sternenuhr');
+  await tagEnde('haken_5');
+  await expect('gesehen_haken_5', 'Haken 5 nicht als gesehen gemerkt');
+
+  // Q06: Treppenhaus → Ahnengang → Porträtgalerie, drei Halbsätze, dann die Reihenfolge ordnen
+  // (eigener Testsprung: Tag 5 gilt jetzt als gespielt, Tag 6 ist frisch – Flammula also noch nicht gelernt)
+  await startClean(6);
+  if ((await tag()).tag !== 6) errors.push('Testsprung: Tag 6 erwartet');
+  if ((await st()).flags.zauber_flammula) errors.push('Flammula ist vor Q06 schon bekannt');
+  await go('treppenhaus', 1, 12, 'right'); await walk(0, 12);
+  if ((await st()).map !== 'ahnengang') errors.push('Q06: Weg in den Ahnengang klappt nicht (' + (await st()).map + ')');
+  await walk(0, 5);
+  if ((await st()).map !== 'portraetgalerie') errors.push('Q06: Weg in die Porträtgalerie klappt nicht (' + (await st()).map + ')');
+  await shot('w9_galerie');
+  await go('portraetgalerie', 3, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('q06_bogenstein', 'Q06: Bogenstein');
+  await go('portraetgalerie', 7, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('q06_rosalind', 'Q06: Rosalind');
+  await go('portraetgalerie', 11, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('q06_ottokar', 'Q06: Ottokar');
+  await go('portraetgalerie', 3, 3, 'up'); await key('Enter', 1, 200); await drain();
+  if (!(await page.evaluate(() => window.__frage()))) errors.push('Q06: Ordnen-Rätsel startet nicht');
+  for (const id of ['bogenstein', 'rosalind', 'ottokar']) {
+    const rest = await page.evaluate(() => window.__ordnenRest());
+    const idx = rest ? rest.indexOf(id) : -1;
+    if (idx < 0) { errors.push('Q06: „' + id + '“ fehlt in der Auswahl'); break; }
+    await key('ArrowDown', idx); await key('Enter', 1, 250);
+  }
+  await drain(); await drain();
+  await expect('q06_ordnung', 'Q06: Reihenfolge gelöst');
+  await expect('zauber_flammula', 'Q06: Flammula gelernt');
+  if ((await st()).done.indexOf('Q06') < 0) errors.push('Q06 nicht abgeschlossen');
+  // N06: drei Geschenke finden und abgeben
+  await go('gemeinschaftsraum', 16, 9, 'up'); await secret('n06_kissen'); await expect('n06_kissen_gefunden', 'N06: Kissen gefunden');
+  await go('bibliothek', 14, 9, 'up'); await secret('n06_spiegel'); await expect('n06_spiegel_gefunden', 'N06: Spiegel gefunden');
+  await go('uhrenturm', 12, 9, 'up'); await secret('n06_bleistift'); await expect('n06_bleistift_gefunden', 'N06: Bleistift gefunden');
+  await go('portraetgalerie', 11, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('n06_ottokar_dank', 'N06: Ottokar bedankt sich');
+  await go('portraetgalerie', 7, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('n06_rosalind_dank', 'N06: Rosalind bedankt sich');
+  await go('portraetgalerie', 3, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('n06_bogenstein_dank', 'N06: Bogenstein bedankt sich');
+  if ((await st()).done.indexOf('N06') < 0) errors.push('N06 nicht abgeschlossen');
+  await go('portraetgalerie', 12, 8, 'up'); await secret('schmuck_6');
+  await go('portraetgalerie', 3, 8, 'up'); await secret('geheimgang_galerie');
+  await tagEnde('haken_6');
+  await expect('gesehen_haken_6', 'Haken 6 nicht als gesehen gemerkt');
+  { const rb6 = (await ex()).rueck; if (rb6.indexOf('haken_5') < 0) errors.push('Rückblick fehlt am Ende von Tag 6: haken_5'); }
+
+  // Q07: Innenhof → Seeweg → Spiegelsee (Kampf gegen den Frostwicht-Wächter) → Wildhüterhütte (Moosbrunn, Mailo)
+  // (eigener Testsprung: Tag 5–6 gelten als gespielt, Flammula ist dadurch schon gelernt)
+  await startClean(7);
+  if ((await tag()).tag !== 7) errors.push('Testsprung: Tag 7 erwartet');
+  if (!(await st()).flags.zauber_flammula) errors.push('Flammula sollte nach Testsprung 7 schon gelernt sein');
+  await go('innenhof', 10, 14, 'down'); await walk(10, 15);
+  if ((await st()).map !== 'seeweg') errors.push('Q07: Weg zum Seeweg klappt nicht (' + (await st()).map + ')');
+  await walk(5, 7);
+  if ((await st()).map !== 'spiegelsee') errors.push('Q07: Weg zum Spiegelsee klappt nicht (' + (await st()).map + ')');
+  await shot('w10_spiegelsee');
+  await walk(6, 5); await page.evaluate(d => window.__face(d), 'down');
+  await key('Enter', 1, 200); for (let i = 0; i < 20 && (await st()).mode !== 'kampf'; i++) await key('Enter', 1, 150);
+  if ((await st()).mode !== 'kampf') errors.push('Q07: Kampf gegen den Frostwicht-Wächter startet nicht');
+  else { await page.evaluate(() => window.__kampfEnde('sieg')); await drain(); if ((await st()).mode === 'stufe') await key('Enter', 1, 300); await drain(); }
+  await expect('q07_kampf', 'Q07: Frostwicht-Wächter besiegt');
+  await walk(6, 2);
+  if ((await st()).map !== 'seeweg') errors.push('Q07: Rückweg zum Seeweg klappt nicht (' + (await st()).map + ')');
+  await walk(11, 5);
+  if ((await st()).map !== 'wildhuetterhuette') errors.push('Q07: Weg zur Wildhüterhütte klappt nicht (' + (await st()).map + ')');
+  await shot('w11_huette');
+  await npc('moosbrunn'); await expect('q07_mailo', 'Q07: Moosbrunn und Mailo getroffen');
+  await go('wildhuetterhuette', 9, 5, 'up'); await key('Enter', 1, 150); await drain(); await expect('q07_tuch', 'Q07: Tuch über der Werkbank');
+  if ((await st()).done.indexOf('Q07') < 0) errors.push('Q07 nicht abgeschlossen');
+  await go('wildhuetterhuette', 10, 2, 'up'); await secret('glut_huette');
+  await go('spiegelsee', 7, 8, 'up'); await secret('phoenixzeichen');
+  await tagEnde('haken_7');
+  await expect('gesehen_haken_7', 'Haken 7 nicht als gesehen gemerkt');
+  // Rückblicke: frühere Haken (schon vergangene Türchen) und der eben gesehene stehen zur Auswahl
+  { const rb7 = (await ex()).rueck; ['haken_0', 'tor_1', 'haken_1', 'haken_2', 'haken_3', 'haken_4', 'haken_5', 'haken_6', 'haken_7'].forEach(h => { if (rb7.indexOf(h) < 0) errors.push('Rückblick fehlt am Ende von Tag 7: ' + h); }); }
+
   await browser.close();
   if (errors.length) { console.error('WOCHE-1-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Woche-1-Test ok: Phönixlied am Abend, Haken 1–4, Rückblicke, Kerze 4, Nebenaufgaben N02–N04, Tagesschmuck, keine Konsolenfehler.');
+  console.log('Woche-1-Test ok: Phönixlied am Abend, Haken 1–7, Rückblicke, Kerze 4, Nebenaufgaben N02–N06, Tagesschmuck, Q05–Q07, keine Konsolenfehler.');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -1,5 +1,5 @@
 {
- "version": "0.12 · Woche 1 neu erzählt",
+ "version": "0.13 · Woche 1 komplett (Tag 5–7)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -61,6 +61,9 @@
   "haken_1": "Türchen 1 · Das Gesicht am Fenster",
   "haken_2": "Türchen 2 · Die vierte Kerze",
   "haken_3": "Türchen 3 · Pimpernell träumt",
-  "haken_4": "Türchen 4 · Dreizehn Schläge"
+  "haken_4": "Türchen 4 · Dreizehn Schläge",
+  "haken_5": "Türchen 5 · Die fremde Krone",
+  "haken_6": "Türchen 6 · Sir Ottokars Warnung",
+  "haken_7": "Türchen 7 · Das Auge im Eis"
  }
 }

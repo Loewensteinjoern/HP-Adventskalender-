@@ -86,6 +86,31 @@
    "betaeubt": "Er muss erst wieder zusammenfrieren.",
    "ep": 9
   },
+  "frostwicht_wache": {
+   "name": "Frostwicht-Wächter",
+   "kraft": 14,
+   "angriff": [
+    1,
+    1,
+    2
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "angriffe": [
+    "{name} schlägt mit eisigen Fäusten nach Charly!",
+    "{name} haucht einen dünnen Frostschleier!",
+    "{name} stampft auf – Risse laufen übers Eis!"
+   ],
+   "ausgewichen": "{name} duckt sich knapp weg.",
+   "treffer": "Ein Flämmchen trifft {name} – er zischt und schmilzt ein Stück!",
+   "aussetzen": "{name} muss erst wieder zusammenfrieren.",
+   "hinweis": "Diego schnüffelt: {name} ist frisch aus Eis gewachsen – noch nicht so zäh wie die anderen.",
+   "besiegt": "{name} zerrinnt zu einer kleinen Pfütze auf dem Eis.",
+   "frieren": 0,
+   "frost": "{name} pustet Frost – aber Charly weicht aus.",
+   "betaeubt": "Er muss erst wieder zusammenfrieren.",
+   "ep": 7
+  },
   "frostrad": {
    "name": "Frostrad",
    "kraft": 4,
@@ -182,6 +207,11 @@
     "schneetroll"
    ],
    "flucht": false
+  },
+  "see": {
+   "gegner": [
+    "frostwicht_wache"
+   ]
   }
  }
 }

@@ -68,6 +68,33 @@
       "x": 66,
       "y": 26,
       "kurz": "Uhrenturm"
+    },
+    "ahnengang": {
+      "x": 4,
+      "y": 40,
+      "kurz": "Ahnengang"
+    },
+    "portraetgalerie": {
+      "x": 4,
+      "y": 54,
+      "kurz": "Porträtgalerie"
+    },
+    "seeweg": {
+      "x": 70,
+      "y": 72,
+      "kurz": "Seeweg",
+      "draussen": true
+    },
+    "spiegelsee": {
+      "x": 70,
+      "y": 82,
+      "kurz": "Spiegelsee",
+      "draussen": true
+    },
+    "wildhuetterhuette": {
+      "x": 92,
+      "y": 86,
+      "kurz": "Wildhüterhütte"
     }
   }
 }
