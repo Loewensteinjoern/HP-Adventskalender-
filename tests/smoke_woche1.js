@@ -24,6 +24,8 @@ const SHOTS = process.argv[2] || null;
   const flags = o => page.evaluate(f => window.__flags(f), o);
   const npc = async ch => { if (!(await page.evaluate(c => window.__talkNpc(c), ch))) errors.push('Figur ' + ch + ' nicht da'); await drain(); };
   const secret = async id => { if (!(await page.evaluate(i => window.__secret(i), id))) errors.push('Geheimnis ' + id + ' nicht findbar'); await drain(); };
+  // Wie ein echter Spieler: schnüffeln (Diego zeigt die Spur), dann hingehen und ansprechen (A) – deckt auch Kacheln auf, auf denen mehrere Verstecke liegen
+  const sniffAndFind = async () => { await key('x'); await wait(1300); if (!(await st()).trail) errors.push('Keine Spur beim Schnüffeln'); await talk(); };
   const shot = async n => { if (SHOTS) await page.locator('#c').screenshot({ path: path.join(SHOTS, n + '.png') }); };
   const expect = async (flag, what) => { const s = await st(); if (!s.flags[flag]) errors.push(what + ' (Flag ' + flag + ' fehlt)'); };
   const cast = async z => { await key('Enter', 1, 200); if ((await st()).mode !== 'zauber') { errors.push('Zaubermenü öffnet sich nicht'); return; } await page.evaluate(n => window.__pickSpell(n), z); await key('Enter', 1, 200); };
@@ -221,9 +223,10 @@ const SHOTS = process.argv[2] || null;
   // UND Frieda um Starthilfe bitten (eigenständig zu erschließen: „etwas, das sich den ganzen Tag bewegt“)
   await go('gemeinschaftsraum', 3, 3, 'up'); await talk(); await expect('q05_regal', 'Q05: Bücherregal untersucht');
   await go('gemeinschaftsraum', 2, 9, 'up'); await talk(); await expect('q05_kakao', 'Q05: Kakao auf die Sternenuhr');
-  await go('gemeinschaftsraum', 1, 4, 'up'); await secret('q05_karte_1'); await expect('q05_karte_1', 'Q05: Sternkarte 1');
-  await go('gemeinschaftsraum', 11, 7, 'up'); await secret('q05_karte_2'); await expect('q05_karte_2', 'Q05: Sternkarte 2');
-  await go('gemeinschaftsraum', 13, 9, 'up'); await secret('q05_karte_3'); await expect('q05_karte_3', 'Q05: Sternkarte 3');
+  await go('gemeinschaftsraum', 2, 3, 'left'); await sniffAndFind(); await expect('q05_karte_1', 'Q05: Sternkarte 1');
+  await go('gemeinschaftsraum', 10, 7, 'right'); await sniffAndFind(); await expect('q05_karte_2', 'Q05: Sternkarte 2');
+  // Dritte Karte liegt in Reichweite des Glutsplitter-Verstecks unter dem Sofa (andere Kachel!) – darf das nicht auslösen
+  await go('gemeinschaftsraum', 14, 9, 'up'); await sniffAndFind(); await expect('q05_karte_3', 'Q05: Sternkarte 3 (nicht der Glutsplitter unter dem Sofa)');
   await go('gemeinschaftsraum', 2, 9, 'up'); await talk();
   if ((await st()).flags.q05_sternbilder) errors.push('Q05: Sternenuhr löst sich ohne Friedas Starthilfe');
   await go('gemeinschaftsraum', 17, 11, 'up'); await talk(); await expect('q05_frieda', 'Q05: Frieda gibt Starthilfe');
