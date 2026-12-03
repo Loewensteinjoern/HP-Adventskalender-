@@ -138,6 +138,17 @@
    "seed": 8,
    "talk": [
     {
+     "if": [
+      "quest:Q05",
+      "!flag:q05_regal"
+     ],
+     "dialog": "q05_regal_fund",
+     "set": [
+      "q05_regal"
+     ],
+     "sound": "spur"
+    },
+    {
      "dialog": "regal_2"
     }
    ]
@@ -229,13 +240,11 @@
    "talk": [
     {
      "if": [
-      "quest:Q05",
-      "flag:q05_kakao",
-      "!flag:q05_frieda"
+      "done:Q05",
+      "!flag:n05_start"
      ],
-     "dialog": "frieda_q05",
+     "dialog": "frieda_n05_start",
      "set": [
-      "q05_frieda",
       "n05_start"
      ],
      "sound": "piep"
@@ -314,6 +323,9 @@
    "type": "sternenuhr",
    "x": 1,
    "y": 8,
+   "if": [
+    "flag:q05_regal"
+   ],
    "talk": [
     {
      "if": [
@@ -329,29 +341,23 @@
     {
      "if": [
       "quest:Q05",
-      "flag:q05_kakao",
-      "!flag:q05_frieda"
+      "flag:q05_karte_1",
+      "flag:q05_karte_2",
+      "flag:q05_karte_3",
+      "!flag:q05_sternbilder"
      ],
-     "dialog": "sternenuhr_warte_frieda"
+     "dialog": "sternenuhr_geloest",
+     "set": [
+      "q05_sternbilder"
+     ],
+     "sound": "fund"
     },
     {
      "if": [
       "quest:Q05",
-      "flag:q05_frieda",
-      "!flag:q05_sternbilder"
+      "flag:q05_kakao"
      ],
-     "dialog": "sternenuhr_erwacht",
-     "minigame": {
-      "type": "uhr",
-      "raetsel": "sternenuhr"
-     },
-     "win": {
-      "dialog": "sternenuhr_geloest",
-      "set": [
-       "q05_sternbilder"
-      ],
-      "sound": "fund"
-     }
+     "dialog": "sternenuhr_warte_karten"
     },
     {
      "if": [
@@ -667,13 +673,64 @@
    "x": 3,
    "y": 2,
    "if": [
-    "day>=5"
+    "flag:n05_start"
    ],
    "found": {
     "dialog": "geheim_korn",
     "sound": "fund",
     "set": [
      "korn_1"
+    ]
+   }
+  },
+  {
+   "id": "q05_karte_1",
+   "x": 1,
+   "y": 3,
+   "if": [
+    "quest:Q05",
+    "flag:q05_kakao",
+    "!flag:q05_karte_1"
+   ],
+   "found": {
+    "dialog": "geheim_sternkarte_1",
+    "sound": "fund",
+    "set": [
+     "q05_karte_1"
+    ]
+   }
+  },
+  {
+   "id": "q05_karte_2",
+   "x": 7,
+   "y": 9,
+   "if": [
+    "quest:Q05",
+    "flag:q05_kakao",
+    "!flag:q05_karte_2"
+   ],
+   "found": {
+    "dialog": "geheim_sternkarte_2",
+    "sound": "fund",
+    "set": [
+     "q05_karte_2"
+    ]
+   }
+  },
+  {
+   "id": "q05_karte_3",
+   "x": 14,
+   "y": 9,
+   "if": [
+    "quest:Q05",
+    "flag:q05_kakao",
+    "!flag:q05_karte_3"
+   ],
+   "found": {
+    "dialog": "geheim_sternkarte_3",
+    "sound": "fund",
+    "set": [
+     "q05_karte_3"
     ]
    }
   },

@@ -121,16 +121,24 @@
   "start": "q05_start",
   "steps": [
    {
-    "flag": "q05_kakao",
-    "text": "Hinter dem Regal im Gemeinschaftsraum steht eine vereiste Sternenuhr. Jörn hat vielleicht eine Idee (A an der Uhr)."
+    "flag": "q05_regal",
+    "text": "Im Gemeinschaftsraum wirkt das alte Bücherregal heute seltsam. Sieh genauer hin (A am Regal)."
    },
    {
-    "flag": "q05_frieda",
-    "text": "Frag Frieda, ob ihr Laufrad der Sternenuhr Schwung geben kann."
+    "flag": "q05_kakao",
+    "text": "Dahinter steht, ganz vereist, eine alte Sternenuhr. Jörn hat vielleicht eine Idee (A an der Uhr)."
+   },
+   {
+    "flags": [
+     "q05_karte_1",
+     "q05_karte_2",
+     "q05_karte_3"
+    ],
+    "text": "Die Uhr braucht drei Sternbilder. Finde die drei alten Sternkarten im Raum ({n}/3)."
    },
    {
     "flag": "q05_sternbilder",
-    "text": "Die Sternenuhr ist bereit. Stell die Sternbilder richtig ein (A an der Uhr)."
+    "text": "Bring die Sternkarten zur Sternenuhr zurück (A an der Uhr)."
    }
   ],
   "haken": "haken_5"

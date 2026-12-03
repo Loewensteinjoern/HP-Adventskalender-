@@ -2931,11 +2931,25 @@
  "q05_start": [
   [
    "",
-   "Hinter dem großen Bücherregal im Gemeinschaftsraum steht etwas, das vorher niemand bemerkt hat: eine alte Sternenuhr, ganz von innen vereist."
+   "Im Gemeinschaftsraum wirkt das alte Bücherregal heute seltsam: ein Buch steht schief, und dahinter zieht es kalt."
   ],
   [
    "joern",
-   "Die war bestimmt schon ewig da. Schau nur, wie sie glitzert."
+   "Das Regal stand doch schon immer so da. Oder nicht …?"
+  ]
+ ],
+ "q05_regal_fund": [
+  [
+   "",
+   "Charly schiebt das schiefe Buch zur Seite. Das Regal gibt mit einem Knirschen ein Stück nach – dahinter kommt etwas zum Vorschein."
+  ],
+  [
+   "",
+   "Eine alte Sternenuhr, ganz von innen vereist. Sie muss seit Jahren dort gestanden haben, versteckt hinter den Büchern."
+  ],
+  [
+   "joern",
+   "Wie kann man die bloß übersehen haben …"
   ]
  ],
  "sternenuhr_kalt": [
@@ -2949,51 +2963,45 @@
   ],
   [
    "",
-   "Jörn gießt vorsichtig etwas Kakao über das Gehäuse. Das Eis knackt, bleibt aber hart."
+   "Jörn gießt vorsichtig etwas Kakao über das Gehäuse. Das Eis knackt und wird klar – jetzt sieht Charly, dass drei kleine Fächer im Zifferblatt leer sind."
   ],
   [
    "joern",
-   "Das allein reicht nicht. Sie braucht wohl noch etwas, das sich ständig bewegt."
+   "Da hat wohl mal etwas hineingehört. Drei Sternkarten, nach der Form zu urteilen."
   ]
  ],
- "sternenuhr_warte_frieda": [
+ "sternenuhr_warte_karten": [
   [
    "",
-   "Die Sternenuhr tropft leise. Irgendetwas muss sie noch in Schwung bringen."
+   "Drei kleine Fächer im Zifferblatt sind noch leer. Irgendwo im Raum müssen die passenden Sternkarten stecken."
   ]
  ],
- "frieda_q05": [
-  [
-   "joern",
-   "Frieda, könntest du der Sternenuhr mit deinem Laufrad Schwung geben?"
-  ],
+ "geheim_sternkarte_1": [
   [
    "",
-   "Frieda quiekt aufgeregt und rennt los, als hätte sie nur darauf gewartet. Ein feiner Draht führt vom Laufrad bis zur Uhr."
-  ],
-  [
-   "",
-   "Nebenbei fällt dir auf: Frieda liebt noch etwas anderes – besondere Körner, die überall im Schloss verstreut liegen."
+   "Zwischen zwei dicken Büchern klemmt eine kleine Karte: eine Krone aus Sternen, handgezeichnet, schon ganz vergilbt."
   ]
  ],
- "sternenuhr_erwacht": [
+ "geheim_sternkarte_2": [
   [
    "",
-   "Mit Friedas Schwung beginnt sich das Zifferblatt zu drehen. Zwischen den Rissen im Eis blitzen Sternbilder auf."
-  ],
+   "Unter dem Teppich liegt, fast ganz verstaubt, eine zweite Sternkarte: ein geschwungenes Band aus Punkten."
+  ]
+ ],
+ "geheim_sternkarte_3": [
   [
-   "joern",
-   "Jetzt oder nie, Charly!"
+   "",
+   "Hinter einem Kissen steckt die dritte Karte: drei Sterne in einer Reihe, wie eine Perlenschnur."
   ]
  ],
  "sternenuhr_geloest": [
   [
    "",
-   "Die Sternbilder rasten ein, eins nach dem anderen. Das Eis springt klirrend ab."
+   "Charly schiebt die drei Sternkarten in ihre Fächer. Eine nach der anderen rastet mit einem leisen Klicken ein."
   ],
   [
    "",
-   "Auf dem Zifferblatt steht ein einziges Datum – und es ist dieser Heiligabend."
+   "Das Eis springt klirrend ab. Auf dem Zifferblatt steht ein einziges Datum – und es ist dieser Heiligabend."
   ],
   [
    "joern",
@@ -3004,6 +3012,16 @@
   [
    "",
    "Die Sternenuhr tickt jetzt ruhig und zeigt beharrlich auf denselben Tag."
+  ]
+ ],
+ "frieda_n05_start": [
+  [
+   "joern",
+   "Frieda hat uns die ganze Zeit zugeschaut. Sollen wir ihr eine Freude machen?"
+  ],
+  [
+   "",
+   "Frieda quiekt aufgeregt in ihrem Häuschen. Sie liebt ganz besondere Körner – die aber überall im Schloss verstreut liegen."
   ]
  ],
  "sternenuhr_staubig": [
@@ -3424,10 +3442,16 @@
    "Charly überlegt es sich noch einmal und lauscht den Stimmen später erneut."
   ]
  ],
+ "joern_q05_regal_tip": [
+  [
+   "joern",
+   "Komisch, dass dir das Regal noch nie aufgefallen ist. Sieh's dir noch mal genauer an."
+  ]
+ ],
  "joern_q05_tip": [
   [
    "joern",
-   "Vielleicht braucht die Uhr nur etwas, das sich ständig bewegt …"
+   "Drei leere Fächer, drei Sternkarten … die müssen doch hier irgendwo sein."
   ]
  ],
  "joern_q06_tip": [

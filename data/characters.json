@@ -44,6 +44,14 @@
    {
     "if": [
      "quest:Q05",
+     "!flag:q05_regal"
+    ],
+    "dialog": "joern_q05_regal_tip"
+   },
+   {
+    "if": [
+     "quest:Q05",
+     "flag:q05_kakao",
      "!flag:q05_sternbilder"
     ],
     "dialog": "joern_q05_tip"

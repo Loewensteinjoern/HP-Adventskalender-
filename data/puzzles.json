@@ -60,40 +60,6 @@
    "dialog": "kerzen_weiter"
   }
  },
- "sternenuhr": {
-  "fragen": [
-   {
-    "text": "Der Sternenkranz zeigt auf die 9. Dreh ihn 137 Schritte weiter. Wohin zeigt er jetzt?",
-    "stunde": 2,
-    "tipp": "Nach 12 Schritten zeigt der Kranz wieder auf das Gleiche. Zieh so oft 12 ab, wie es geht, und rechne von der 9 aus weiter."
-   },
-   {
-    "text": "Der Zeigerstern dreht sich gleichmäßig und braucht 12 Nächte für eine volle Runde. Wie viele Nächte braucht er, um genau 210 Grad zurückzulegen?",
-    "stunde": 7,
-    "tipp": "Eine volle Runde sind 360 Grad in 12 Nächten – wie viele Grad sind das pro Nacht?"
-   },
-   {
-    "text": "Zu einer vollen Stunde x stehen zwei Sternzeiger genau 120 Grad auseinander (der kleinere Winkel). x ist kleiner als 6. Welche Stunde ist x?",
-    "stunde": 4,
-    "tipp": "Jede Stunde sind 30 Grad, der andere Zeiger steht auf der 12. Gemessen wird der kleinere Winkel – und x soll klein sein."
-   },
-   {
-    "text": "Auf dem Sternenkranz gilt wie bei einer Uhr 12 + 1 = 1. Es gibt genau eine Stunde x mit 7 · x ≡ 5 (mod 12). Welche?",
-    "stunde": 11,
-    "tipp": "Rechne 7 · x für die Zahlen 1 bis 12 und zieh so oft 12 ab, wie es geht. Bei welchem x bleibt 5 übrig?"
-   },
-   {
-    "text": "Es ist Mitternacht (12). Ich warte 3 hoch 7 Nächte. Auf welche Stunde zeigt der Kranz dann?",
-    "stunde": 3,
-    "tipp": "3, 9, 27, 81 … – schau, was auf dem Kranz jeweils übrigbleibt. Es wiederholt sich nach wenigen Schritten."
-   },
-   {
-    "text": "Ich beginne bei 12 und gehe 1 Nacht vor, dann 2, dann 3 – und so weiter bis 60. Wo bleibt der Zeiger stehen?",
-    "stunde": 6,
-    "tipp": "1 + 2 + 3 + … + 60 – der kleine Gauß hilft (n·(n+1)/2). Dann die vollen Zwölfer abziehen."
-   }
-  ]
- },
  "portraets": {
   "teile": [
    {

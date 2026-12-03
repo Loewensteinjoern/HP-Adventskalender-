@@ -217,21 +217,16 @@ const SHOTS = process.argv[2] || null;
   // (testSprung markiert sie, kalender bleibt aber auf dem Testtag stehen – kein Tagessprung innerhalb einer Sitzung).
   await startClean(5);
   if ((await tag()).tag !== 5) errors.push('Testsprung: Tag 5 erwartet');
-  // Q05: Sternenuhr hinter dem Regal – Kakao, Friedas Laufrad, dann das Sternbilder-Rätsel
+  // Q05: erst das Bücherregal untersuchen (die Sternenuhr erscheint erst danach), Kakao, drei Sternkarten suchen
+  await go('gemeinschaftsraum', 3, 3, 'up'); await talk(); await expect('q05_regal', 'Q05: Bücherregal untersucht');
   await go('gemeinschaftsraum', 2, 9, 'up'); await talk(); await expect('q05_kakao', 'Q05: Kakao auf die Sternenuhr');
-  await go('gemeinschaftsraum', 17, 11, 'up'); await talk(); await expect('q05_frieda', 'Q05: Frieda hilft'); await expect('n05_start', 'N05: gestartet');
-  await go('gemeinschaftsraum', 2, 9, 'up'); await key('Enter', 1, 200); await drain();
-  let m;
-  for (let r = 0; r < 6; r++) {
-    for (let i = 0; i < 30; i++) { m = await page.evaluate(() => window.__mini()); if (m && m.round === r && m.phase === 'frage') break; await wait(150); }
-    if (!m || m.type !== 'uhr') { errors.push('Q05: Sternenuhr-Rätsel startet nicht (Runde ' + r + ')'); break; }
-    for (let i = 0; i < 12 && (await page.evaluate(() => window.__mini())).hour !== m.ziel; i++) await key('ArrowRight', 1, 90);
-    await key('Enter', 1, 300); await wait(1800);
-  }
-  await drain(); await drain();
-  await expect('q05_sternbilder', 'Q05: Sternbilder gelöst');
+  await go('gemeinschaftsraum', 1, 4, 'up'); await secret('q05_karte_1'); await expect('q05_karte_1', 'Q05: Sternkarte 1');
+  await go('gemeinschaftsraum', 7, 10, 'up'); await secret('q05_karte_2'); await expect('q05_karte_2', 'Q05: Sternkarte 2');
+  await go('gemeinschaftsraum', 14, 10, 'up'); await secret('q05_karte_3'); await expect('q05_karte_3', 'Q05: Sternkarte 3');
+  await go('gemeinschaftsraum', 2, 9, 'up'); await talk(); await expect('q05_sternbilder', 'Q05: Sternbilder gelöst');
   if ((await st()).done.indexOf('Q05') < 0) errors.push('Q05 nicht abgeschlossen');
-  // N05: die ersten vier Körner (teilweise – mehr kommen in späteren Updates)
+  // N05 startet erst jetzt (Belohnung für Frieda), dann die ersten vier Körner (teilweise – mehr kommen in späteren Updates)
+  await go('gemeinschaftsraum', 17, 11, 'up'); await talk(); await expect('n05_start', 'N05: gestartet');
   await secret('korn_regal'); await expect('korn_1', 'N05: korn_1');
   await go('bibliothek', 5, 9, 'up'); await secret('korn_2'); await expect('korn_2', 'N05: korn_2');
   await go('vorhalle', 2, 7, 'up'); await secret('korn_3'); await expect('korn_3', 'N05: korn_3');
