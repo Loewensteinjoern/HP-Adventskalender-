@@ -240,6 +240,18 @@
    "talk": [
     {
      "if": [
+      "quest:Q05",
+      "flag:q05_kakao",
+      "!flag:q05_frieda"
+     ],
+     "dialog": "frieda_q05_starthilfe",
+     "set": [
+      "q05_frieda"
+     ],
+     "sound": "piep"
+    },
+    {
+     "if": [
       "done:Q05",
       "!flag:n05_start"
      ],
@@ -344,6 +356,7 @@
       "flag:q05_karte_1",
       "flag:q05_karte_2",
       "flag:q05_karte_3",
+      "flag:q05_frieda",
       "!flag:q05_sternbilder"
      ],
      "dialog": "sternenuhr_geloest",
@@ -351,6 +364,16 @@
       "q05_sternbilder"
      ],
      "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q05",
+      "flag:q05_karte_1",
+      "flag:q05_karte_2",
+      "flag:q05_karte_3",
+      "!flag:q05_frieda"
+     ],
+     "dialog": "sternenuhr_warte_schwung"
     },
     {
      "if": [
@@ -702,8 +725,8 @@
   },
   {
    "id": "q05_karte_2",
-   "x": 7,
-   "y": 9,
+   "x": 11,
+   "y": 7,
    "if": [
     "quest:Q05",
     "flag:q05_kakao",
@@ -719,8 +742,8 @@
   },
   {
    "id": "q05_karte_3",
-   "x": 14,
-   "y": 9,
+   "x": 13,
+   "y": 8,
    "if": [
     "quest:Q05",
     "flag:q05_kakao",

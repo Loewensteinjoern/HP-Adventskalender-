@@ -217,12 +217,16 @@ const SHOTS = process.argv[2] || null;
   // (testSprung markiert sie, kalender bleibt aber auf dem Testtag stehen – kein Tagessprung innerhalb einer Sitzung).
   await startClean(5);
   if ((await tag()).tag !== 5) errors.push('Testsprung: Tag 5 erwartet');
-  // Q05: erst das Bücherregal untersuchen (die Sternenuhr erscheint erst danach), Kakao, drei Sternkarten suchen
+  // Q05: erst das Bücherregal untersuchen (die Sternenuhr erscheint erst danach), Kakao, drei Sternkarten suchen,
+  // UND Frieda um Starthilfe bitten (eigenständig zu erschließen: „etwas, das sich den ganzen Tag bewegt“)
   await go('gemeinschaftsraum', 3, 3, 'up'); await talk(); await expect('q05_regal', 'Q05: Bücherregal untersucht');
   await go('gemeinschaftsraum', 2, 9, 'up'); await talk(); await expect('q05_kakao', 'Q05: Kakao auf die Sternenuhr');
   await go('gemeinschaftsraum', 1, 4, 'up'); await secret('q05_karte_1'); await expect('q05_karte_1', 'Q05: Sternkarte 1');
-  await go('gemeinschaftsraum', 7, 10, 'up'); await secret('q05_karte_2'); await expect('q05_karte_2', 'Q05: Sternkarte 2');
-  await go('gemeinschaftsraum', 14, 10, 'up'); await secret('q05_karte_3'); await expect('q05_karte_3', 'Q05: Sternkarte 3');
+  await go('gemeinschaftsraum', 11, 7, 'up'); await secret('q05_karte_2'); await expect('q05_karte_2', 'Q05: Sternkarte 2');
+  await go('gemeinschaftsraum', 13, 9, 'up'); await secret('q05_karte_3'); await expect('q05_karte_3', 'Q05: Sternkarte 3');
+  await go('gemeinschaftsraum', 2, 9, 'up'); await talk();
+  if ((await st()).flags.q05_sternbilder) errors.push('Q05: Sternenuhr löst sich ohne Friedas Starthilfe');
+  await go('gemeinschaftsraum', 17, 11, 'up'); await talk(); await expect('q05_frieda', 'Q05: Frieda gibt Starthilfe');
   await go('gemeinschaftsraum', 2, 9, 'up'); await talk(); await expect('q05_sternbilder', 'Q05: Sternbilder gelöst');
   if ((await st()).done.indexOf('Q05') < 0) errors.push('Q05 nicht abgeschlossen');
   // N05 startet erst jetzt (Belohnung für Frieda), dann die ersten vier Körner (teilweise – mehr kommen in späteren Updates)
