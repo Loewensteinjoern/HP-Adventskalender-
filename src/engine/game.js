@@ -34,7 +34,7 @@ const G = {
     if (this.tuerHinweis !== this.kalender) { this.tuerHinweis = this.kalender; this.banner('Türchen ' + this.kalender + ' ist offen – beende den Tag am Kamin'); AU.sfx('tuerchen'); }
   },
   daysLeft() { if (this.testDay === null) return daysUntilStart(new Date()); return this.testDay > 0 ? 0 : Math.max(1, daysUntilStart(new Date())); },
-  ctx() { return { flags: this.save.flags, day: this.day, done: this.save.done, followers: this.save.followers, glut: this.save.glut.length }; },
+  ctx() { return { flags: this.save.flags, day: this.day, done: this.save.done, followers: this.save.followers, glut: this.save.glut.length, map: this.mapId }; },
   persist() {
     if (!this.save || !this.storeOk || this.mode === 'title') return;
     const s = this.save, p = this.player;

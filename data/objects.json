@@ -794,5 +794,14 @@
    "col": "170,215,255",
    "flicker": false
   }
+ },
+ "schneetroll_duo": {
+  "paint": "schneetroll_duo",
+  "w": 2,
+  "h": 1,
+  "up": 24,
+  "solid": true,
+  "frames": 2,
+  "fps": 2
  }
 }

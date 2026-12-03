@@ -1,5 +1,9 @@
 # STATUS
 
+## Stand (02.12.2026, abends)
+- **Mini-Ereignis nur für Tag 2 (Wunsch Jörn): zwei Schneetrolle in der Vorhalle.** Sobald Charly am 2.12. mit Luxa die Vorhalle betritt (egal von welcher Tür), bricht eine kurze Szene los: Krach am Haupttor, die beiden Trolle stapfen herein und blockieren den Gang. Bewachter Kampf nach dem Standard-Muster (Schwäche Luxa, Stufe 1 ≥ 90 % gewinnbar – `tests/test.js` prüft jede Kampfgruppe automatisch nach). Nach dem Sieg kurzer Abspann: Direktorin Sternwald sichert das Tor. Kein Einfluss auf andere Tage: eigene Flags (`tag2_troll_da`, `tag2_troll_sieg`), Szene nur an Tag 2 möglich (`day<3`), Sternwalds Auftritt dort ebenso befristet, keine Verknüpfung mit Q02 oder dem Questlog. Neue Gegnerart `schneetroll` (eigenes Pixelbild im Kampf und als Wache im Raum). Dafür neue, allgemein nutzbare Bedingung `map:<id>` (aktuelle Karte) in `conditions.js`. Eigener Rauchtest `tests/smoke_tag2_troll.js` (kein Auftritt ohne Luxa, Szene nur einmal, Kampf mit zwei Trollen, Sieg räumt den Weg frei), in `npm run check` eingebunden.
+- **Fehler behoben: Q02 (Tag 2) blieb bei „Spieluhr anhören“ stecken, obwohl die Kerzen schon fertig waren.** Ursache: Wer in der Großen Halle direkt zu den Kerzen ging und sie entzündete (Luxa reicht dafür), ohne vorher mit der Spieluhr zu sprechen, bekam `q02_kerzen`, aber `q02_melodie` wurde nie gesetzt – die Bedingung an der Spieluhr verlangte `!flag:q02_kerzen`, was danach für immer falsch war. Jetzt setzt die Spieluhr `q02_melodie` auch noch, wenn die Kerzen schon fertig sind. Betrifft auch schon laufende Spielstände: einmal erneut mit der Spieluhr sprechen reicht, keine Migration nötig.
+
 ## Stand (30.11.2026)
 - **S4 gebaut (Version 0.13): Q05–Q07 (Tag 5–7), Woche 1 damit komplett.** `npm run check` grün (110 Kern-Tests, alle 5 Rauchtests inkl. neuem Woche-1-Test für Tag 5–7). Noch **nicht** von Jörn getestet – Türchen 5 öffnet erst am 5.12., also Zeit dafür.
   - **Q05 Die verlorene Sternenuhr** (Gemeinschaftsraum, Geheimecke hinter dem Regal): Jörns Kakao + Friedas Laufrad tauen sie auf, dann **6 neue Denkaufgaben** (Oberstufe: Modulo, Winkel, Potenzen, Gauß-Summe) am Sternenkranz-Zifferblatt (gleiche Technik wie der Uhrmeister, eigene, nachgerechnete Aufgaben). Ergebnis: Die Wiederkehr ist dieser Heiligabend.
@@ -8,6 +12,7 @@
   - **N05 Friedas Lieblingskörner** (teilweise, 4 von 12 Körnern – Rest folgt in späteren Updates) und **N06 Geschenke für die Porträts** (Kissen/Spiegel/Bleistift verteilt im Schloss, Lohn: Geheimgang in der Galerie).
   - Haken 5–7 (Rückblicke „Die fremde Krone“, „Sir Ottokars Warnung“, „Das Auge im Eis“), Tagesschmuck 6–7.
   - Technik: Mailo (neue Tierfigur, Moosbrunns Jagdhund) und Moosbrunn (Wildhüter) neu in `paint_chars.js`; Eis-Kachel für den Spiegelsee; Sternenuhr/Porträt-Bilder neu in `paint_schloss.js`.
+  - **Jetzt mit dem Schneetroll-Ereignis (Tag 2) und dem Q02-Fix von main zusammengeführt (03.12.).** Gegner- und Dialog-Listen enthalten beides.
 
 ## Stand (29.11.2026)
 - **Woche 1 (Prolog, Türchen 1–4, Nebenaufgaben Knarz, Oskar, Ida, Finn) von Jörn komplett getestet und abgenommen (29.11.).** Stand auf `main`.

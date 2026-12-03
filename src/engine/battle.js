@@ -64,7 +64,32 @@ function drawFrostrad(fr) {
   outline(c, '#2a1e0a');
   return c;
 }
-const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: drawWicht, frostrad: drawFrostrad };
+// Schneetroll: ein großer, klumpiger Brocken aus altem Schnee mit kleinen Augen und dicker Nase
+function drawTroll(fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0;
+  // Füße
+  p.r(7, 37, 7, 3, '#a8b8cc'); p.r(18, 37, 7, 3, '#a8b8cc');
+  // klumpiger Leib
+  p.ell(16, 29 + b, 13, 11, '#dfe8f4'); p.ell(16, 27 + b, 11, 9, '#eef4fb'); p.ell(11, 23 + b, 4, 4, '#ffffff'); p.ell(22, 24 + b, 3, 3, '#ffffff');
+  [[9, 30], [23, 28], [14, 35], [20, 34]].forEach(([x, y]) => p.px(x, y + b, '#c4d2e4'));
+  // Arme
+  const ay = 24 + b;
+  p.r(1, ay, 6, 5, '#dfe8f4'); p.r(25, ay, 6, 5, '#dfe8f4'); p.px(0, ay + 1, '#eef4fb'); p.px(31, ay + 1, '#eef4fb');
+  // Kopf
+  p.ell(16, 13 + b, 10, 8, '#eef4fb'); p.ell(16, 12 + b, 9, 7, '#f6fafe');
+  // Augen (klein, leicht verdrossen)
+  p.r(11, 12 + b, 3, 2, '#2a3a52'); p.r(19, 12 + b, 3, 2, '#2a3a52'); p.px(11, 12 + b, '#9cc0e8'); p.px(19, 12 + b, '#9cc0e8');
+  // dicke Nase
+  p.ell(16, 16 + b, 3, 2, '#c4d2e4');
+  // Augenbrauen, leicht verdrossen
+  p.r(9, 10 + b, 4, 1, '#b0c0d8'); p.r(19, 10 + b, 4, 1, '#b0c0d8');
+  // Mütze aus Raureif-Zacken
+  [[9, 5], [13, 2], [17, 2], [21, 5]].forEach(([x, y]) => p.r(x, y + b, 2, 4, '#cfeaff'));
+  p.r(8, 8 + b, 17, 2, '#9cc8ec');
+  outline(c, '#4a5e78');
+  return c;
+}
+const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: drawWicht, frostrad: drawFrostrad, schneetroll: drawTroll };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };
