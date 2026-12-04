@@ -939,16 +939,37 @@
    "warte": 0.9
   },
   {
+   "ton": "eiswind"
+  },
+  {
    "fx": {
-    "art": "schrift",
-    "x": 2,
-    "y": 7.4,
-    "text": "Eine Krone.",
-    "zeit": 2.6
+    "art": "hauch",
+    "x": 6,
+    "y": 1,
+    "x2": 1,
+    "y2": 7,
+    "zeit": 2.4
    }
   },
   {
    "warte": 1.6
+  },
+  {
+   "einblenden": "krone",
+   "zeit": 1.4
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_5"
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "ausblenden": "krone",
+   "zeit": 1.2
   },
   {
    "ton": "kalt"
@@ -957,7 +978,7 @@
    "warte": 0.8
   },
   {
-   "sag": "haken_5"
+   "sag": "haken_5_ende"
   },
   {
    "ort": null

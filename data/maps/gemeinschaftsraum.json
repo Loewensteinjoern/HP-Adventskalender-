@@ -332,6 +332,17 @@
    ]
   },
   {
+   "type": "krone",
+   "x": 1,
+   "y": 7,
+   "id": "krone",
+   "leuchtet": true,
+   "if": [
+    "flag:krone_da",
+    "!flag:krone_weg"
+   ]
+  },
+  {
    "type": "sternenuhr",
    "x": 1,
    "y": 8,

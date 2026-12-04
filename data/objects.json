@@ -746,6 +746,16 @@
   "frames": 2,
   "fps": 2
  },
+ "krone": {
+  "paint": "krone",
+  "w": 2,
+  "h": 1,
+  "up": 16,
+  "solid": false,
+  "wall": false,
+  "frames": 2,
+  "fps": 1
+ },
  "eisblume": {
   "paint": "eisblume",
   "w": 2,

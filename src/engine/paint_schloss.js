@@ -613,6 +613,18 @@ Object.assign(PAINT_OBJ, {
     [[-6, 4], [-3, 6], [0, 7], [3, 6], [6, 4]].forEach(([dx, l]) => { p.r(cx + dx, 2 - Math.min(2, l - 4), 1, l - 2, '#eef8ff'); p.px(cx + dx, 0, '#ffffff'); });
     for (let i = 0; i < 6; i++) p.px(cx - 13 + ((i * 7) % 26), 3 + ((i * 11) % 26), 'rgba(230,245,255,0.6)');
   },
+  // Eiskrone über der Sternenuhr (Haken Tag 5): kurze Vision, die an den Schatten aus Tag 0 erinnert
+  krone(p, f) {
+    const C = 'rgba(206,228,252,0.85)', L = 'rgba(240,250,255,0.95)', G = f % 2 ? '#8ad8ff' : '#bdeeff', cx = 32, baseY = 42;
+    p.r(cx - 15, baseY, 30, 4, C);
+    p.r(cx - 15, baseY, 30, 1, L);
+    [[-13, 9], [-6, 15], [0, 19], [6, 15], [13, 9]].forEach(([dx, h]) => {
+      for (let k = 0; k < h; k++) { const w = Math.max(1, Math.round((h - k) / h * 3)); p.r(cx + dx - Math.floor(w / 2), baseY - k, w, 1, C); }
+      p.px(cx + dx, baseY - h, L);
+    });
+    p.ell(cx, baseY - 8, 3, 3, G); p.px(cx, baseY - 8, '#ffffff');
+    for (let i = 0; i < 6; i++) p.px(cx - 18 + ((i * 23) % 36), baseY - 28 + ((i * 13) % 20), 'rgba(230,245,255,0.5)');
+  },
   // Eisblumen an einem Fenster (Bedrohung Woche 1): in den Ecken wachsen Frostranken
   eisblume(p, f, R, W) {
     const C = 'rgba(225,242,255,0.9)', D = 'rgba(170,210,250,0.75)';
