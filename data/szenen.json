@@ -987,18 +987,6 @@
    "balken": false
   }
  ],
- "q05_frieda_hinweis": [
-  {
-   "aktion": {
-    "set": [
-     "q05_frieda_hinweis"
-    ]
-   }
-  },
-  {
-   "sag": "q05_frieda_hinweis"
-  }
- ],
  "haken_6": [
   {
    "balken": true
