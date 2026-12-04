@@ -52,6 +52,19 @@
     "flag:zauber_luxa",
     "!flag:tag2_troll_da"
    ]
+  },
+  {
+   "szene": "q05_frieda_hinweis",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q05",
+    "flag:q05_kakao",
+    "flag:q05_karte_1",
+    "flag:q05_karte_2",
+    "flag:q05_karte_3",
+    "!flag:q05_frieda",
+    "!flag:q05_frieda_hinweis"
+   ]
   }
  ],
  "haken0": "haken_0",
