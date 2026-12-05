@@ -175,6 +175,13 @@
   "up": 18,
   "solid": true
  },
+ "geschenkkiste": {
+  "paint": "geschenkkiste",
+  "w": 1,
+  "h": 1,
+  "up": 16,
+  "solid": true
+ },
  "tannenbaum": {
   "paint": "tannenbaum",
   "w": 1,

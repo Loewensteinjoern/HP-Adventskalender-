@@ -146,7 +146,6 @@
  "Q06": {
   "day": 6,
   "title": "Das Flüstern der Porträts",
-  "start": "q06_start",
   "steps": [
    {
     "flags": [

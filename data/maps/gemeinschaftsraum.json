@@ -643,6 +643,16 @@
    ]
   },
   {
+   "char": "wurzelgruen",
+   "x": 17,
+   "y": 6,
+   "dir": "left",
+   "if": [
+    "quest:Q06",
+    "!flag:q06_auftakt"
+   ]
+  },
+  {
    "char": "kater",
    "x": 8,
    "y": 8,

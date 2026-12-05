@@ -84,17 +84,48 @@
   "win": {
    "dialog": "q06_geloest",
    "set": [
-    "q06_ordnung",
-    "zauber_flammula"
+    "q06_ordnung"
    ],
-   "sound": "fund"
+   "sound": "fund",
+   "szene": "q06_flammula"
   },
   "fail": {
    "dialog": "q06_falsch"
   },
   "failSound": "jaul"
  },
+ "portraet_bogenstein": {
+  "titel": "Bogensteins Rätsel",
+  "fragen": [
+   {
+    "text": "Mein Rahmen ist genau rechteckig gezimmert. Die Diagonale misst 13 Kästchen, die lange Seite 12 Kästchen. Wie viele Kästchen misst die kurze Seite?",
+    "stunde": 5,
+    "tipp": "Pythagoras: a² + b² = c², wenn c die Diagonale ist."
+   }
+  ]
+ },
+ "portraet_rosalind": {
+  "titel": "Rosalinds Rätsel",
+  "fragen": [
+   {
+    "text": "Rosalind besitzt vier Schals in vier Farben. Für ihren Auftritt wählt sie zwei davon aus – einen für die Schultern, einen auffälligeren für den Kopf, und die Reihenfolge ist ihr wichtig. Wie viele verschiedene Möglichkeiten hat sie?",
+    "stunde": 12,
+    "tipp": "Für den ersten Schal zählen alle vier Farben, für den zweiten bleiben nur noch drei übrig – dann multiplizieren."
+   }
+  ]
+ },
+ "portraet_ottokar": {
+  "titel": "Ottokars Rätsel",
+  "fragen": [
+   {
+    "text": "*schnarch* … In der ersten Nacht schnarcht Sir Ottokar zweimal, jede folgende Nacht genau dreimal so oft wie die Nacht davor. Zählt man alle vier Nächte zusammen und schaut, was auf einer Zwölferuhr übrig bleibt – welche Zahl ist das?",
+    "stunde": 8,
+    "tipp": "Verdreifache jede Nacht (2, 6, 18, 54), addiere alle vier – und zieh dann so oft 12 ab, wie es geht."
+   }
+  ]
+ },
  "uhrmeister": {
+  "titel": "Das Rätsel des Uhrmeisters",
   "fragen": [
    {
     "text": "Mein Stundenzeiger steht auf der 7. Dreh ihn 100 Stunden vorwärts. Wohin zeigt er dann?",

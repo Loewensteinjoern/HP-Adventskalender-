@@ -1670,5 +1670,103 @@
   {
    "balken": false
   }
+ ],
+ "q06_wurzelgruen": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    15,
+    6
+   ],
+   "zeit": 1.0
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "figur": {
+    "char": "wurzelgruen",
+    "nach": [
+     14,
+     6
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "sag": "q06_wurzelgruen"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q06_auftakt"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q06_flammula": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    9,
+    5
+   ],
+   "zeit": 1.0
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "figur": {
+    "char": "sternwald",
+    "nach": [
+     9,
+     5
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "sag": "q06_sternwald_1"
+  },
+  {
+   "sag": "q06_sternwald_2"
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 9,
+    "y": 5,
+    "w": 1,
+    "zeit": 1.3
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "aktion": {
+    "set": [
+     "q06_ordnung",
+     "zauber_flammula"
+    ]
+   }
+  },
+  {
+   "sag": "q06_sternwald_3"
+  },
+  {
+   "balken": false
+  }
  ]
 }

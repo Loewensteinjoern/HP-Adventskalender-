@@ -136,6 +136,31 @@
    "betaeubt": "Es klemmt!",
    "ep": 4
   },
+  "ruestung": {
+   "name": "Vereiste Rüstung",
+   "kraft": 2,
+   "angriff": [
+    0,
+    1,
+    1
+   ],
+   "ausweichen": 0,
+   "schwaeche": "restauro",
+   "angriffe": [
+    "{name} holt mit einem klirrenden Eisenarm aus!",
+    "{name} stößt mit der vereisten Lanze nach Charly.",
+    "{name} knarrt bedrohlich und tritt einen Schritt näher."
+   ],
+   "ausgewichen": "{name} verfehlt knapp – das Eisen ist zu steif zum Nachsetzen.",
+   "treffer": "Ein Knirschen – Restauro löst die vereisten Gelenke!",
+   "aussetzen": "{name} klappert hilflos, die Gelenke klemmen fest.",
+   "hinweis": "Diego schnüffelt: {name} ist nur leeres Eisen – die Gelenke sind bloß eingefroren, nicht verzaubert.",
+   "besiegt": "{name} fällt klirrend in sich zusammen – nur ein leerer Harnisch.",
+   "frieren": 0.1,
+   "frost": "{name} umklammert Charly mit eisigen Fingern – sie muss eine Runde aussetzen.",
+   "betaeubt": "Die Gelenke klemmen!",
+   "ep": 4
+  },
   "schneetroll": {
    "name": "Schneetroll",
    "kraft": 6,
@@ -212,6 +237,15 @@
    "gegner": [
     "frostwicht_wache"
    ]
+  },
+  "ruestungen_ahnengang": {
+   "gegner": [
+    "ruestung",
+    "ruestung",
+    "ruestung",
+    "ruestung"
+   ],
+   "flucht": false
   }
  }
 }

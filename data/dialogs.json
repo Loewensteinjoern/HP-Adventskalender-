@@ -288,6 +288,50 @@
    "In der Kommode: Wollsocken, Strickmützen und eine Dose Hundekekse. Diego sitzt sofort daneben."
   ]
  ],
+ "ahnengang_kommode": [
+  [
+   "",
+   "Eine alte Kommode voller vergilbter Schlossgrundrisse. Die obersten sind von Bogenstein persönlich gezeichnet."
+  ]
+ ],
+ "q06_ruestung_warnung": [
+  [
+   "",
+   "Diego knurrt leise. Vier vereiste Rüstungen stehen reglos an den Wänden – ihre Visiere glühen eisig blau."
+  ],
+  [
+   "joern",
+   "Die sehen aus, als würden sie sich bewegen, wenn man zu nah kommt …"
+  ]
+ ],
+ "q06_ruestung_sieg": [
+  [
+   "",
+   "Die vier Rüstungen klirren in sich zusammen. Nur leere, erkaltete Harnische bleiben zurück."
+  ],
+  [
+   "joern",
+   "Puh. Sollen wir die nicht lieber stehen lassen?"
+  ]
+ ],
+ "geheim_ahnengang_feder": [
+  [
+   "",
+   "Zwischen zwei losen Steinen liegt eine kleine, angefrorene Vogelfeder."
+  ]
+ ],
+ "galerie_kommode": [
+  [
+   "",
+   "In der Kommode liegen alte, leere Bilderrahmen – als warteten sie darauf, dass jemand darin Platz nimmt."
+  ]
+ ],
+ "geheim_galerie_lesezeichen": [
+  [
+   "",
+   "Unter einer losen Diele liegt ein verstaubtes, goldbesticktes Lesezeichen."
+  ]
+ ],
  "buecher": [
   [
    "",
@@ -2006,6 +2050,38 @@
    "Die Kerze flammt wieder auf und summt mit den anderen. Nur ganz unten flackert die Flamme ein bisschen blau."
   ]
  ],
+ "nikolaus_kiste": [
+  [
+   "",
+   "Eine geschnitzte Kiste unter dem Baum, voller bunter Päckchen. Ein Zettel: „Stapel mich ordentlich, dann gibt's was Warmes!“"
+  ],
+  [
+   "joern",
+   "Nikolaustag! Ordne die Päckchen, bis ganze Reihen voll sind – dann verschwinden sie."
+  ]
+ ],
+ "nikolaus_abbruch": [
+  [
+   "",
+   "Charly lässt die Kiste stehen. Die Päckchen warten – sprich sie an, wenn du weiterstapeln willst."
+  ]
+ ],
+ "nikolaus_nochmal": [
+  [
+   "",
+   "Die Kiste mit den Päckchen. Den Glutsplitter hat Charly schon – aber weiterstapeln macht trotzdem Spaß."
+  ]
+ ],
+ "nikolaus_sieg": [
+  [
+   "",
+   "Die letzte Reihe fällt in sich zusammen – und ein Glutsplitter kullert aus der Kiste, warm wie frisch gebackene Plätzchen."
+  ],
+  [
+   "joern",
+   "Nikolaus lässt grüßen. Den Splitter heben wir uns für kalte Tage auf."
+  ]
+ ],
  "schmuckbaum": [
   [
    "",
@@ -3182,20 +3258,38 @@
    "Unter einem der alten Gemälde liegt, fast übersehen, ein Glutsplitter."
   ]
  ],
- "q06_start": [
+ "q06_wurzelgruen": [
   [
-   "",
-   "Heute ist Nikolaustag. Im Ahnengang führt eine schmale Tür zu einer Galerie, die Charly noch nie aufgefallen ist."
+   "wurzelgruen",
+   "Charly! Gut, dass ich dich finde."
+  ],
+  [
+   "wurzelgruen",
+   "Heute ist Nikolaustag – und im Ahnengang gibt es eine alte Porträtgalerie, die kaum noch jemand kennt."
+  ],
+  [
+   "wurzelgruen",
+   "Die Bilder darin sind halb erstarrt vom Frost. Aber irgendwie … verlangen sie ausgerechnet nach dir."
   ],
   [
    "joern",
-   "Porträts, so viele. Die haben bestimmt alle was zu sagen."
+   "Porträts, die nach jemandem verlangen? Das ist doch mal eine Nase wert, Diego."
+  ],
+  [
+   "wurzelgruen",
+   "Geh hin und hör ihnen gut zu. Ich glaube, sie haben etwas Wichtiges zu sagen."
+  ]
+ ],
+ "q06_bogenstein_frage": [
+  [
+   "bogenstein",
+   "Ein Fremdling will meine Stimme hören? Erst ein Beweis, dass dein Kopf so klar ist wie mein alter Bauplan."
   ]
  ],
  "q06_bogenstein": [
   [
    "bogenstein",
-   "Mein Rahmen ist so kalt … hört zu, solange ich noch sprechen kann:"
+   "Gut gerechnet. Mein Rahmen ist so kalt … hört zu, solange ich noch sprechen kann:"
   ],
   [
    "bogenstein",
@@ -3206,10 +3300,16 @@
    "Dann erstarrt Bogensteins Mund wieder zu einem steinernen Strich."
   ]
  ],
+ "q06_rosalind_frage": [
+  [
+   "rosalind",
+   "Bevor ich auch nur ein Wort an dich verschwende: Zeig mir, dass du mehr im Kopf hast als zerzauste Haare."
+  ]
+ ],
  "q06_rosalind": [
   [
    "rosalind",
-   "Der Frost kriecht mir bis in die Farbe. Nur ein Stück, Charly:"
+   "Nicht schlecht. Der Frost kriecht mir bis in die Farbe. Nur ein Stück, Charly:"
   ],
   [
    "rosalind",
@@ -3218,6 +3318,12 @@
   [
    "",
    "Rosalinds Augen werden glasig und starr."
+  ]
+ ],
+ "q06_ottokar_frage": [
+  [
+   "ottokar",
+   "*schnarch* … wer stört … na gut, aber nur, wenn du mir eine kleine Rechnung löst, sonst schlaf ich weiter."
   ]
  ],
  "q06_ottokar": [
@@ -3254,10 +3360,36 @@
   [
    "joern",
    "Einer der Gründer … schwieg? Wovor nur?"
+  ]
+ ],
+ "q06_sternwald_1": [
+  [
+   "sternwald",
+   "Charly! Ich habe es bis in mein Büro gehört: „Einer der Gründer schwieg – und der Frost kam durch seine Tür.“"
+  ]
+ ],
+ "q06_sternwald_2": [
+  [
+   "sternwald",
+   "Das stammt aus der ältesten Zeit dieses Schlosses. Ich hatte gehofft, es bliebe für immer nur eine Geschichte."
   ],
   [
-   "",
-   "Am Abend berichtet Charly es Direktorin Sternwald. Sie wird blass – und schenkt ihr zum Nikolaus etwas sehr Warmes: den Feuerzauber Flammula."
+   "sternwald",
+   "Zum Nikolaustag bekommst du trotzdem etwas sehr Warmes von mir – ich glaube, du wirst es brauchen."
+  ]
+ ],
+ "q06_sternwald_3": [
+  [
+   "sternwald",
+   "Flammula. Der Feuerzauber. Benutz ihn mit Bedacht."
+  ],
+  [
+   "charly",
+   "Danke, Direktorin."
+  ],
+  [
+   "sternwald",
+   "Am See wurde in den letzten Tagen etwas gesehen. Geh nicht ohne Feuer dorthin."
   ]
  ],
  "bogenstein_dank_still": [

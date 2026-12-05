@@ -801,6 +801,45 @@
    ]
   },
   {
+   "type": "geschenkkiste",
+   "x": 15,
+   "y": 12,
+   "if": [
+    "day>=6"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:nikolaus_sieg"
+     ],
+     "dialog": "nikolaus_nochmal",
+     "minigame": {
+      "type": "tetris",
+      "target": 300
+     },
+     "win": {
+      "dialog": "nikolaus_sieg",
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "nikolaus_kiste",
+     "minigame": {
+      "type": "tetris",
+      "target": 300
+     },
+     "win": {
+      "dialog": "nikolaus_sieg",
+      "set": [
+       "nikolaus_sieg"
+      ],
+      "glut": "nikolaus",
+      "sound": "fund"
+     }
+    }
+   ]
+  },
+  {
    "type": "baumschmuck",
    "x": 13,
    "y": 12,

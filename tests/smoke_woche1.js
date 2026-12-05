@@ -29,6 +29,14 @@ const SHOTS = process.argv[2] || null;
   const shot = async n => { if (SHOTS) await page.locator('#c').screenshot({ path: path.join(SHOTS, n + '.png') }); };
   const expect = async (flag, what) => { const s = await st(); if (!s.flags[flag]) errors.push(what + ' (Flag ' + flag + ' fehlt)'); };
   const cast = async z => { await key('Enter', 1, 200); if ((await st()).mode !== 'zauber') { errors.push('Zaubermenü öffnet sich nicht'); return; } await page.evaluate(n => window.__pickSpell(n), z); await key('Enter', 1, 200); };
+  // Uhr-Rätsel (Porträts): Zeiger auf die richtige Zahl drehen und mit A bestätigen
+  const riddle = async what => {
+    let m = null;
+    for (let i = 0; i < 30; i++) { m = await page.evaluate(() => window.__mini()); if (m && m.type === 'uhr' && m.phase === 'frage') break; await wait(150); }
+    if (!m || m.type !== 'uhr') { errors.push((what || 'Rätsel') + ' startet nicht'); return; }
+    for (let i = 0; i < 12 && (await page.evaluate(() => window.__mini())).hour !== m.ziel; i++) await key('ArrowRight', 1, 90);
+    await key('Enter', 1, 200); await wait(1900);
+  };
   // Charly läuft wirklich (Weg suchen, Schritt für Schritt); steht sie neben dem Ziel, noch ein Schritt darauf
   const walk = async (x, y, versuch = 0) => {
     await page.evaluate(a => window.__walk(a[0], a[1]), [x, y]);
@@ -253,9 +261,9 @@ const SHOTS = process.argv[2] || null;
   await walk(0, 5);
   if ((await st()).map !== 'portraetgalerie') errors.push('Q06: Weg in die Porträtgalerie klappt nicht (' + (await st()).map + ')');
   await shot('w9_galerie');
-  await go('portraetgalerie', 3, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('q06_bogenstein', 'Q06: Bogenstein');
-  await go('portraetgalerie', 7, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('q06_rosalind', 'Q06: Rosalind');
-  await go('portraetgalerie', 11, 3, 'up'); await key('Enter', 1, 150); await drain(); await expect('q06_ottokar', 'Q06: Ottokar');
+  await go('portraetgalerie', 3, 3, 'up'); await key('Enter', 1, 150); await drain(); await riddle('Q06: Bogenstein'); await drain(); await expect('q06_bogenstein', 'Q06: Bogenstein');
+  await go('portraetgalerie', 7, 3, 'up'); await key('Enter', 1, 150); await drain(); await riddle('Q06: Rosalind'); await drain(); await expect('q06_rosalind', 'Q06: Rosalind');
+  await go('portraetgalerie', 11, 3, 'up'); await key('Enter', 1, 150); await drain(); await riddle('Q06: Ottokar'); await drain(); await expect('q06_ottokar', 'Q06: Ottokar');
   await go('portraetgalerie', 3, 3, 'up'); await key('Enter', 1, 200); await drain();
   if (!(await page.evaluate(() => window.__frage()))) errors.push('Q06: Ordnen-Rätsel startet nicht');
   for (const id of ['bogenstein', 'rosalind', 'ottokar']) {

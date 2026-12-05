@@ -331,6 +331,10 @@
  "bogenstein": {
   "name": "Meister Alwin Bogenstein"
  },
+ "ruestung": {
+  "name": "Vereiste Rüstung",
+  "sprite": "ruestung"
+ },
  "moosbrunn": {
   "name": "Ansgar Moosbrunn",
   "sprite": "moosbrunn",
