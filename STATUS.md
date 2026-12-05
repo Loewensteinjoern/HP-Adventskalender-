@@ -1,5 +1,8 @@
 # STATUS
 
+## Stand (05.12.2026)
+- **Q05-Nachbesserung von Jörn getestet und abgenommen: „Passt so und kann ins Spiel übernommen werden.“** Zwei Korrekturen nach dem ersten Test: (1) Haken Tag 5 unverständlich – jetzt erscheint ein eigenes Krone-Bild über der Sternenuhr (neuer Objekttyp `krone` in `paint_schloss.js`), dazu Eishauch durchs Zimmer, „Eine Krone.“ steht im normalen Dialog-Textfeld statt als Raureif-Schrift an der Wand. (2) Hinweis auf Frieda fehlte und saß zunächst an der falschen Stelle (zu früh, vor dem Besuch bei ihr) – jetzt hängt der Satz „Lass uns mal nach der fleißigen Frida gucken.“ direkt als Nachklapp an `sternenuhr_geloest` (sobald alle drei Karten + Friedas Laufrad die Uhr zum Laufen gebracht haben) und weist auf die danach startende Nebenaufgabe mit Friedas Körnern hin. Alles auf `main` gemerged, `npm run check` grün.
+
 ## Stand (04.12.2026)
 - **Q05 (Tag 5) von Jörn getestet und abgenommen: „Tag 5 passt somit und kann ins Hauptspiel.“** Damit gilt für Q05 ab jetzt die „besondere Vorsicht“-Regel aus `CLAUDE.md` – nur bei neuer Rückmeldung von Jörn noch ändern.
 
