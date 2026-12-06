@@ -135,10 +135,20 @@ const spiel = (g, klug, stufe) => {
 };
 // Jede Gruppe wird auf der kleinsten Stufe geprüft, ab der sie im Spiel auftaucht
 const abStufe = {}; Object.values(D.maps).forEach(m => ((m.kampf || {}).gruppen || []).forEach(x => { abStufe[x.g] = Math.min(abStufe[x.g] || 99, x.stufe || 1); }));
-Object.keys(D.kampf.gruppen).forEach(g => {
+// Ausnahme Jörns (06.12.): der Frostwicht-Wächter (Q07) ist bewusst ein echter Zwischengegner,
+// klug gespielt nur etwa zur Hälfte gewinnbar – nicht die sonst geforderten ≥90 %.
+const ZWISCHENGEGNER = { see: [0.35, 0.65] };
+Object.keys(D.kampf.gruppen).filter(g => !ZWISCHENGEGNER[g]).forEach(g => {
   let win = 0, kurz = 0;
   for (let i = 0; i < 400; i++) { const r = spiel(g, true, abStufe[g] || 1); if (r.sieg) win++; if (r.n < 2) kurz++; }
   ok(win >= 360, 'Kampf ' + g + ': klug gespielt fast immer gewinnbar (' + win + '/400)');
+  ok(kurz === 0, 'Kampf ' + g + ': nie in einer Runde vorbei');
+});
+Object.keys(ZWISCHENGEGNER).forEach(g => {
+  const [min, max] = ZWISCHENGEGNER[g];
+  let win = 0, kurz = 0;
+  for (let i = 0; i < 400; i++) { const r = spiel(g, true, abStufe[g] || 1); if (r.sieg) win++; if (r.n < 2) kurz++; }
+  ok(win >= min * 400 && win <= max * 400, 'Kampf ' + g + ': Zwischengegner, klug gespielt etwa zur Hälfte gewinnbar (' + win + '/400)');
   ok(kurz === 0, 'Kampf ' + g + ': nie in einer Runde vorbei');
 });
 // Pixie: Luxa betäubt nicht jedes Mal und nie zweimal hintereinander
