@@ -88,6 +88,33 @@
    "wander": 1,
    "if": [
     "flag:q07_kampf"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q07",
+      "flag:q07_kampf",
+      "!flag:q07_mailo"
+     ],
+     "dialog": "moosbrunn_q07",
+     "set": [
+      "q07_mailo"
+     ],
+     "sound": "wuff"
+    },
+    {
+     "if": [
+      "quest:Q07",
+      "!flag:q07_kampf"
+     ],
+     "dialog": "moosbrunn_q07_warte"
+    },
+    {
+     "dialog": [
+      "moosbrunn_1",
+      "moosbrunn_2"
+     ]
+    }
    ]
   },
   {
@@ -98,6 +125,14 @@
    "wander": 2,
    "if": [
     "flag:q07_kampf"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "mailo_1",
+      "mailo_2"
+     ]
+    }
    ]
   }
  ],

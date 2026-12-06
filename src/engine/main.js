@@ -54,7 +54,7 @@ function boot() {
     window.__npcs = () => visibleNpcs(DATA.maps[G.mapId], G.ctx()).map(n => n.char);
     window.__go = (mid, x, y, d) => { G.trail = null; G.enterMap(mid, x, y, d); };
     window.__next = () => G.next();
-    window.__talkNpc = ch => { const n = G.npcByChar(ch); if (!n) return false; G.runTalk(pickTalk(n.talk || (DATA.characters[ch] || {}).talk, G.ctx())); return true; };
+    window.__talkNpc = ch => { const n = G.npcByChar(ch); if (!n) return false; G.runTalk(pickTalk(n.talk, G.ctx())); return true; };
     window.__secret = id => { const sec = (DATA.maps[G.mapId].secrets || []).find(x => x.id === id && condsOk(x.if, G.ctx())); if (!sec) return false; G.revealed[id] = true; G.findSecret(sec); return true; };
     window.__walk = (x, y, d) => G.walkPlayer([x, y], d);
     window.__kampfEnde = e => { const F = KB.F; F.ende = e; KB.F = null; G.endFight(e, F, G.kampfTalk || null); };
