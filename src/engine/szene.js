@@ -13,7 +13,8 @@
 //   blase: {char, text}
 //   einblenden / ausblenden: Objekt-id, zeit   (einblenden setzt vorher das Flag "sichtbar", ausblenden nachher "weg")
 //   fx: {art, x, y, w, zeit}  Effekte: funken, tropfen, schnee, morgenlicht, frost, flackern, eiswind, schatten (x2,y2),
-//                             hauch (Raureif zieht von x,y nach x2,y2), schrift (text im Raureif)
+//                             hauch (Raureif zieht von x,y nach x2,y2), schrift (text im Raureif),
+//                             auge (blinzelndes Frostauge an x,y, öffnet und schließt sich einmal)
 //   gehe: {map, x, y, dir, nurWennWoanders}   Charly wechselt die Karte (mit Abblende)
 //   schwarz: {set, unset}     kurz abblenden, dabei Flags ändern
 //   tour: 'start'             Führung beginnt
@@ -157,6 +158,20 @@ const SZ = {
       }
       R.mystisch(f.text, f.x * TILE + 16 - R.cam.x, f.y * TILE + 20 - R.cam.y, { size: f.size || 20, sp: f.sp, align: 'center', time });
       c.globalAlpha = 1;
+    });
+    // Frostauge unter dem Eis: öffnet sich für einen Lidschlag und schließt sich wieder
+    this.fxList.forEach(f => {
+      if (f.art !== 'auge' || f.mid !== G.mapId) return;
+      const k = clamp((time - f.t0) / (f.bis - f.t0), 0, 1), a = Math.sin(k * Math.PI);
+      if (a <= 0.02) return;
+      const x = f.x * TILE + 16 - R.cam.x, y = f.y * TILE + 16 - R.cam.y, w = 26, h = Math.max(1, 12 * a);
+      c.save(); c.translate(x, y); c.globalAlpha = Math.min(1, a * 1.3);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, w / 2);
+      g.addColorStop(0, '#eafcff'); g.addColorStop(0.5, '#8fd8ff'); g.addColorStop(1, 'rgba(40,90,140,0)');
+      c.beginPath(); c.ellipse(0, 0, w / 2, h / 2, 0, 0, 6.283);
+      c.shadowColor = '#bdeeff'; c.shadowBlur = 10; c.fillStyle = g; c.fill(); c.shadowBlur = 0;
+      if (h > 4) { c.fillStyle = '#0a2030'; c.beginPath(); c.ellipse(0, 0, 2.2, h / 2 - 1, 0, 0, 6.283); c.fill(); }
+      c.restore();
     });
     const h = Math.round(this.balken * 34);
     if (h > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, VIEW_W, h); c.fillRect(0, VIEW_H - h, VIEW_W, h); }

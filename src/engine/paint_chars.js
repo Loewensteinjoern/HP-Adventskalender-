@@ -155,7 +155,8 @@ function drawHuman(L, dir, fr) {
 // Diego: Straßenhund, kniehoch, blond mit schwarzbraunen Flecken
 const DOG = { base: '#e3bd78', light: '#f4dcaa', shadeC: '#c49a58', patch: '#3e2a1c', patchL: '#5a4030', nose: '#1a1210' };
 // Mailo: Moosbrunns grauer Jagdhund
-const MAILO = { base: '#9aa0a8', light: '#c8ccd2', shadeC: '#7a8088', patch: '#4a4e56', patchL: '#62666e', nose: '#1a1210' };
+// Mailo: Cavalier King Charles Spaniel, braun-weiß (Blenheim-Zeichnung: weißes Fell, kastanienbraune Ohren/Augenflecken)
+const MAILO = { base: '#f3ead9', light: '#fffbf2', shadeC: '#d9c9ad', patch: '#8a4a28', patchL: '#b86f3e', nose: '#2a160f' };
 function drawDog(dir, fr, pose, pal) {
   const c = mkCanvas(32, 32), p = Pen(c.getContext('2d')), D = pal || DOG;
   const st = fr === 1 ? 1 : fr === 2 ? -1 : 0;
