@@ -1,5 +1,13 @@
 # STATUS
 
+## Stand (06.12.2026, noch später)
+- **Jörns Wunsch: mehr Tiefschnee mit Pixies und Wölfen auf dem Weg zum See und um den See, Innenhof wirkte leer.**
+  - **Innenhof:** Die Tiefschnee-Fläche gab es bisher nur rechts (abseits vom Hauptweg) – man konnte durchlaufen, ohne je hineinzutreten. Jetzt gibt es dasselbe Tiefschnee-Stück spiegelbildlich auch links, dadurch deutlich schwerer zu übersehen. Die Zufallskampf-Einstellungen selbst (Pixies/Frostwicht, 9 % Chance je Schritt) waren schon richtig – geprüft per Playwright mit erzwungener Chance: Der Überfall löst zuverlässig aus, auch im neuen linken Stück.
+  - **Seeweg:** War schon fast vollständig Tiefschnee (nur ein schmaler Mittelweg frei) – dort erscheinen jetzt zusätzlich zu den Schneewölfen auch Schneepixies (Gruppen `pixie1`/`pixie2` ergänzt).
+  - **Spiegelsee:** Hatte bisher **gar keinen** Tiefschnee und keine Zufallskämpfe. Jetzt zieht sich ein Tiefschnee-Rand links und rechts am Ufer entlang (Eisfläche in der Mitte bleibt frei für Kampf/Rätsel), mit denselben vier Gruppen wie am Seeweg (Pixies + Schneewölfe, gleiche Tag-/Stufen-Schwellen wie überall sonst – dadurch keine Änderung an den bereits durchgerechneten Gewinnchancen).
+  - Alle vier neuen/geänderten Stellen einzeln mit erzwungener Kampf-Chance getestet (Überfall löst wirklich aus, richtiger Gegner).
+  - `npm run check` komplett grün (118 Kern-Tests, alle 6 Rauchtests).
+
 ## Stand (06.12.2026, später)
 - **Jörns Wunsch umgesetzt: Die beiden Professorinnen bleiben nach dem Frostwicht-Kampf eingefroren und werden zu einer eigenen kleinen Szene statt sofort wieder aufzutauen.**
   - Nach dem Sieg bleiben Direktorin Sternwald und Hauslehrerin Wurzelgrün als `eisklotz` stehen (vorher tauten sie sofort mit dem Sieg auf). Mailo kommt angerannt, begrüßt Diego, Jörn sagt, Kakao würde helfen, er habe aber keinen mehr und Flammula sei ihm hier zu gefährlich – Charly fragt Mailo, ob er sie zu Moosbrunn führt.

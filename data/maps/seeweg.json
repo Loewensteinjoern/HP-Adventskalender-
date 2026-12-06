@@ -14,6 +14,17 @@
   "schonung": 5,
   "gruppen": [
    {
+    "g": "pixie1",
+    "ab": 2,
+    "w": 4
+   },
+   {
+    "g": "pixie2",
+    "ab": 3,
+    "w": 2,
+    "stufe": 6
+   },
+   {
     "g": "schneewolf_duo",
     "ab": 7,
     "w": 3,

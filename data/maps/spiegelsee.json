@@ -6,18 +6,50 @@
   "tint": "16,26,70",
   "particles": "schnee"
  },
+ "kampf": {
+  "if": [
+   "flag:zauber_flammula"
+  ],
+  "chance": 0.09,
+  "schonung": 5,
+  "gruppen": [
+   {
+    "g": "pixie1",
+    "ab": 2,
+    "w": 4
+   },
+   {
+    "g": "pixie2",
+    "ab": 3,
+    "w": 2,
+    "stufe": 6
+   },
+   {
+    "g": "schneewolf_duo",
+    "ab": 7,
+    "w": 3,
+    "stufe": 3
+   },
+   {
+    "g": "schneewolf_trio",
+    "ab": 7,
+    "w": 1,
+    "stufe": 6
+   }
+  ]
+ },
  "tiles": [
   "YYYYYYYYYYYYYY",
   "YYYYYYYYYYYYYY",
   "YYYYYOOYYYYYYY",
-  "YnnnnnnnnnnnnY",
-  "YnnnnnnnnnnnnY",
-  "YnnIIIIIIIInnY",
-  "YnnIIIIIIIInnY",
-  "YnnIIIIIIIInnY",
-  "YnnIIIIIIIInnY",
-  "YnnnnnnnnnnnnY",
-  "YnnnnnnnnnnnnY",
+  "YNnnnnnnnnnnNY",
+  "YNnnnnnnnnnnNY",
+  "YNnIIIIIIIInNY",
+  "YNnIIIIIIIInNY",
+  "YNnIIIIIIIInNY",
+  "YNnIIIIIIIInNY",
+  "YNnnnnnnnnnnNY",
+  "YNnnnnnnnnnnNY",
   "YYYYYYYYYYYYYY"
  ],
  "objects": [
