@@ -6,14 +6,35 @@
   "tint": "18,26,66",
   "particles": "schnee"
  },
+ "kampf": {
+  "if": [
+   "flag:zauber_flammula"
+  ],
+  "chance": 0.09,
+  "schonung": 5,
+  "gruppen": [
+   {
+    "g": "schneewolf_duo",
+    "ab": 7,
+    "w": 3,
+    "stufe": 3
+   },
+   {
+    "g": "schneewolf_trio",
+    "ab": 7,
+    "w": 1,
+    "stufe": 6
+   }
+  ]
+ },
  "tiles": [
   "YYYYYYYYYYYY",
   "YYYYYYYYYYYY",
   "YYYYYOOYYYYY",
-  "YnnnnwwnnnnY",
-  "YnnnnwwnnnnY",
-  "Ynnnnwwnnnn>",
-  "YnnnnwwnnnnY",
+  "YNNNNwwNNNNY",
+  "YNNNNwwNNNNY",
+  "YNNNNwwNNNN>",
+  "YNNNNwwNNNNY",
   "YYYYYddYYYYY"
  ],
  "objects": [
@@ -34,6 +55,46 @@
    "talk": [
     {
      "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 1,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 10,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 4,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 7,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
     }
    ]
   },

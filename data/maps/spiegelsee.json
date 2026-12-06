@@ -60,6 +60,46 @@
      "dialog": "tanne"
     }
    ]
+  },
+  {
+   "type": "tanne",
+   "x": 1,
+   "y": 7,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 12,
+   "y": 7,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 2,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 11,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
   }
  ],
  "spots": [
