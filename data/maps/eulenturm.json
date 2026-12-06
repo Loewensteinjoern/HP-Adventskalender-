@@ -192,7 +192,15 @@
    "x": 8,
    "y": 7,
    "dir": "up",
-   "turn": true
+   "turn": true,
+   "talk": [
+    {
+     "dialog": [
+      "juna_1",
+      "juna_2"
+     ]
+    }
+   ]
   }
  ],
  "doors": [

@@ -3560,18 +3560,30 @@
   [
    "joern",
    "Da war mal was. Vor sehr langer Zeit."
+  ]
+ ],
+ "q07_mailo_begegnung": [
+  [
+   "",
+   "Mailo kommt über das Eis gerannt und steuert schnurstracks auf Diego zu."
   ],
   [
    "",
-   "Mit einem Knacken splittert das Eis um Sternwald und Wurzelgrün – beide atmen tief durch."
+   "Die beiden beschnuppern sich aufgeregt – und sind sich sofort einig: Freunde."
+  ]
+ ],
+ "q07_mailo_kakao": [
+  [
+   "",
+   "Sternwald und Wurzelgrün stehen noch immer reglos im Eis."
   ],
   [
-   "sternwald",
-   "Puh … das ging gerade noch gut."
+   "joern",
+   "Kakao würde bestimmt helfen – aber ich hab keinen mehr dabei. Und Flammula ist mir hier zu gefährlich, so dicht an den beiden."
   ],
   [
-   "wurzelgruen",
-   "Gut gemacht, Charly. Das war kein kleiner Frostwicht."
+   "charly",
+   "Mailo? Willst du uns zu Moosbrunn bringen?"
   ]
  ],
  "q07_kampf_ohne_flammula": [
@@ -3586,16 +3598,62 @@
    "Direktorin Sternwald steht reglos im Eis – mitten im Schritt erstarrt, die Augen weit aufgerissen."
   ]
  ],
+ "eisklotz_sternwald_tau": [
+  [
+   "",
+   "Charly gießt vorsichtig den heißen Kakao über das Eis. Es knackt, splittert – und gibt die Direktorin frei."
+  ],
+  [
+   "sternwald",
+   "Puh … das ging gerade noch gut."
+  ],
+  [
+   "sternwald",
+   "Gut gemacht, Charly. Richte Ansgar aus, dass sein Kakao nicht umsonst gekocht war."
+  ]
+ ],
+ "sternwald_q07_danach": [
+  [
+   "sternwald",
+   "Geht nur weiter. Ich wärme mich hier noch etwas auf."
+  ]
+ ],
  "eisklotz_wurzelgruen": [
   [
    "",
    "Professor Wurzelgrün steckt bis zum Hals im Eis. Nur ihre Finger zucken noch ganz leicht."
   ]
  ],
+ "eisklotz_wurzelgruen_tau": [
+  [
+   "",
+   "Charly gießt den restlichen Kakao über das Eis um Wurzelgrün. Mit einem Knacken wird sie frei."
+  ],
+  [
+   "wurzelgruen",
+   "Gut gemacht, Charly. Das war kein kleiner Frostwicht."
+  ]
+ ],
+ "wurzelgruen_q07_danach": [
+  [
+   "wurzelgruen",
+   "Geh nur, Mailo weiß sicher noch mehr. Ich komme gleich nach."
+  ]
+ ],
+ "q07_suche_dialog": [
+  [
+   "",
+   "Diego und Mailo schnuppern aufgeregt am Eis."
+  ],
+  [
+   "",
+   "Mailo bleibt an einer Stelle stehen und scharrt – als läge dort etwas unter dem Eis."
+  ]
+ ],
  "geheim_phoenixzeichen": [
   [
    "",
-   "Tief unter dem klaren Eis liegt ein verblasstes Zeichen: ein Phönix mit ausgebreiteten Schwingen."
+   "Flammula leckt über das Eis – darunter kommt ein verblasstes Zeichen zum Vorschein: ein Phönix mit ausgebreiteten Schwingen."
   ],
   [
    "",
@@ -3649,15 +3707,23 @@
  "moosbrunn_q07": [
   [
    "moosbrunn",
-   "Ihr habt die Frostwichte vertrieben? Die waren seit 300 Jahren nicht mehr hier."
+   "Ihr habt den Frostwicht vertrieben? Der stand da seit 300 Jahren nicht mehr."
   ],
   [
    "moosbrunn",
-   "Ich bin Ansgar Moosbrunn, der Wildhüter. Und das hier ist Mailo."
+   "Die Direktorin und die Hauslehrerin noch eingefroren, sagt Mailo? Dann braucht ihr mehr als gute Worte."
   ],
   [
    "",
-   "Mailo und Diego beschnuppern sich neugierig – und sind sich sofort einig: Freunde."
+   "Moosbrunn schöpft heißen Kakao aus dem Kessel über dem Feuer und drückt Charly den Becher in die Hand."
+  ],
+  [
+   "moosbrunn",
+   "Vorsichtig darüber gießen, nicht trinken. Das sollte reichen, um die beiden aufzutauen."
+  ],
+  [
+   "moosbrunn",
+   "Mailo hat heute schon so komisch am Eis gesucht und gescharrt. Vielleicht liegt da wirklich was."
   ]
  ],
  "moosbrunn_q07_warte": [

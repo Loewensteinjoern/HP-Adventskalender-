@@ -1262,6 +1262,21 @@
    "dir": "up",
    "if": [
     "flag:prolog_tour"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q02_kerzen",
+      "!flag:kampf_probe"
+     ],
+     "dialog": "mats_pixie"
+    },
+    {
+     "dialog": [
+      "mats_1",
+      "mats_2"
+     ]
+    }
    ]
   },
   {
@@ -1272,6 +1287,14 @@
    "turn": true,
    "if": [
     "flag:prolog_tour"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "juna_1",
+      "juna_2"
+     ]
+    }
    ]
   },
   {

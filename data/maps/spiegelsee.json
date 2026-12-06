@@ -6,18 +6,50 @@
   "tint": "16,26,70",
   "particles": "schnee"
  },
+ "kampf": {
+  "if": [
+   "flag:zauber_flammula"
+  ],
+  "chance": 0.09,
+  "schonung": 5,
+  "gruppen": [
+   {
+    "g": "pixie1",
+    "ab": 2,
+    "w": 4
+   },
+   {
+    "g": "pixie2",
+    "ab": 3,
+    "w": 2,
+    "stufe": 6
+   },
+   {
+    "g": "schneewolf_duo",
+    "ab": 7,
+    "w": 3,
+    "stufe": 3
+   },
+   {
+    "g": "schneewolf_trio",
+    "ab": 7,
+    "w": 1,
+    "stufe": 6
+   }
+  ]
+ },
  "tiles": [
   "YYYYYYYYYYYYYY",
   "YYYYYYYYYYYYYY",
   "YYYYYOOYYYYYYY",
-  "YnnnnnnnnnnnnY",
-  "YnnnnnnnnnnnnY",
-  "YnnIIIIIIIInnY",
-  "YnnIIIIIIIInnY",
-  "YnnIIIIIIIInnY",
-  "YnnIIIIIIIInnY",
-  "YnnnnnnnnnnnnY",
-  "YnnnnnnnnnnnnY",
+  "YNnnnnnnnnnnNY",
+  "YNnnnnnnnnnnNY",
+  "YNnIIIIIIIInNY",
+  "YNnIIIIIIIInNY",
+  "YNnIIIIIIIInNY",
+  "YNnIIIIIIIInNY",
+  "YNnnnnnnnnnnNY",
+  "YNnnnnnnnnnnNY",
   "YYYYYYYYYYYYYY"
  ],
  "objects": [
@@ -117,10 +149,20 @@
    "x": 4,
    "y": 4,
    "if": [
-    "quest:Q07",
-    "!flag:q07_kampf"
+    "day>=7",
+    "!flag:q07_tau_sternwald"
    ],
    "talk": [
+    {
+     "if": [
+      "flag:q07_mailo"
+     ],
+     "dialog": "eisklotz_sternwald_tau",
+     "set": [
+      "q07_tau_sternwald"
+     ],
+     "sound": "kakao"
+    },
     {
      "dialog": "eisklotz_sternwald"
     }
@@ -132,10 +174,20 @@
    "x": 10,
    "y": 4,
    "if": [
-    "quest:Q07",
-    "!flag:q07_kampf"
+    "day>=7",
+    "!flag:q07_tau_wurzelgruen"
    ],
    "talk": [
+    {
+     "if": [
+      "flag:q07_mailo"
+     ],
+     "dialog": "eisklotz_wurzelgruen_tau",
+     "set": [
+      "q07_tau_wurzelgruen"
+     ],
+     "sound": "kakao"
+    },
     {
      "dialog": "eisklotz_wurzelgruen"
     }
@@ -143,6 +195,69 @@
   }
  ],
  "npcs": [
+  {
+   "char": "sternwald",
+   "x": 4,
+   "y": 4,
+   "dir": "down",
+   "if": [
+    "flag:q07_tau_sternwald"
+   ],
+   "talk": [
+    {
+     "dialog": "sternwald_q07_danach"
+    }
+   ]
+  },
+  {
+   "char": "wurzelgruen",
+   "x": 10,
+   "y": 4,
+   "dir": "down",
+   "if": [
+    "flag:q07_tau_wurzelgruen"
+   ],
+   "talk": [
+    {
+     "dialog": "wurzelgruen_q07_danach"
+    }
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 6,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:q07_kampf",
+    "!flag:q07_mailo_ankunft"
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 6,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:q07_tau_sternwald",
+    "flag:q07_tau_wurzelgruen",
+    "!flag:q07_such_offen"
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 7,
+   "y": 6,
+   "dir": "down",
+   "if": [
+    "flag:q07_such_offen"
+   ],
+   "talk": [
+    {
+     "dialog": "mailo_1"
+    }
+   ]
+  },
   {
    "char": "frostwicht_wache",
    "x": 6,
@@ -178,13 +293,15 @@
    "id": "phoenixzeichen",
    "x": 7,
    "y": 7,
+   "offen": true,
    "if": [
-    "flag:q07_mailo"
+    "flag:q07_such_offen"
    ],
    "found": {
     "dialog": "geheim_phoenixzeichen",
-    "sound": "spur",
-    "glut": "see"
+    "sound": "fund",
+    "glut": "see",
+    "zauber": "flammula"
    }
   },
   {

@@ -264,7 +264,15 @@
    "x": 5,
    "y": 4,
    "dir": "up",
-   "wander": 3
+   "wander": 3,
+   "talk": [
+    {
+     "dialog": [
+      "juna_1",
+      "juna_2"
+     ]
+    }
+   ]
   }
  ]
 }

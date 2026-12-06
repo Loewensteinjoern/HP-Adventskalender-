@@ -310,6 +310,7 @@ const SHOTS = process.argv[2] || null;
   if ((await st()).mode !== 'kampf') errors.push('Q07: Kampf gegen den Frostwicht-Wächter startet nicht');
   else { await page.evaluate(() => window.__kampfEnde('sieg')); await drain(); if ((await st()).mode === 'stufe') await key('Enter', 1, 300); await drain(); }
   await expect('q07_kampf', 'Q07: Frostwicht-Wächter besiegt');
+  await expect('q07_mailo_ankunft', 'Q07: Mailo kommt an, Diego und Mailo begrüßen sich');
   await walk(6, 2);
   if ((await st()).map !== 'seeweg') errors.push('Q07: Rückweg zum Seeweg klappt nicht (' + (await st()).map + ')');
   await walk(11, 5);
@@ -319,7 +320,19 @@ const SHOTS = process.argv[2] || null;
   await go('wildhuetterhuette', 9, 5, 'up'); await key('Enter', 1, 150); await drain(); await expect('q07_tuch', 'Q07: Tuch über der Werkbank');
   if ((await st()).done.indexOf('Q07') < 0) errors.push('Q07 nicht abgeschlossen');
   await go('wildhuetterhuette', 10, 2, 'up'); await secret('glut_huette');
-  await go('spiegelsee', 7, 8, 'up'); await secret('phoenixzeichen');
+  // Beide Professoren mit dem Kakao von Moosbrunn auftauen (die beiden Eisblöcke bleiben bis dahin eingefroren)
+  await go('spiegelsee', 4, 5, 'up'); await key('Enter', 1, 200); await drain();
+  await expect('q07_tau_sternwald', 'Q07: Direktorin Sternwald nicht aufgetaut');
+  await go('spiegelsee', 10, 5, 'up'); await key('Enter', 1, 200); await drain();
+  await expect('q07_tau_wurzelgruen', 'Q07: Professor Wurzelgrün nicht aufgetaut');
+  await expect('q07_such_offen', 'Q07: Mailos Suchspur-Szene (Diego und Mailo schnüffeln) nicht ausgelöst');
+  // phoenixzeichen ist zauberversiegelt: __secret() öffnet das Zaubermenü direkt, also kein führendes Enter wie bei cast()
+  const glutVor = (await ex()).glut;
+  if (!(await page.evaluate(i => window.__secret(i), 'phoenixzeichen'))) errors.push('Geheimnis phoenixzeichen nicht findbar');
+  if ((await st()).mode !== 'zauber') errors.push('Zaubermenü öffnet sich nicht bei phoenixzeichen');
+  else { await page.evaluate(n => window.__pickSpell(n), 'flammula'); await key('Enter', 1, 200); }
+  await drain();
+  if ((await ex()).glut <= glutVor) errors.push('Glutsplitter (See) nach Flammula-Fund nicht erhalten');
   await tagEnde('haken_7');
   await expect('gesehen_haken_7', 'Haken 7 nicht als gesehen gemerkt');
   // Rückblicke: frühere Haken (schon vergangene Türchen) und der eben gesehene stehen zur Auswahl

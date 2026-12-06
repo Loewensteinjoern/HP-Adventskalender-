@@ -13,15 +13,15 @@
   "YnnnnnnnnnwwnnnnnnwnnY",
   "YnnnnnnnnnwwnnnnnnwnnY",
   "YnnnnnnnnnwwwwwwwwwnnY",
-  "YnnnnnnnnnwwnnnnnnnNNY",
-  "YnnnnnnnnnwwnnnnnnnNNY",
-  "YnnnnnnnnnwwnnnnnnnNNY",
-  "YnnnnnnnnnwwnnnnnnnNNY",
-  "YnnnnnnnnnwwnnnnNNNNNY",
-  "YnnnnnnnnnwwnnnnNNNNNY",
-  "YnnnnnnnnnwwnnnnNNNNNY",
-  "YnnnnnnnnnwwnnnnNNNNNY",
-  "YnnnnnnnnnwwnnnnNNNNNY",
+  "YNNnnnnnnnwwnnnnnnnNNY",
+  "YNNnnnnnnnwwnnnnnnnNNY",
+  "YNNnnnnnnnwwnnnnnnnNNY",
+  "YNNnnnnnnnwwnnnnnnnNNY",
+  "YNNNNNnnnnwwnnnnNNNNNY",
+  "YNNNNNnnnnwwnnnnNNNNNY",
+  "YNNNNNnnnnwwnnnnNNNNNY",
+  "YNNNNNnnnnwwnnnnNNNNNY",
+  "YNNNNNnnnnwwnnnnNNNNNY",
   "YYYYYYYYYYOOYYYYYYYYYY"
  ],
  "objects": [
@@ -502,21 +502,46 @@
    "x": 4,
    "y": 10,
    "dir": "right",
-   "wander": 3
+   "wander": 3,
+   "talk": [
+    {
+     "if": [
+      "flag:q02_kerzen",
+      "!flag:kampf_probe"
+     ],
+     "dialog": "mats_pixie"
+    },
+    {
+     "dialog": [
+      "mats_1",
+      "mats_2"
+     ]
+    }
+   ]
   },
   {
    "char": "rotkehlchen",
    "x": 15,
    "y": 12,
    "dir": "left",
-   "wander": 3
+   "wander": 3,
+   "talk": [
+    {
+     "dialog": "rotkehlchen"
+    }
+   ]
   },
   {
    "char": "rotkehlchen",
    "x": 3,
    "y": 8,
    "dir": "right",
-   "wander": 3
+   "wander": 3,
+   "talk": [
+    {
+     "dialog": "rotkehlchen"
+    }
+   ]
   }
  ],
  "kampf": {

@@ -77,6 +77,23 @@
     "!flag:q07_kampf",
     "!flag:q07_ankunft"
    ]
+  },
+  {
+   "szene": "q07_mailo_ankunft",
+   "if": [
+    "map:spiegelsee",
+    "flag:q07_kampf",
+    "!flag:q07_mailo_ankunft"
+   ]
+  },
+  {
+   "szene": "q07_suche",
+   "if": [
+    "map:spiegelsee",
+    "flag:q07_tau_sternwald",
+    "flag:q07_tau_wurzelgruen",
+    "!flag:q07_such_offen"
+   ]
   }
  ],
  "haken0": "haken_0",

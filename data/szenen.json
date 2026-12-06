@@ -1818,6 +1818,98 @@
    "balken": false
   }
  ],
+ "q07_mailo_ankunft": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    6,
+    3
+   ],
+   "zeit": 0.8
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     6,
+     4
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "kamera": [
+    6,
+    5
+   ],
+   "zeit": 0.6
+  },
+  {
+   "sag": "q07_mailo_begegnung"
+  },
+  {
+   "sag": "q07_mailo_kakao"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     6,
+     3
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q07_mailo_ankunft"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q07_suche": [
+  {
+   "balken": true
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     7,
+     6
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "ton": "schnueffeln"
+  },
+  {
+   "sag": "q07_suche_dialog"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q07_such_offen"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
  "q06_flammula": [
   {
    "balken": true

@@ -101,7 +101,22 @@
    "x": 8,
    "y": 6,
    "dir": "left",
-   "turn": true
+   "turn": true,
+   "talk": [
+    {
+     "if": [
+      "flag:q02_kerzen",
+      "!flag:kampf_probe"
+     ],
+     "dialog": "mats_pixie"
+    },
+    {
+     "dialog": [
+      "mats_1",
+      "mats_2"
+     ]
+    }
+   ]
   }
  ],
  "doors": [
