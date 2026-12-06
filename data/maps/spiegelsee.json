@@ -100,6 +100,16 @@
      "dialog": "schneehaufen"
     }
    ]
+  },
+  {
+   "type": "schilf",
+   "x": 11,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "schilf"
+    }
+   ]
   }
  ],
  "spots": [

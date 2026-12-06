@@ -88,10 +88,10 @@
   },
   "frostwicht_wache": {
    "name": "Frostwicht-Wächter",
-   "kraft": 14,
+   "kraft": 21,
    "angriff": [
     1,
-    1,
+    2,
     2
    ],
    "ausweichen": 0,
@@ -104,12 +104,12 @@
    "ausgewichen": "{name} duckt sich knapp weg.",
    "treffer": "Ein Flämmchen trifft {name} – er zischt und schmilzt ein Stück!",
    "aussetzen": "{name} muss erst wieder zusammenfrieren.",
-   "hinweis": "Diego schnüffelt: {name} ist frisch aus Eis gewachsen – noch nicht so zäh wie die anderen.",
-   "besiegt": "{name} zerrinnt zu einer kleinen Pfütze auf dem Eis.",
+   "hinweis": "Diego schnüffelt: {name} ist uralt und zäh wie massives Eis – das wird kein leichter Kampf.",
+   "besiegt": "{name} zerrinnt endlich zu einer kleinen Pfütze auf dem Eis.",
    "frieren": 0,
    "frost": "{name} pustet Frost – aber Charly weicht aus.",
    "betaeubt": "Er muss erst wieder zusammenfrieren.",
-   "ep": 7
+   "ep": 10
   },
   "frostrad": {
    "name": "Frostrad",
