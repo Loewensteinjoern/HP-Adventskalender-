@@ -335,6 +335,10 @@
   "name": "Vereiste Rüstung",
   "sprite": "ruestung"
  },
+ "frostwicht_wache": {
+  "name": "Frostwicht-Wächter",
+  "sprite": "frostwicht_wache"
+ },
  "moosbrunn": {
   "name": "Ansgar Moosbrunn",
   "sprite": "moosbrunn",

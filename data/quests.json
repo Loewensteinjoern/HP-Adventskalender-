@@ -169,7 +169,6 @@
  "Q07": {
   "day": 7,
   "title": "Schnee über dem Spiegelsee",
-  "start": "q07_start",
   "steps": [
    {
     "flag": "q07_kampf",

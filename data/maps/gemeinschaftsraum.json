@@ -653,6 +653,26 @@
    ]
   },
   {
+   "char": "sternwald",
+   "x": 17,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "quest:Q07",
+    "!flag:q07_auftakt"
+   ]
+  },
+  {
+   "char": "wurzelgruen",
+   "x": 17,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "quest:Q07",
+    "!flag:q07_auftakt"
+   ]
+  },
+  {
    "char": "kater",
    "x": 8,
    "y": 8,

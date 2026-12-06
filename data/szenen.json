@@ -1709,6 +1709,115 @@
    "balken": false
   }
  ],
+ "q07_auftakt": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    15,
+    4
+   ],
+   "zeit": 1.0
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "figur": {
+    "char": "sternwald",
+    "nach": [
+     14,
+     5
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "sag": "q07_auftakt_sternwald"
+  },
+  {
+   "figur": {
+    "char": "wurzelgruen",
+    "nach": [
+     16,
+     5
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "sag": "q07_auftakt_wurzelgruen"
+  },
+  {
+   "figur": {
+    "char": "sternwald",
+    "nach": [
+     17,
+     3
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "figur": {
+    "char": "wurzelgruen",
+    "nach": [
+     17,
+     3
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q07_auftakt"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q07_ankunft": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    4,
+    4
+   ],
+   "zeit": 1.0
+  },
+  {
+   "sag": "q07_ankunft_eisfiguren"
+  },
+  {
+   "kamera": [
+    6,
+    6
+   ],
+   "zeit": 1.0
+  },
+  {
+   "sag": "q07_ankunft_frostwicht"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q07_ankunft"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
  "q06_flammula": [
   {
    "balken": true

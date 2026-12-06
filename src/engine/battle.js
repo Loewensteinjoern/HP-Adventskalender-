@@ -114,7 +114,8 @@ function drawRuestung(fr) {
   outline(c, '#1a2230');
   return c;
 }
-const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: drawWicht, frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung };
+const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung };
+const FOE_SCALE = { frostwicht_wache: 1.3 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };
@@ -328,7 +329,8 @@ const KB = {
     F.gegner.forEach((g, i) => {
       const v = this.vis[i]; if (v.gone) return;
       const P = this.foePos(i), T = DATA.kampf.gegner[g.id];
-      let x = P.x, y = P.y - 80, alpha = 1;
+      const scale = FOE_SCALE[g.id] || 1, fw = 64 * scale, fh = 80 * scale;
+      let x = P.x - (fw - 64) / 2, y = P.y - fh, alpha = 1;
       if (g.id === 'schneepixie') y -= 14 + Math.round(Math.sin(time * 3 + i) * 4);
       const meins = e && e.ziel === i;
       if (meins && e.vorbei) x += Math.round(Math.sin(Math.min(1, this.evT / 0.7) * Math.PI) * 26);
@@ -338,14 +340,14 @@ const KB = {
       if (meins && e.fx === 'weg') alpha = Math.max(0, 1 - this.evT / 0.8);
       const fr = Math.floor(time * (g.id === 'schneepixie' ? 8 : 3) + i) % 2;
       c.fillStyle = 'rgba(40,50,90,0.25)'; c.beginPath(); c.ellipse(P.x + 32, P.y, 18, 5, 0, 0, 6.283); c.fill();
-      c.globalAlpha = alpha; c.drawImage(FOE_SPR.get(g.id, fr), x, y, 64, 80);
-      if (meins && e.dmg && this.evT > 0.45 && this.evT < 0.6) { c.globalCompositeOperation = 'lighter'; c.drawImage(FOE_SPR.get(g.id, fr), x, y, 64, 80); c.globalCompositeOperation = 'source-over'; }
+      c.globalAlpha = alpha; c.drawImage(FOE_SPR.get(g.id, fr), x, y, fw, fh);
+      if (meins && e.dmg && this.evT > 0.45 && this.evT < 0.6) { c.globalCompositeOperation = 'lighter'; c.drawImage(FOE_SPR.get(g.id, fr), x, y, fw, fh); c.globalCompositeOperation = 'source-over'; }
       c.globalAlpha = 1;
       if (meins && e.fx === 'weg') for (let s = 0; s < 14; s++) { const a = s / 14 * 6.283, r = this.evT * 60; c.fillStyle = '#ffffff'; c.globalAlpha = Math.max(0, 1 - this.evT); c.fillRect(P.x + 32 + Math.cos(a) * r, P.y - 40 + Math.sin(a) * r, 2, 2); c.globalAlpha = 1; }
       if (g.aus > 0 && !(meins && e.fx === 'weg') && this.phase !== 'ev') this.sterne(P.x + 32, y + 6, time);
       // Namensschild mit Kraft
       if (alpha > 0.3) {
-        const nx = P.x + 32, ny = (g.id === 'schneepixie' ? P.y - 104 : P.y - 90);
+        const nx = P.x + 32, ny = (g.id === 'schneepixie' ? P.y - 104 : P.y - 90 - (fh - 80));
         c.font = '700 10px ' + R.FONT; const tw = Math.max(54, c.measureText(T.name).width + 12);
         c.fillStyle = 'rgba(20,14,30,0.8)'; c.fillRect(nx - tw / 2, ny - 11, tw, 20);
         R.text(T.name, nx, ny - 1, { size: 10, align: 'center', weight: 700, color: '#eef4ff' });
