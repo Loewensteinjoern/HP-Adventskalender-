@@ -1,5 +1,13 @@
 # STATUS
 
+## Stand (06.12.2026, noch später als noch viel später)
+- **Jörns Korrekturen nach dem Testen:**
+  - **Das Frostauge in Haken 7 war unsichtbar.** Die Szene beschrieb im Text, dass unter dem Eis kurz ein Auge aus Frost aufblinzelt, zeigte dafür aber nur generische Frost-Funken – kein Auge zu sehen. Neuer Effekt `auge` (`src/engine/szene.js`): ein eisblau glühendes Auge öffnet und schließt sich einmal (wie ein Lidschlag), passend zum Text. Per Screenshot geprüft, dass es jetzt wirklich zu sehen ist.
+  - **Mailo sieht jetzt aus wie ein Cavalier King Charles Spaniel** (braun-weiß, Blenheim-Zeichnung: cremeweißes Fell, kastanienbraune Ohren/Augenpartie) statt grau.
+  - **Werkbank in der Wildhüterhütte zeigte den falschen Text:** Sie teilte sich den Dialog `werkbank` mit der Werkbank im Uhrenturm („Prof. Pendels Werkbank …“) – unpassend bei Moosbrunn. Jetzt ein eigener Text (`werkbank_huette`).
+  - **Nachgefragt und bewusst NICHT geändert:** Jörn wollte zunächst einen eigenen Glutsplitter unter dem Tuch auf der Werkbank, hat das dann aber zurückgenommen – das Tuch bleibt reine Andeutung ohne eigenen Fund (sonst käme ein Fund-Weg zu früh, schon vor dem gewonnenen Kampf, da die Hütte seit heute Nachmittag schon vor dem Sieg betretbar ist). Noch einmal geprüft: Der echte Spiegelsee-Splitter (`glut:"see"`, am Phönix-Zeichen im Eis) hängt ausschließlich am gewonnenen Kampf plus beiden aufgetauten Professorinnen – mit dem Tuch hat er nichts zu tun, war schon so richtig verdrahtet.
+  - `npm run check` komplett grün (118 Kern-Tests, alle 6 Rauchtests).
+
 ## Stand (06.12.2026, noch viel später)
 - **Jörns Wunsch: Mailo ist ein „er", und wer gegen den Frostwicht-Wächter verliert, soll bei Moosbrunn in der Hütte aufwachen statt am letzten warmen Ort – mit kurzer Szene, in der Moosbrunn sich vorstellt, erzählt, dass er sie gerettet hat, und ihr 3 Kakao für den nächsten Versuch gibt.**
   - Mailo heißt jetzt durchgängig „er"/„ihn" – ein übriggebliebener „sie"-Bezug im Werkbank-Dialog war noch falsch, korrigiert.

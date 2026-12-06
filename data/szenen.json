@@ -1073,7 +1073,13 @@
    "ton": "kalt"
   },
   {
-   "warte": 1.0
+   "fx": {
+    "art": "auge",
+    "x": 6.5,
+    "y": 6.5,
+    "zeit": 1.0,
+    "warten": true
+   }
   },
   {
    "blase": {
