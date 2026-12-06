@@ -87,7 +87,7 @@
    "dir": "down",
    "wander": 1,
    "if": [
-    "flag:q07_kampf"
+    "quest:Q07"
    ],
    "talk": [
     {

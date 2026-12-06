@@ -35,7 +35,7 @@ function boot() {
   // Nur im Testmodus: Einblick für den automatischen Rauchtest
   if (G.testDay !== null) {
     window.__wp = () => ({
-      mode: G.mode, map: G.mapId, waerme: G.save ? G.save.waerme : null, stufe: G.save ? G.save.stufe : 0, ep: G.save ? G.save.ep : 0, wahl: G.save ? G.save.wahl : 0, kraft: G.save ? G.save.kraft : 0, hasSave: !!G.save, flags: G.save ? Object.assign({}, G.save.flags) : {},
+      mode: G.mode, map: G.mapId, waerme: G.save ? G.save.waerme : null, kakao: G.save ? G.save.kakao : null, stufe: G.save ? G.save.stufe : 0, ep: G.save ? G.save.ep : 0, wahl: G.save ? G.save.wahl : 0, kraft: G.save ? G.save.kraft : 0, hasSave: !!G.save, flags: G.save ? Object.assign({}, G.save.flags) : {},
       pos: G.player ? { x: G.player.x, y: G.player.y, dir: G.player.dir } : null, trail: !!G.trail,
       followers: G.followers.map(f => ({ char: f.char, x: f.x, y: f.y })), dialog: DLG.open, done: G.save ? G.save.done.slice() : [], fragments: G.save ? G.save.fragments.length : 0,
     });

@@ -1,5 +1,14 @@
 # STATUS
 
+## Stand (06.12.2026, noch viel später)
+- **Jörns Wunsch: Mailo ist ein „er", und wer gegen den Frostwicht-Wächter verliert, soll bei Moosbrunn in der Hütte aufwachen statt am letzten warmen Ort – mit kurzer Szene, in der Moosbrunn sich vorstellt, erzählt, dass er sie gerettet hat, und ihr 3 Kakao für den nächsten Versuch gibt.**
+  - Mailo heißt jetzt durchgängig „er"/„ihn" – ein übriggebliebener „sie"-Bezug im Werkbank-Dialog war noch falsch, korrigiert.
+  - Verliert Charly diesen einen Kampf, wacht sie jetzt gezielt in der Wildhüterhütte auf (statt am generischen „letzten warmen Ort", der nach dem Tiefschnee-Ausbau von heute Nachmittag oft weit zurück im Schloss gelegen hätte). Beim ersten Mal läuft eine kurze Filmsequenz: Moosbrunn stellt sich vor, erzählt, dass er sie aus dem Eis gezogen hat, und gibt ihr 3 Kakao. Bei jeder weiteren Niederlage gibt es nur noch einen kurzen Spruch samt erneutem Kakao (sonst würde sich die Vorstellung bei mehreren Versuchen unnötig wiederholen).
+  - Dafür musste Moosbrunn in der Hütte schon sichtbar sein, bevor der Kampf gewonnen ist (vorher stand er erst nach dem Sieg dort). Ein bisher nie erreichbarer „Warte"-Dialog für genau diesen Fall war im Text schon vorbereitet – der ist jetzt auch tatsächlich erreichbar.
+  - Technisch neu: Ein Kampf-Talk kann jetzt neben dem bisherigen `win` auch ein `niederlage`-Feld mit eigenem Aufwachort, Kakao-Menge und zwei Szenen (erstes Mal/weitere Male) tragen; ohne dieses Feld bleibt es beim bisherigen Verhalten (aufwachen am letzten warmen Ort, kein Game Over).
+  - Mit Playwright durchgespielt: zweimal verlieren (erste Szene mit Vorstellung, zweite kürzer, Kakao bei 5 gedeckelt), danach gewinnen – der normale Siegesweg (Mailo kommt an, Moosbrunn-Dank, Tuch, Auftauen) läuft unverändert weiter.
+  - `npm run check` komplett grün (118 Kern-Tests, alle 6 Rauchtests).
+
 ## Stand (06.12.2026, noch später)
 - **Jörns Wunsch: mehr Tiefschnee mit Pixies und Wölfen auf dem Weg zum See und um den See, Innenhof wirkte leer.**
   - **Innenhof:** Die Tiefschnee-Fläche gab es bisher nur rechts (abseits vom Hauptweg) – man konnte durchlaufen, ohne je hineinzutreten. Jetzt gibt es dasselbe Tiefschnee-Stück spiegelbildlich auch links, dadurch deutlich schwerer zu übersehen. Die Zufallskampf-Einstellungen selbst (Pixies/Frostwicht, 9 % Chance je Schritt) waren schon richtig – geprüft per Playwright mit erzwungener Chance: Der Überfall löst zuverlässig aus, auch im neuen linken Stück.
