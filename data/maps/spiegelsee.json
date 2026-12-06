@@ -280,6 +280,18 @@
        "q07_kampf"
       ],
       "sound": "fund"
+     },
+     "niederlage": {
+      "ort": {
+       "map": "wildhuetterhuette",
+       "x": 4,
+       "y": 2,
+       "dir": "up"
+      },
+      "kakao": 3,
+      "flag": "q07_gerettet",
+      "szene": "q07_niederlage_erste",
+      "szeneKurz": "q07_niederlage_erneut"
      }
     },
     {

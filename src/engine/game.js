@@ -411,11 +411,20 @@ const G = {
     this.mode = 'play'; this.kampfSchritte = 0;
     s.waerme = Math.max(1, F.waerme); s.energie = F.energie; s.kakao = F.kakao;
     if (ende === 'kalt') {
-      // Kein Game Over: Charly wacht am letzten warmen Ort auf
-      const w = s.warm || DATA.welt.start;
+      // Kein Game Over: Charly wacht am letzten warmen Ort auf (oder einem eigenen Rettungsort)
+      const resc = talk && talk.niederlage;
+      const w = (resc && resc.ort) || s.warm || DATA.welt.start;
       s.waerme = waermeMax(s); s.energie = ENERGIE_MAX;
       this.fade = { t: 0, door: { to: w.map, tx: w.x, ty: w.y, dir: w.dir || 'down' }, done: false };
-      this.queue.push(() => this.say('kampf_aufwachen'));
+      if (resc) {
+        if (resc.kakao) s.kakao = Math.min(KAKAO_MAX, s.kakao + resc.kakao);
+        const schon = resc.flag && !!s.flags[resc.flag];
+        if (resc.flag) s.flags[resc.flag] = true;
+        const sid = schon ? (resc.szeneKurz || resc.szene) : resc.szene;
+        this.queue.push(() => this.szene(sid));
+      } else {
+        this.queue.push(() => this.say('kampf_aufwachen'));
+      }
       setTimeout(() => { if (!DLG.open) this.next(); }, 700);
       this.persist(); return;
     }

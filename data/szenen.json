@@ -1879,6 +1879,28 @@
    "balken": false
   }
  ],
+ "q07_niederlage_erste": [
+  {
+   "balken": true
+  },
+  {
+   "sag": "q07_niederlage_vorstellung"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q07_niederlage_erneut": [
+  {
+   "balken": true
+  },
+  {
+   "sag": "q07_niederlage_erneut"
+  },
+  {
+   "balken": false
+  }
+ ],
  "q07_suche": [
   {
    "balken": true

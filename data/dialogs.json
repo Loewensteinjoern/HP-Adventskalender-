@@ -3592,6 +3592,42 @@
    "Ein Frostwicht steht auf dem Eis. Ohne Flammula kommt Charly besser nicht näher."
   ]
  ],
+ "q07_niederlage_vorstellung": [
+  [
+   "",
+   "Als Charly die Augen wieder aufschlägt, knistert ein Feuer neben ihr."
+  ],
+  [
+   "moosbrunn",
+   "Na, wieder wach? Ansgar Moosbrunn, Wildhüter hier am See."
+  ],
+  [
+   "moosbrunn",
+   "Ich hab dich aus dem Eis gezogen, kurz bevor der Frostwicht noch mal zuschlagen konnte."
+  ],
+  [
+   "moosbrunn",
+   "Hier, nimm ordentlich Kakao mit. Den brauchst du für den nächsten Versuch."
+  ],
+  [
+   "charly",
+   "Danke, Ansgar."
+  ]
+ ],
+ "q07_niederlage_erneut": [
+  [
+   "",
+   "Als Charly die Augen wieder aufschlägt, sitzt sie wieder am Feuer der Hütte."
+  ],
+  [
+   "moosbrunn",
+   "Schon wieder? Der Frostwicht lässt wirklich nicht locker."
+  ],
+  [
+   "moosbrunn",
+   "Hier, noch mehr Kakao. Versuch's einfach noch mal."
+  ]
+ ],
  "eisklotz_sternwald": [
   [
    "",
@@ -3683,7 +3719,7 @@
   ],
   [
    "",
-   "Mailo schnuppert neugierig am Tuch, bis Moosbrunn sie wegruft."
+   "Mailo schnuppert neugierig am Tuch, bis Moosbrunn ihn wegruft."
   ]
  ],
  "werkbank_leer": [
