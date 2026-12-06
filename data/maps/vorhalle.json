@@ -365,6 +365,21 @@
    "if": [
     "flag:prolog_tour",
     "!flag:prolog_tor"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q02_kerzen",
+      "!flag:kampf_probe"
+     ],
+     "dialog": "mats_pixie"
+    },
+    {
+     "dialog": [
+      "mats_1",
+      "mats_2"
+     ]
+    }
    ]
   },
   {
@@ -375,6 +390,14 @@
    "if": [
     "flag:prolog_tour",
     "!flag:prolog_tor"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "juna_1",
+      "juna_2"
+     ]
+    }
    ]
   },
   {

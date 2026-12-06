@@ -147,7 +147,12 @@
    "x": 14,
    "y": 5,
    "dir": "left",
-   "wander": 1
+   "wander": 1,
+   "talk": [
+    {
+     "dialog": "rotkehlchen"
+    }
+   ]
   }
  ],
  "doors": [

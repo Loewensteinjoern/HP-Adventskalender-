@@ -117,10 +117,20 @@
    "x": 4,
    "y": 4,
    "if": [
-    "quest:Q07",
-    "!flag:q07_kampf"
+    "day>=7",
+    "!flag:q07_tau_sternwald"
    ],
    "talk": [
+    {
+     "if": [
+      "flag:q07_mailo"
+     ],
+     "dialog": "eisklotz_sternwald_tau",
+     "set": [
+      "q07_tau_sternwald"
+     ],
+     "sound": "kakao"
+    },
     {
      "dialog": "eisklotz_sternwald"
     }
@@ -132,10 +142,20 @@
    "x": 10,
    "y": 4,
    "if": [
-    "quest:Q07",
-    "!flag:q07_kampf"
+    "day>=7",
+    "!flag:q07_tau_wurzelgruen"
    ],
    "talk": [
+    {
+     "if": [
+      "flag:q07_mailo"
+     ],
+     "dialog": "eisklotz_wurzelgruen_tau",
+     "set": [
+      "q07_tau_wurzelgruen"
+     ],
+     "sound": "kakao"
+    },
     {
      "dialog": "eisklotz_wurzelgruen"
     }
@@ -143,6 +163,69 @@
   }
  ],
  "npcs": [
+  {
+   "char": "sternwald",
+   "x": 4,
+   "y": 4,
+   "dir": "down",
+   "if": [
+    "flag:q07_tau_sternwald"
+   ],
+   "talk": [
+    {
+     "dialog": "sternwald_q07_danach"
+    }
+   ]
+  },
+  {
+   "char": "wurzelgruen",
+   "x": 10,
+   "y": 4,
+   "dir": "down",
+   "if": [
+    "flag:q07_tau_wurzelgruen"
+   ],
+   "talk": [
+    {
+     "dialog": "wurzelgruen_q07_danach"
+    }
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 6,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:q07_kampf",
+    "!flag:q07_mailo_ankunft"
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 6,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:q07_tau_sternwald",
+    "flag:q07_tau_wurzelgruen",
+    "!flag:q07_such_offen"
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 7,
+   "y": 6,
+   "dir": "down",
+   "if": [
+    "flag:q07_such_offen"
+   ],
+   "talk": [
+    {
+     "dialog": "mailo_1"
+    }
+   ]
+  },
   {
    "char": "frostwicht_wache",
    "x": 6,
@@ -178,13 +261,15 @@
    "id": "phoenixzeichen",
    "x": 7,
    "y": 7,
+   "offen": true,
    "if": [
-    "flag:q07_mailo"
+    "flag:q07_such_offen"
    ],
    "found": {
     "dialog": "geheim_phoenixzeichen",
-    "sound": "spur",
-    "glut": "see"
+    "sound": "fund",
+    "glut": "see",
+    "zauber": "flammula"
    }
   },
   {
