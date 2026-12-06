@@ -286,6 +286,11 @@ const SHOTS = process.argv[2] || null;
   if ((await st()).done.indexOf('N06') < 0) errors.push('N06 nicht abgeschlossen');
   await go('portraetgalerie', 12, 8, 'up'); await secret('schmuck_6');
   await go('portraetgalerie', 3, 8, 'up'); await secret('geheimgang_galerie');
+  // Nikolaus-Geschenkkiste am Baum: wirklich zu Fuß erreichbar, Minispiel startet, Abbruch geht zurück ins Spiel
+  await go('grosse_halle', 11, 14, 'up'); await key('Enter', 1, 200); await drain();
+  if ((await page.evaluate(() => window.__mini() || {})).type !== 'tetris') errors.push('Nikolaus-Kiste: Minispiel startet nicht');
+  await key('Escape', 1, 200); await drain();
+  if ((await st()).mode !== 'play') errors.push('Nikolaus-Kiste: Abbruch kehrt nicht ins Spiel zurück');
   await tagEnde('haken_6');
   await expect('gesehen_haken_6', 'Haken 6 nicht als gesehen gemerkt');
   { const rb6 = (await ex()).rueck; if (rb6.indexOf('haken_5') < 0) errors.push('Rückblick fehlt am Ende von Tag 6: haken_5'); }

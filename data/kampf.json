@@ -185,6 +185,31 @@
    "frost": "{name} pustet eine eisige Wolke – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
    "betaeubt": "Er blinzelt verwirrt!",
    "ep": 7
+  },
+  "schneewolf": {
+   "name": "Schneewolf",
+   "kraft": 8,
+   "angriff": [
+    0,
+    1,
+    2
+   ],
+   "ausweichen": 0.05,
+   "schwaeche": "flammula",
+   "angriffe": [
+    "{name} schnappt knurrend nach Charlys Ärmel!",
+    "{name} springt sie an und stößt sie zurück!",
+    "{name} heult auf und hetzt näher!"
+   ],
+   "ausgewichen": "{name} verfehlt knapp und knurrt frustriert.",
+   "treffer": "Ein Flämmchen streift {name} – er jault und weicht zurück!",
+   "aussetzen": "{name} schüttelt sich das Fell glatt und tut nichts.",
+   "hinweis": "Diego knurrt zurück: {name} hat Angst vor Feuer – nur das hält Wölfe fern.",
+   "besiegt": "{name} jault leise und trollt sich tief in den Wald zurück.",
+   "frieren": 0.08,
+   "frost": "{name} heult – ein eisiger Windstoß umweht Charly. Sie muss eine Runde aussetzen.",
+   "betaeubt": "Er schüttelt sich geblendet!",
+   "ep": 6
   }
  },
  "gruppen": {
@@ -246,6 +271,19 @@
     "ruestung"
    ],
    "flucht": false
+  },
+  "schneewolf_duo": {
+   "gegner": [
+    "schneewolf",
+    "schneewolf"
+   ]
+  },
+  "schneewolf_trio": {
+   "gegner": [
+    "schneewolf",
+    "schneewolf",
+    "schneewolf"
+   ]
   }
  }
 }
