@@ -60,6 +60,23 @@
     "quest:Q06",
     "!flag:q06_auftakt"
    ]
+  },
+  {
+   "szene": "q07_auftakt",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q07",
+    "!flag:q07_auftakt"
+   ]
+  },
+  {
+   "szene": "q07_ankunft",
+   "if": [
+    "map:spiegelsee",
+    "quest:Q07",
+    "!flag:q07_kampf",
+    "!flag:q07_ankunft"
+   ]
   }
  ],
  "haken0": "haken_0",

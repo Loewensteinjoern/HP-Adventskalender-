@@ -288,7 +288,33 @@ function drawArmor(dir, fr) {
   outline(c, '#1a2230');
   return c;
 }
-const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor };
+// Frostwicht-Wächter: größer und furchteinflößender als ein gewöhnlicher Frostwicht – steht reglos auf dem Eis (Q07)
+function drawWichtWache(dir, fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d'));
+  const b = fr % 2 ? 1 : 0;
+  // Füße, breit und schwer
+  p.r(8, 35, 7, 4, '#5a84b8'); p.r(17, 35, 7, 4, '#5a84b8');
+  // Körper aus Eis, massiger als beim gewöhnlichen Frostwicht
+  p.ell(16, 27 + b, 11, 10, '#7aa8d8'); p.ell(15, 25 + b, 10, 8, '#b0d4f4'); p.ell(13, 22 + b, 4, 4, '#dcf0ff');
+  [[11, 28], [20, 25], [16, 32]].forEach(([x, y]) => p.px(x, y + b, '#5a84b8'));
+  // Arme mit langen Eiskrallen
+  const ay = b ? 17 : 21;
+  p.r(2, ay, 5, 4, '#8cb8e8'); p.r(25, ay, 5, 4, '#8cb8e8');
+  [[0, ay - 3], [2, ay - 5], [27, ay - 5], [29, ay - 3]].forEach(([x, y]) => p.r(x, y, 1, 4, '#ffffff'));
+  // Kopf, breiter, mit glühend roten Augen statt blauer
+  p.ell(16, 14 + b, 8, 6, '#bfe0f8');
+  p.r(10, 12 + b, 4, 3, '#ff6a3a'); p.r(18, 12 + b, 4, 3, '#ff6a3a'); p.px(11, 12 + b, '#ffd9b0'); p.px(19, 12 + b, '#ffd9b0');
+  p.r(9, 11 + b, 5, 1, '#1a2a4a'); p.r(18, 11 + b, 5, 1, '#1a2a4a');
+  p.r(13, 17 + b, 6, 1, '#1a3a5a');
+  // Eiszapfen-Bart, länger
+  [[9, 19, 5], [12, 19, 6], [16, 19, 6], [20, 19, 5]].forEach(([x, y, h]) => { for (let i = 0; i < h; i++) p.r(x + Math.floor(i / 2), y + i + b, Math.max(1, 3 - Math.floor(i / 2)), 1, '#f4fbff'); });
+  // Zackige, hohe Eiskrone
+  for (let i = 0; i < 13; i++) { const w = Math.max(1, 2 + ((i * 1.3) | 0)); p.r(16 - (w >> 1) + (i < 4 ? 3 - i : 0), i + b, w, 1, i % 3 === 0 ? '#7aa8d8' : '#e8f6ff'); }
+  p.r(6, 11 + b, 20, 2, '#ffffff');
+  outline(c, '#0a1626');
+  return c;
+}
+const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, frostwicht_wache: drawWichtWache };
 
 // Sprite-Speicher: SPR.get('charly', 'down', 0, pose)
 const SPR = {

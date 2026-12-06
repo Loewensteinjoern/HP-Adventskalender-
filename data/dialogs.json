@@ -3490,14 +3490,52 @@
    "Trockenes Schilf raschelt im Wind. Darunter ist alles schon gefroren."
   ]
  ],
- "q07_start": [
+ "q07_auftakt_sternwald": [
+  [
+   "sternwald",
+   "Charly! Gut, dass ich dich hier finde."
+  ],
+  [
+   "sternwald",
+   "Am Spiegelsee steht mitten auf dem Eis ein Frostwicht – als würde er dort auf etwas warten."
+  ],
+  [
+   "sternwald",
+   "Das sollte niemand allein versuchen. Ich hole sofort Professor Wurzelgrün."
+  ]
+ ],
+ "q07_auftakt_wurzelgruen": [
+  [
+   "wurzelgruen",
+   "Ein Frostwicht? Mitten im Advent?"
+  ],
+  [
+   "wurzelgruen",
+   "Charly, du hast doch gestern erst Flammula gelernt. Genau das vertreibt Frostwichte."
+  ],
+  [
+   "wurzelgruen",
+   "Komm mit zum See – und versuch dort dein Glück. Aber vorsichtig!"
+  ]
+ ],
+ "q07_ankunft_eisfiguren": [
   [
    "",
-   "Der Weg führt heute weiter als sonst: durch den Innenhof, einen schmalen Pfad entlang, bis zum zugefrorenen Spiegelsee."
+   "Direktorin Sternwald und Professor Wurzelgrün stehen reglos am Ufer – mitten im Schritt eingefroren."
   ],
   [
    "joern",
-   "Da vorne glitzert's komisch. Lass uns vorsichtig sein."
+   "Sie … sie sind ja ganz aus Eis!"
+  ]
+ ],
+ "q07_ankunft_frostwicht": [
+  [
+   "",
+   "Mitten auf dem zugefrorenen See wartet der Frostwicht. Als hätte er genau das gewollt."
+  ],
+  [
+   "charly",
+   "Flammula hilft gegen ihn. Das hat Wurzelgrün gesagt."
   ]
  ],
  "q07_kampf_start": [
@@ -3522,12 +3560,36 @@
   [
    "joern",
    "Da war mal was. Vor sehr langer Zeit."
+  ],
+  [
+   "",
+   "Mit einem Knacken splittert das Eis um Sternwald und Wurzelgrün – beide atmen tief durch."
+  ],
+  [
+   "sternwald",
+   "Puh … das ging gerade noch gut."
+  ],
+  [
+   "wurzelgruen",
+   "Gut gemacht, Charly. Das war kein kleiner Frostwicht."
   ]
  ],
  "q07_kampf_ohne_flammula": [
   [
    "",
    "Ein Frostwicht steht auf dem Eis. Ohne Flammula kommt Charly besser nicht näher."
+  ]
+ ],
+ "eisklotz_sternwald": [
+  [
+   "",
+   "Direktorin Sternwald steht reglos im Eis – mitten im Schritt erstarrt, die Augen weit aufgerissen."
+  ]
+ ],
+ "eisklotz_wurzelgruen": [
+  [
+   "",
+   "Professor Wurzelgrün steckt bis zum Hals im Eis. Nur ihre Finger zucken noch ganz leicht."
   ]
  ],
  "geheim_phoenixzeichen": [

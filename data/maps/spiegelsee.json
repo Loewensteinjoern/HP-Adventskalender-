@@ -110,12 +110,44 @@
      "dialog": "schilf"
     }
    ]
+  },
+  {
+   "type": "eisklotz",
+   "v": "sternwald",
+   "x": 4,
+   "y": 4,
+   "if": [
+    "quest:Q07",
+    "!flag:q07_kampf"
+   ],
+   "talk": [
+    {
+     "dialog": "eisklotz_sternwald"
+    }
+   ]
+  },
+  {
+   "type": "eisklotz",
+   "v": "wurzelgruen",
+   "x": 10,
+   "y": 4,
+   "if": [
+    "quest:Q07",
+    "!flag:q07_kampf"
+   ],
+   "talk": [
+    {
+     "dialog": "eisklotz_wurzelgruen"
+    }
+   ]
   }
  ],
- "spots": [
+ "npcs": [
   {
+   "char": "frostwicht_wache",
    "x": 6,
    "y": 6,
+   "dir": "down",
    "if": [
     "quest:Q07",
     "!flag:q07_kampf"

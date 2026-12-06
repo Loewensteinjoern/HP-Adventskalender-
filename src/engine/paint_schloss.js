@@ -711,6 +711,23 @@ Object.assign(PAINT_OBJ, {
   schilf(p, f) {
     for (let i = 0; i < 4; i++) { const x = 6 + i * 7 + (f ? 1 : 0); p.r(x, 10, 1, 20, '#8a7a4a'); p.ell(x, 9, 2, 4, '#c8a858'); }
   },
+  // Eisklotz: Sternwald oder Wurzelgrün, mitten im Schritt vom Frostwicht eingefroren (Q07)
+  eisklotz(p, f, R, W, H, v) {
+    const pal = v === 'wurzelgruen' ? { robe: '#4a6a2a', robeD: '#34501c', hair: '#9a4a2a' } : { robe: '#2a2458', robeD: '#1c1840', hair: '#dcdcec' };
+    const y0 = H - 32;
+    // Robe und starre Beine
+    p.r(11, y0 + 22, 10, 8, pal.robeD); p.r(9, y0 + 6, 14, 18, pal.robe); p.r(9, y0 + 6, 2, 18, pal.robeD);
+    // Arme, starr seitlich erhoben
+    p.r(5, y0 + 7, 4, 11, pal.robe); p.r(23, y0 + 7, 4, 11, pal.robe);
+    // Kopf und Haar, erschrockener Blick
+    p.ell(16, y0, 6, 6, '#eec4a2'); p.r(10, y0 - 5, 12, 6, pal.hair);
+    p.px(13, y0 - 1, '#1a1a1a'); p.px(19, y0 - 1, '#1a1a1a');
+    // Eisblock darüber: halbdurchsichtig mit Rissen und Glanzkanten
+    p.r(3, y0 - 8, 26, 40, 'rgba(190,224,248,0.5)');
+    p.r(3, y0 - 8, 26, 2, 'rgba(255,255,255,0.8)'); p.r(3, y0 - 8, 2, 40, 'rgba(255,255,255,0.55)');
+    p.line(8, y0 - 2, 14, y0 + 14, 'rgba(255,255,255,0.45)'); p.line(21, y0 - 4, 25, y0 + 18, 'rgba(255,255,255,0.35)');
+    [[3, y0 - 8], [27, y0 - 8], [3, y0 + 30], [27, y0 + 30]].forEach(([x, y]) => p.r(x - 1, y - 2, 3, 4, '#eaf6ff'));
+  },
 });
 
 Object.assign(PAINT_TILE, {

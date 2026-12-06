@@ -250,6 +250,13 @@
   "up": 0,
   "solid": false
  },
+ "eisklotz": {
+  "paint": "eisklotz",
+  "w": 1,
+  "h": 1,
+  "up": 24,
+  "solid": true
+ },
  "wandkerze": {
   "paint": "wandkerze",
   "w": 1,
