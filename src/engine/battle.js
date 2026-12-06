@@ -89,7 +89,32 @@ function drawTroll(fr) {
   outline(c, '#4a5e78');
   return c;
 }
-const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: drawWicht, frostrad: drawFrostrad, schneetroll: drawTroll };
+// Vereiste Rüstung: ein leerer Harnisch, von Frost in Gang gehalten, Visier-Schlitz glüht eisig
+function drawRuestung(fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0;
+  // Füße
+  p.r(9, 36, 6, 3, '#4a5260'); p.r(17, 36, 6, 3, '#3a4250');
+  // Beine
+  p.r(10, 28 + b, 5, 9, '#6a7280'); p.r(17, 28 - b, 5, 9, '#5a6270');
+  // Brustpanzer
+  p.r(7, 16 + b, 18, 14, '#7a8292'); p.r(7, 16 + b, 18, 3, '#9aa2b2'); p.r(15, 19 + b, 4, 10, '#5a6270');
+  p.r(9, 20 + b, 2, 6, '#8a92a0'); p.r(21, 20 + b, 2, 6, '#8a92a0');
+  // Schultern mit Eiszapfen
+  p.r(2, 15 + b, 8, 7, '#8a92a0'); p.r(22, 15 + b, 8, 7, '#6a7280');
+  [[3, 22], [28, 22]].forEach(([x, y]) => p.r(x, y + b, 2, 4, '#cfeaff'));
+  // Arme
+  p.r(1, 22 + b, 5, 10, '#6a7280'); p.r(26, 22 - b, 5, 10, '#5a6270');
+  // Helm
+  p.ell(16, 10 + b, 9, 8, '#8a92a0'); p.r(8, 12 + b, 16, 4, '#7a8292'); p.r(8, 8 + b, 16, 2, '#9aa2b2');
+  p.r(10, 11 + b, 12, 2, '#0e1a3a'); p.px(13, 12 + b, '#5ab8ff'); p.px(19, 12 + b, '#5ab8ff'); p.px(16, 12 + b, '#2ae0ff');
+  // Helmkamm, vereist
+  p.r(13, 1 + b, 6, 5, '#cfeaff'); p.px(14, 0 + b, '#ffffff'); p.px(18, 0 + b, '#ffffff');
+  // Frostflecken
+  [[6, 18], [26, 24], [11, 32], [21, 30], [16, 20]].forEach(([x, y]) => p.px(x, y + b, '#cfeaff'));
+  outline(c, '#1a2230');
+  return c;
+}
+const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: drawWicht, frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };

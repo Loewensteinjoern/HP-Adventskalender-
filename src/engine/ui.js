@@ -340,6 +340,7 @@ const UI = {
   mini(G, time) {
     const M = G.mini; if (!M) return;
     if (M.type === 'uhr') return this.uhr(G, M, time);
+    if (M.type === 'tetris') return this.tetris(G, M);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -368,7 +369,7 @@ const UI = {
     const c = R.ctx, p = Pen(c), cx = VIEW_W / 2, cy = 236;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(40, 16, 432, 352);
-    R.text('Das Rätsel des Uhrmeisters', cx, 42, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
+    R.text(DATA.puzzles[M.cfg.raetsel].titel || 'Ein Rätsel', cx, 42, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
     R.text('Frage ' + (Math.min(M.round, M.fragen.length - 1) + 1) + ' von ' + M.fragen.length, cx, 60, { size: 11, align: 'center', color: '#c8b898' });
     const q = M.fragen[Math.min(M.round, M.fragen.length - 1)];
     R.wrap(q.text, 400, 13, 600).forEach((l, i) => R.text(l, cx, 82 + i * 17, { size: 13, align: 'center', color: '#f4ead8', weight: 600 }));
@@ -386,6 +387,34 @@ const UI = {
     if (q.tipp && M.fehler && M.fehler[Math.min(M.round, M.fragen.length - 1)]) R.wrap('Tipp: ' + q.tipp, 400, 11, 600).forEach((l, i) => R.text(l, cx, 148 + i * 14, { size: 11, align: 'center', color: '#9ad0ff', weight: 600 }));
     R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'falsch' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
     R.text('B: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
+  },
+  // Nikolaus-Minispiel: Päckchen fallen und werden in Reihen gestapelt
+  tetris(G, M) {
+    const c = R.ctx, p = Pen(c), cx = VIEW_W / 2;
+    c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    R.panel(40, 16, 432, 352);
+    R.text('Nikolaus’ Päckchenspiel', cx, 38, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
+    R.text('Reihen voll machen, bis die Punkte reichen', cx, 56, { size: 11, align: 'center', color: '#c8b898' });
+    const gx = 64, gy = 72, cell = 18;
+    p.r(gx - 2, gy - 2, TETRIS_COLS * cell + 4, TETRIS_ROWS * cell + 4, '#241a2c');
+    const cellPen = (col, row, color) => {
+      const x = gx + col * cell, y = gy + row * cell;
+      p.r(x, y, cell - 1, cell - 1, color);
+      p.r(x + cell / 2 - 1, y, 2, cell - 1, '#fff2b0'); p.r(x, y + cell / 2 - 1, cell - 1, 2, '#fff2b0');
+    };
+    for (let r = 0; r < TETRIS_ROWS; r++) for (let col = 0; col < TETRIS_COLS; col++) {
+      const v = M.board[r][col];
+      if (v) cellPen(col, r, v); else p.r(gx + col * cell, gy + r * cell, cell - 1, cell - 1, '#15101c');
+    }
+    if (M.cur) TETRIS_SHAPES[M.cur.shape].rots[M.cur.rot].forEach(([dx, dy]) => cellPen(M.cur.x + dx, M.cur.y + dy, M.cur.color));
+    const px0 = 280, py0 = 92;
+    R.text('Als Nächstes:', px0, py0 - 10, { size: 11, color: '#c8b898' });
+    p.r(px0 - 4, py0 - 4, 80, 56, '#241a2c');
+    if (M.next) { const def = TETRIS_SHAPES[M.next], cell2 = 14; def.rots[0].forEach(([dx, dy]) => p.r(px0 + dx * cell2, py0 + dy * cell2, cell2 - 1, cell2 - 1, def.color)); }
+    R.text('Punkte: ' + M.score + ' / ' + (M.cfg.target || 300), px0, py0 + 78, { size: 13, weight: 700, color: '#f4ead8' });
+    if (M.msg && M.msgT > 0) R.text(M.msg, px0, py0 + 98, { size: 12, weight: 700, color: '#9ae07a' });
+    R.text('◀ ▶ schieben · A drehen · ▼ schneller fallen', cx, 338, { size: 11, align: 'center', color: '#c8b898' });
+    R.text('B: aufgeben (später nochmal versuchen)', cx, 356, { size: 10, align: 'center', color: '#8a8070' });
   },
   banner(G, time) {
     const b = G.bannerMsg; if (!b) return;

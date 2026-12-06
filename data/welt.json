@@ -52,6 +52,14 @@
     "flag:zauber_luxa",
     "!flag:tag2_troll_da"
    ]
+  },
+  {
+   "szene": "q06_wurzelgruen",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q06",
+    "!flag:q06_auftakt"
+   ]
   }
  ],
  "haken0": "haken_0",

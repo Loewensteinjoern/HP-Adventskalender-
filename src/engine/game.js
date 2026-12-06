@@ -1,6 +1,22 @@
 // ===== Spielablauf =====
 const STEP_TIME = 0.17;
 
+// Nikolaus-Minispiel: Päckchen fallen und werden wie beim Stapelspiel in Reihen geordnet
+const TETRIS_COLS = 6, TETRIS_ROWS = 12;
+const TETRIS_SHAPES = {
+  o: { color: '#d94a4a', rots: [[[0, 0], [1, 0], [0, 1], [1, 1]]] },
+  i: { color: '#3f8a52', rots: [[[0, 0], [0, 1], [0, 2], [0, 3]], [[0, 0], [1, 0], [2, 0], [3, 0]]] },
+  l: {
+    color: '#d9a23a', rots: [
+      [[0, 0], [0, 1], [0, 2], [1, 2]],
+      [[0, 0], [0, 1], [1, 1], [2, 1]],
+      [[0, 0], [1, 0], [1, 1], [1, 2]],
+      [[0, 0], [1, 0], [2, 0], [2, 1]],
+    ]
+  },
+  s: { color: '#3a7ad9', rots: [[[1, 0], [2, 0], [0, 1], [1, 1]], [[0, 0], [0, 1], [1, 1], [1, 2]]] },
+};
+
 const G = {
   mode: 'title', save: null, key: SAVE_KEY, testDay: null, day: 0, kalender: 0, storeOk: true,
   guide: null, autoPath: null, objAlpha: {}, hidePlayer: false, nacht: false, ortAlt: null, frage: null, tuerHinweis: 0,
@@ -258,6 +274,11 @@ const G = {
     this.kampfSchritte = 0; this.alarm = null;
     AU.playMusic(m.music);
     if (this.save.flags.prolog_fest && !this.save.flags.prolog_tour) this.guideSpawn(); else this.guide = null;
+    // Verfolger (z. B. vereiste Rüstungen) stehen bei jedem Betreten wieder auf ihrem Ausgangsplatz
+    (m.npcs || []).forEach(n => { if (n.verfolgt && n.hx !== undefined) { n.x = n.fx = n.hx; n.y = n.fy = n.hy; n.moving = false; } });
+    if (condsOk(['quest:Q06', '!flag:q06_ruestung_sieg'], this.ctx()) && (m.npcs || []).some(n => n.verfolgt) && !s.flags.q06_ruestung_gesehen) {
+      s.flags.q06_ruestung_gesehen = true; this.queue.push(() => this.say('q06_ruestung_warnung'));
+    }
   },
 
   // --- Hilfen für die Darstellung ---
@@ -576,6 +597,10 @@ const G = {
       this.mini = { cfg, onWin, type: 'uhr', round: 0, hour: 12, phase: 'frage', t: 0, fragen: DATA.puzzles[cfg.raetsel].fragen };
       this.mode = 'mini'; return;
     }
+    if (cfg.type === 'tetris') {
+      this.mini = { cfg, onWin, type: 'tetris', board: this.tetrisEmptyBoard(), cur: null, next: null, fallT: 0, fallBase: 0.8, score: 0, msg: null, msgT: 0 };
+      this.mode = 'mini'; return;
+    }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
     this.mini = { cfg, onWin, round: 0, seq, phase: 'show', t: -0.6, idx: -1, pos: 0, lit: null, litT: 0 };
@@ -583,6 +608,7 @@ const G = {
   },
   updateMini(dt) {
     if (this.mini.type === 'uhr') return this.updateUhr(dt);
+    if (this.mini.type === 'tetris') return this.updateTetris(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -646,6 +672,65 @@ const G = {
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
     }
   },
+  // Nikolaus-Minispiel: Päckchen fallen lassen, verschieben, drehen, Reihen voll machen
+  tetrisEmptyBoard() { return Array.from({ length: TETRIS_ROWS }, () => Array(TETRIS_COLS).fill(null)); },
+  tetrisFits(piece) {
+    const M = this.mini;
+    return TETRIS_SHAPES[piece.shape].rots[piece.rot].every(([dx, dy]) => {
+      const cx = piece.x + dx, cy = piece.y + dy;
+      return cx >= 0 && cx < TETRIS_COLS && cy >= 0 && cy < TETRIS_ROWS && !M.board[cy][cx];
+    });
+  },
+  tetrisSpawn() {
+    const M = this.mini, ids = Object.keys(TETRIS_SHAPES), id = M.next || pickOne(ids);
+    const def = TETRIS_SHAPES[id], cells0 = def.rots[0], maxX = Math.max(...cells0.map(c => c[0]));
+    const piece = { shape: id, rot: 0, x: Math.floor((TETRIS_COLS - (maxX + 1)) / 2), y: 0, color: def.color };
+    M.next = pickOne(ids);
+    if (!this.tetrisFits(piece)) { M.board = this.tetrisEmptyBoard(); M.msg = 'Das Fach war voll – Jörn räumt auf!'; M.msgT = 1.6; AU.sfx('puff'); return; }
+    M.cur = piece;
+  },
+  tetrisShift(dx) {
+    const M = this.mini, p = Object.assign({}, M.cur, { x: M.cur.x + dx });
+    if (this.tetrisFits(p)) M.cur.x = p.x;
+  },
+  tetrisRotate() {
+    const M = this.mini, def = TETRIS_SHAPES[M.cur.shape], n = def.rots.length;
+    if (n <= 1) return;
+    const rot = (M.cur.rot + 1) % n, p = Object.assign({}, M.cur, { rot });
+    if (this.tetrisFits(p)) { M.cur.rot = rot; AU.sfx('zahnrad'); }
+  },
+  tetrisDrop() {
+    const M = this.mini, p = Object.assign({}, M.cur, { y: M.cur.y + 1 });
+    if (this.tetrisFits(p)) { M.cur.y = p.y; return; }
+    this.tetrisLock();
+  },
+  tetrisLock() {
+    const M = this.mini, cur = M.cur;
+    TETRIS_SHAPES[cur.shape].rots[cur.rot].forEach(([dx, dy]) => { M.board[cur.y + dy][cur.x + dx] = cur.color; });
+    AU.sfx('blip'); M.cur = null;
+    const full = [];
+    for (let r = 0; r < TETRIS_ROWS; r++) if (M.board[r].every(c => c)) full.push(r);
+    if (full.length) {
+      const pts = [0, 100, 250, 450, 800][full.length] || 800;
+      M.score += pts; M.msg = '+' + pts; M.msgT = 0.9;
+      full.forEach(r => { M.board.splice(r, 1); M.board.unshift(Array(TETRIS_COLS).fill(null)); });
+      AU.sfx('spur');
+      if (M.score >= (M.cfg.target || 300)) { const cb = M.onWin; this.mini = null; this.mode = 'play'; AU.sfx('sieg'); cb(); return; }
+    }
+    this.tetrisSpawn();
+  },
+  updateTetris(dt) {
+    const M = this.mini;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('nikolaus_abbruch'); return; }
+    if (M.msgT > 0) M.msgT -= dt;
+    if (!M.cur) { this.tetrisSpawn(); return; }
+    if (IN.take('left')) this.tetrisShift(-1);
+    if (IN.take('right')) this.tetrisShift(1);
+    if (IN.take('a')) this.tetrisRotate();
+    M.fallT += dt;
+    const speed = IN.dir() === 'down' ? 0.07 : M.fallBase;
+    if (M.fallT >= speed) { M.fallT = 0; this.tetrisDrop(); }
+  },
   // --- Belebung: Figuren schauen sich um, laufen ein Stück, sagen etwas ---
   occupied(x, y) {
     const p = this.player;
@@ -656,6 +741,8 @@ const G = {
     list.forEach(n => {
       if (n.hx === undefined) { n.hx = n.x; n.hy = n.y; n.fx = n.x; n.fy = n.y; n.t = 1; n.par = 0; n.cd = 1 + Math.random() * 3; }
       if (n.moving) { n.t += dt / (STEP_TIME * (n.skript ? 1.3 : 2)); if (n.t >= 1) { n.t = 1; n.moving = false; n.fx = n.x; n.fy = n.y; } return; }
+      // Verfolger (z. B. vereiste Rüstungen): laufen langsam, aber stur auf Charly zu
+      if (n.verfolgt) { this.verfolgerSchritt(n, m, ctx, dt); return; }
       // Szenen: Figur läuft einen vorgegebenen Weg
       if (n.skript) {
         if (n.path && n.path.length) {
@@ -687,6 +774,29 @@ const G = {
         .concat(this.followers.filter(f => (DATA.characters[f.char].blasen || []).length).map(f => ({ e: f, ch: f.char })));
       if (pool.length) { const w = pickOne(pool); this.bubble = { e: w.e, text: pickOne(DATA.characters[w.ch].blasen), t0: this.time }; }
     }
+  },
+  // Verfolger: ein Schritt pro kurzer Pause, stur Richtung Charly, nie durch Wände oder Türen.
+  // Erreicht er sie (Abstand ≤ 1), beginnt der Kampf.
+  verfolgerSchritt(n, m, ctx, dt) {
+    if (this.mode !== 'play' || this.alarm || this.fade) return;
+    n.cd = (n.cd || 0) - dt; if (n.cd > 0) return;
+    n.cd = 0.55;
+    const p = this.player;
+    if (Math.abs(p.x - n.x) + Math.abs(p.y - n.y) <= 1) { this.verfolgerFaengtEin(); return; }
+    const dx = p.x - n.x, dy = p.y - n.y;
+    const tries = Math.abs(dx) >= Math.abs(dy) ? [[Math.sign(dx), 0], [0, Math.sign(dy)]] : [[0, Math.sign(dy)], [Math.sign(dx), 0]];
+    for (const [ddx, ddy] of tries) {
+      if (!ddx && !ddy) continue;
+      const nx = n.x + ddx, ny = n.y + ddy;
+      if (blockedAt(m, nx, ny, ctx) || doorAt(m, nx, ny) || this.occupied(nx, ny)) continue;
+      n.dir = ddx > 0 ? 'right' : ddx < 0 ? 'left' : ddy > 0 ? 'down' : 'up';
+      n.fx = n.x; n.fy = n.y; n.x = nx; n.y = ny; n.t = 0; n.moving = true; n.par ^= 1;
+      return;
+    }
+  },
+  verfolgerFaengtEin() {
+    AU.sfx('knurren'); this.bubble = null; this.trail = null;
+    this.startFight('ruestungen_ahnengang', { win: { dialog: 'q06_ruestung_sieg', set: ['q06_ruestung_sieg'] } });
   },
   // Vorführung eines Rätsels: Töne nacheinander, passende Objekte leuchten
   updateDemo() {

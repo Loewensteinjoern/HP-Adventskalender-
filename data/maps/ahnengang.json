@@ -80,9 +80,79 @@
      "dialog": "pflanze"
     }
    ]
+  },
+  {
+   "type": "kommode",
+   "x": 2,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "ahnengang_kommode"
+    }
+   ]
+  },
+  {
+   "type": "farn",
+   "x": 9,
+   "y": 4
+  }
+ ],
+ "npcs": [
+  {
+   "char": "ruestung",
+   "x": 3,
+   "y": 3,
+   "dir": "down",
+   "verfolgt": true,
+   "if": [
+    "quest:Q06",
+    "!flag:q06_ruestung_sieg"
+   ]
+  },
+  {
+   "char": "ruestung",
+   "x": 10,
+   "y": 3,
+   "dir": "down",
+   "verfolgt": true,
+   "if": [
+    "quest:Q06",
+    "!flag:q06_ruestung_sieg"
+   ]
+  },
+  {
+   "char": "ruestung",
+   "x": 3,
+   "y": 7,
+   "dir": "up",
+   "verfolgt": true,
+   "if": [
+    "quest:Q06",
+    "!flag:q06_ruestung_sieg"
+   ]
+  },
+  {
+   "char": "ruestung",
+   "x": 10,
+   "y": 7,
+   "dir": "up",
+   "verfolgt": true,
+   "if": [
+    "quest:Q06",
+    "!flag:q06_ruestung_sieg"
+   ]
   }
  ],
  "secrets": [
+  {
+   "id": "geheim_ahnengang_feder",
+   "x": 6,
+   "y": 7,
+   "found": {
+    "dialog": "geheim_ahnengang_feder",
+    "sound": "fund"
+   }
+  },
   {
    "id": "korn_4",
    "x": 7,
