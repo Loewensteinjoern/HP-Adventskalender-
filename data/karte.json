@@ -107,6 +107,11 @@
       "y": 67,
       "kurz": "Gewächshaus"
     },
+    "gewaechshaus_kammer": {
+      "x": 108,
+      "y": 67,
+      "kurz": "Wärmekammer"
+    },
     "ostfluegelgang": {
       "x": 96,
       "y": 32,

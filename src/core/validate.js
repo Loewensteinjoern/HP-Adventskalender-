@@ -31,7 +31,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -160,6 +160,11 @@ function validateData() {
   Object.keys(DATA.puzzles).forEach(id => {
     const P = DATA.puzzles[id];
     if (P.fragen) { P.fragen.forEach((f, i) => { if (!f.text || !(f.stunde >= 1 && f.stunde <= 12)) E('Uhr-Rätsel ' + id + ' Frage ' + (i + 1) + ' ungültig'); }); return; }
+    if (P.type === 'lauf') {
+      if (!Array.isArray(P.runden) || !P.runden.length || P.runden.some(r => !Array.isArray(r) || !r.length || r.some(v => v !== 'A' && v !== 'B'))) E('Rätsel ' + id + ': Durchgänge ungültig');
+      else P.runden.forEach((r, i) => { if (i && r.length <= P.runden[i - 1].length) E('Rätsel ' + id + ': Durchgang ' + (i + 1) + ' muss länger sein'); });
+      return;
+    }
     if (Array.isArray(P.runden)) {
       if (!P.runden.length || P.runden.some(r => !Array.isArray(r) || !r.length)) return E('Rätsel ' + id + ': Durchgänge leer');
       P.runden.forEach((r, i) => { if (i && r.length <= P.runden[i - 1].length) E('Rätsel ' + id + ': Durchgang ' + (i + 1) + ' muss länger sein'); });

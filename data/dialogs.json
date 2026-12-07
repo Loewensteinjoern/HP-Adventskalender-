@@ -3859,15 +3859,11 @@
  "q08_start": [
   [
    "",
-   "Hinter dem Innenhof hat jemand einen schmalen Gang freigeschippt. Durch beschlagene Scheiben schimmert Grün."
+   "Charly sitzt noch beim Tee, als auf dem Flur plötzlich hektisches Tapsen zu hören ist."
   ],
   [
    "joern",
-   "Ein Gewächshaus? Bei dieser Kälte wächst da doch nichts."
-  ],
-  [
-   "",
-   "Drinnen blüht trotzdem etwas. Zeit, nachzusehen."
+   "Das klingt nach Mailo. Und das klingt nicht nach einem gewöhnlichen Morgen."
   ]
  ],
  "fenster_glashausgang": [
@@ -3976,6 +3972,120 @@
   [
    "wurzelgruen",
    "Herrlich, dieser Schnee draußen – und hier drinnen blüht es trotzdem. Die Natur ist eine Widerspenstige."
+  ]
+ ],
+ "wurzelgruen_q08_weiter": [
+  [
+   "wurzelgruen",
+   "Geh doch mal hinten durch die Tür – dort in der Wärmekammer bewahre ich die empfindlichsten Pflänzchen auf."
+  ]
+ ],
+ "q08_mailo_auftakt": [
+  [
+   "",
+   "Mailo kommt zur Tür gestürmt, jault aufgeregt und wedelt wie wild mit dem Schwanz."
+  ],
+  [
+   "",
+   "Er rennt ein paar Schritte in den Flur hinaus – und schaut sich nach Charly um, als wollte er sagen: Komm mit!"
+  ]
+ ],
+ "q08_ankunft_wurzelgruen": [
+  [
+   "wurzelgruen",
+   "Mailo? Was treibt dich denn so durch den Schnee – und dich gleich mit, Charly?"
+  ],
+  [
+   "wurzelgruen",
+   "Gut, dass du da bist. Ich kann jede Hilfe brauchen, die ich bekommen kann."
+  ]
+ ],
+ "blumen4_vorher": [
+  [
+   "",
+   "Unter einer dünnen Eisschicht liegen vier winzige Blüten – rot, blau, gelb und weiß. Ohne Wärme werden sie nie mehr aufgehen."
+  ]
+ ],
+ "blumen4_auftau": [
+  [
+   "wurzelgruen",
+   "Warte – lass es mich mit dem Wärmestein und dem Mondmoos versuchen."
+  ],
+  [
+   "",
+   "Charly hält Stein und Moos über die Blüten. Langsam taut das Eis, und die erste Blüte öffnet sich rot wie Glut."
+  ],
+  [
+   "wurzelgruen",
+   "Hier hat es reingeschneit?! Das hatten wir ja noch nie! Eigentlich schützt der Zauber doch genau davor..."
+  ],
+  [
+   "wurzelgruen",
+   "Und da, in der Ecke, liegt ja wirklich schon eine Schneewehe. Die anderen drei Blüten stecken noch mittendrin."
+  ]
+ ],
+ "blumen4_nachher": [
+  [
+   "",
+   "Die vier Blüten leuchten jetzt in sattem Rot, Blau, Gelb und Weiß, mitten im Schnee."
+  ]
+ ],
+ "schneehaufen_kammer": [
+  [
+   "",
+   "Mitten im beheizten Raum liegt ein kleiner Schneehaufen – als hätte der Frost einen Weg durch den Schutzzauber gefunden."
+  ]
+ ],
+ "wurzelgruen_lauf_erklaerung": [
+  [
+   "wurzelgruen",
+   "Kannst du den Blüten helfen? Trag sie eine nach der anderen durch die Schneewehe ins Warme!"
+  ],
+  [
+   "wurzelgruen",
+   "Kommt ein Windhauch von oben, duck dich mit B. Kommt ein Eishügel über den Boden, spring mit A darüber!"
+  ]
+ ],
+ "q08_lauf_geschafft": [
+  [
+   "wurzelgruen",
+   "Geschafft! Alle vier sind durch den Schnee ins Warme gekommen. Du bist mir eine große Hilfe, Charly."
+  ]
+ ],
+ "wurzelgruen_kammer_danke": [
+  [
+   "wurzelgruen",
+   "Schau sie dir an, wie sie blühen! Ohne dich wären sie erfroren, Charly. Danke."
+  ]
+ ],
+ "wurzelgruen_kammer_warten": [
+  [
+   "wurzelgruen",
+   "Hier drin ist es wenigstens warm. Lass uns nachsehen, was mit den kleinen Blüten ist."
+  ]
+ ],
+ "lauf_abbruch": [
+  [
+   "",
+   "Charly tritt zurück aus der Schneewehe. Wilma Wurzelgrün wartet geduldig – sprich sie an, wenn du es noch einmal versuchen willst."
+  ]
+ ],
+ "q08_mailo_koerbchen": [
+  [
+   "",
+   "Mailo trabt zu Diegos Körbchen, dreht sich dreimal und lässt sich mit einem zufriedenen Seufzen daneben fallen."
+  ]
+ ],
+ "frost_kammer": [
+  [
+   "",
+   "Am Boden glitzert eine feine Reifspur – als wäre hier gerade erst jemand hindurchgerannt."
+  ]
+ ],
+ "mondstaub_kammer": [
+  [
+   "",
+   "Zwischen den Fugen der Steinplatten liegt ein Hauch von silbrigem Mondstaub."
   ]
  ],
  "schmuck_8": [
@@ -4239,7 +4349,7 @@
  "haken_8": [
   [
    "",
-   "Nachts liegt ein warmer Schimmer über dem Gewächshaus. Die Winterrose blüht weiter, ganz allein in der Kälte."
+   "Nachts liegt ein warmer Schimmer über der Wärmekammer. Vier kleine Blüten leuchten rot, blau, gelb und weiß im Schnee."
   ]
  ],
  "haken_9": [

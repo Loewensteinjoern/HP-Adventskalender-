@@ -1,5 +1,16 @@
 # STATUS
 
+## Stand (07.12.2026, später)
+- **Update U1 (Version 0.14) auf Jörns Wunsch auf `main` gemergt**, damit der Testlink https://loewensteinjoern.github.io/HP-Adventskalender-/?testtag=8 den neuen Stand zeigt.
+- **Q08 komplett umgebaut (neuer Wunsch Jörn): Statt der Melodie der Blüten jetzt ein Hüpf-Minispiel wie der Dino-Lauf im Browser.**
+  - **Neuer Tagesauftakt:** Mailo stürmt aufgeregt in den Bernfuchs-Raum, läuft voraus zur Tür und bleibt den ganzen Tag als Begleiter dabei (Szenen `q08_auftakt`/`q08_ankunft`, Begleiter-System). Das Gewächshaus wird dabei noch nicht genannt – Charly folgt Mailo einfach zu Fuß dorthin.
+  - **Neuer Innenraum „Wärmekammer“** (`data/maps/gewaechshaus_kammer.json`, eigene Tür vom Gewächshaus-Hauptraum): Wärmestein und Mondmoos (Advoco-Zauber) sind jetzt hierher verlegt. Taut Charly dort mit beiden die erste von vier Blüten auf, erschrickt Wurzelgrün: Es hat in die Kammer reingeschneit, obwohl der Schutzzauber genau das verhindern sollte – eigentlich ein Rätsel für einen späteren Tag, hier erstmal nur als Schreckmoment erzählt.
+  - **Neues Minispiel „Blüten-Lauf“** (`updateLauf`/`lauf` in `src/engine/game.js`+`ui.js`, Rätseldaten `q08_lauf`): Charly trägt die vier Blüten einzeln durch die Schneewehe – A springt über Eishügel, B duckt unter Windhauch weg. Vier Durchgänge wachsender Länge (4, 5, 6, 8 Tasten), ein Fehler wirft nur den laufenden Durchgang zurück (wie bei den bisherigen Folgen-Rätseln).
+  - Zum Tagesende rollt sich Mailo zu Diego ins Körbchen und bleibt dort (Szene `q08_mailo_koerbchen`, Begleiter verlässt die Gruppe wieder).
+  - Haken Tag 8 zeigt jetzt die Wärmekammer mit den vier Blüten statt der alten Winterrose im Hauptraum.
+  - `tests/smoke_woche2.js` komplett für den neuen Ablauf umgeschrieben (Auftakt, echter Weg zur Wärmekammer, beide Zauber, Schreck-Moment, alle vier Lauf-Durchgänge über `window.__mini()`, Körbchen-Szene, alle Geheimnisse inkl. zwei neuer in der Wärmekammer).
+  - `npm run check` komplett grün (118 Kern-Tests, alle 8 Rauchtests).
+
 ## Stand (07.12.2026)
 - **Update U1 gebaut (Version 0.14): Q08–Q10 (Tag 8–10) + Nebenquest N08, neue Gebiete Gewächshaus-Garten und Ostflügel.** Sternwarte (laut `FAHRPLAN.md` auch Teil von U1) ist bewusst auf eine spätere Sitzung verschoben.
   - **Q08 Die Winterrose** (Gewächshaus-Garten, neuer Übergangsraum Glashausgang vom Innenhof): Hauslehrerin Wurzelgrün lehrt den neuen Zauber Advoco („herbeirufen“); damit holt Charly Wärmestein und Mondmoos und taut die eingefrorene Winterrose auf. Danach singen vier Blüten eine Melodie, die Charly in vier Durchgängen wachsender Länge (4, 5, 6, 8 Töne) nachspielen muss – Vorführung vor jedem Durchgang, ein Fehler wirft nur den laufenden Durchgang zurück.

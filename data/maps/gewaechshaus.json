@@ -12,7 +12,7 @@
   "YppppppppppppY",
   "YppppppppppppY",
   "YppppppppppppY",
-  "<ppppppppppppY",
+  "<pppppppppppp>",
   "YppppppppppppY",
   "YppppNNNNppppY",
   "YppppNNNNppppY",
@@ -41,148 +41,6 @@
    ]
   },
   {
-   "type": "waermestein",
-   "x": 3,
-   "y": 2,
-   "if": [
-    "!flag:q08_waermestein"
-   ],
-   "talk": [
-    {
-     "zauber": "advoco",
-     "dialog": "waermestein_fund",
-     "set": [
-      "q08_waermestein"
-     ],
-     "sound": "zauber"
-    }
-   ]
-  },
-  {
-   "type": "farn",
-   "x": 12,
-   "y": 1,
-   "if": [
-    "!flag:q08_mondmoos"
-   ],
-   "talk": [
-    {
-     "zauber": "advoco",
-     "dialog": "mondmoos_fund",
-     "set": [
-      "q08_mondmoos"
-     ],
-     "sound": "zauber"
-    }
-   ]
-  },
-  {
-   "type": "winterrose",
-   "x": 6,
-   "y": 4,
-   "if": [
-    "!flag:q08_rose"
-   ],
-   "talk": [
-    {
-     "if": [
-      "flag:q08_waermestein",
-      "flag:q08_mondmoos"
-     ],
-     "dialog": "winterrose_auftau",
-     "set": [
-      "q08_rose"
-     ],
-     "sound": "fund"
-    },
-    {
-     "dialog": "winterrose_vorher"
-    }
-   ]
-  },
-  {
-   "type": "winterrose",
-   "x": 6,
-   "y": 4,
-   "v": "warm",
-   "if": [
-    "flag:q08_rose"
-   ],
-   "talk": [
-    {
-     "dialog": "winterrose_nachher"
-    }
-   ]
-  },
-  {
-   "type": "bluete",
-   "x": 4,
-   "y": 3,
-   "talk": [
-    {
-     "if": [
-      "!flag:q08_rose"
-     ],
-     "dialog": "q08_bluete_vorher"
-    },
-    {
-     "seq": "q08_melodie",
-     "val": 1
-    }
-   ]
-  },
-  {
-   "type": "bluete",
-   "x": 6,
-   "y": 3,
-   "talk": [
-    {
-     "if": [
-      "!flag:q08_rose"
-     ],
-     "dialog": "q08_bluete_vorher"
-    },
-    {
-     "seq": "q08_melodie",
-     "val": 2
-    }
-   ]
-  },
-  {
-   "type": "bluete",
-   "x": 8,
-   "y": 3,
-   "talk": [
-    {
-     "if": [
-      "!flag:q08_rose"
-     ],
-     "dialog": "q08_bluete_vorher"
-    },
-    {
-     "seq": "q08_melodie",
-     "val": 3
-    }
-   ]
-  },
-  {
-   "type": "bluete",
-   "x": 10,
-   "y": 3,
-   "talk": [
-    {
-     "if": [
-      "!flag:q08_rose"
-     ],
-     "dialog": "q08_bluete_vorher"
-    },
-    {
-     "seq": "q08_melodie",
-     "val": 4
-    }
-   ]
-  },
-  {
    "type": "schneehaufen",
    "x": 6,
    "y": 6,
@@ -195,13 +53,25 @@
  ],
  "npcs": [
   {
+   "char": "mailo",
+   "x": 1,
+   "y": 5,
+   "dir": "up",
+   "if": [
+    "quest:Q08",
+    "flag:q08_auftakt",
+    "!flag:q08_ankunft"
+   ]
+  },
+  {
    "char": "wurzelgruen",
    "x": 8,
    "y": 5,
    "dir": "down",
    "turn": true,
    "if": [
-    "quest:Q08"
+    "quest:Q08",
+    "!flag:q08_schreck"
    ],
    "talk": [
     {
@@ -219,9 +89,9 @@
      "if": [
       "quest:Q08",
       "flag:zauber_advoco",
-      "!flag:q08_rose"
+      "!flag:q08_schreck"
      ],
-     "dialog": "wurzelgruen_q08_tipp"
+     "dialog": "wurzelgruen_q08_weiter"
     },
     {
      "if": [
@@ -263,6 +133,14 @@
    "tx": 6,
    "ty": 2,
    "dir": "left"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "to": "gewaechshaus_kammer",
+   "tx": 1,
+   "ty": 4,
+   "dir": "right"
   }
  ],
  "secrets": [

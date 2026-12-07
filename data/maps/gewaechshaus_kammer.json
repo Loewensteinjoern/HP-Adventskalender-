@@ -1,0 +1,178 @@
+{
+ "name": "Wärmekammer",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.22,
+  "tint": "40,55,70",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "YYYYYYYYYY",
+  "YppppppppY",
+  "YppnnnnppY",
+  "YppnnnnppY",
+  "<ppppppppY",
+  "YppppppppY",
+  "YppppppppY",
+  "YppppppppY",
+  "YYYYYYYYYY"
+ ],
+ "objects": [
+  {
+   "type": "waermestein",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "!flag:q08_waermestein"
+   ],
+   "talk": [
+    {
+     "zauber": "advoco",
+     "dialog": "waermestein_fund",
+     "set": [
+      "q08_waermestein"
+     ],
+     "sound": "zauber"
+    }
+   ]
+  },
+  {
+   "type": "farn",
+   "x": 7,
+   "y": 1,
+   "if": [
+    "!flag:q08_mondmoos"
+   ],
+   "talk": [
+    {
+     "zauber": "advoco",
+     "dialog": "mondmoos_fund",
+     "set": [
+      "q08_mondmoos"
+     ],
+     "sound": "zauber"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 4,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "schneehaufen_kammer"
+    }
+   ]
+  },
+  {
+   "type": "blumen4",
+   "x": 4,
+   "y": 6,
+   "if": [
+    "!flag:q08_schreck"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q08_waermestein",
+      "flag:q08_mondmoos"
+     ],
+     "dialog": "blumen4_auftau",
+     "set": [
+      "q08_schreck"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "blumen4_vorher"
+    }
+   ]
+  },
+  {
+   "type": "blumen4",
+   "x": 4,
+   "y": 6,
+   "v": "warm",
+   "if": [
+    "flag:q08_schreck"
+   ],
+   "talk": [
+    {
+     "dialog": "blumen4_nachher"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "wurzelgruen",
+   "x": 6,
+   "y": 6,
+   "dir": "left",
+   "turn": true,
+   "if": [
+    "quest:Q08",
+    "flag:zauber_advoco"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q08_schreck",
+      "!flag:q08_lauf"
+     ],
+     "dialog": "wurzelgruen_lauf_erklaerung",
+     "minigame": {
+      "type": "lauf",
+      "raetsel": "q08_lauf"
+     },
+     "win": {
+      "dialog": "q08_lauf_geschafft",
+      "set": [
+       "q08_lauf"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "if": [
+      "flag:q08_lauf"
+     ],
+     "dialog": "wurzelgruen_kammer_danke"
+    },
+    {
+     "dialog": "wurzelgruen_kammer_warten"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 4,
+   "to": "gewaechshaus",
+   "tx": 12,
+   "ty": 5,
+   "dir": "left"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "frost_kammer",
+   "x": 2,
+   "y": 7,
+   "found": {
+    "dialog": "frost_kammer",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "mondstaub_kammer",
+   "x": 7,
+   "y": 7,
+   "found": {
+    "dialog": "mondstaub_kammer",
+    "sound": "fund"
+   }
+  }
+ ]
+}

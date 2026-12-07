@@ -192,22 +192,22 @@
   "steps": [
    {
     "flag": "zauber_advoco",
-    "text": "Sprich mit Prof. Wurzelgrün im Gewächshaus-Garten. Der Weg führt über einen neuen Gang hinter dem Innenhof."
+    "text": "Folge Mailo zu Prof. Wurzelgrün im Gewächshaus-Garten. Der Weg führt über einen neuen Gang hinter dem Innenhof."
    },
    {
     "flags": [
      "q08_waermestein",
      "q08_mondmoos"
     ],
-    "text": "Ruf mit Advoco einen Wärmestein und etwas Mondmoos herbei ({n}/2)."
+    "text": "Ruf in der Wärmekammer mit Advoco einen Wärmestein und etwas Mondmoos herbei ({n}/2)."
    },
    {
-    "flag": "q08_rose",
-    "text": "Bring beide zur Winterrose und sprich sie an (A)."
+    "flag": "q08_schreck",
+    "text": "Tau die erste Blüte mit Stein und Moos auf."
    },
    {
-    "flag": "q08_melodie",
-    "text": "Die aufgetauten Blüten summen eine Melodie. Spiel sie ihnen nach (A an einer Blüte). Vier Durchgänge, jeder länger."
+    "flag": "q08_lauf",
+    "text": "Trag alle vier Blüten durch den Schnee ins Warme (A: über Eishügel springen, B: unter Windhauch ducken)."
    }
   ],
   "haken": "haken_8"

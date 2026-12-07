@@ -55,36 +55,47 @@ const SHOTS = process.argv[2] || null;
     if (!sah && !(await st()).flags['gesehen_' + haken]) errors.push(haken + ' startet nicht');
   };
 
-  // --- Tag 8: Q08 Die Winterrose (Gewächshaus-Garten) ---
+  // --- Tag 8: Q08 Die Winterrose (Gewächshaus-Garten + Wärmekammer) ---
   await startClean(8);
   if ((await tag()).tag !== 8) errors.push('Testsprung: Tag 8 erwartet');
   if ((await st()).flags.zauber_advoco) errors.push('Advoco ist vor Q08 schon bekannt');
-  // Echter Weg: Innenhof → Glashausgang (neuer Übergangsraum) → Gewächshaus
+  await expect('q08_auftakt', 'Q08: Mailo stürmt zu Beginn des Tages herein');
+  if ((await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo begleitet Charly schon vor der Ankunft im Gewächshaus');
+  // Echter Weg: Innenhof → Glashausgang (Übergangsraum) → Gewächshaus
   await go('innenhof', 19, 5, 'right'); await walk(21, 5);
   if ((await st()).map !== 'glashausgang') errors.push('Q08: Weg zum Glashausgang klappt nicht (' + (await st()).map + ')');
   await shot('w12_glashausgang');
   await walk(7, 2);
   if ((await st()).map !== 'gewaechshaus') errors.push('Q08: Weg ins Gewächshaus klappt nicht (' + (await st()).map + ')');
+  await drain();   // Ankunftsszene: Mailo führt zu Wurzelgrün
   await shot('w13_gewaechshaus');
+  await expect('q08_ankunft', 'Q08: Ankunftsszene bei Wurzelgrün spielt nicht');
+  if (!(await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo begleitet Charly nach der Ankunft nicht');
   await npc('wurzelgruen'); await expect('zauber_advoco', 'Q08: Advoco bei Wurzelgrün gelernt');
-  await go('gewaechshaus', 3, 3, 'up'); await cast('advoco'); await drain(); await expect('q08_waermestein', 'Q08: Wärmestein gerufen');
-  await go('gewaechshaus', 12, 2, 'up'); await cast('advoco'); await drain(); await expect('q08_mondmoos', 'Q08: Mondmoos gerufen');
-  await go('gewaechshaus', 6, 5, 'up'); await talk(); await expect('q08_rose', 'Q08: Winterrose aufgetaut');
-  // Melodie der Blüten: vier Durchgänge mit wachsender Länge, erst falsch, dann richtig
-  const bx = { 1: 4, 2: 5, 3: 8, 4: 10 }, by = { 1: 4, 2: 3, 3: 4, 4: 4 }, bdir = { 1: 'up', 2: 'right', 3: 'up', 4: 'up' };
-  const folgen8 = [[2, 1, 4, 3], [3, 4, 1, 2, 4], [1, 4, 2, 3, 1, 4], [4, 2, 3, 1, 4, 2, 1, 3]];
-  const tippe8 = async n => { await go('gewaechshaus', bx[n], by[n], bdir[n]); await key('Enter', 1, 160); };
-  await tippe8(1); await drain();   // falsch: Durchgang 1 beginnt mit Blüte 2, nicht 1
-  if ((await st()).flags.q08_melodie_runde) errors.push('Q08: falsche Blüte zählt');
-  for (let r = 0; r < 4; r++) {
-    for (const n of folgen8[r]) await tippe8(n);
-    await drain();
-    if (r < 3 && (await st()).flags.q08_melodie_runde !== r + 1) errors.push('Q08: Durchgang ' + (r + 1) + ' nicht geschafft');
+  await npc('wurzelgruen');   // Hinweis auf die Wärmekammer
+  await go('gewaechshaus', 12, 5, 'right'); await walk(13, 5);
+  if ((await st()).map !== 'gewaechshaus_kammer') errors.push('Q08: Weg in die Wärmekammer klappt nicht (' + (await st()).map + ')');
+  await shot('w13b_waermekammer');
+  await go('gewaechshaus_kammer', 2, 2, 'up'); await cast('advoco'); await drain(); await expect('q08_waermestein', 'Q08: Wärmestein gerufen');
+  await go('gewaechshaus_kammer', 7, 2, 'up'); await cast('advoco'); await drain(); await expect('q08_mondmoos', 'Q08: Mondmoos gerufen');
+  await go('gewaechshaus_kammer', 4, 7, 'up'); await talk(); await expect('q08_schreck', 'Q08: erste Blüte aufgetaut, Wurzelgrün erschrickt');
+  // Lauf-Minispiel: vier Durchgänge mit wachsender Länge, A über Eishügel, B unter Windhauch
+  await npc('wurzelgruen');   // Erklärung, danach startet das Minispiel
+  for (let i = 0; i < 400; i++) {
+    const m = await page.evaluate(() => window.__mini());
+    if (!m || m.type !== 'lauf') break;
+    if (m.phase === 'lauf') await key(m.muster[m.idx] === 'A' ? 'Enter' : 'x', 1, 160);
+    else await wait(150);
   }
-  await drain(); await expect('q08_melodie', 'Q08: Melodie der Blüten'); await shot('w14_bluete');
+  await drain();
+  await expect('q08_lauf', 'Q08: Blüten-Lauf durch den Schnee geschafft'); await shot('w14_lauf');
   if ((await st()).done.indexOf('Q08') < 0) errors.push('Q08 nicht abgeschlossen');
   await go('glashausgang', 2, 2, 'down'); await secret('glut_glashausgang'); await secret('geheim_glashausgang');
   await go('gewaechshaus', 5, 5, 'down'); await secret('schmuck_8'); await secret('glut_gewaechshaus');
+  await go('gewaechshaus_kammer', 2, 7, 'down'); await secret('frost_kammer'); await secret('mondstaub_kammer');
+  await go('gemeinschaftsraum', 14, 4, 'up'); await page.evaluate(() => window.__next()); await drain();   // Mailo rollt sich zu Diego ins Körbchen
+  await expect('q08_mailo_bleibt', 'Q08: Mailo rollt sich zu Diego ins Körbchen');
+  if ((await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo bleibt Begleiter, obwohl er ins Körbchen soll');
   await tagEnde('haken_8');
   await expect('gesehen_haken_8', 'Haken 8 nicht als gesehen gemerkt');
 

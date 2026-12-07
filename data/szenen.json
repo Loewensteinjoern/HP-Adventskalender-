@@ -1106,10 +1106,10 @@
   },
   {
    "ort": {
-    "map": "gewaechshaus",
+    "map": "gewaechshaus_kammer",
     "kamera": [
-     6,
-     4
+     4,
+     6
     ],
     "nacht": true,
     "musik": "hof"
@@ -1124,8 +1124,8 @@
   {
    "fx": {
     "art": "funken",
-    "x": 6,
-    "y": 4,
+    "x": 4,
+    "y": 6,
     "w": 1,
     "zeit": 1.6
    }
@@ -2075,6 +2075,141 @@
    "aktion": {
     "set": [
      "q07_such_offen"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q08_auftakt": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    17,
+    2
+   ],
+   "zeit": 1.0
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     15,
+     3
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "kamera": [
+    14,
+    4
+   ],
+   "zeit": 0.6
+  },
+  {
+   "sag": "q08_mailo_auftakt"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     17,
+     2
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q08_auftakt"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q08_ankunft": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    1,
+    5
+   ],
+   "zeit": 0.8
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     7,
+     5
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "kamera": [
+    8,
+    5
+   ],
+   "zeit": 0.6
+  },
+  {
+   "sag": "q08_ankunft_wurzelgruen"
+  },
+  {
+   "aktion": {
+    "join": "mailo"
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q08_ankunft"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q08_mailo_koerbchen": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    12,
+    4
+   ],
+   "zeit": 0.6
+  },
+  {
+   "sag": "q08_mailo_koerbchen"
+  },
+  {
+   "aktion": {
+    "leave": "mailo"
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q08_mailo_bleibt"
     ]
    }
   },

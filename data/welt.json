@@ -94,6 +94,31 @@
     "flag:q07_tau_wurzelgruen",
     "!flag:q07_such_offen"
    ]
+  },
+  {
+   "szene": "q08_auftakt",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q08",
+    "!flag:q08_auftakt"
+   ]
+  },
+  {
+   "szene": "q08_ankunft",
+   "if": [
+    "map:gewaechshaus",
+    "quest:Q08",
+    "!flag:q08_ankunft"
+   ]
+  },
+  {
+   "szene": "q08_mailo_koerbchen",
+   "if": [
+    "map:gemeinschaftsraum",
+    "follower:mailo",
+    "flag:q08_lauf",
+    "!flag:q08_mailo_bleibt"
+   ]
   }
  ],
  "haken0": "haken_0",

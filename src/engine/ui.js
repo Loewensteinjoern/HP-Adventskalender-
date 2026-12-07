@@ -341,6 +341,7 @@ const UI = {
     const M = G.mini; if (!M) return;
     if (M.type === 'uhr') return this.uhr(G, M, time);
     if (M.type === 'tetris') return this.tetris(G, M);
+    if (M.type === 'lauf') return this.lauf(G, M);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -387,6 +388,26 @@ const UI = {
     if (q.tipp && M.fehler && M.fehler[Math.min(M.round, M.fragen.length - 1)]) R.wrap('Tipp: ' + q.tipp, 400, 11, 600).forEach((l, i) => R.text(l, cx, 148 + i * 14, { size: 11, align: 'center', color: '#9ad0ff', weight: 600 }));
     R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'falsch' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
     R.text('B: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
+  },
+  // Lauf-Minispiel: Blumen durch den Schnee tragen, Eishügel (A) und Windhauch (B)
+  lauf(G, M) {
+    const c = R.ctx, p = Pen(c), cx = VIEW_W / 2, gy = 230, gx = 56, gw = 368;
+    c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    R.panel(40, 16, 432, 352);
+    const blumen = (M.raetsel.blumen || [])[M.round] || '';
+    R.text('Durch den Schnee – ' + blumen + ' Blüte', cx, 38, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
+    R.text('Durchgang ' + (M.round + 1) + ' von ' + M.raetsel.runden.length, cx, 56, { size: 11, align: 'center', color: '#c8b898' });
+    p.r(gx, gy, gw, 6, '#8a6a3a');
+    p.r(gx + 16, gy - 28, 12, 28, '#2a5ea8'); p.circ(gx + 22, gy - 34, 8, '#f0c89a');
+    if (M.phase === 'lauf') {
+      const art = M.muster[M.idx], k = Math.min(1, M.t / M.dauer), x = gx + gw - 14 - k * (gw - 70);
+      if (art === 'A') { p.r(x - 9, gy - 15, 18, 15, '#eaf6ff'); p.r(x - 11, gy - 3, 22, 3, '#cfe8ff'); }
+      else { p.ell(x, gy - 36, 18, 8, '#cfe8ff'); p.ell(x, gy - 32, 11, 5, '#eaf6ff'); }
+    }
+    const msg = M.phase === 'fail' ? 'Autsch! Dieser Durchgang beginnt von vorn.' : M.phase === 'ok' ? 'Geschafft! Die Blüte ist in Sicherheit.'
+      : 'A: über den Eishügel springen · B: unter dem Windhauch wegducken';
+    R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'fail' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
+    R.text('Menü-Taste: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
   },
   // Nikolaus-Minispiel: Päckchen fallen und werden in Reihen gestapelt
   tetris(G, M) {

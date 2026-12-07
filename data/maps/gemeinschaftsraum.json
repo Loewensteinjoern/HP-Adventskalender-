@@ -497,6 +497,16 @@
  ],
  "npcs": [
   {
+   "char": "mailo",
+   "x": 17,
+   "y": 2,
+   "dir": "down",
+   "if": [
+    "quest:Q08",
+    "!flag:q08_auftakt"
+   ]
+  },
+  {
    "char": "diego",
    "x": 12,
    "y": 4,

@@ -828,6 +828,13 @@
   "frames": 2,
   "fps": 2
  },
+ "blumen4": {
+  "paint": "blumen4",
+  "w": 1,
+  "h": 1,
+  "up": 16,
+  "solid": true
+ },
  "winterrose": {
   "paint": "winterrose",
   "w": 1,

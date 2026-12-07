@@ -300,6 +300,14 @@ const PAINT_OBJ = {
     if (warm) { p.ell(11, 24, 3, 2, '#3a7a3a'); p.ell(21, 24, 3, 2, '#3a7a3a'); }
     else { p.px(12, 14, '#ffffff'); p.px(20, 15, '#ffffff'); p.px(16, 10, '#eaf6ff'); }
   },
+  // Vier Winterrosen-Blüten in der Wärmekammer, Q08: gefroren (Standard) oder aufgetaut (v: "warm")
+  blumen4(p, f, R, W, H, v) {
+    p.r(13, 36, 6, 8, '#3a7a3a');
+    const warm = v === 'warm';
+    const farben = warm ? ['#c8282a', '#2a5ea8', '#e0b02a', '#eaf6ff'] : ['#bcd8ee', '#bcd8ee', '#bcd8ee', '#bcd8ee'];
+    const pos = [[8, 25], [14, 20], [20, 25], [16, 30]];
+    pos.forEach((xy, i) => { p.ell(xy[0], xy[1], 4, 3, farben[i]); p.px(xy[0], xy[1] - 1, warm ? '#fff2b0' : '#ffffff'); });
+  },
   // Singende Blüte, Q08-Rätsel (wie die singenden Kerzen, nur Blumen statt Flammen)
   bluete(p, f) {
     p.r(14, 26, 4, 8, '#3a7a3a');

@@ -185,6 +185,49 @@
    "dialog": "q08_melodie_weiter"
   }
  },
+ "q08_lauf": {
+  "type": "lauf",
+  "blumen": [
+   "rote",
+   "blaue",
+   "gelbe",
+   "weiße"
+  ],
+  "runden": [
+   [
+    "A",
+    "B",
+    "A",
+    "B"
+   ],
+   [
+    "B",
+    "A",
+    "B",
+    "A",
+    "B"
+   ],
+   [
+    "A",
+    "B",
+    "B",
+    "A",
+    "B",
+    "A"
+   ],
+   [
+    "B",
+    "A",
+    "A",
+    "B",
+    "A",
+    "B",
+    "B",
+    "A"
+   ]
+  ],
+  "failSound": "jaul"
+ },
  "q09_phoenixkunde": {
   "titel": "Die Phönixkunde-Tafel",
   "fragen": [

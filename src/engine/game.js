@@ -610,6 +610,11 @@ const G = {
       this.mini = { cfg, onWin, type: 'tetris', board: this.tetrisEmptyBoard(), cur: null, next: null, fallT: 0, fallBase: 0.8, score: 0, msg: null, msgT: 0 };
       this.mode = 'mini'; return;
     }
+    if (cfg.type === 'lauf') {
+      const P = DATA.puzzles[cfg.raetsel];
+      this.mini = { cfg, onWin, type: 'lauf', raetsel: P, round: 0, muster: P.runden[0], idx: 0, phase: 'lauf', t: 0, dauer: 1.8 };
+      this.mode = 'mini'; return;
+    }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
     this.mini = { cfg, onWin, round: 0, seq, phase: 'show', t: -0.6, idx: -1, pos: 0, lit: null, litT: 0 };
@@ -618,6 +623,7 @@ const G = {
   updateMini(dt) {
     if (this.mini.type === 'uhr') return this.updateUhr(dt);
     if (this.mini.type === 'tetris') return this.updateTetris(dt);
+    if (this.mini.type === 'lauf') return this.updateLauf(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -680,6 +686,30 @@ const G = {
       if (M.hour === M.fragen[M.round].stunde) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
     }
+  },
+  // Lauf-Minispiel (wie der Dino-Lauf): Blumen durch den Schnee tragen, über Eishügel springen (A), unter Windhauch wegducken (B)
+  updateLauf(dt) {
+    const M = this.mini;
+    if (IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('lauf_abbruch'); return; }
+    M.t += dt;
+    if (M.phase === 'fail') { if (M.t > 1.4) { M.idx = 0; M.t = 0; M.phase = 'lauf'; } return; }
+    if (M.phase === 'ok') {
+      if (M.t > 1.1) {
+        M.round++;
+        if (M.round >= M.raetsel.runden.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
+        M.muster = M.raetsel.runden[M.round]; M.idx = 0; M.t = 0; M.phase = 'lauf';
+      }
+      return;
+    }
+    const taste = IN.take('a') ? 'A' : IN.take('b') ? 'B' : null;
+    if (taste) {
+      if (taste === M.muster[M.idx]) {
+        AU.sfx('blip'); M.idx++; M.t = 0;
+        if (M.idx >= M.muster.length) { M.phase = 'ok'; M.t = 0; AU.sfx('spur'); }
+      } else { M.phase = 'fail'; M.t = 0; AU.sfx(M.raetsel.failSound || 'jaul'); }
+      return;
+    }
+    if (M.t > M.dauer) { M.phase = 'fail'; M.t = 0; AU.sfx(M.raetsel.failSound || 'jaul'); }
   },
   // Nikolaus-Minispiel: Päckchen fallen lassen, verschieben, drehen, Reihen voll machen
   tetrisEmptyBoard() { return Array.from({ length: TETRIS_ROWS }, () => Array(TETRIS_COLS).fill(null)); },
