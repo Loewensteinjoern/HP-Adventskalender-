@@ -52,3 +52,15 @@ function findPath(m, from, to, ctx, maxLen) {
   }
   return null;
 }
+
+// Nächster Raum auf dem kürzesten Weg (Breitensuche über die Türen) von Karte a nach Karte ziel
+function naechsterRaum(a, ziel) {
+  if (a === ziel || !DATA.maps[a] || !DATA.maps[ziel]) return null;
+  const prev = { [a]: null }, q = [a];
+  while (q.length) {
+    const id = q.shift();
+    if (id === ziel) { let k = id; while (prev[k] !== a) k = prev[k]; return k; }
+    ((DATA.maps[id] || {}).doors || []).forEach(d => { if (DATA.maps[d.to] && !(d.to in prev)) { prev[d.to] = id; q.push(d.to); } });
+  }
+  return null;
+}

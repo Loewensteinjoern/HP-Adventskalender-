@@ -60,17 +60,25 @@ const SHOTS = process.argv[2] || null;
   if ((await tag()).tag !== 8) errors.push('Testsprung: Tag 8 erwartet');
   if ((await st()).flags.zauber_advoco) errors.push('Advoco ist vor Q08 schon bekannt');
   await expect('q08_auftakt', 'Q08: Mailo stürmt zu Beginn des Tages herein');
-  if (!(await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo führt nach dem Auftakt nicht als Begleiter auf dem Weg');
-  // Echter Weg: Innenhof → Glashausgang (Übergangsraum) → Gewächshaus
-  await go('innenhof', 19, 5, 'right'); await walk(21, 5);
-  if ((await st()).map !== 'glashausgang') errors.push('Q08: Weg zum Glashausgang klappt nicht (' + (await st()).map + ')');
-  await shot('w12_glashausgang');
-  await walk(7, 2);
-  if ((await st()).map !== 'gewaechshaus') errors.push('Q08: Weg ins Gewächshaus klappt nicht (' + (await st()).map + ')');
-  await drain();   // Ankunftsszene: Mailo führt zu Wurzelgrün
+  if ((await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo läuft hinterher statt vorweg');
+  // Mailo führt wie Wurzelgrün im Prolog: läuft vor, wartet vor der richtigen Tür, Charly folgt ihm zu Fuß durch jede Tür
+  for (const raum of ['gemeinschaftsraum', 'kellergang', 'schlosskern', 'arkadengang', 'innenhof', 'glashausgang']) {
+    let t = null;
+    for (let i = 0; i < 80; i++) { t = await page.evaluate(() => window.__tour()); if (t.guide && t.guide.tuer && t.guide.rest === 0 && !t.guide.moving) break; await wait(150); }
+    const s = await st();
+    if (s.map !== raum) { errors.push('Q08-Führung: erwartet ' + raum + ', Charly ist in ' + s.map); break; }
+    if (!t.guide || !t.guide.tuer) { errors.push('Q08-Führung: Mailo wartet in ' + raum + ' nicht vor einer Tür'); break; }
+    if (raum === 'kellergang') await shot('w11_mailo_fuehrt');
+    await walk(t.guide.tuer.x, t.guide.tuer.y);
+  }
+  if ((await st()).map !== 'gewaechshaus') errors.push('Q08: Mailo führt nicht bis ins Gewächshaus (' + (await st()).map + ')');
+  await drain();   // Ankunftsszene: Mailo rennt zu Wurzelgrün und kommt dann mit
   await shot('w13_gewaechshaus');
   await expect('q08_ankunft', 'Q08: Ankunftsszene bei Wurzelgrün spielt nicht');
   if (!(await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo begleitet Charly nach der Ankunft nicht');
+  if ((await page.evaluate(() => window.__tour())).guide) errors.push('Q08: Mailo führt nach der Ankunft immer noch');
+  await go('glashausgang', 2, 2, 'down'); await shot('w12_glashausgang');
+  await go('gewaechshaus', 6, 5, 'right');
   await npc('wurzelgruen'); await expect('zauber_advoco', 'Q08: Advoco bei Wurzelgrün gelernt');
   await npc('wurzelgruen');   // Hinweis auf die Wärmekammer
   await go('gewaechshaus', 12, 5, 'right'); await walk(13, 5);
@@ -79,24 +87,67 @@ const SHOTS = process.argv[2] || null;
   await go('gewaechshaus_kammer', 2, 2, 'up'); await cast('advoco'); await drain(); await expect('q08_waermestein', 'Q08: Wärmestein gerufen');
   await go('gewaechshaus_kammer', 7, 2, 'up'); await cast('advoco'); await drain(); await expect('q08_mondmoos', 'Q08: Mondmoos gerufen');
   await go('gewaechshaus_kammer', 4, 7, 'up'); await talk(); await expect('q08_schreck', 'Q08: erste Blüte aufgetaut, Wurzelgrün erschrickt');
-  // Lauf-Minispiel: vier Durchgänge mit wachsender Länge, A über Eishügel, B unter Windhauch
+  // Blüten-Lauf wie der Dino-Lauf: echte Tasten, gespielt von einem Mitspieler im Browser (springt mit Enter, hält x zum Ducken).
+  // Beim ersten Hindernis tut er absichtlich nichts: dann muss der Durchgang von vorn beginnen.
   await npc('wurzelgruen');   // Erklärung, danach startet das Minispiel
-  for (let i = 0; i < 400; i++) {
+  if (((await page.evaluate(() => window.__mini())) || {}).type !== 'lauf') errors.push('Q08: Blüten-Lauf startet nicht');
+  await page.evaluate(() => {
+    const down = k => window.dispatchEvent(new KeyboardEvent('keydown', { key: k })), up = k => window.dispatchEvent(new KeyboardEvent('keyup', { key: k }));
+    let duck = false, sprungT = 0; window.__botSchlaf = true; window.__botLog = { fehl: 0, sprung: 0, duck: 0, maxHoehe: 0, runden: 0 };
+    const tick = () => {
+      const m = window.__mini();
+      if (!m || m.type !== 'lauf') { if (duck) up('x'); return; }
+      const B = window.__botLog;
+      if (m.phase === 'lauf' && !window.__botSchlaf) {
+        const S = m.lauf.S, st = m.lauf.strecke, lead = 0.12 * S.tempo, o = st.hind.find(h => h.x + h.w > S.x);
+        let willDucken = false; B.maxHoehe = Math.max(B.maxHoehe, S.hoehe); if (S.duck) B.duck++;
+        if (o) {
+          const ab = o.x - (S.x + (S.duck ? 22 : 16));
+          if (o.y > 0) willDucken = ab <= lead + 6;
+          else if (S.boden && ab <= lead && performance.now() > sprungT) { down('Enter'); setTimeout(() => up('Enter'), 40); sprungT = performance.now() + 250; B.sprung++; }
+        }
+        if (willDucken !== duck) { (willDucken ? down : up)('x'); duck = willDucken; }
+      } else {
+        if (duck) { up('x'); duck = false; }
+        if (m.phase === 'fail') { window.__botSchlaf = false; B.fehl = m.lauf.fehl; }
+        if (m.phase === 'ok') B.runden = m.round + 1;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  let geduckt = false, gesprungen = false;
+  for (let i = 0; i < 1800; i++) {
     const m = await page.evaluate(() => window.__mini());
     if (!m || m.type !== 'lauf') break;
-    if (m.phase === 'lauf') await key(m.muster[m.idx] === 'A' ? 'Enter' : 'x', 1, 160);
-    else await wait(150);
+    const S = m.lauf.S;
+    if (m.phase === 'lauf' && S.duck && !geduckt && m.round === 1) { geduckt = true; await shot('w14_lauf_ducken'); }
+    if (m.phase === 'lauf' && S.hoehe > 45 && !gesprungen && m.round === 1) { gesprungen = true; await shot('w14_lauf_springen'); }
+    await wait(100);
   }
+  const bot = await page.evaluate(() => window.__botLog);
+  if (bot.fehl < 1) errors.push('Q08: Berührung eines Hindernisses startet den Durchgang nicht neu');
+  if (!(bot.maxHoehe > 60 && bot.duck > 0 && bot.sprung >= 30)) errors.push('Q08: Springen/Ducken im Blüten-Lauf wirkt nicht (' + JSON.stringify(bot) + ')');
+  if ((await page.evaluate(() => window.__mini()))) errors.push('Q08: Blüten-Lauf endet nicht');
   await drain();
-  await expect('q08_lauf', 'Q08: Blüten-Lauf durch den Schnee geschafft'); await shot('w14_lauf');
+  await expect('q08_lauf', 'Q08: Blüten-Lauf durch den Schnee geschafft');
   if ((await st()).done.indexOf('Q08') < 0) errors.push('Q08 nicht abgeschlossen');
   await go('glashausgang', 2, 2, 'down'); await secret('glut_glashausgang'); await secret('geheim_glashausgang');
   await go('gewaechshaus', 5, 5, 'down'); await secret('schmuck_8'); await secret('glut_gewaechshaus');
   await go('gewaechshaus_kammer', 2, 7, 'down'); await secret('frost_kammer'); await secret('mondstaub_kammer');
-  await go('gemeinschaftsraum', 14, 4, 'up'); await page.evaluate(() => window.__next()); await drain();   // Mailo rollt sich zu Diego ins Körbchen
-  await expect('q08_mailo_bleibt', 'Q08: Mailo rollt sich zu Diego ins Körbchen');
-  if ((await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo bleibt Begleiter, obwohl er ins Körbchen soll');
+  // Zurück im Gemeinschaftsraum bleibt Mailo dabei, solange Charly weiterspielt …
+  await go('gemeinschaftsraum', 14, 4, 'up'); await page.evaluate(() => window.__next()); await drain();
+  if (!(await st()).followers.some(f => f.char === 'mailo') || (await st()).flags.q08_mailo_bleibt) errors.push('Q08: Mailo geht schon vor dem Tagesende ins Körbchen');
+  // … und rollt sich erst beim Tagesende mit Diego im Körbchen zusammen (und bleibt dort)
   await tagEnde('haken_8');
+  await expect('q08_mailo_bleibt', 'Q08: Mailo rollt sich zum Tagesende zu Diego ins Körbchen');
+  if ((await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo bleibt nach der Nacht Begleiter statt im Körbchen');
+  if ((await st()).followers.some(f => f.pose)) errors.push('Q08: Diego liegt nach der Nacht noch im Körbchen, obwohl Charly weiterspielt');
+  if ((await st()).map === 'gemeinschaftsraum') {
+    const korb = (await page.evaluate(() => window.__npcInfo())).find(n => n.char === 'mailo');
+    if (!korb || korb.pose !== 'schlaf') errors.push('Q08: Mailo liegt nach der Nacht nicht schlafend im Körbchen');
+    await shot('w14b_mailo_koerbchen');
+  }
   await expect('gesehen_haken_8', 'Haken 8 nicht als gesehen gemerkt');
 
   // --- Tag 9: Q09 Die Kreidekrone (Ostflügelgang + Klassenzimmer) ---

@@ -317,12 +317,82 @@ function drawWichtWache(dir, fr) {
 }
 const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, frostwicht_wache: drawWichtWache };
 
+// Charly von der Seite für den Blüten-Lauf (läuft nach rechts, Blüte in der Hand), 44×48, Fußsohle auf Zeile 47
+// pose: 'lauf' (fr 0–3), 'sprung', 'duck' (fr 0–1). Trefferbox: stehend ab x 14 (16 breit), geduckt ab x 12 (22 breit)
+function drawLaeufer(pose, fr, farbe) {
+  const L = LOOKS.charly, c = mkCanvas(48, 48), p = Pen(c.getContext('2d'));
+  const dick = (a, b, col, w) => { const n = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), 1); for (let i = 0; i <= n; i++) p.r(Math.round(a[0] + (b[0] - a[0]) * i / n) - (w >> 1), Math.round(a[1] + (b[1] - a[1]) * i / n) - (w >> 1), w, w, col); };
+  const bein = (hip, knie, fuss, col, schuh) => { dick(hip, knie, col, 3); dick(knie, fuss, col, 3); p.r(fuss[0] - 2, fuss[1] - 1, 6, 2, schuh); p.r(fuss[0] + 3, fuss[1], 1, 1, schuh); };
+  const blume = (x, y) => {
+    const dunkel = shade(farbe, -0.35), hell = shade(farbe, 0.45);
+    p.circ(x, y, 4, farbe); p.r(x - 3, y - 1, 2, 2, dunkel); p.r(x + 1, y - 3, 2, 2, dunkel); p.r(x, y + 1, 2, 1, dunkel); p.px(x, y, dunkel);
+    p.r(x - 2, y - 4, 3, 1, hell); p.px(x + 3, y + 1, hell);
+  };
+  const stiel = (a, b) => { p.line(a[0], a[1], b[0], b[1], '#2f6a2a'); p.line(a[0] + 1, a[1], b[0] + 1, b[1], '#3f8a34'); const m = [Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)]; p.r(m[0] + 1, m[1], 3, 2, '#4a9a3a'); };
+  const BEIN = ['#3a2a22', '#241a16'], SCHUH = ['#4a2e1e', '#2a1a10'];
+  if (pose === 'duck') {
+    const b = fr % 2;
+    // hinteres Bein, Körper geduckt, vorderes Bein
+    bein([21, 42], [17, 44], b ? [15, 46] : [19, 46], BEIN[1], SCHUH[1]);
+    p.r(9, 30 + b, 5, 3, L.hairD); p.r(11, 29 + b, 9, 4, L.hair);                       // Haare wehen nach hinten
+    for (let y = 33; y <= 43; y++) { const xb = Math.round(15 - (y - 33) * 0.5), xf = Math.round(30 + (y - 33) * 0.2); p.r(xb, y, xf - xb, 1, L.robe); p.r(xb, y, 2, 1, L.robeD); p.r(xf - 1, y, 1, 1, L.robeL); }
+    p.r(10, 43, 23, 1, L.robeD);
+    bein([25, 42], [29, 43], b ? [26, 46] : [30, 46], BEIN[0], SCHUH[0]);
+    p.r(17, 34 + b, 8, 2, L.trim); p.r(24, 33, 7, 2, L.trim);                             // Schal
+    p.circ(31, 32, 6, L.skin); p.ell(30, 29, 7, 4, L.hair); p.r(23, 28, 6, 6, L.hair); p.r(26, 27, 5, 1, L.hairL);
+    p.r(27, 31, 2, 3, L.skinD);                                                              // Ohr
+    p.r(34, 31, 2, 2, '#2a1a14'); p.px(35, 31, '#ffffff');
+    const g = L.glasses; p.r(33, 30, 4, 1, g); p.r(33, 33, 4, 1, g); p.r(33, 30, 1, 4, g); p.r(36, 30, 1, 4, g); p.r(28, 31, 5, 1, g);
+    p.r(34, 35, 2, 1, '#b86a5a'); p.r(32, 34, 2, 1, '#f0a090');
+    dick([28, 37], [35, 40], L.robeD, 3); p.r(35, 39, 3, 3, L.skin);                       // Arm nach vorn
+    stiel([37, 40], [41, 36]); blume(42, 34);
+  } else {
+    const sprung = pose === 'sprung', f = fr % 4, wehe = sprung ? -1 : (f % 2);
+    const hip = [22, 37];
+    const beine = sprung ? [[[27, 40], [25, 44]], [[21, 41], [18, 44]]]
+      : [[[26, 41], [29, 46]], [[23, 42], [23, 46]], [[19, 41], [15, 45]], [[21, 40], [18, 43]]];
+    const nah = sprung ? beine[0] : beine[f], fern = sprung ? beine[1] : beine[(f + 2) % 4];
+    bein(hip, fern[0], fern[1], BEIN[1], SCHUH[1]);
+    // Haare und Schal wehen hinter Charly her
+    p.r(12, 10, 6, 11, L.hair);                                                              // Haare über dem Rücken
+    p.r(8, 11 + wehe, 5, 4, L.hair); p.r(5, 13 + wehe, 4, 3, L.hair); p.r(3, 15 + wehe, 3, 2, L.hairD);
+    p.r(9, 16 + wehe, 4, 2, L.hairD); p.r(10, 12 + wehe, 2, 1, L.hairL);
+    p.r(11, 21 + wehe, 6, 2, L.trim); p.r(6, 22 + (wehe ? 0 : 1), 6, 2, shade(L.trim, -0.15));
+    const flatter = sprung ? 3 : f % 2;
+    for (let y = 20; y <= 38; y++) {
+      const xf = Math.round(27 + (y - 20) * 0.12), xb = Math.round(17 - (y - 20) * 0.22 - Math.max(0, y - 31) * (0.45 + flatter * 0.15));
+      p.r(xb, y, xf - xb, 1, L.robe); p.r(xb, y, 2, 1, L.robeD); p.r(xf - 1, y, 1, 1, L.robeL);
+    }
+    p.r(Math.round(17 - 18 * 0.22 - 7 * (0.45 + flatter * 0.15)), 38, 14, 1, L.robeD);
+    bein(hip, nah[0], nah[1], BEIN[0], SCHUH[0]);
+    p.r(17, 19, 11, 3, L.trim); p.r(17, 21, 11, 1, shade(L.trim, -0.25));                // Schal am Hals
+    // Kopf (Seitenansicht wie im Spiel)
+    p.ell(23, 13, 7, 7, L.skin); p.r(17, 16, 12, 3, L.skin);
+    p.ell(22, 9, 8, 5, L.hair); p.r(14, 8, 9, 7, L.hair); p.r(14, 11, 6, 8, L.hair); p.r(18, 5, 6, 2, L.hairL); p.r(15, 14, 4, 2, L.hairD);
+    p.r(20, 12, 2, 3, L.skinD);
+    p.r(27, 13, 2, 2, '#2a1a14'); p.px(28, 13, '#ffffff'); p.r(30, 15, 1, 2, L.skinD);
+    const g = L.glasses; p.r(26, 12, 4, 1, g); p.r(26, 15, 4, 1, g); p.r(26, 12, 1, 4, g); p.r(29, 12, 1, 4, g); p.r(21, 13, 5, 1, g);
+    p.r(26, 16, 2, 1, '#f0a090'); p.r(27, 18, 2, 1, '#b86a5a');
+    // Arm nach vorn, in der Hand die Blüte
+    const hand = sprung ? [31, 21] : [31, 29 + (f === 1 || f === 3 ? 1 : 0)];
+    dick([23, 23], hand, L.robeD, 3); p.r(23, 22, 2, 2, L.robeL); p.r(hand[0], hand[1] - 1, 3, 3, L.skin);
+    stiel([hand[0] + 2, hand[1]], [hand[0] + 4, hand[1] - 6]); blume(hand[0] + 5, hand[1] - 8);
+  }
+  outline(c, '#24160f');
+  return c;
+}
+
 // Sprite-Speicher: SPR.get('charly', 'down', 0, pose)
 const SPR = {
   cache: {},
   get(key, dir, fr, pose) {
     const k = key + dir + fr + (pose || '');
     if (!this.cache[k]) this.cache[k] = ANIMALS[key] ? ANIMALS[key](dir, fr, pose) : drawHuman(LOOKS[key], dir, fr);
+    return this.cache[k];
+  },
+  laeufer(pose, fr, farbe) {
+    const k = 'lauf' + pose + fr + farbe;
+    if (!this.cache[k]) this.cache[k] = drawLaeufer(pose, fr, farbe);
     return this.cache[k];
   },
 };

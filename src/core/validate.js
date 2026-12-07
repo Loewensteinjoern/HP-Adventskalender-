@@ -111,7 +111,7 @@ function validateData() {
 
   // Szenen (data/szenen.json)
   const objIds = new Set(); Object.keys(maps).forEach(mid => (maps[mid].objects || []).forEach(o => { if (o.id) objIds.add(o.id); }));
-  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour'];
+  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour', 'lotse', 'pose'];
   const posOk = (mid, x, y) => maps[mid] && !tileSolid(maps[mid], x, y);
   Object.keys(DATA.szenen || {}).forEach(id => {
     const where = 'Szene ' + id;
@@ -124,6 +124,8 @@ function validateData() {
       if (st.schwarz) checkAction(st.schwarz, w);
       if (st.figur && !chars[st.figur.char]) E(w + ': Figur „' + st.figur.char + '“ fehlt');
       if (st.blase && !chars[st.blase.char]) E(w + ': Figur „' + st.blase.char + '“ fehlt');
+      if (st.pose && !chars[st.pose.char]) E(w + ': Figur „' + st.pose.char + '“ fehlt');
+      if (Array.isArray(st.lotse) && !(DATA.welt.lotsen || []).length) E(w + ': Lotse ohne Eintrag in welt.json');
       if (st.gehe && !posOk(st.gehe.map, st.gehe.x, st.gehe.y)) E(w + ': Ziel ' + st.gehe.map + ' ungültig');
       if (st.ort && !maps[st.ort.map]) E(w + ': Ort ' + st.ort.map + ' fehlt');
       if (st.musik && !DATA.musik[st.musik]) E(w + ': Musik „' + st.musik + '“ fehlt');
@@ -133,6 +135,15 @@ function validateData() {
   });
   (DATA.welt.auto || []).forEach(a => { if (!DATA.szenen[a.szene]) E('welt.auto: Szene „' + a.szene + '“ fehlt'); checkConds(a.if, 'welt.auto ' + a.szene); });
   if (DATA.welt.haken0 && !DATA.szenen[DATA.welt.haken0]) E('Haken Tag 0 fehlt');
+  // Lotsen (eine Figur führt auf dem kürzesten Weg zu einer Karte) und besondere Nächte
+  (DATA.welt.lotsen || []).forEach(L => {
+    const w = 'Lotse ' + L.id;
+    if (!chars[L.char]) E(w + ': Figur „' + L.char + '“ fehlt');
+    if (!maps[L.ziel]) E(w + ': Ziel „' + L.ziel + '“ fehlt');
+    if (L.dialog) checkDialogRef(L.dialog, w);
+    if (!Array.isArray(L.if) || !L.if.length) E(w + ': braucht Bedingungen'); else checkConds(L.if, w);
+  });
+  (DATA.welt.naechte || []).forEach(n => { if (!DATA.szenen[n.szene]) E('welt.naechte: Szene „' + n.szene + '“ fehlt'); checkConds(n.if, 'welt.naechte ' + n.szene); });
   ['nacht', 'nacht_prolog', 'morgen'].forEach(k => { if (!DATA.szenen[k]) E('Szene „' + k + '“ fehlt (Tagesablauf)'); });
   const ps = DATA.welt.prologStart;
   if (ps && !posOk(ps.map, ps.x, ps.y)) E('Prolog-Start ungültig');
@@ -161,8 +172,17 @@ function validateData() {
     const P = DATA.puzzles[id];
     if (P.fragen) { P.fragen.forEach((f, i) => { if (!f.text || !(f.stunde >= 1 && f.stunde <= 12)) E('Uhr-Rätsel ' + id + ' Frage ' + (i + 1) + ' ungültig'); }); return; }
     if (P.type === 'lauf') {
-      if (!Array.isArray(P.runden) || !P.runden.length || P.runden.some(r => !Array.isArray(r) || !r.length || r.some(v => v !== 'A' && v !== 'B'))) E('Rätsel ' + id + ': Durchgänge ungültig');
-      else P.runden.forEach((r, i) => { if (i && r.length <= P.runden[i - 1].length) E('Rätsel ' + id + ': Durchgang ' + (i + 1) + ' muss länger sein'); });
+      // Blüten-Lauf: je Durchgang "h1.8 W1.6 …" (Hindernis + Sekunden bis zum nächsten), Tempo in px/s
+      if (!Array.isArray(P.runden) || !P.runden.length || !Array.isArray(P.tempo) || P.tempo.length !== P.runden.length || P.tempo.some(t => !(t > 0))) return E('Rätsel ' + id + ': Durchgänge oder Tempo ungültig');
+      if (!Array.isArray(P.blumen) || P.blumen.length < P.runden.length || !Array.isArray(P.farben) || P.farben.length < P.runden.length) E('Rätsel ' + id + ': Blumen oder Farben fehlen');
+      let vorher = null;
+      P.runden.forEach((r, i) => {
+        const toks = String(r).trim().split(/\s+/);
+        if (toks.some(t => { const m = /^([A-Za-z]+)([\d.]+)$/.exec(t); return !m || !LAUF.ARTEN[m[1]] || !(parseFloat(m[2]) >= 0.8); })) return E('Rätsel ' + id + ': Durchgang ' + (i + 1) + ' ungültig (Hindernis unbekannt oder Abstand unter 0,8 s)');
+        const st = laufStrecke(P, i, P.tempo[i]), dauer = st.ziel / P.tempo[i];
+        if (vorher && (st.hind.length <= vorher.n || dauer <= vorher.d)) E('Rätsel ' + id + ': Durchgang ' + (i + 1) + ' muss länger sein');
+        vorher = { n: st.hind.length, d: dauer };
+      });
       return;
     }
     if (Array.isArray(P.runden)) {

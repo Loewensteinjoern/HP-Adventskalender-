@@ -193,40 +193,26 @@
    "gelbe",
    "weiße"
   ],
-  "runden": [
-   [
-    "A",
-    "B",
-    "A",
-    "B"
-   ],
-   [
-    "B",
-    "A",
-    "B",
-    "A",
-    "B"
-   ],
-   [
-    "A",
-    "B",
-    "B",
-    "A",
-    "B",
-    "A"
-   ],
-   [
-    "B",
-    "A",
-    "A",
-    "B",
-    "A",
-    "B",
-    "B",
-    "A"
-   ]
+  "farben": [
+   "#e0384a",
+   "#4a86e8",
+   "#f2c832",
+   "#f6f6ff"
   ],
-  "failSound": "jaul"
+  "tempo": [
+   175,
+   190,
+   205,
+   220
+  ],
+  "vorlauf": 1.8,
+  "runden": [
+   "h1.9 W2.0 h1.8 H2.1 W1.9 h1.8 W2.0 H1.9 h1.8 W2.2",
+   "h1.7 W1.8 H1.6 HH1.9 W1.6 h1.5 W1.8 H1.6 W1.5 HH1.8 h1.6 W1.7 H2.2",
+   "W1.6 h1.4 H1.5 W1.3 HH1.6 W1.4 h1.3 h1.5 W1.6 H1.4 W1.3 HH1.5 h1.4 W1.3 H1.5 W2.2",
+   "h1.4 W1.3 H1.2 W1.1 HH1.4 h1.2 W1.3 H1.2 W1.1 h1.3 HH1.2 W1.4 H1.1 W1.2 h1.3 W1.1 HH1.4 H1.2 W1.3 h2.2"
+  ],
+  "failSound": "autsch"
  },
  "q09_phoenixkunde": {
   "titel": "Die Phönixkunde-Tafel",

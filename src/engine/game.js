@@ -109,7 +109,9 @@ const G = {
   },
   tagBeenden() {
     const s = this.save, d = s.tag, q = this.questFuerTag(d);
-    SZ.start(d === 0 ? 'nacht_prolog' : 'nacht', () => {
+    const nv = d === 0 ? null : (DATA.welt.naechte || []).find(n => condsOk(n.if, this.ctx()));
+    SZ.start(d === 0 ? 'nacht_prolog' : nv ? nv.szene : 'nacht', () => {
+      if (this.followers.some(f => f.pose || f.skript)) this.placeFollowers();
       s.tagEnde = true; if (d === 0) s.flags.prolog_fertig = true;
       this.persist();
       const haken = d === 0 ? DATA.welt.haken0 : q && q.haken;
@@ -152,9 +154,19 @@ const G = {
   },
   frageStellen(titel, opts, cb) { this.frage = { titel, opts, cb }; this.mode = 'frage'; UI.sel = 0; },
 
-  // --- Führung mit Prof. Wurzelgrün ---
+  // --- Führung: Prof. Wurzelgrün im Prolog (feste Stationen) oder ein Lotse wie Mailo (welt.json "lotsen": läuft auf dem kürzesten Weg zum Ziel voraus) ---
   tourAktiv() { const f = this.save.flags; return !!f.prolog_fest && !f.prolog_tour && isNum(f.tour); },
   tourStation() { return this.tourAktiv() ? DATA.fuehrung.stationen[this.save.flags.tour] || null : null; },
+  lotseAktiv() { return (DATA.welt.lotsen || []).find(l => condsOk(l.if, this.ctx())) || null; },
+  // Was die Führung auf dieser Karte vorhat: zu welcher Tür (nach) oder Stelle (ziel), wer führt und was er ruft
+  guideStation() {
+    if (this.tourAktiv()) {
+      const st = this.tourStation();
+      return st && st.map === this.mapId ? Object.assign({ char: 'wurzelgruen', blasen: DATA.characters.wurzelgruen.blasen, cd: 6 }, st) : null;
+    }
+    const L = this.lotseAktiv(), nach = L ? naechsterRaum(this.mapId, L.ziel) : null;
+    return nach ? { map: this.mapId, nach, char: L.char, blasen: L.blasen || DATA.characters[L.char].blasen || ['…'], tuerBlase: L.tuerBlase, cd: L.cd || 8, lotse: L } : null;
+  },
   // Wurzelgrün übernimmt die Führung dort, wo sie als Figur gerade steht
   tourStart() {
     const n = this.npcByChar('wurzelgruen'), pos = n ? { x: n.x, y: n.y } : null;
@@ -163,7 +175,7 @@ const G = {
   },
   guideSpawn(start) {
     this.guide = null;
-    const st = this.tourStation(); if (!st || st.map !== this.mapId) return;
+    const st = this.guideStation(); if (!st) return;
     const m = DATA.maps[this.mapId], p = this.player, ctx = this.ctx();
     let pos = start || null;
     if (!pos) {
@@ -171,13 +183,13 @@ const G = {
       for (const d of order) { const x = p.x + DIRS[d][0], y = p.y + DIRS[d][1]; if (!blockedAt(m, x, y, ctx) && !doorAt(m, x, y) && !this.occupied(x, y)) { pos = { x, y }; break; } }
     }
     if (!pos) pos = { x: p.x, y: p.y };
-    const g = this.guide = { char: 'wurzelgruen', x: pos.x, y: pos.y, fx: pos.x, fy: pos.y, t: 1, moving: false, par: 0, dir: 'down', path: null, weg: false, cd: 3 };
+    const g = this.guide = { char: st.char, x: pos.x, y: pos.y, fx: pos.x, fy: pos.y, t: 1, moving: false, par: 0, dir: 'down', path: null, weg: false, cd: 3 };
     g.dir = p.x > g.x ? 'right' : p.x < g.x ? 'left' : p.y < g.y ? 'up' : 'down';
     if (st.dialog) this.queue.push(() => this.say(st.dialog, () => this.guideLos()));
     else this.guideLos();
   },
   guideLos() {
-    const g = this.guide, st = this.tourStation(); if (!g || !st) return;
+    const g = this.guide, st = this.guideStation(); if (!g || !st) return;
     const m = DATA.maps[this.mapId], ctx = this.ctx();
     let best = null;
     const ziele = st.nach ? (m.doors || []).filter(d => d.to === st.nach) : [{ x: st.ziel[0], y: st.ziel[1] }];
@@ -208,7 +220,10 @@ const G = {
     }
     g.dir = g.dirEnde && dist > 3 ? g.dirEnde : (p.x > g.x ? 'right' : p.x < g.x ? 'left' : p.y < g.y ? 'up' : 'down');
     g.cd -= dt;
-    if (g.cd <= 0 && dist > 3 && !this.bubble) { g.cd = 6; this.bubble = { e: g, text: g.tuer ? 'Hier entlang!' : pickOne(DATA.characters.wurzelgruen.blasen), t0: this.time }; }
+    if (g.cd <= 0 && dist > 3 && !this.bubble) {
+      const st = this.guideStation(); if (!st) return;
+      g.cd = st.cd; this.bubble = { e: g, text: g.tuer ? (st.tuerBlase || 'Hier entlang!') : pickOne(st.blasen), t0: this.time };
+    }
   },
   // Während der Führung führt nur die richtige Tür weiter
   tourTuerOk(d) {
@@ -220,6 +235,7 @@ const G = {
     return false;
   },
   guideFrage() {
+    if (!this.tourAktiv()) { const L = this.lotseAktiv(); if (L && L.dialog) this.say(L.dialog); return; }
     const st = this.tourStation(), letzte = this.save.flags.tour >= DATA.fuehrung.stationen.length - 1;
     if (letzte) return this.say(st.hinweis || 'tour_hinweis');
     this.frageStellen('Prof. Wurzelgrün', ['Weiter, ich folge Ihnen', 'Führung abkürzen'], r => {
@@ -255,25 +271,37 @@ const G = {
     p.fx = p.x; p.fy = p.y; p.x = nx; p.y = ny; p.moving = true; p.t = 0; p.par ^= 1;
   },
   banner(text) { this.bannerMsg = { text, t0: this.time }; },
+  // Begleiter stellen sich hinter Charly auf (beim Betreten eines Raums und nach Szenen, in denen sie woanders lagen)
+  placeFollowers() {
+    const p = this.player, back = DIRS[p.dir] ? [-DIRS[p.dir][0], -DIRS[p.dir][1]] : [0, 1], m = DATA.maps[this.mapId];
+    let bx = p.x, by = p.y;
+    this.followers = this.save.followers.map(ch => {
+      const nx = bx + back[0], ny = by + back[1];
+      if (!blockedAt(m, nx, ny, this.ctx()) && !doorAt(m, nx, ny)) { bx = nx; by = ny; }
+      return { char: ch, x: bx, y: by, fx: bx, fy: by, dir: p.dir, t: 1, moving: false, par: 0, pose: null };
+    });
+  },
+  // Ein Begleiter läuft in einer Szene allein irgendwohin (z. B. ins Körbchen)
+  followerWalk(f, to, dir) {
+    const path = findPath(DATA.maps[this.mapId], { x: f.x, y: f.y }, { x: to[0], y: to[1] }, this.ctx(), 80);
+    f.endDir = dir || null; f.skript = true;
+    if (path) f.path = path.slice(1);
+    else { f.x = f.fx = to[0]; f.y = f.fy = to[1]; f.path = []; }
+  },
 
   enterMap(mid, x, y, dir) {
     if (mid !== this.mapId) { this.seqPos = {}; this.ortT = this.time; }   // Kerzen-Fortschritt gilt nur, solange man im Raum bleibt
     this.mapId = mid; this.bubble = null; this.autoPath = null;   // ein angefangener Weg gilt nur im alten Raum
     this.player = { x, y, fx: x, fy: y, dir, t: 1, moving: false, par: 0 };
-    const back = DIRS[dir] ? [-DIRS[dir][0], -DIRS[dir][1]] : [0, 1], m = DATA.maps[mid];
-    let bx = x, by = y;
-    this.followers = this.save.followers.map(ch => {
-      const nx = bx + back[0], ny = by + back[1];
-      if (!blockedAt(m, nx, ny, this.ctx()) && !doorAt(m, nx, ny)) { bx = nx; by = ny; }
-      return { char: ch, x: bx, y: by, fx: bx, fy: by, dir, t: 1, moving: false, par: 0, pose: null };
-    });
+    const m = DATA.maps[mid];
+    this.placeFollowers();
     const s = this.save;
     if (s.besucht.indexOf(mid) < 0) s.besucht.push(mid);
     // Drinnen (ohne Kämpfe) ist es warm: Wärme voll, Ort merken für das Aufwachen nach einer Niederlage
     if (!m.kampf) { s.waerme = waermeMax(s); s.energie = ENERGIE_MAX; s.warm = { map: mid, x, y, dir }; }
     this.kampfSchritte = 0; this.alarm = null;
     AU.playMusic(m.music);
-    if (this.save.flags.prolog_fest && !this.save.flags.prolog_tour) this.guideSpawn(); else this.guide = null;
+    this.guideSpawn();   // Führung (Prolog oder Lotse) geht im neuen Raum weiter, sonst keine
     // Verfolger (z. B. vereiste Rüstungen) stehen bei jedem Betreten wieder auf ihrem Ausgangsplatz
     (m.npcs || []).forEach(n => { if (n.verfolgt && n.hx !== undefined) { n.x = n.fx = n.hx; n.y = n.fy = n.hy; n.moving = false; } });
     if (condsOk(['quest:Q06', '!flag:q06_ruestung_sieg'], this.ctx()) && (m.npcs || []).some(n => n.verfolgt) && !s.flags.q06_ruestung_gesehen) {
@@ -335,6 +363,13 @@ const G = {
     const all = [this.player].concat(this.followers);
     let arrived = false;
     all.forEach(e => { if (e.moving) { e.t += dt / STEP_TIME; if (e.t >= 1) { e.t = 1; e.moving = false; e.fx = e.x; e.fy = e.y; if (e === this.player) arrived = true; } } });
+    this.followers.forEach(f => {
+      if (f.moving || !f.path) return;
+      if (!f.path.length) { if (f.endDir) f.dir = f.endDir; f.path = null; return; }
+      const n = f.path.shift();
+      f.dir = n.x > f.x ? 'right' : n.x < f.x ? 'left' : n.y > f.y ? 'down' : 'up';
+      f.fx = f.x; f.fy = f.y; f.x = n.x; f.y = n.y; f.t = 0; f.moving = true; f.par ^= 1;
+    });
     if (arrived && this.mode !== 'szene' && this.onArrive()) return;
     if (this.autoPath && !this.player.moving) {
       if (this.autoPath.length) { const n = this.autoPath.shift(); this.stepTo(n.x, n.y); }
@@ -611,9 +646,8 @@ const G = {
       this.mode = 'mini'; return;
     }
     if (cfg.type === 'lauf') {
-      const P = DATA.puzzles[cfg.raetsel];
-      this.mini = { cfg, onWin, type: 'lauf', raetsel: P, round: 0, muster: P.runden[0], idx: 0, phase: 'lauf', t: 0, dauer: 1.8 };
-      this.mode = 'mini'; return;
+      this.mini = { cfg, onWin, type: 'lauf', raetsel: DATA.puzzles[cfg.raetsel], round: 0, fehl: 0, versuch: 0 };
+      this.laufNeu(); this.mode = 'mini'; return;
     }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
@@ -687,29 +721,43 @@ const G = {
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
     }
   },
-  // Lauf-Minispiel (wie der Dino-Lauf): Blumen durch den Schnee tragen, über Eishügel springen (A), unter Windhauch wegducken (B)
+  // Blüten-Lauf (wie der Dino-Lauf): Charly trägt die Blüten durch den Schnee, springt (A) über Eishügel
+  // und duckt sich (B halten) unter dem Windhauch. Jede Berührung: der Durchgang beginnt von vorn. Physik: src/core/lauf.js
+  laufNeu() {
+    const M = this.mini, P = M.raetsel, tempo = laufTempo(P, M.round, M.fehl);
+    M.strecke = laufStrecke(P, M.round, tempo); M.S = laufNeuStand(tempo);
+    M.phase = 'bereit'; M.t = 0; M.acc = 0; M.treffer = null; M.hilfe = tempo < P.tempo[M.round];
+  },
   updateLauf(dt) {
-    const M = this.mini;
+    const M = this.mini, P = M.raetsel;
     if (IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('lauf_abbruch'); return; }
     M.t += dt;
-    if (M.phase === 'fail') { if (M.t > 1.4) { M.idx = 0; M.t = 0; M.phase = 'lauf'; } return; }
-    if (M.phase === 'ok') {
-      if (M.t > 1.1) {
-        M.round++;
-        if (M.round >= M.raetsel.runden.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
-        M.muster = M.raetsel.runden[M.round]; M.idx = 0; M.t = 0; M.phase = 'lauf';
+    if (M.phase !== 'lauf') {
+      IN.clear();
+      if (M.phase === 'bereit' && M.t > (M.versuch ? 1.1 : 2.4)) { M.phase = 'lauf'; M.t = 0; }
+      else if (M.phase === 'fail' && M.t > 1.6) { M.versuch++; this.laufNeu(); }
+      else if (M.phase === 'ok' && M.t > 1.8) {
+        M.round++; M.fehl = 0; M.versuch = 0;
+        if (M.round >= P.runden.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
+        this.laufNeu();
       }
       return;
     }
-    const taste = IN.take('a') ? 'A' : IN.take('b') ? 'B' : null;
-    if (taste) {
-      if (taste === M.muster[M.idx]) {
-        AU.sfx('blip'); M.idx++; M.t = 0;
-        if (M.idx >= M.muster.length) { M.phase = 'ok'; M.t = 0; AU.sfx('spur'); }
-      } else { M.phase = 'fail'; M.t = 0; AU.sfx(M.raetsel.failSound || 'jaul'); }
-      return;
+    // Drücke zählen nur im ersten Rechenschritt, Halten in allen
+    const ein = { sprung: IN.take('a') || IN.take('up'), duckDruck: IN.take('b') || IN.take('down'), duckHalten: IN.isDown('b') || IN.isDown('down') }, S = M.S;
+    IN.clear();
+    M.acc += Math.min(dt, 0.1);
+    while (M.acc >= LAUF.DT) {
+      M.acc -= LAUF.DT;
+      const warDuck = S.duck;
+      laufSchritt(S, LAUF.DT, ein);
+      ein.sprung = false; ein.duckDruck = false;
+      if (S.sprang) { S.sprang = false; AU.sfx('hupf'); }
+      if (S.duck && !warDuck) AU.sfx('duck');
+      const hit = laufTreffer(S, M.strecke);
+      if (hit) { M.phase = 'fail'; M.t = 0; M.fehl++; M.treffer = hit; AU.sfx(P.failSound || 'autsch'); return; }
+      if (S.x >= M.strecke.ziel) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); return; }
     }
-    if (M.t > M.dauer) { M.phase = 'fail'; M.t = 0; AU.sfx(M.raetsel.failSound || 'jaul'); }
   },
   // Nikolaus-Minispiel: Päckchen fallen lassen, verschieben, drehen, Reihen voll machen
   tetrisEmptyBoard() { return Array.from({ length: TETRIS_ROWS }, () => Array(TETRIS_COLS).fill(null)); },

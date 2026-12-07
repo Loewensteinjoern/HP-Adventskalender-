@@ -224,6 +224,48 @@ ok(D.quests.Q01.steps.map(s => s.flag || s.flags.join('+')).join() === 'q01_daun
 { const r = C.migrateSave({ v: 4, tag: 1, flags: { q01_daune: true, q01_echt: true }, done: [] }).save; ok(r.v === 5 && r.flags.q01_wort_1 && r.flags.q01_wort_3, 'v4 → v5: echte Spur schon gefunden = alle drei Wörter'); }
 ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx && s.fx.art === 'schrift').map(s => s.fx.text).join(' ').indexOf('Findet die Splitter.') >= 0, 'Startszene am Tor mit Raureifs Schrift (Splitter)');
 
+// --- Q08 (Jörn, 07.12.): Mailo führt wie Wurzelgrün im Prolog, echter Blüten-Lauf, Mailo erst zur Nacht ins Körbchen ---
+{ let r = 'gemeinschaftsraum'; const weg = [r];
+  for (let i = 0; i < 20 && r && r !== 'gewaechshaus'; i++) { r = C.naechsterRaum(r, 'gewaechshaus'); weg.push(r); }
+  ok(weg.join('>') === 'gemeinschaftsraum>kellergang>schlosskern>arkadengang>innenhof>glashausgang>gewaechshaus', 'Lotse Mailo: Weg ' + weg.join(' → '));
+  ok(C.naechsterRaum('gewaechshaus', 'gewaechshaus') === null && Object.keys(D.maps).every(mid => mid === 'gewaechshaus' || C.naechsterRaum(mid, 'gewaechshaus')), 'Lotse: von jedem Raum aus führt ein Weg zum Gewächshaus');
+  // Egal durch welche Tür Charly einen Raum betritt: Mailo findet von dort den Weg zur richtigen Tür
+  { const f = { q07_kampf: true, q07_mailo: true, q07_such_offen: true, diego_dabei: true, q08_auftakt: true, prolog_fertig: true, prolog_tor: true, prolog_tour: true, q09_fallen_weg: true }, kein = [];
+    Object.keys(D.maps).filter(mid => mid !== 'gewaechshaus').forEach(mid => {
+      const ziele = (D.maps[mid].doors || []).filter(d => d.to === C.naechsterRaum(mid, 'gewaechshaus')), cx = { flags: f, day: 8, done: ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07'], followers: ['joern', 'diego'], glut: 0, map: mid };
+      Object.keys(D.maps).forEach(o => (D.maps[o].doors || []).filter(d => d.to === mid).forEach(d => { if (!ziele.some(z => C.findPath(D.maps[mid], { x: d.tx, y: d.ty }, z, cx, 120))) kein.push(mid + ' von ' + o); }));
+    });
+    ok(!kein.length, 'Lotse: aus jedem Raum findet Mailo den Weg zur richtigen Tür' + (kein.length ? ' – kein Weg: ' + kein.join(', ') : '')); }
+  const L = (D.welt.lotsen || []).find(l => l.char === 'mailo');
+  ok(L && L.ziel === 'gewaechshaus' && L.if.indexOf('flag:q08_auftakt') >= 0 && L.if.indexOf('!flag:q08_ankunft') >= 0, 'Lotse Mailo: vom Auftakt bis zur Ankunft im Gewächshaus');
+  ok(D.szenen.q08_auftakt.some(st => Array.isArray(st.lotse)) && !D.szenen.q08_auftakt.some(st => st.aktion && st.aktion.join), 'Auftakt: Mailo übernimmt die Führung (läuft voraus statt hinterher)');
+  // Nie zwei Mailos gleichzeitig: Lotse → Begleiter → Körbchen
+  const fertig = ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07'], basis = { q07_kampf: true, q07_mailo: true, q07_mailo_ankunft: true, q07_such_offen: true, q07_tau_sternwald: true, q07_tau_wurzelgruen: true, diego_dabei: true };
+  const mailos = (f, fol) => { const ctx = { flags: Object.assign({}, basis, f), day: 8, done: fertig, followers: fol, glut: 0 }; return Object.keys(D.maps).filter(mid => (D.maps[mid].npcs || []).some(n => n.char === 'mailo' && C.condsOk(n.if, Object.assign({ map: mid }, ctx)))); };
+  ok(mailos({ q08_auftakt: true }, ['joern', 'diego']).join() === 'gewaechshaus', 'Während der Führung wartet Mailo nur im Gewächshaus (sonst ist er der Lotse)');
+  ok(mailos({ q08_auftakt: true, q08_ankunft: true }, ['joern', 'diego', 'mailo']).length === 0, 'Als Begleiter steht Mailo nirgends doppelt herum');
+  ok(mailos({ q08_auftakt: true }, ['joern', 'diego', 'mailo']).length === 0 && !C.condsOk(L.if, { flags: Object.assign({}, basis, { q08_auftakt: true }), day: 8, done: fertig, followers: ['joern', 'diego', 'mailo'], glut: 0 }), 'Alter Test-Spielstand (Mailo schon Begleiter): kein zweiter Mailo als Lotse');
+  ok(mailos({ q08_auftakt: true, q08_ankunft: true, q08_mailo_bleibt: true }, ['joern', 'diego']).join() === 'gemeinschaftsraum', 'Nach der Nacht liegt Mailo im Körbchen im Gemeinschaftsraum (und verschwindet nicht)');
+  const korb = D.maps.gemeinschaftsraum.npcs.find(n => n.char === 'mailo' && (n.if || []).indexOf('flag:q08_mailo_bleibt') >= 0);
+  ok(korb && korb.pose === 'schlaf' && Math.abs(korb.x - 12) <= 1 && korb.y === 4, 'Mailo schläft neben Diegos Platz im Körbchen');
+  ok(!(D.welt.auto || []).some(a => (D.szenen[a.szene] || []).some(st => st.aktion && st.aktion.leave === 'mailo')), 'Mailo verlässt die Gruppe nicht schon beim Betreten des Gemeinschaftsraums');
+  const nacht = (D.welt.naechte || []).find(n => n.szene === 'nacht_q08');
+  ok(nacht && nacht.if.indexOf('follower:mailo') >= 0 && D.szenen.nacht_q08.some(st => st.pose && st.pose.char === 'mailo') && D.szenen.nacht_q08.some(st => st.pose && st.pose.char === 'diego') && D.szenen.nacht_q08.some(st => st.aktion && st.aktion.leave === 'mailo' && (st.aktion.set || []).indexOf('q08_mailo_bleibt') >= 0), 'Erst beim Tagesende rollen sich Mailo und Diego im Körbchen zusammen');
+}
+{ const P = D.puzzles.q08_lauf, bot = v => (S, s) => C.laufBot(S, s, v);
+  ok(P.runden.every((_, r) => [0.06, 0.12, 0.2].every(v => C.laufSimuliere(P, r, bot(v)).ziel)), 'Blüten-Lauf: jeder Durchgang schaffbar, wenn man 0,06–0,2 s vor dem Hindernis reagiert');
+  ok(P.runden.every((_, r) => !C.laufSimuliere(P, r, () => ({})).ziel), 'Blüten-Lauf: ohne Springen und Ducken geht es nicht');
+  const nurSpringen = (S, s) => { const o = s.hind.find(h => h.x + h.w > S.x); return { sprung: !!o && S.boden && o.x - (S.x + 16) <= 0.12 * S.tempo }; };
+  ok(P.runden.every((_, r) => { const x = C.laufSimuliere(P, r, nurSpringen); return !x.ziel && x.treffer.art === 'W'; }), 'Blüten-Lauf: über den Windhauch kann man nicht springen, nur ducken');
+  ok(P.runden.every((_, r) => { const x = C.laufSimuliere(P, r, () => ({ duckHalten: true })); return !x.ziel && x.treffer.y === 0; }), 'Blüten-Lauf: unter einem Eishügel kann man nicht durchducken');
+  const lang = P.runden.map((_, r) => { const s = C.laufStrecke(P, r, P.tempo[r]); return [s.hind.length, s.ziel / P.tempo[r]]; });
+  ok(lang.every((l, i) => !i || (l[0] > lang[i - 1][0] && l[1] > lang[i - 1][1])) && lang[0][1] >= 18, 'Blüten-Lauf: jeder Durchgang länger als der vorige (' + lang.map(l => l[0] + ' Hindernisse/' + l[1].toFixed(0) + ' s').join(', ') + ')');
+  ok(C.laufTempo(P, 0, 3) === P.tempo[0] && C.laufTempo(P, 0, 4) < P.tempo[0] && C.laufTempo(P, 0, 99) >= P.tempo[0] * 0.76 - 1e-9, 'Blüten-Lauf: nach vielen Fehlversuchen etwas langsamer (höchstens 24 %)');
+  { const S = C.laufNeuStand(200); C.laufSchritt(S, C.LAUF.DT, { duckDruck: true }); const sofort = S.duck; for (let i = 0; i < 0.5 / C.LAUF.DT; i++) C.laufSchritt(S, C.LAUF.DT, {}); ok(sofort && !S.duck, 'Blüten-Lauf: B duckt sofort, nach kurzem Druck steht Charly wieder auf'); }
+  { const S = C.laufNeuStand(200); C.laufSchritt(S, C.LAUF.DT, { sprung: true }); let max = 0, t = C.LAUF.DT; while (!S.boden && t < 2) { C.laufSchritt(S, C.LAUF.DT, {}); max = Math.max(max, S.hoehe); t += C.LAUF.DT; }
+    ok(max > 70 && max < 95 && t > 0.5 && t < 0.7, 'Blüten-Lauf: Sprung gut 80 px hoch und etwa 0,6 s lang (' + max.toFixed(0) + ' px, ' + t.toFixed(2) + ' s)'); }
+}
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);

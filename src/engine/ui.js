@@ -341,7 +341,7 @@ const UI = {
     const M = G.mini; if (!M) return;
     if (M.type === 'uhr') return this.uhr(G, M, time);
     if (M.type === 'tetris') return this.tetris(G, M);
-    if (M.type === 'lauf') return this.lauf(G, M);
+    if (M.type === 'lauf') return this.lauf(G, M, time);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -389,25 +389,119 @@ const UI = {
     R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'falsch' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
     R.text('B: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
   },
-  // Lauf-Minispiel: Blumen durch den Schnee tragen, Eishügel (A) und Windhauch (B)
-  lauf(G, M) {
-    const c = R.ctx, p = Pen(c), cx = VIEW_W / 2, gy = 230, gx = 56, gw = 368;
-    c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
-    R.panel(40, 16, 432, 352);
-    const blumen = (M.raetsel.blumen || [])[M.round] || '';
-    R.text('Durch den Schnee – ' + blumen + ' Blüte', cx, 38, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
-    R.text('Durchgang ' + (M.round + 1) + ' von ' + M.raetsel.runden.length, cx, 56, { size: 11, align: 'center', color: '#c8b898' });
-    p.r(gx, gy, gw, 6, '#8a6a3a');
-    p.r(gx + 16, gy - 28, 12, 28, '#2a5ea8'); p.circ(gx + 22, gy - 34, 8, '#f0c89a');
-    if (M.phase === 'lauf') {
-      const art = M.muster[M.idx], k = Math.min(1, M.t / M.dauer), x = gx + gw - 14 - k * (gw - 70);
-      if (art === 'A') { p.r(x - 9, gy - 15, 18, 15, '#eaf6ff'); p.r(x - 11, gy - 3, 22, 3, '#cfe8ff'); }
-      else { p.ell(x, gy - 36, 18, 8, '#cfe8ff'); p.ell(x, gy - 32, 11, 5, '#eaf6ff'); }
+  // Blüten-Lauf: Seitenansicht wie beim Dino-Lauf – Charly läuft mit der Blüte durch den verschneiten Garten
+  lauf(G, M, time) {
+    const c = R.ctx, p = Pen(c), P = M.raetsel, S = M.S, W = VIEW_W, H = VIEW_H, GY = 300, LX = 104;
+    const farbe = (P.farben || [])[M.round] || '#e0384a', blume = (P.blumen || [])[M.round] || '';
+    const mod = (a, n) => ((a % n) + n) % n;
+    // Abendhimmel mit Sternen
+    p.vgrad(0, 0, W, GY, '#121a32', '#43587f', 7);
+    for (let i = 0; i < 30; i++) if (Math.floor(time * 1.3 + i * 0.7) % 9) p.px((i * 137 + 31) % W, 44 + (i * 71) % (GY - 150), i % 3 ? '#cfd8f0' : '#ffffff');
+    // Ferne Hügel, dahinter das Gewächshaus mit warmen Fenstern
+    for (let i = -1; i < 4; i++) { const hx = i * 220 - mod(S.x * 0.12, 220); p.ell(hx + 110, GY - 4, 150, 44, '#2c3b60'); p.ell(hx + 110, GY - 30, 92, 16, '#3c507e'); }
+    for (let i = -1; i < 3; i++) {
+      const gx = i * 460 - mod(S.x * 0.22, 460) + 260, gy = GY - 92;
+      p.r(gx, gy + 20, 96, 46, '#1e2a48'); for (let k = 0; k < 4; k++) { p.r(gx + 6 + k * 23, gy + 28, 17, 30, '#e8a44a'); p.r(gx + 6 + k * 23, gy + 28, 17, 2, '#ffd890'); p.r(gx + 14 + k * 23, gy + 28, 1, 30, '#1e2a48'); }
+      for (let y = 0; y < 22; y++) p.r(gx + 48 - (y * 2.2), gy + y, Math.round(y * 4.4), 1, y < 2 ? '#dfe8f6' : '#26345a');
+      p.r(gx - 2, gy + 20, 100, 2, '#dfe8f6');
     }
-    const msg = M.phase === 'fail' ? 'Autsch! Dieser Durchgang beginnt von vorn.' : M.phase === 'ok' ? 'Geschafft! Die Blüte ist in Sicherheit.'
-      : 'A: über den Eishügel springen · B: unter dem Windhauch wegducken';
-    R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'fail' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
-    R.text('Menü-Taste: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
+    // Tannen (mittlere Ebene)
+    for (let i = -1; i < 6; i++) {
+      const tx = i * 130 - mod(S.x * 0.45, 130) + 40;
+      p.r(tx - 2, GY - 12, 4, 12, '#3a2a1a');
+      for (let k = 0; k < 4; k++) { const w = 30 - k * 7, y = GY - 20 - k * 10; p.r(tx - w / 2, y, w, 10, k % 2 ? '#1c3528' : '#22402f'); p.r(tx - w / 2 + 2, y, w - 4, 2, '#dfe8f6'); }
+    }
+    // Schneeboden mit Spuren, die vorbeiziehen
+    p.r(0, GY, W, H - GY, '#e6eefb'); p.r(0, GY, W, 2, '#ffffff'); p.r(0, GY + 2, W, 1, '#c6d4ec');
+    for (let i = -1; i < W / 23 + 2; i++) {
+      const n = Math.floor(S.x / 23) + i, sx = LX + (n * 23 - S.x) - LX % 23, k = mod(n * 7919, 7);
+      if (k < 4) p.r(sx + k * 3, GY + 8 + k * 7, 4 + k, 1, '#b4c4e2');
+    }
+    // Ziel: die offene, warme Tür der Wärmekammer
+    const zx = Math.round(LX + (M.strecke.ziel + 26 - S.x));
+    if (zx < W + 60) {
+      [[58, 50, 0.12], [44, 38, 0.16], [30, 26, 0.22]].forEach(([rx, ry, a]) => { c.globalAlpha = a; p.ell(zx + 20, GY - 30, rx, ry, '#ffb04a'); });
+      c.globalAlpha = 1;
+      p.r(zx - 4, GY - 70, 48, 6, '#3a2214'); p.r(zx, GY - 64, 40, 64, '#5e3820');
+      p.r(zx + 4, GY - 60, 32, 60, '#ffc45a'); p.r(zx + 9, GY - 55, 22, 55, '#ffe6a0');
+      p.r(zx - 6, GY - 72, 52, 2, '#dfe8f6');
+    }
+    // Hindernisse
+    M.strecke.hind.forEach(o => {
+      const sx = Math.round(LX + (o.x - S.x));
+      if (sx < -60 || sx > W + 60) return;
+      if (o.art === 'W') {
+        // Windhauch: wirbelnde Schneewolke in Kopfhöhe – darunter ist Platz zum Ducken
+        const y1 = GY - o.y, y0 = y1 - o.h, cx = sx + o.w / 2;
+        c.globalAlpha = 0.9;
+        for (let i = 0; i < 10; i++) {
+          const a = time * 5 + i * 0.8, rx = 9 + (i % 3) * 4, ex = cx + Math.cos(a) * (o.w / 2 - rx) * 0.7, ey = y0 + 10 + (i / 9) * (o.h - 22) + Math.sin(a) * 4;
+          p.ell(ex, ey, rx, 6, i % 2 ? '#cfe2ff' : '#f2f8ff');
+        }
+        c.globalAlpha = 1;
+        for (let i = 0; i < 6; i++) { const ly = Math.round(y0 + 6 + i * (o.h - 14) / 5), off = mod(time * 170 + i * 23, 34); p.r(sx - 10 + off, ly, 16, 1, '#ffffff'); p.r(sx - 24 + off, ly + 2, 8, 1, '#9cc4f0'); }
+        for (let x = 0; x < o.w; x += 2) p.r(sx + x, y1 - 2 + Math.round(Math.sin(time * 8 + x * 0.4)), 2, 2, '#7fa8e0');
+      } else {
+        // Eishügel (beim Doppelhügel zwei)
+        const teile = o.art === 'HH' ? [[sx, o.w / 2 + 2], [sx + o.w / 2 - 2, o.w / 2 + 2]] : [[sx, o.w]];
+        teile.forEach(([x0, w]) => {
+          const cx = x0 + w / 2;
+          for (let y = 0; y <= o.h; y++) { const hw = Math.round((w / 2 + 1) * Math.sqrt(Math.max(0, 1 - Math.pow(y / (o.h + 1), 2)))); if (hw > 0) p.r(cx - hw, GY - 1 - y, hw * 2, 1, '#4a6a9c'); }
+          for (let y = 0; y < o.h; y++) {
+            const hw = Math.round((w / 2) * Math.sqrt(1 - Math.pow(y / o.h, 2))); if (hw <= 0) continue;
+            p.r(cx - hw, GY - 1 - y, hw * 2, 1, '#bfe0ff'); p.r(cx + hw - 3, GY - 1 - y, 3, 1, '#8cb6e6'); p.r(cx - hw, GY - 1 - y, 2, 1, '#eef8ff');
+          }
+          p.r(cx - w / 5, GY - o.h + 3, 3, 2, '#ffffff'); p.px(cx + 2, GY - o.h + 6, '#ffffff');
+        });
+      }
+    });
+    // Charly mit der Blüte
+    const fail = M.phase === 'fail', pose = !S.boden ? 'sprung' : S.duck ? 'duck' : 'lauf';
+    const fr = M.phase === 'lauf' ? (pose === 'duck' ? Math.floor(S.x / 9) % 2 : Math.floor(S.x / 13) % 4) : 1;
+    const img = SPR.laeufer(pose, fr, farbe), ox = pose === 'duck' ? 12 : 14, hy = Math.round(S.hoehe);
+    const sk = Math.max(0.35, 1 - S.hoehe / 110), okDx = M.phase === 'ok' ? Math.min(46, M.t * S.tempo) : 0, okA = M.phase === 'ok' ? Math.max(0, 1 - M.t * 1.6) : 1;
+    c.fillStyle = 'rgba(40,60,110,' + (0.28 * okA).toFixed(3) + ')'; c.beginPath(); c.ellipse(LX + 9 + okDx, GY + 1, 13 * sk, 3 * sk, 0, 0, 6.283); c.fill();
+    if (fail) {
+      const k = Math.min(1, M.t * 5);
+      c.save(); c.translate(LX + 8, GY - hy); c.rotate(-0.45 * k); c.drawImage(img, -ox - 8, -48); c.restore();
+      for (let i = 0; i < 3; i++) { const a = time * 6 + i * 2.1; p.r(LX + 6 + Math.cos(a) * 12, GY - hy - 46 + Math.sin(a) * 4, 3, 3, '#ffe27a'); }
+    } else if (M.phase === 'ok') {
+      // Charly läuft durch die warme Tür hinein
+      c.globalAlpha = okA; c.drawImage(SPR.laeufer('lauf', Math.floor(M.t * 9) % 4, farbe), LX - ox + okDx, GY - 48); c.globalAlpha = 1;
+    } else c.drawImage(img, LX - ox, GY - 48 - hy);
+    // Schneefall
+    for (let i = 0; i < 46; i++) {
+      const fx = mod(i * 89 - time * (24 + (i % 5) * 9) - S.x * 0.3, W + 20) - 10, fy = mod(i * 53 + time * (36 + (i % 7) * 7), GY + 70) - 20;
+      p.r(fx, fy, i % 4 ? 1 : 2, i % 4 ? 1 : 2, '#f4f8ff');
+    }
+    // Anzeige oben: welche Blüte, wie weit noch bis zur Tür
+    c.fillStyle = 'rgba(10,14,30,0.74)'; c.fillRect(0, 0, W, 38);
+    R.text('Blüte ' + (M.round + 1) + ' von ' + P.runden.length + ' · ' + blume + ' Winterrose', 12, 25, { size: 15, weight: 700, color: '#ffd36a', serif: true });
+    const bx = W - 178, bw = 150, k = clamp(S.x / M.strecke.ziel, 0, 1);
+    p.r(bx, 17, bw, 6, '#2a3256'); p.r(bx, 17, Math.round(bw * k), 6, farbe);
+    p.r(bx + bw + 6, 9, 10, 18, '#5e3820'); p.r(bx + bw + 8, 11, 6, 16, '#ffd060');
+    p.circ(Math.round(bx + bw * k), 20, 5, '#24160f'); p.circ(Math.round(bx + bw * k), 20, 4, farbe);
+    // Steuerung unten
+    c.fillStyle = 'rgba(10,14,30,0.62)'; c.fillRect(0, H - 24, W, 24);
+    R.text('A oder ▲: springen  ·  B oder ▼ gedrückt halten: ducken  ·  Menü: aufgeben', W / 2, H - 8, { size: 11, align: 'center', color: '#e8ecf8' });
+    // Meldungen
+    const gross = (t, y, col) => R.text(t, W / 2, y, { size: 24, weight: 700, align: 'center', color: col || '#ffffff', serif: true });
+    const klein = (t, y, col) => R.text(t, W / 2, y, { size: 13, weight: 700, align: 'center', color: col || '#f4ead8' });
+    if (M.phase === 'bereit') {
+      if (M.versuch) gross('Versuch ' + (M.versuch + 1) + ' – los!', 120);
+      else {
+        gross(M.t < 1.6 ? 'Bereit?' : 'Los!', 112);
+        klein('Spring mit A über die Eishügel und duck dich mit B unter dem Windhauch!', 140);
+      }
+      if (M.hilfe) klein('Die Schneewehe ist jetzt etwas langsamer.', 164, '#bfe0ff');
+    } else if (fail) {
+      gross('Autsch! Noch mal von vorn.', 112, '#ffb49a');
+      if (M.fehl >= 2) klein(M.treffer && M.treffer.art === 'W' ? 'Tipp: B gedrückt halten, bis der Windhauch vorbeigezogen ist.' : 'Tipp: A drücken, kurz bevor der Eishügel bei Charly ist.', 140);
+      if (laufTempo(P, M.round, M.fehl) < P.tempo[M.round]) klein('Beim nächsten Versuch geht es etwas langsamer.', 162, '#bfe0ff');
+    } else if (M.phase === 'ok') {
+      gross('Geschafft!', 108, '#b8f08a');
+      klein(M.round + 1 >= P.runden.length ? 'Alle vier Blüten sind im Warmen!' : 'Die ' + blume + ' Blüte ist im Warmen.', 134);
+    }
   },
   // Nikolaus-Minispiel: Päckchen fallen und werden in Reihen gestapelt
   tetris(G, M) {

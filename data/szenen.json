@@ -2091,7 +2091,7 @@
     17,
     2
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "ton": "tuer"
@@ -2117,25 +2117,22 @@
    "sag": "q08_mailo_auftakt"
   },
   {
-   "figur": {
-    "char": "mailo",
-    "nach": [
-     17,
-     2
-    ],
-    "dir": "up"
-   }
-  },
-  {
-   "aktion": {
-    "join": "mailo"
-   }
-  },
-  {
    "aktion": {
     "set": [
      "q08_auftakt"
     ]
+   }
+  },
+  {
+   "lotse": [
+    15,
+    3
+   ]
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Wuff!"
    }
   },
   {
@@ -2147,14 +2144,41 @@
    "balken": true
   },
   {
-   "kamera": [
-    8,
-    5
-   ],
-   "zeit": 0.8
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     7,
+     5
+    ],
+    "dir": "right"
+   }
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Wuff! Wuff!"
+   }
+  },
+  {
+   "warte": 0.8
   },
   {
    "sag": "q08_ankunft_wurzelgruen"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     2,
+     5
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "aktion": {
+    "join": "mailo"
+   }
   },
   {
    "aktion": {
@@ -2167,7 +2191,7 @@
    "balken": false
   }
  ],
- "q08_mailo_koerbchen": [
+ "nacht_q08": [
   {
    "balken": true
   },
@@ -2176,25 +2200,69 @@
     12,
     4
    ],
-   "zeit": 0.6
+   "zeit": 1
   },
   {
-   "sag": "q08_mailo_koerbchen"
+   "sag": "nacht_q08_korb_1"
   },
   {
-   "aktion": {
-    "leave": "mailo"
+   "figur": {
+    "char": "diego",
+    "nach": [
+     12,
+     4
+    ],
+    "dir": "down"
    }
   },
   {
+   "pose": {
+    "char": "diego",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     11,
+     4
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "pose": {
+    "char": "mailo",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "sag": "nacht_q08_korb_2"
+  },
+  {
    "aktion": {
+    "leave": "mailo",
     "set": [
      "q08_mailo_bleibt"
     ]
    }
   },
   {
-   "balken": false
+   "kamera": [
+    14,
+    2
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "nacht_q08"
+  },
+  {
+   "warte": 0.6
   }
  ],
  "q06_flammula": [

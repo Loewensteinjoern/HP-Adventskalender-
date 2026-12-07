@@ -250,7 +250,8 @@
    "y": 6,
    "dir": "down",
    "if": [
-    "flag:q07_such_offen"
+    "flag:q07_such_offen",
+    "!flag:q08_auftakt"
    ],
    "talk": [
     {

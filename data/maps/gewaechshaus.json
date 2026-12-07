@@ -92,6 +92,23 @@
      "dialog": "wurzelgruen_q08_1"
     }
    ]
+  },
+  {
+   "char": "mailo",
+   "x": 3,
+   "y": 4,
+   "dir": "right",
+   "if": [
+    "quest:Q08",
+    "flag:q08_auftakt",
+    "!flag:q08_ankunft",
+    "!follower:mailo"
+   ],
+   "talk": [
+    {
+     "dialog": "mailo_1"
+    }
+   ]
   }
  ],
  "kampf": {

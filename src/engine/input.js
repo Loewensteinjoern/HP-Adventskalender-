@@ -1,11 +1,14 @@
 // ===== Eingabe: Steuerkreuz, A, B, Menü – Touch und Tastatur =====
 const IN = {
-  held: [], presses: [],
+  held: [], presses: [], down: {},
   press(k) {
     if (DIRS[k]) { if (this.held.indexOf(k) < 0) this.held.push(k); }
+    this.down[k] = true;
     this.presses.push(k);
   },
-  release(k) { const i = this.held.indexOf(k); if (i >= 0) this.held.splice(i, 1); },
+  release(k) { const i = this.held.indexOf(k); if (i >= 0) this.held.splice(i, 1); delete this.down[k]; },
+  // Wird die Taste (auch A, B) gerade gehalten? (z. B. B zum Ducken im Blüten-Lauf)
+  isDown(k) { return !!this.down[k]; },
   dir() { return this.held.length ? this.held[this.held.length - 1] : null; },
   take(k) { const i = this.presses.indexOf(k); if (i >= 0) { this.presses.splice(i, 1); return true; } return false; },
   clear() { this.presses.length = 0; },
@@ -19,7 +22,7 @@ const IN = {
       e.preventDefault(); if (!e.repeat) this.press(k);
     });
     addEventListener('keyup', e => { const k = KMAP[e.key]; if (k) this.release(k); });
-    addEventListener('blur', () => { this.held.length = 0; });
+    addEventListener('blur', () => { this.held.length = 0; this.down = {}; });
 
     // Steuerkreuz: Richtung aus der Lage zum Mittelpunkt
     const dpad = document.getElementById('dpad'), arrows = {};

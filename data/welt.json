@@ -108,16 +108,8 @@
    "if": [
     "map:gewaechshaus",
     "quest:Q08",
+    "flag:q08_auftakt",
     "!flag:q08_ankunft"
-   ]
-  },
-  {
-   "szene": "q08_mailo_koerbchen",
-   "if": [
-    "map:gemeinschaftsraum",
-    "follower:mailo",
-    "flag:q08_lauf",
-    "!flag:q08_mailo_bleibt"
    ]
   }
  ],
@@ -135,5 +127,34 @@
   "haken_8": "Türchen 8 · Die Winterrose",
   "haken_9": "Türchen 9 · Die Kreidekrone",
   "haken_10": "Türchen 10 · Die Eulenbotschaft"
- }
+ },
+ "lotsen": [
+  {
+   "id": "q08_mailo",
+   "char": "mailo",
+   "ziel": "gewaechshaus",
+   "if": [
+    "quest:Q08",
+    "flag:q08_auftakt",
+    "!flag:q08_ankunft",
+    "!follower:mailo"
+   ],
+   "blasen": [
+    "Wuff!",
+    "Wuff, wuff!",
+    "*tänzelt ungeduldig*"
+   ],
+   "tuerBlase": "Wuff! Hier lang!",
+   "dialog": "q08_mailo_lotse"
+  }
+ ],
+ "naechte": [
+  {
+   "szene": "nacht_q08",
+   "if": [
+    "map:gemeinschaftsraum",
+    "follower:mailo"
+   ]
+  }
+ ]
 }

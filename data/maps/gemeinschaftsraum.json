@@ -201,7 +201,26 @@
   {
    "type": "korb",
    "x": 12,
-   "y": 4
+   "y": 4,
+   "if": [
+    "day<8"
+   ]
+  },
+  {
+   "type": "korb2",
+   "x": 11,
+   "y": 4,
+   "if": [
+    "day>=8"
+   ]
+  },
+  {
+   "type": "korb2_vorn",
+   "x": 11,
+   "y": 4,
+   "if": [
+    "day>=8"
+   ]
   },
   {
    "type": "tisch_rund",
@@ -695,6 +714,24 @@
     {
      "dialog": "zimt_flieht_3",
      "szene": "zimt_3"
+    }
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 11,
+   "y": 4,
+   "dir": "right",
+   "pose": "schlaf",
+   "if": [
+    "flag:q08_mailo_bleibt"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "mailo_korb_1",
+      "mailo_korb_2"
+     ]
     }
    ]
   }

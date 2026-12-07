@@ -147,6 +147,22 @@
   "solid": false,
   "decal": true
  },
+ "korb2": {
+  "paint": "korb2",
+  "w": 2,
+  "h": 1,
+  "up": 0,
+  "solid": false,
+  "decal": true
+ },
+ "korb2_vorn": {
+  "paint": "korb2_vorn",
+  "w": 2,
+  "h": 1,
+  "up": 0,
+  "solid": false,
+  "overlay": true
+ },
  "pflanze": {
   "paint": "pflanze",
   "w": 1,

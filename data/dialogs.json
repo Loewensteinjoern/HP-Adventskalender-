@@ -3983,11 +3983,11 @@
  "q08_mailo_auftakt": [
   [
    "",
-   "Mailo kommt zur Tür gestürmt, jault aufgeregt und wedelt wie wild mit dem Schwanz."
+   "Mailo kommt zur Tür hereingestürmt, jault aufgeregt und wedelt wie wild mit dem Schwanz."
   ],
   [
    "",
-   "Er rennt ein paar Schritte in den Flur hinaus – und schaut sich nach Charly um, als wollte er sagen: Komm mit!"
+   "Er flitzt zurück zur Tür – und schaut sich nach Charly um, als wollte er sagen: Komm mit!"
   ]
  ],
  "q08_ankunft_wurzelgruen": [
@@ -4039,11 +4039,15 @@
  "wurzelgruen_lauf_erklaerung": [
   [
    "wurzelgruen",
-   "Kannst du den Blüten helfen? Trag sie eine nach der anderen durch die Schneewehe ins Warme!"
+   "Kannst du den Blüten helfen? Trag sie eine nach der anderen durch die Schneewehe bis zur warmen Tür!"
   ],
   [
    "wurzelgruen",
-   "Kommt ein Windhauch von oben, duck dich mit B. Kommt ein Eishügel über den Boden, spring mit A darüber!"
+   "Über Eishügel springst du mit A. Kommt ein Windhauch, duck dich mit B – und halt B gedrückt, bis er vorbeigezogen ist."
+  ],
+  [
+   "wurzelgruen",
+   "Aber Vorsicht: Berührt die Blüte Eis oder Wind, fängst du mit ihr noch einmal von vorn an."
   ]
  ],
  "q08_lauf_geschafft": [
@@ -4068,12 +4072,6 @@
   [
    "",
    "Charly tritt zurück aus der Schneewehe. Wilma Wurzelgrün wartet geduldig – sprich sie an, wenn du es noch einmal versuchen willst."
-  ]
- ],
- "q08_mailo_koerbchen": [
-  [
-   "",
-   "Mailo trabt zu Diegos Körbchen, dreht sich dreimal und lässt sich mit einem zufriedenen Seufzen daneben fallen."
   ]
  ],
  "frost_kammer": [
@@ -4398,6 +4396,46 @@
   [
    "",
    "Das ergibt so keinen Sinn. Charly ordnet die Splitter noch einmal neu."
+  ]
+ ],
+ "q08_mailo_lotse": [
+  [
+   "",
+   "Mailo tänzelt ungeduldig hin und her und schaut immer wieder zur nächsten Tür. Komm schon – hier lang!"
+  ]
+ ],
+ "nacht_q08_korb_1": [
+  [
+   "",
+   "Diego gähnt herzhaft und trottet zu seinem Körbchen. Mailo schaut ihm nach – und tapst hinterher."
+  ]
+ ],
+ "nacht_q08_korb_2": [
+  [
+   "",
+   "Mailo dreht sich dreimal im Kreis und kuschelt sich ganz eng an Diego. Zwei Hunde, ein Körbchen – und schon fallen beiden die Augen zu."
+  ]
+ ],
+ "nacht_q08": [
+  [
+   "",
+   "Das Kaminfeuer ist heruntergebrannt. Aus dem Körbchen kommt leises, zweistimmiges Schnarchen."
+  ],
+  [
+   "joern",
+   "Gute Nacht, Charly. Das war ein guter Tag – und Mailo findet das ganz offensichtlich auch."
+  ]
+ ],
+ "mailo_korb_1": [
+  [
+   "",
+   "Mailo schläft tief und fest, eng an Diegos Platz gekuschelt. Ab und zu zuckt eine Pfote – bestimmt träumt er vom Laufen."
+  ]
+ ],
+ "mailo_korb_2": [
+  [
+   "",
+   "Mailo öffnet kurz ein Auge, klopft zweimal mit dem Schwanz aufs Kissen und schläft gleich weiter."
   ]
  ]
 }

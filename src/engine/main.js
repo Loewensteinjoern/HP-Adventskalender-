@@ -37,7 +37,7 @@ function boot() {
     window.__wp = () => ({
       mode: G.mode, map: G.mapId, waerme: G.save ? G.save.waerme : null, kakao: G.save ? G.save.kakao : null, stufe: G.save ? G.save.stufe : 0, ep: G.save ? G.save.ep : 0, wahl: G.save ? G.save.wahl : 0, kraft: G.save ? G.save.kraft : 0, hasSave: !!G.save, flags: G.save ? Object.assign({}, G.save.flags) : {},
       pos: G.player ? { x: G.player.x, y: G.player.y, dir: G.player.dir } : null, trail: !!G.trail,
-      followers: G.followers.map(f => ({ char: f.char, x: f.x, y: f.y })), dialog: DLG.open, done: G.save ? G.save.done.slice() : [], fragments: G.save ? G.save.fragments.length : 0,
+      followers: G.followers.map(f => ({ char: f.char, x: f.x, y: f.y, pose: f.pose || null })), dialog: DLG.open, done: G.save ? G.save.done.slice() : [], fragments: G.save ? G.save.fragments.length : 0,
     });
     window.__face = d => { G.player.dir = d; };
     window.__tag = () => ({ tag: G.save.tag, tagEnde: G.save.tagEnde, day: G.day, kalender: G.kalender, mode: G.mode, szene: SZ.a ? SZ.a.id : null, balken: SZ.balken, frage: G.frage ? G.frage.titel : null, start: Object.keys(G.save.flags).filter(k => /^start_/.test(k)) });
@@ -49,9 +49,11 @@ function boot() {
     window.__objIds = () => visibleObjs(DATA.maps[G.mapId], G.ctx()).map(o => o.id).filter(Boolean);
     window.__figurBild = () => { const cv = mkCanvas(6 * 36, 44), g = cv.getContext('2d'); ['down', 'left', 'right', 'up'].forEach((d, i) => g.drawImage(SPR.get('raureif', d, 0), i * 36, 2)); g.drawImage(SZ.schattenBild('right', 1), 4 * 36, 2); g.drawImage(SPR.get('charly', 'down', 0), 5 * 36, 2); return cv.toDataURL(); };
     window.__fx = () => SZ.fxList.some(f => f.art === 'schatten');
+    window.__laeuferBild = farbe => { const cv = mkCanvas(8 * 48, 52), g = cv.getContext('2d'); [['lauf', 0], ['lauf', 1], ['lauf', 2], ['lauf', 3], ['sprung', 0], ['duck', 0], ['duck', 1]].forEach(([po, f], i) => g.drawImage(SPR.laeufer(po, f, farbe), i * 48, 2)); return cv.toDataURL(); };
     window.__stationen = () => DATA.fuehrung.stationen;
     window.__tuerOk = to => G.tourTuerOk(DATA.maps[G.mapId].doors.find(d => d.to === to));
     window.__npcs = () => visibleNpcs(DATA.maps[G.mapId], G.ctx()).map(n => n.char);
+    window.__npcInfo = () => visibleNpcs(DATA.maps[G.mapId], G.ctx()).map(n => ({ char: n.char, x: n.x, y: n.y, pose: n.pose || null }));
     window.__go = (mid, x, y, d) => { G.trail = null; G.enterMap(mid, x, y, d); };
     window.__next = () => G.next();
     window.__talkNpc = ch => { const n = G.npcByChar(ch); if (!n) return false; G.runTalk(pickTalk(n.talk, G.ctx())); return true; };
@@ -81,7 +83,8 @@ function boot() {
       return { state: AU.ctx.state, master: AU.master.gain.value, nan, pk: +pk.toFixed(3), on: AU.on, song: AU.cur && AU.cur.name }; };
     window.__frage = () => (G.frage ? { titel: G.frage.titel, opts: G.frage.opts.slice() } : null);
     window.__ordnenRest = () => (G.ordnenRest ? G.ordnenRest.map(t => t.id) : null);
-    window.__mini = () => (G.mini ?{ type: G.mini.type || 'takt', phase: G.mini.phase, seq: G.mini.seq ? G.mini.seq.slice() : [], round: G.mini.round, hour: G.mini.hour, ziel: G.mini.fragen ? (G.mini.fragen[G.mini.round] || {}).stunde : null, muster: G.mini.muster, idx: G.mini.idx } : null);
+    window.__mini = () => (G.mini ?{ type: G.mini.type || 'takt', phase: G.mini.phase, seq: G.mini.seq ? G.mini.seq.slice() : [], round: G.mini.round, hour: G.mini.hour, ziel: G.mini.fragen ? (G.mini.fragen[G.mini.round] || {}).stunde : null, muster: G.mini.muster, idx: G.mini.idx,
+      lauf: G.mini.type === 'lauf' ? { S: Object.assign({}, G.mini.S), strecke: G.mini.strecke, fehl: G.mini.fehl, hilfe: G.mini.hilfe } : null } : null);
     window.__pickSpell = z => { UI.sel = G.spells().indexOf(z); return G.mode; };
     window.__teleport = (x, y, d) => { G.enterMap(G.mapId, x, y, d); };
     window.__kampf = () => (G.mode === 'kampf' && KB.F ? { phase: KB.phase, ende: KB.F.ende, waerme: KB.F.waerme, max: KB.F.max, gegner: KB.F.gegner.map(e => ({ id: e.id, kraft: e.kraft })), aktionen: KB.akts().map(a => a.art), ok: KB.akts().map(a => a.ok), energie: KB.F.energie, kakao: KB.F.kakao, eingefroren: KB.F.eingefroren, kochen: KB.F.kochen, schwaeche: KB.F.gegner.map(e => DATA.kampf.gegner[e.id].schwaeche), sel: KB.sel, zsel: KB.zsel, zauber: KB.F.zauber.slice(), ziel: KB.pend ? KB.pend.ziel : null } : null);

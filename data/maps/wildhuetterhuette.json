@@ -124,7 +124,8 @@
    "dir": "down",
    "wander": 2,
    "if": [
-    "flag:q07_kampf"
+    "flag:q07_kampf",
+    "!flag:q08_auftakt"
    ],
    "talk": [
     {

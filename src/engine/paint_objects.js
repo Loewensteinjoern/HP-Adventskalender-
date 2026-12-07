@@ -176,6 +176,24 @@ const PAINT_OBJ = {
     for (let x = 3; x < 30; x += 3) p.r(x, 15, 1, 12, '#7a5028');
     p.ell(16, 19, 11, 5, '#b8322a'); p.ell(16, 18, 9, 3, '#d04a3a');
   },
+  // Doppelkörbchen für Diego und Mailo (ab Tag 8)
+  korb2(p) {
+    p.ell(32, 21, 31, 9, '#7a5028'); p.ell(32, 20, 30, 8, '#a87840');
+    for (let x = 6; x < 59; x += 3) p.r(x, 15, 1, 12, '#7a5028');
+    p.ell(32, 19, 27, 5, '#b8322a'); p.ell(32, 18, 25, 3, '#d04a3a');
+  },
+  // Vorderer Rand des Doppelkörbchens (wird über die Hunde gemalt, damit sie im Korb liegen)
+  korb2_vorn(p) {
+    for (let x = 1; x < 63; x++) {
+      const u = (x + 0.5 - 32) / 31, v = (x + 0.5 - 32) / 27;
+      if (Math.abs(u) >= 1) continue;
+      const yb = Math.round(21 + 9 * Math.sqrt(1 - u * u));
+      const yt = Math.abs(v) < 1 ? Math.round(20 + 5 * Math.sqrt(1 - v * v)) : Math.round(21 - 9 * Math.sqrt(1 - u * u));
+      if (yb <= yt) continue;
+      p.r(x, yt, 1, yb - yt, x % 3 === 0 ? '#7a5028' : '#a87840');
+      p.r(x, yt, 1, 1, '#c8965a'); p.r(x, yb - 1, 1, 1, '#5a3a1c');
+    }
+  },
   pflanze(p) {
     p.r(9, 34, 14, 12, '#c0603a'); p.r(8, 32, 16, 3, '#d8784a'); p.r(9, 44, 14, 2, '#8a3e22'); p.r(10, 35, 2, 8, '#d8784a');
     [[16, 10, 5, 7], [9, 18, 5, 6], [23, 17, 5, 6], [12, 27, 5, 4], [21, 26, 5, 4], [16, 20, 4, 6], [6, 26, 3, 4], [26, 25, 3, 4]]

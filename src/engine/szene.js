@@ -7,7 +7,8 @@
 //   warte: Sekunden
 //   ton: sfx | note: 'C5' | musik: name
 //   aktion: {set, unset, join, leave}  wie eine Gesprächs-Aktion (ohne Quest-Fanfare)
-//   figur: {char, nach:[x,y], dir, warten}   Figur läuft auf der aktuellen Karte
+//   figur: {char, nach:[x,y], dir, warten}   Figur läuft auf der aktuellen Karte (auch ein Begleiter, wenn keine Figur so heißt)
+//   pose: {char, pose}        Haltung eines Begleiters/einer Figur ändern (z. B. 'schlaf', null = normal)
 //   spieler: [x,y], dir       Charly läuft (Begleiter folgen)
 //   blick: {char|'spieler', dir}
 //   blase: {char, text}
@@ -18,6 +19,7 @@
 //   gehe: {map, x, y, dir, nurWennWoanders}   Charly wechselt die Karte (mit Abblende)
 //   schwarz: {set, unset}     kurz abblenden, dabei Flags ändern
 //   tour: 'start'             Führung beginnt
+//   lotse: [x,y] | true       ein Lotse aus welt.json "lotsen" (Bedingungen müssen schon erfüllt sein) übernimmt ab x,y die Führung
 const SZ = {
   a: null, balken: 0, balkenZiel: 0, kamera: null, fxList: [], schnell: false,
   get laeuft() { return !!this.a; },
@@ -60,13 +62,19 @@ const SZ = {
     else if (st.musik) AU.playMusic(st.musik);
     else if (st.aktion) G.applyAction(st.aktion, true);
     else if (st.figur) {
-      const n = G.npcByChar(st.figur.char);
+      const n = G.npcByChar(st.figur.char), f = n ? null : G.followers.find(e => e.char === st.figur.char);
       if (n) {
         if (st.figur.nach) G.npcWalk(n, st.figur.nach, st.figur.dir);
         else if (st.figur.dir) n.dir = st.figur.dir;
         if (st.figur.warten !== false && st.figur.nach) this.warten('figur', { n, max: 12 });
+      } else if (f) {
+        // Begleiter (Diego, Mailo …) laufen ohne Charly los
+        if (st.figur.nach) G.followerWalk(f, st.figur.nach, st.figur.dir);
+        else if (st.figur.dir) f.dir = st.figur.dir;
+        if (st.figur.warten !== false && st.figur.nach) this.warten('figur', { n: f, max: 12 });
       }
     }
+    else if (st.pose) { const e = G.followers.find(f => f.char === st.pose.char) || G.npcByChar(st.pose.char); if (e) e.pose = st.pose.pose || null; }
     else if (st.spieler) { G.walkPlayer(st.spieler, st.dir); this.warten('spieler', { max: 12 }); }
     else if (st.blick) {
       const e = st.blick.char === 'spieler' ? G.player : (G.followers.find(f => f.char === st.blick.char) || G.npcByChar(st.blick.char));
@@ -91,6 +99,7 @@ const SZ = {
     }
     else if (st.schwarz) { G.fade = { t: 0, door: null, done: false, aktion: st.schwarz }; this.warten('fade'); }
     else if (st.tour) G.tourStart();
+    else if (st.lotse) G.guideSpawn(Array.isArray(st.lotse) ? { x: st.lotse[0], y: st.lotse[1] } : null);
   },
 
   update(dt) {
