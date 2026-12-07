@@ -2128,6 +2128,11 @@
   },
   {
    "aktion": {
+    "join": "mailo"
+   }
+  },
+  {
+   "aktion": {
     "set": [
      "q08_auftakt"
     ]
@@ -2143,38 +2148,13 @@
   },
   {
    "kamera": [
-    1,
+    8,
     5
    ],
    "zeit": 0.8
   },
   {
-   "ton": "tuer"
-  },
-  {
-   "figur": {
-    "char": "mailo",
-    "nach": [
-     7,
-     5
-    ],
-    "dir": "up"
-   }
-  },
-  {
-   "kamera": [
-    8,
-    5
-   ],
-   "zeit": 0.6
-  },
-  {
    "sag": "q08_ankunft_wurzelgruen"
-  },
-  {
-   "aktion": {
-    "join": "mailo"
-   }
   },
   {
    "aktion": {

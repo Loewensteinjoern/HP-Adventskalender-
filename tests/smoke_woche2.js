@@ -60,7 +60,7 @@ const SHOTS = process.argv[2] || null;
   if ((await tag()).tag !== 8) errors.push('Testsprung: Tag 8 erwartet');
   if ((await st()).flags.zauber_advoco) errors.push('Advoco ist vor Q08 schon bekannt');
   await expect('q08_auftakt', 'Q08: Mailo stürmt zu Beginn des Tages herein');
-  if ((await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo begleitet Charly schon vor der Ankunft im Gewächshaus');
+  if (!(await st()).followers.some(f => f.char === 'mailo')) errors.push('Q08: Mailo führt nach dem Auftakt nicht als Begleiter auf dem Weg');
   // Echter Weg: Innenhof → Glashausgang (Übergangsraum) → Gewächshaus
   await go('innenhof', 19, 5, 'right'); await walk(21, 5);
   if ((await st()).map !== 'glashausgang') errors.push('Q08: Weg zum Glashausgang klappt nicht (' + (await st()).map + ')');

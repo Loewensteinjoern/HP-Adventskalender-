@@ -53,17 +53,6 @@
  ],
  "npcs": [
   {
-   "char": "mailo",
-   "x": 1,
-   "y": 5,
-   "dir": "up",
-   "if": [
-    "quest:Q08",
-    "flag:q08_auftakt",
-    "!flag:q08_ankunft"
-   ]
-  },
-  {
    "char": "wurzelgruen",
    "x": 8,
    "y": 5,
