@@ -1,0 +1,120 @@
+{
+ "name": "Ostflügelgang",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.55,
+  "tint": "30,26,20",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTT",
+  "TTTTTTTTT",
+  "TT.TTTTTT",
+  "<.......>",
+  "TTTTTTTTT",
+  "TTTTTTTTT",
+  "TTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "eiszapfen_falle",
+   "x": 4,
+   "y": 3,
+   "if": [
+    "!flag:q09_fallen_weg"
+   ],
+   "talk": [
+    {
+     "zauber": "levitas",
+     "dialog": "q09_eiszapfen_weg",
+     "set": [
+      "q09_fallen_weg",
+      "q09_fallen"
+     ],
+     "sound": "zauber"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "federleicht",
+   "x": 2,
+   "y": 2,
+   "dir": "down",
+   "turn": true,
+   "if": [
+    "quest:Q09"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q09",
+      "!flag:zauber_levitas"
+     ],
+     "dialog": "q09_federleicht",
+     "set": [
+      "zauber_levitas"
+     ],
+     "sound": "zauber"
+    },
+    {
+     "if": [
+      "quest:Q09",
+      "flag:zauber_levitas",
+      "!flag:q09_fallen_weg"
+     ],
+     "dialog": "federleicht_q09_tipp"
+    },
+    {
+     "if": [
+      "done:Q09"
+     ],
+     "dialog": "federleicht_q09_danke"
+    },
+    {
+     "dialog": "federleicht_q09_1"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 3,
+   "to": "eulenturm",
+   "tx": 10,
+   "ty": 6,
+   "dir": "left"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "to": "klassenzimmer",
+   "tx": 1,
+   "ty": 4,
+   "dir": "right"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_ostfluegel",
+   "x": 3,
+   "y": 3,
+   "found": {
+    "dialog": "geheim_ostfluegel",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "glut_ostfluegel",
+   "x": 6,
+   "y": 3,
+   "found": {
+    "dialog": "glut_ostfluegel",
+    "sound": "fund",
+    "glut": "ostfluegel"
+   }
+  }
+ ]
+}

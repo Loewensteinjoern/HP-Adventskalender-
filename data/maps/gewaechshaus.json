@@ -1,0 +1,290 @@
+{
+ "name": "Gewächshaus",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.18,
+  "tint": "30,50,30",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "YYYYYYYYYYYYYY",
+  "YppppppppppppY",
+  "YppppppppppppY",
+  "YppppppppppppY",
+  "YppppppppppppY",
+  "<ppppppppppppY",
+  "YppppppppppppY",
+  "YppppNNNNppppY",
+  "YppppNNNNppppY",
+  "YppppppppppppY",
+  "YYYYYYYYYYYYYY"
+ ],
+ "objects": [
+  {
+   "type": "langtisch",
+   "x": 1,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "langtisch_gewaechshaus"
+    }
+   ]
+  },
+  {
+   "type": "langtisch",
+   "x": 7,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "langtisch_gewaechshaus"
+    }
+   ]
+  },
+  {
+   "type": "waermestein",
+   "x": 3,
+   "y": 2,
+   "if": [
+    "!flag:q08_waermestein"
+   ],
+   "talk": [
+    {
+     "zauber": "advoco",
+     "dialog": "waermestein_fund",
+     "set": [
+      "q08_waermestein"
+     ],
+     "sound": "zauber"
+    }
+   ]
+  },
+  {
+   "type": "farn",
+   "x": 12,
+   "y": 1,
+   "if": [
+    "!flag:q08_mondmoos"
+   ],
+   "talk": [
+    {
+     "zauber": "advoco",
+     "dialog": "mondmoos_fund",
+     "set": [
+      "q08_mondmoos"
+     ],
+     "sound": "zauber"
+    }
+   ]
+  },
+  {
+   "type": "winterrose",
+   "x": 6,
+   "y": 4,
+   "if": [
+    "!flag:q08_rose"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q08_waermestein",
+      "flag:q08_mondmoos"
+     ],
+     "dialog": "winterrose_auftau",
+     "set": [
+      "q08_rose"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "winterrose_vorher"
+    }
+   ]
+  },
+  {
+   "type": "winterrose",
+   "x": 6,
+   "y": 4,
+   "v": "warm",
+   "if": [
+    "flag:q08_rose"
+   ],
+   "talk": [
+    {
+     "dialog": "winterrose_nachher"
+    }
+   ]
+  },
+  {
+   "type": "bluete",
+   "x": 4,
+   "y": 3,
+   "talk": [
+    {
+     "if": [
+      "!flag:q08_rose"
+     ],
+     "dialog": "q08_bluete_vorher"
+    },
+    {
+     "seq": "q08_melodie",
+     "val": 1
+    }
+   ]
+  },
+  {
+   "type": "bluete",
+   "x": 6,
+   "y": 3,
+   "talk": [
+    {
+     "if": [
+      "!flag:q08_rose"
+     ],
+     "dialog": "q08_bluete_vorher"
+    },
+    {
+     "seq": "q08_melodie",
+     "val": 2
+    }
+   ]
+  },
+  {
+   "type": "bluete",
+   "x": 8,
+   "y": 3,
+   "talk": [
+    {
+     "if": [
+      "!flag:q08_rose"
+     ],
+     "dialog": "q08_bluete_vorher"
+    },
+    {
+     "seq": "q08_melodie",
+     "val": 3
+    }
+   ]
+  },
+  {
+   "type": "bluete",
+   "x": 10,
+   "y": 3,
+   "talk": [
+    {
+     "if": [
+      "!flag:q08_rose"
+     ],
+     "dialog": "q08_bluete_vorher"
+    },
+    {
+     "seq": "q08_melodie",
+     "val": 4
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 6,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "wurzelgruen",
+   "x": 8,
+   "y": 5,
+   "dir": "down",
+   "turn": true,
+   "if": [
+    "quest:Q08"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q08",
+      "!flag:zauber_advoco"
+     ],
+     "dialog": "q08_wurzelgruen",
+     "set": [
+      "zauber_advoco"
+     ],
+     "sound": "zauber"
+    },
+    {
+     "if": [
+      "quest:Q08",
+      "flag:zauber_advoco",
+      "!flag:q08_rose"
+     ],
+     "dialog": "wurzelgruen_q08_tipp"
+    },
+    {
+     "if": [
+      "done:Q08"
+     ],
+     "dialog": "wurzelgruen_q08_danke"
+    },
+    {
+     "dialog": "wurzelgruen_q08_1"
+    }
+   ]
+  }
+ ],
+ "kampf": {
+  "if": [
+   "flag:kampf_probe"
+  ],
+  "chance": 0.08,
+  "schonung": 3,
+  "gruppen": [
+   {
+    "g": "pixie1",
+    "ab": 2,
+    "w": 3
+   },
+   {
+    "g": "pixie2",
+    "ab": 3,
+    "w": 1,
+    "stufe": 6
+   }
+  ]
+ },
+ "doors": [
+  {
+   "x": 0,
+   "y": 5,
+   "to": "glashausgang",
+   "tx": 6,
+   "ty": 2,
+   "dir": "left"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "schmuck_8",
+   "x": 2,
+   "y": 9,
+   "found": {
+    "dialog": "schmuck_8",
+    "sound": "fund",
+    "schmuck": "8"
+   }
+  },
+  {
+   "id": "glut_gewaechshaus",
+   "x": 10,
+   "y": 1,
+   "found": {
+    "dialog": "glut_gewaechshaus",
+    "sound": "fund",
+    "glut": "gewaechshaus"
+   }
+  }
+ ]
+}

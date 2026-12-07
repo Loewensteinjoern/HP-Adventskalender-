@@ -95,6 +95,27 @@
       "x": 92,
       "y": 86,
       "kurz": "Wildhüterhütte"
+    },
+    "glashausgang": {
+      "x": 92,
+      "y": 58,
+      "kurz": "Glashausgang",
+      "draussen": true
+    },
+    "gewaechshaus": {
+      "x": 92,
+      "y": 67,
+      "kurz": "Gewächshaus"
+    },
+    "ostfluegelgang": {
+      "x": 96,
+      "y": 32,
+      "kurz": "Ostflügelgang"
+    },
+    "klassenzimmer": {
+      "x": 96,
+      "y": 41,
+      "kurz": "Verlassenes Klassenzimmer"
     }
   }
 }

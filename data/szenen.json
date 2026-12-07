@@ -1100,6 +1100,150 @@
    "balken": false
   }
  ],
+ "haken_8": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "gewaechshaus",
+    "kamera": [
+     6,
+     4
+    ],
+    "nacht": true,
+    "musik": "hof"
+   }
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 6,
+    "y": 4,
+    "w": 1,
+    "zeit": 1.6
+   }
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "blase": {
+    "char": "wurzelgruen",
+    "text": "Spürst du die Wärme?"
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "haken_8"
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "haken_9": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "klassenzimmer",
+    "kamera": [
+     4,
+     0
+    ],
+    "nacht": true,
+    "musik": "schloss"
+   }
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 4,
+    "y": 0,
+    "w": 2,
+    "zeit": 1.6
+   }
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "blase": {
+    "char": "federleicht",
+    "text": "Die Krone hält."
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "haken_9"
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "haken_10": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "eulenturm",
+    "kamera": [
+     5,
+     4
+    ],
+    "nacht": true,
+    "musik": "hof"
+   }
+  },
+  {
+   "warte": 1.0
+  },
+  {
+   "ton": "piep"
+  },
+  {
+   "blase": {
+    "char": "pimpernell",
+    "text": "Diese Worte … ich kenne sie."
+   }
+  },
+  {
+   "warte": 0.9
+  },
+  {
+   "sag": "haken_10"
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
  "haken_4": [
   {
    "balken": true

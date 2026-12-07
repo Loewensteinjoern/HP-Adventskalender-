@@ -1,0 +1,169 @@
+// Rauchtest S5: Woche 2 Start (Tag 8–10) – Q08 Die Winterrose, Q09 Die Kreidekrone,
+// Q10 Die Eulenbotschaft, N08 Pimpernells verlorene Federn.
+// Aufruf: node tests/smoke_woche2.js [ordner-für-bilder]
+'use strict';
+const path = require('path');
+const { chromium } = require('playwright');
+const FILE = 'file://' + path.join(__dirname, '..', 'docs', 'index.html');
+const SHOTS = process.argv[2] || null;
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1180, height: 820 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', e => errors.push(String(e)));
+  const wait = ms => page.waitForTimeout(ms);
+  const key = async (k, n = 1, w = 110) => { for (let i = 0; i < n; i++) { await page.keyboard.down(k); await wait(35); await page.keyboard.up(k); await wait(w); } };
+  const st = () => page.evaluate(() => window.__wp());
+  const tag = () => page.evaluate(() => window.__tag());
+  const ex = () => page.evaluate(() => window.__extra());
+  const busy = s => s.dialog || s.mode === 'szene' || s.mode === 'lied';
+  const drain = async () => { for (let i = 0; i < 260; i++) { const s = await st(); if (!busy(s)) { await wait(250); if (!busy(await st())) return; } await key('Enter', 1, 80); } errors.push('Szene/Dialog endet nicht'); };
+  const talk = async () => { await key('Enter', 1, 150); await drain(); };
+  const go = (m, x, y, d) => page.evaluate(a => window.__go(...a), [m, x, y, d]);
+  const flags = o => page.evaluate(f => window.__flags(f), o);
+  const npc = async ch => { if (!(await page.evaluate(c => window.__talkNpc(c), ch))) errors.push('Figur ' + ch + ' nicht da'); await drain(); };
+  const secret = async id => { if (!(await page.evaluate(i => window.__secret(i), id))) errors.push('Geheimnis ' + id + ' nicht findbar'); await drain(); };
+  const shot = async n => { if (SHOTS) await page.locator('#c').screenshot({ path: path.join(SHOTS, n + '.png') }); };
+  const expect = async (flag, what) => { const s = await st(); if (!s.flags[flag]) errors.push(what + ' (Flag ' + flag + ' fehlt)'); };
+  const cast = async z => { await key('Enter', 1, 200); if ((await st()).mode !== 'zauber') { errors.push('Zaubermenü öffnet sich nicht'); return; } await page.evaluate(n => window.__pickSpell(n), z); await key('Enter', 1, 200); };
+  // Zu Fuß durch echte Wege und Türen (nicht nur Teleport)
+  const walk = async (x, y, versuch = 0) => {
+    await page.evaluate(a => window.__walk(a[0], a[1]), [x, y]);
+    const map0 = (await st()).map; let last = '', ruhig = 0;
+    for (let i = 0; i < 200 && ruhig < 5; i++) { await wait(150); const s = await st(); if (s.dialog) { await drain(); ruhig = 0; continue; } const k = JSON.stringify(s.pos) + s.map; ruhig = k === last ? ruhig + 1 : 0; last = k; }
+    const s = await st(); if (!s.pos) return; if (s.map !== map0) { await wait(900); return; }   // Abblende abwarten
+    const dx = x - s.pos.x, dy = y - s.pos.y;
+    if (Math.abs(dx) + Math.abs(dy) === 1) { await key(dx > 0 ? 'ArrowRight' : dx < 0 ? 'ArrowLeft' : dy > 0 ? 'ArrowDown' : 'ArrowUp', 1, 900); await drain(); }
+    else if ((dx || dy) && versuch < 3) { await wait(600); return walk(x, y, versuch + 1); }
+  };
+  // Ohne „vorher=offen“: frühere Türchen gelten als gespielt (Q01–Q0N fertig, Zauber gelernt)
+  const startClean = async t => { await page.goto(FILE + '?testtag=' + t); await page.evaluate(() => localStorage.clear()); await page.reload(); await wait(500); await key('ArrowRight'); await key('Enter'); await wait(500); await drain(); await wait(300); await drain(); };
+  const tagEnde = async haken => {
+    await go('gemeinschaftsraum', 14, 4, 'up'); await key('Enter', 1, 300);
+    if (!(await tag()).frage) errors.push('Kamin fragt nicht nach dem Tagesende (' + haken + ')');
+    await key('Enter', 1, 300);
+    for (let i = 0; i < 80 && (await st()).mode !== 'lied'; i++) { await key('Enter', 1, 120); }
+    if ((await st()).mode === 'lied') {
+      await wait(1400); await key('Enter', 1, 300);
+      if ((await st()).mode === 'lied') { await wait(400); await key('Enter', 1, 300); }
+    }
+    let sah = false;
+    for (let i = 0; i < 60; i++) { if ((await tag()).szene === haken) { sah = true; break; } await wait(150); }
+    await wait(3200); await drain(); await wait(400); await drain(); await wait(400); await drain();
+    if (!sah && !(await st()).flags['gesehen_' + haken]) errors.push(haken + ' startet nicht');
+  };
+
+  // --- Tag 8: Q08 Die Winterrose (Gewächshaus-Garten) ---
+  await startClean(8);
+  if ((await tag()).tag !== 8) errors.push('Testsprung: Tag 8 erwartet');
+  if ((await st()).flags.zauber_advoco) errors.push('Advoco ist vor Q08 schon bekannt');
+  // Echter Weg: Innenhof → Glashausgang (neuer Übergangsraum) → Gewächshaus
+  await go('innenhof', 19, 5, 'right'); await walk(21, 5);
+  if ((await st()).map !== 'glashausgang') errors.push('Q08: Weg zum Glashausgang klappt nicht (' + (await st()).map + ')');
+  await shot('w12_glashausgang');
+  await walk(7, 2);
+  if ((await st()).map !== 'gewaechshaus') errors.push('Q08: Weg ins Gewächshaus klappt nicht (' + (await st()).map + ')');
+  await shot('w13_gewaechshaus');
+  await npc('wurzelgruen'); await expect('zauber_advoco', 'Q08: Advoco bei Wurzelgrün gelernt');
+  await go('gewaechshaus', 3, 3, 'up'); await cast('advoco'); await drain(); await expect('q08_waermestein', 'Q08: Wärmestein gerufen');
+  await go('gewaechshaus', 12, 2, 'up'); await cast('advoco'); await drain(); await expect('q08_mondmoos', 'Q08: Mondmoos gerufen');
+  await go('gewaechshaus', 6, 5, 'up'); await talk(); await expect('q08_rose', 'Q08: Winterrose aufgetaut');
+  // Melodie der Blüten: vier Durchgänge mit wachsender Länge, erst falsch, dann richtig
+  const bx = { 1: 4, 2: 5, 3: 8, 4: 10 }, by = { 1: 4, 2: 3, 3: 4, 4: 4 }, bdir = { 1: 'up', 2: 'right', 3: 'up', 4: 'up' };
+  const folgen8 = [[2, 1, 4, 3], [3, 4, 1, 2, 4], [1, 4, 2, 3, 1, 4], [4, 2, 3, 1, 4, 2, 1, 3]];
+  const tippe8 = async n => { await go('gewaechshaus', bx[n], by[n], bdir[n]); await key('Enter', 1, 160); };
+  await tippe8(1); await drain();   // falsch: Durchgang 1 beginnt mit Blüte 2, nicht 1
+  if ((await st()).flags.q08_melodie_runde) errors.push('Q08: falsche Blüte zählt');
+  for (let r = 0; r < 4; r++) {
+    for (const n of folgen8[r]) await tippe8(n);
+    await drain();
+    if (r < 3 && (await st()).flags.q08_melodie_runde !== r + 1) errors.push('Q08: Durchgang ' + (r + 1) + ' nicht geschafft');
+  }
+  await drain(); await expect('q08_melodie', 'Q08: Melodie der Blüten'); await shot('w14_bluete');
+  if ((await st()).done.indexOf('Q08') < 0) errors.push('Q08 nicht abgeschlossen');
+  await go('glashausgang', 2, 2, 'down'); await secret('glut_glashausgang'); await secret('geheim_glashausgang');
+  await go('gewaechshaus', 5, 5, 'down'); await secret('schmuck_8'); await secret('glut_gewaechshaus');
+  await tagEnde('haken_8');
+  await expect('gesehen_haken_8', 'Haken 8 nicht als gesehen gemerkt');
+
+  // --- Tag 9: Q09 Die Kreidekrone (Ostflügelgang + Klassenzimmer) ---
+  await startClean(9);
+  if ((await tag()).tag !== 9) errors.push('Testsprung: Tag 9 erwartet');
+  if ((await st()).flags.zauber_levitas) errors.push('Levitas ist vor Q09 schon bekannt');
+  await go('schlosskern', 7, 13, 'up'); await talk(); await expect('q09_knarz', 'Q09: Knarz erzählt von den Sägespänen');
+  // Echter Weg: Eulenturm → Ostflügelgang (neuer Übergangsraum) → Klassenzimmer
+  await go('eulenturm', 9, 6, 'right'); await walk(11, 6);
+  if ((await st()).map !== 'ostfluegelgang') errors.push('Q09: Weg zum Ostflügelgang klappt nicht (' + (await st()).map + ')');
+  await shot('w15_ostfluegelgang');
+  await npc('federleicht'); await expect('zauber_levitas', 'Q09: Levitas bei Federleicht gelernt');
+  await go('ostfluegelgang', 3, 3, 'right'); await cast('levitas'); await drain(); await expect('q09_fallen_weg', 'Q09: Eiszapfen weggeschwebt');
+  await walk(8, 3);
+  if ((await st()).map !== 'klassenzimmer') errors.push('Q09: Weg ins Klassenzimmer klappt nicht (' + (await st()).map + ')');
+  await shot('w16_klassenzimmer');
+  await go('klassenzimmer', 3, 1, 'right'); await key('Enter', 1, 150); await drain();
+  for (let r = 0; r < 6; r++) {
+    let m = null;
+    for (let i = 0; i < 30; i++) { m = await page.evaluate(() => window.__mini()); if (m && m.round === r && m.phase === 'frage') break; await wait(150); }
+    if (!m || m.type !== 'uhr') { errors.push('Q09: Tafel-Rätsel nicht gestartet'); break; }
+    for (let i = 0; i < 12 && (await page.evaluate(() => window.__mini())).hour !== m.ziel; i++) await key('ArrowRight', 1, 90);
+    await key('Enter', 1, 200); await wait(1900);
+  }
+  await drain(); await drain(); await expect('q09_tafel', 'Q09: Tafel-Rätsel gelöst'); await shot('w17_tafel');
+  if ((await st()).done.indexOf('Q09') < 0) errors.push('Q09 nicht abgeschlossen');
+  await go('ostfluegelgang', 4, 2, 'down'); await secret('geheim_ostfluegel'); await secret('glut_ostfluegel');
+  await go('klassenzimmer', 5, 5, 'down'); await secret('schmuck_9'); await secret('glut_klassenzimmer');
+  await tagEnde('haken_9');
+  await expect('gesehen_haken_9', 'Haken 9 nicht als gesehen gemerkt');
+
+  // --- Tag 10: Q10 Die Eulenbotschaft + N08 Pimpernells verlorene Federn ---
+  await startClean(10);
+  if ((await tag()).tag !== 10) errors.push('Testsprung: Tag 10 erwartet');
+  if (!(await st()).flags.zauber_levitas) errors.push('Levitas sollte nach Testsprung 10 schon gelernt sein');
+
+  // N08: vier leicht erreichbare Federn plus die zauberversiegelte ganz oben im Turm
+  await go('eulenstiege', 2, 8, 'down'); await secret('eulenfeder'); await expect('eulenfeder_1', 'N08: Feder 1 (Eulenstiege)');
+  await go('eulenstiege', 7, 5, 'down'); await secret('eulenfeder_2'); await expect('eulenfeder_2', 'N08: Feder 2');
+  await go('eulenstiege', 7, 12, 'down'); await secret('eulenfeder_3'); await expect('eulenfeder_3', 'N08: Feder 3');
+  await go('innenhof', 19, 5, 'down'); await secret('eulenfeder_5'); await expect('eulenfeder_5', 'N08: Feder 5 (Innenhof)');
+  await go('eulenturm', 5, 5, 'up');
+  // phoenixzeichen-artig zauberversiegelt: __secret() öffnet das Zaubermenü direkt
+  if (!(await page.evaluate(i => window.__secret(i), 'feder_oben'))) errors.push('N08: Feder ganz oben nicht findbar');
+  if ((await st()).mode !== 'zauber') errors.push('N08: Zaubermenü öffnet sich nicht bei der Feder ganz oben');
+  else { await page.evaluate(n => window.__pickSpell(n), 'levitas'); await key('Enter', 1, 200); }
+  await drain();
+  await expect('feder_oben', 'N08: Feder ganz oben mit Levitas');
+
+  // Q10: vier Runensplitter zwischen Eulenturm und Eulenstiege, bei Pimpernell ordnen
+  await go('eulenturm', 4, 8, 'down'); await secret('q10_rune_1'); await expect('q10_rune_1', 'Q10: Runensplitter 1');
+  await go('eulenturm', 7, 6, 'down'); await secret('q10_rune_2'); await expect('q10_rune_2', 'Q10: Runensplitter 2');
+  await go('eulenstiege', 3, 10, 'down'); await secret('q10_rune_3'); await expect('q10_rune_3', 'Q10: Runensplitter 3');
+  await go('eulenstiege', 6, 11, 'down'); await secret('q10_rune_4'); await expect('q10_rune_4', 'Q10: Runensplitter 4');
+  await go('eulenturm', 5, 5, 'up');
+  await npc('pimpernell');
+  if (!(await page.evaluate(() => window.__frage()))) errors.push('Q10: Ordnen-Rätsel startet nicht');
+  for (const id of ['feder', 'nest', 'sturm', 'schatten']) {
+    const rest = await page.evaluate(() => window.__ordnenRest());
+    const idx = rest ? rest.indexOf(id) : -1;
+    if (idx < 0) { errors.push('Q10: „' + id + '“ fehlt in der Auswahl'); break; }
+    await key('ArrowDown', idx); await key('Enter', 1, 250);
+  }
+  await drain(); await drain();
+  await expect('q10_ordnen', 'Q10: Runen geordnet'); await shot('w18_pimpernell_runen');
+  if ((await st()).flags.q10_versiegelt) errors.push('Q10: Siegel ohne Glutsplitter schon fertig');
+  await npc('pimpernell'); if ((await st()).flags.q10_versiegelt) errors.push('Q10: Siegel öffnet sich ohne Glutsplitter');
+  await go('innenhof', 20, 6, 'down'); await secret('glut_innenhof');
+  await go('eulenturm', 5, 5, 'up');
+  await npc('pimpernell'); await expect('q10_versiegelt', 'Q10: Siegel mit Glutsplitter aufgetaut');
+  if ((await st()).done.indexOf('Q10') < 0) errors.push('Q10 nicht abgeschlossen');
+  await npc('pimpernell'); await expect('n08_dank', 'N08: Pimpernell dankt für alle Federn');
+  if ((await st()).done.indexOf('N08') < 0) errors.push('N08 nicht abgeschlossen');
+  await shot('w19_pimpernell_dank');
+  await tagEnde('haken_10');
+  await expect('gesehen_haken_10', 'Haken 10 nicht als gesehen gemerkt');
+
+  await browser.close();
+  if (errors.length) { console.error('WOCHE-2-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
+  console.log('Woche-2-Test ok: Q08–Q10, N08, Haken 8–10, neue Übergangsräume, keine Konsolenfehler.');
+})().catch(e => { console.error(e); process.exit(1); });

@@ -3855,5 +3855,439 @@
    "joern",
    "Drei Satzteile … was, wenn du einfach laut ausprobierst, wie sie zusammen klingen?"
   ]
+ ],
+ "q08_start": [
+  [
+   "",
+   "Hinter dem Innenhof hat jemand einen schmalen Gang freigeschippt. Durch beschlagene Scheiben schimmert Grün."
+  ],
+  [
+   "joern",
+   "Ein Gewächshaus? Bei dieser Kälte wächst da doch nichts."
+  ],
+  [
+   "",
+   "Drinnen blüht trotzdem etwas. Zeit, nachzusehen."
+  ]
+ ],
+ "fenster_glashausgang": [
+  [
+   "",
+   "Durch die beschlagenen Scheiben schimmert Grün. Drinnen wächst noch etwas, trotz der Kälte."
+  ]
+ ],
+ "glut_glashausgang": [
+  [
+   "",
+   "Im Schnee neben dem Weg glimmt ein Glutsplitter."
+  ],
+  [
+   "",
+   "Charly steckt ihn ein. Drei Glutsplitter machen sie spürbar wärmer."
+  ]
+ ],
+ "geheim_glashausgang": [
+  [
+   "",
+   "An der Scheibe klebt ein vertrockneter Zweig mit einer winzigen, längst erfrorenen Knospe."
+  ]
+ ],
+ "langtisch_gewaechshaus": [
+  [
+   "",
+   "Lange Tische voller Tontöpfe. Die meisten Pflanzen darin sind erfroren – nur wenige halten noch durch."
+  ]
+ ],
+ "waermestein_fund": [
+  [
+   "",
+   "Charly ruft mit Advoco – und unter einem Tontopf rollt ein Wärmestein hervor, warm wie frisch aus dem Kamin."
+  ]
+ ],
+ "mondmoos_fund": [
+  [
+   "",
+   "Charly ruft mit Advoco – und zwischen den Farnwedeln löst sich eine Hand voll silbrig schimmerndes Mondmoos."
+  ]
+ ],
+ "winterrose_vorher": [
+  [
+   "",
+   "Eine Winterrose, ganz in Eis erstarrt. Ihre Blütenblätter sind glasig und reglos."
+  ]
+ ],
+ "winterrose_auftau": [
+  [
+   "",
+   "Charly legt Wärmestein und Mondmoos an die Wurzeln. Das Eis knackt – und die Winterrose öffnet sich, rot und warm."
+  ],
+  [
+   "wurzelgruen",
+   "Oh! Sie blüht! Das habe ich seit Jahren nicht mehr gesehen, schuhu– ich meine, großartig!"
+  ]
+ ],
+ "winterrose_nachher": [
+  [
+   "",
+   "Die Winterrose duftet warm nach Zimt und Sommer. Ihre vier Blüten summen leise eine Melodie."
+  ]
+ ],
+ "q08_bluete_vorher": [
+  [
+   "",
+   "Eine erfrorene Blüte. Sie rührt sich nicht."
+  ]
+ ],
+ "q08_wurzelgruen": [
+  [
+   "wurzelgruen",
+   "Charly! Gut, dass du da bist. Meine Winterrose friert mir unter den Händen weg."
+  ],
+  [
+   "wurzelgruen",
+   "Sie braucht Wärme und Mondmoos – aber beides versteckt sich, wenn man nicht ruft."
+  ],
+  [
+   "wurzelgruen",
+   "Dafür gibt es einen Ruf-Zauber. Konzentrier dich auf das Verborgene, streck die Hand aus, und sprich: „Advoco!“"
+  ],
+  [
+   "",
+   "Ein leises Summen kribbelt in Charlys Fingern. Sie hat den Zauber Advoco gelernt!"
+  ],
+  [
+   "wurzelgruen",
+   "Wunderbar! Sprich einen Wärmestein und etwas Mondmoos hier im Glashaus mit Advoco an."
+  ]
+ ],
+ "wurzelgruen_q08_tipp": [
+  [
+   "wurzelgruen",
+   "Ein Wärmestein und Mondmoos – beide verstecken sich im Gewächshaus. Ruf sie mit Advoco."
+  ]
+ ],
+ "wurzelgruen_q08_danke": [
+  [
+   "wurzelgruen",
+   "Hör nur, wie die Blüten summen! Danke, Charly, ohne dich wäre meine Rose erfroren."
+  ]
+ ],
+ "wurzelgruen_q08_1": [
+  [
+   "wurzelgruen",
+   "Herrlich, dieser Schnee draußen – und hier drinnen blüht es trotzdem. Die Natur ist eine Widerspenstige."
+  ]
+ ],
+ "schmuck_8": [
+  [
+   "",
+   "Zwischen den Tontöpfen liegt eine kleine Glaszwiebel, fein wie eine echte Blumenzwiebel."
+  ],
+  [
+   "",
+   "Die kommt an den großen Baum in der Großen Halle."
+  ]
+ ],
+ "glut_gewaechshaus": [
+  [
+   "",
+   "Hinter dem Farn glimmt ein Glutsplitter zwischen den Blättern."
+  ],
+  [
+   "",
+   "Charly steckt ihn ein. Drei Glutsplitter machen sie spürbar wärmer."
+  ]
+ ],
+ "q08_melodie_geschafft": [
+  [
+   "",
+   "Die vier Blüten der Winterrose summen gemeinsam ihre Melodie – warm und rund, wie ein Sommerabend mitten im Winter."
+  ]
+ ],
+ "q08_melodie_falsch": [
+  [
+   "",
+   "Die Blüten verstummen und ziehen sich kühl zusammen. Das war nicht die Melodie."
+  ]
+ ],
+ "q08_melodie_weiter": [
+  [
+   "",
+   "Die Blüten summen schon den nächsten Takt. Charly hört genau hin."
+  ]
+ ],
+ "q09_eiszapfen_weg": [
+  [
+   "",
+   "Charly spricht „Levitas!“ – der Eiszapfen löst sich sacht von der Decke und schwebt zur Seite, als wäre er eine Feder."
+  ]
+ ],
+ "q09_federleicht": [
+  [
+   "federleicht",
+   "Charly! Vorsicht, hier hängt ein Eiszapfen so groß wie ein Besenstiel."
+  ],
+  [
+   "federleicht",
+   "Luxa kennst du schon – aber gegen so etwas hilft nur ein Schwebezauber."
+  ],
+  [
+   "federleicht",
+   "Stell dir vor, das Ding wäre leicht wie eine Feder, und sprich: „Levitas!“"
+  ],
+  [
+   "",
+   "Charlys Hand fühlt sich plötzlich federleicht an. Sie hat den Zauber Levitas gelernt!"
+  ],
+  [
+   "federleicht",
+   "Jetzt du! Sprich den Eiszapfen an und schweb ihn fort."
+  ]
+ ],
+ "federleicht_q09_tipp": [
+  [
+   "federleicht",
+   "Der Eiszapfen blockiert den Gang. Sprich ihn an und wirke Levitas."
+  ]
+ ],
+ "federleicht_q09_danke": [
+  [
+   "federleicht",
+   "Schön federleicht, nicht wahr? So soll sich die ganze Welt anfühlen, finde ich."
+  ]
+ ],
+ "federleicht_q09_1": [
+  [
+   "federleicht",
+   "La la laaa … Hörst du, wie der Wind im Ostflügel pfeift? Fast wie eine Melodie."
+  ]
+ ],
+ "geheim_ostfluegel": [
+  [
+   "",
+   "An der Wand klebt eine alte Schneekarte des Ostflügels. Jemand hat den Gang mit Bleistift eingezeichnet, lange bevor er zugeschneit wurde."
+  ]
+ ],
+ "glut_ostfluegel": [
+  [
+   "",
+   "Hinter dem geschmolzenen Eiszapfen glimmt ein Glutsplitter im Schnee."
+  ],
+  [
+   "",
+   "Charly steckt ihn ein. Drei Glutsplitter machen sie spürbar wärmer."
+  ]
+ ],
+ "q09_tafel_geschafft": [
+  [
+   "",
+   "Die letzte Kreidezahl fällt an ihren Platz. Auf der Tafel leuchtet kurz eine kleine Kreidekrone auf, bevor sie erstarrt."
+  ],
+  [
+   "joern",
+   "Phönixkunde. Hätte ich auch gerne mal gelernt, statt nur Rechnen."
+  ]
+ ],
+ "tafel_geloest": [
+  [
+   "",
+   "Die Kreidekrone auf der Tafel glänzt leicht, als würde sie sich an eine warme Hand erinnern."
+  ]
+ ],
+ "lehrertisch_klassenzimmer": [
+  [
+   "",
+   "Auf dem Lehrertisch liegt ein aufgeschlagenes Heft: „Phönixkunde, 3. Jahrgang“. Die Tinte ist längst verblasst."
+  ]
+ ],
+ "buecherstapel_klassenzimmer": [
+  [
+   "",
+   "Ein Stapel Lehrbücher, oben drauf „Zwölferuhren für Anfänger“. Jemand hat Eselsohren in fast jede Seite gemacht."
+  ]
+ ],
+ "globus_klassenzimmer": [
+  [
+   "",
+   "Ein Globus, leicht schief auf seinem Ständer. Løvestein ist mit einer winzigen Schneeflocke markiert."
+  ]
+ ],
+ "pult_klassenzimmer": [
+  [
+   "",
+   "Ein verstaubtes Schulpult. In die Tischplatte hat jemand ein kleines Phönix-Symbol geritzt."
+  ]
+ ],
+ "schmuck_9": [
+  [
+   "",
+   "Unter einem Pult liegt eine kleine Glaskreide, die niemals ganz aufgebraucht wirkt."
+  ],
+  [
+   "",
+   "Die kommt an den großen Baum in der Großen Halle."
+  ]
+ ],
+ "glut_klassenzimmer": [
+  [
+   "",
+   "Im Bücherstapel glimmt zwischen den Seiten ein Glutsplitter."
+  ],
+  [
+   "",
+   "Charly steckt ihn ein. Drei Glutsplitter machen sie spürbar wärmer."
+  ]
+ ],
+ "q09_knarz_spaene": [
+  [
+   "knarz",
+   "Hab heut früh Sägespäne im Ostflügel gefunden. Dort ist seit Jahren niemand mehr lang, Grmpf."
+  ],
+  [
+   "knarz",
+   "Wenn da wieder jemand rumgeistert – pass auf dich auf, ja? Und auf den Hund."
+  ]
+ ],
+ "geheim_eulenfeder_hof": [
+  [
+   "",
+   "Zwischen den Tannenzweigen steckt eine kleine, grau melierte Feder. Sie gehört bestimmt Pimpernell."
+  ]
+ ],
+ "geheim_eulenfeder_2": [
+  [
+   "",
+   "Auf der Stange oben sitzt eine zweite Feder fest, halb vom Raureif verschluckt."
+  ]
+ ],
+ "geheim_eulenfeder_3": [
+  [
+   "",
+   "Hinter der unteren Stange klemmt noch eine Feder. Pimpernell verliert wirklich alles."
+  ]
+ ],
+ "geheim_rune_1": [
+  [
+   "",
+   "In eine kalte Steinfuge ist ein winziges Runenzeichen geritzt. Diego beschnüffelt es neugierig, ehe Charly es löst."
+  ]
+ ],
+ "geheim_rune_2": [
+  [
+   "",
+   "Hinter einer losen Steinplatte liegt ein zweiter Runensplitter, ganz von Raureif überzogen."
+  ]
+ ],
+ "geheim_rune_3": [
+  [
+   "",
+   "Unter einer Stufe der Eulenstiege wartet ein weiterer Runensplitter auf Charly."
+  ]
+ ],
+ "geheim_rune_4": [
+  [
+   "",
+   "Zwischen zwei Steinen der Treppe steckt der letzte Runensplitter."
+  ]
+ ],
+ "pimpernell_q10_warten": [
+  [
+   "pimpernell",
+   "Runensplitter? Ich erinnere mich dunkel … so viele Teile. Schuhu, bring mir mehr davon."
+  ]
+ ],
+ "pimpernell_q10_siegel": [
+  [
+   "pimpernell",
+   "Die Worte liegen jetzt richtig – aber sie sind eiskalt, ich kann sie kaum fühlen."
+  ],
+  [
+   "",
+   "Charly hält einen Glutsplitter an den Stein. Die Kälte weicht, und die Runen werden endlich warm und deutlich."
+  ]
+ ],
+ "pimpernell_q10_kein_glut": [
+  [
+   "pimpernell",
+   "Die Worte sind da, aber eisig kalt. Vielleicht hilft ein Glutsplitter, sie aufzutauen?"
+  ]
+ ],
+ "pimpernell_n08_danke": [
+  [
+   "pimpernell",
+   "All meine Federn! Eine vom Hof, zwei von der Stiege, eine ganz oben im Turm … wie hast du die nur alle gefunden?"
+  ],
+  [
+   "pimpernell",
+   "Danke, Charly. Jetzt fehlt mir nur noch mein Gedächtnis. Aber eins nach dem anderen, schuhu."
+  ]
+ ],
+ "pimpernell_q10_danke": [
+  [
+   "pimpernell",
+   "„Nicht jede Feder, die herabfällt, kommt aus einem ehrlichen Nest. Wenn der Sturm im Turm sich aufbäumt, prüf den Schatten, eh du ihm vertraust.“"
+  ],
+  [
+   "pimpernell",
+   "Diese Worte … warum klingen die nur so wichtig, Charly?"
+  ],
+  [
+   "joern",
+   "Eine Warnung. Aber wovor nur, und von wem?"
+  ]
+ ],
+ "haken_8": [
+  [
+   "",
+   "Nachts liegt ein warmer Schimmer über dem Gewächshaus. Die Winterrose blüht weiter, ganz allein in der Kälte."
+  ]
+ ],
+ "haken_9": [
+  [
+   "",
+   "Die Kreidekrone auf der Tafel im Klassenzimmer glänzt leise im Mondlicht, als hätte sie auf diesen Moment gewartet."
+  ]
+ ],
+ "haken_10": [
+  [
+   "",
+   "In Pimpernells Zimmer liegen vier Runensplitter zu einem Satz geordnet. Draußen pfeift der Wind um den Eulenturm."
+  ]
+ ],
+ "q09_start": [
+  [
+   "",
+   "Im Ostflügel hat seit Jahren niemand mehr aufgeräumt. Ein schmaler, zugeschneiter Gang führt vom Eulenturm dorthin."
+  ],
+  [
+   "joern",
+   "Sägespäne, hat Knarz gesagt. Mal sehen, was da drüben noch steht."
+  ]
+ ],
+ "q10_start": [
+  [
+   "",
+   "Diego schnüffelt aufgeregt im Eulenturm herum, als hätte er etwas Altes gefunden – etwas, das nicht dorthin gehört."
+  ],
+  [
+   "pimpernell",
+   "Schuhu? Da liegt doch was im Stein. Komisch. Das war früher nicht da … oder doch?"
+  ]
+ ],
+ "q10_geloest": [
+  [
+   "",
+   "„Nicht jede Feder, die herabfällt, kommt aus einem ehrlichen Nest. Wenn der Sturm im Turm sich aufbäumt, prüf den Schatten, eh du ihm vertraust.“ Die Runen hängen kalt im Raum."
+  ],
+  [
+   "joern",
+   "Das klingt wie eine Warnung. Aber vor wem, Charly?"
+  ]
+ ],
+ "q10_falsch": [
+  [
+   "",
+   "Das ergibt so keinen Sinn. Charly ordnet die Splitter noch einmal neu."
+  ]
  ]
 }

@@ -12,7 +12,7 @@
   "YYYYYYYYYYOOYYYYYYOYYY",
   "YnnnnnnnnnwwnnnnnnwnnY",
   "YnnnnnnnnnwwnnnnnnwnnY",
-  "YnnnnnnnnnwwwwwwwwwnnY",
+  "YnnnnnnnnnwwwwwwwwwnnO",
   "YNNnnnnnnnwwnnnnnnnNNY",
   "YNNnnnnnnnwwnnnnnnnNNY",
   "YNNnnnnnnnwwnnnnnnnNNY",
@@ -306,6 +306,14 @@
      ]
     }
    ]
+  },
+  {
+   "type": "federn",
+   "x": 19,
+   "y": 4,
+   "if": [
+    "day>=8"
+   ]
   }
  ],
  "secrets": [
@@ -398,6 +406,21 @@
      "stern_5"
     ]
    }
+  },
+  {
+   "id": "eulenfeder_5",
+   "x": 19,
+   "y": 4,
+   "if": [
+    "day>=8"
+   ],
+   "found": {
+    "dialog": "geheim_eulenfeder_hof",
+    "sound": "fund",
+    "set": [
+     "eulenfeder_5"
+    ]
+   }
   }
  ],
  "doors": [
@@ -440,6 +463,14 @@
    "tx": 6,
    "ty": 3,
    "dir": "down"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "to": "glashausgang",
+   "tx": 1,
+   "ty": 2,
+   "dir": "right"
   }
  ],
  "npcs": [

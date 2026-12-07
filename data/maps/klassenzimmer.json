@@ -1,0 +1,156 @@
+{
+ "name": "Verlassenes Klassenzimmer",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.5,
+  "tint": "30,26,20",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTT",
+  "T..........T",
+  "T..........T",
+  "T..........T",
+  "<..........T",
+  "T..........T",
+  "T..........T",
+  "T..........T",
+  "TTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "tafel",
+   "x": 4,
+   "y": 0,
+   "if": [
+    "!flag:q09_tafel"
+   ],
+   "talk": [
+    {
+     "minigame": {
+      "type": "uhr",
+      "raetsel": "q09_phoenixkunde"
+     },
+     "win": {
+      "dialog": "q09_tafel_geschafft",
+      "set": [
+       "q09_tafel"
+      ],
+      "sound": "fund"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tafel",
+   "x": 4,
+   "y": 0,
+   "v": "krone",
+   "if": [
+    "flag:q09_tafel"
+   ],
+   "talk": [
+    {
+     "dialog": "tafel_geloest"
+    }
+   ]
+  },
+  {
+   "type": "eisblume",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "lehrertisch",
+   "x": 2,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "lehrertisch_klassenzimmer"
+    }
+   ]
+  },
+  {
+   "type": "buecherstapel",
+   "x": 2,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "buecherstapel_klassenzimmer"
+    }
+   ]
+  },
+  {
+   "type": "globus",
+   "x": 9,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "globus_klassenzimmer"
+    }
+   ]
+  },
+  {
+   "type": "pult",
+   "x": 1,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "pult_klassenzimmer"
+    }
+   ]
+  },
+  {
+   "type": "pult",
+   "x": 5,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "pult_klassenzimmer"
+    }
+   ]
+  },
+  {
+   "type": "pult",
+   "x": 8,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "pult_klassenzimmer"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 4,
+   "to": "ostfluegelgang",
+   "tx": 7,
+   "ty": 3,
+   "dir": "left"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "schmuck_9",
+   "x": 10,
+   "y": 6,
+   "found": {
+    "dialog": "schmuck_9",
+    "sound": "fund",
+    "schmuck": "9"
+   }
+  },
+  {
+   "id": "glut_klassenzimmer",
+   "x": 3,
+   "y": 6,
+   "found": {
+    "dialog": "glut_klassenzimmer",
+    "sound": "fund",
+    "glut": "klassenzimmer"
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "name": "Glashausgang",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.25,
+  "tint": "20,30,60",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "YYYYYYYY",
+  "YwwwwwwY",
+  "<wwwwww>",
+  "YwwwwwwY",
+  "YYYYYYYY"
+ ],
+ "objects": [
+  {
+   "type": "fenster",
+   "x": 2,
+   "y": 0,
+   "talk": [
+    {
+     "dialog": "fenster_glashausgang"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 4,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 2,
+   "to": "innenhof",
+   "tx": 20,
+   "ty": 5,
+   "dir": "left"
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "to": "gewaechshaus",
+   "tx": 1,
+   "ty": 5,
+   "dir": "right"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_glashausgang",
+   "x": 2,
+   "y": 3,
+   "found": {
+    "dialog": "glut_glashausgang",
+    "sound": "fund",
+    "glut": "glashausgang"
+   }
+  },
+  {
+   "id": "geheim_glashausgang",
+   "x": 5,
+   "y": 1,
+   "found": {
+    "dialog": "geheim_glashausgang",
+    "sound": "spur"
+   }
+  }
+ ]
+}

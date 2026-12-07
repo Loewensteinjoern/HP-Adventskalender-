@@ -827,5 +827,59 @@
   "solid": true,
   "frames": 2,
   "fps": 2
+ },
+ "winterrose": {
+  "paint": "winterrose",
+  "w": 1,
+  "h": 1,
+  "up": 16,
+  "solid": true
+ },
+ "bluete": {
+  "paint": "bluete",
+  "w": 1,
+  "h": 1,
+  "up": 10,
+  "solid": true,
+  "frames": 2,
+  "fps": 2,
+  "light": {
+   "x": 16,
+   "y": -14,
+   "r": 30,
+   "col": "240,160,200",
+   "flicker": false
+  }
+ },
+ "waermestein": {
+  "paint": "waermestein",
+  "w": 1,
+  "h": 1,
+  "up": 8,
+  "solid": false,
+  "frames": 2,
+  "fps": 4,
+  "light": {
+   "x": 16,
+   "y": -18,
+   "r": 40,
+   "col": "255,160,60",
+   "flicker": true
+  }
+ },
+ "tafel": {
+  "paint": "tafel",
+  "w": 4,
+  "h": 2,
+  "up": 0,
+  "solid": true,
+  "wall": true
+ },
+ "eiszapfen_falle": {
+  "paint": "eiszapfen_falle",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true
  }
 }

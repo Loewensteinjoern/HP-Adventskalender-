@@ -124,6 +124,140 @@
    }
   ]
  },
+ "q08_melodie": {
+  "notes": [
+   "D5",
+   "F5",
+   "A5",
+   "D6"
+  ],
+  "win": {
+   "dialog": "q08_melodie_geschafft",
+   "set": [
+    "q08_melodie"
+   ],
+   "sound": "fund"
+  },
+  "fail": {
+   "dialog": "q08_melodie_falsch",
+   "demo": "q08_melodie"
+  },
+  "failSound": "jaul",
+  "focus": [
+   7,
+   3
+  ],
+  "runden": [
+   [
+    2,
+    1,
+    4,
+    3
+   ],
+   [
+    3,
+    4,
+    1,
+    2,
+    4
+   ],
+   [
+    1,
+    4,
+    2,
+    3,
+    1,
+    4
+   ],
+   [
+    4,
+    2,
+    3,
+    1,
+    4,
+    2,
+    1,
+    3
+   ]
+  ],
+  "fertig": "q08_melodie",
+  "weiter": {
+   "dialog": "q08_melodie_weiter"
+  }
+ },
+ "q09_phoenixkunde": {
+  "titel": "Die Phönixkunde-Tafel",
+  "fragen": [
+   {
+    "text": "Die Tafel zeigt: Ein Phönixküken verdoppelt seine Flugkraft an jedem der ersten 7 Flugtage, beginnend bei 1 Kraftpunkt. Am 7. Tag hat es 2 hoch 7 Kraftpunkte. Welche Zahl bleibt übrig, wenn man das durch 12 teilt (Rest)?",
+    "stunde": 8,
+    "tipp": "Rechne 2 hoch 7 = 128. Zieh dann so oft 12 ab, wie es geht."
+   },
+   {
+    "text": "Die Phönixuhr im Klassenzimmer zeigt eine volle Stunde x, kleiner als 6. Stunden- und Minutenzeiger bilden exakt einen Winkel von 120 Grad. Welche Stunde ist x?",
+    "stunde": 4,
+    "tipp": "Zu einer vollen Stunde steht der Minutenzeiger auf der 12, der Stundenzeiger bei 30 mal x Grad."
+   },
+   {
+    "text": "Auf der Tafel: Von Tag 1 bis Tag 20 sammelt die Klasse jeden Tag eine Feder mehr als am Vortag, beginnend mit 1 Feder an Tag 1. Zähl alle Federn zusammen und schau, was auf einer Zwölferuhr übrig bleibt.",
+    "stunde": 6,
+    "tipp": "Gauß-Summe: 1 + 2 + ... + 20 = 20 mal 21 durch 2. Dann die vollen Zwölfer abziehen."
+   },
+   {
+    "text": "Fünf Phönixfedern liegen im Schrank, jede eine andere Farbe. Für die Prüfung werden zwei herausgegriffen und in einer Reihe sortiert, die Reihenfolge zählt. So entstehen zwanzig mögliche Reihen. Teilt man sie auf vier Prüfungsgruppen auf, wie viele Reihen bekommt jede Gruppe?",
+    "stunde": 5,
+    "tipp": "Reihenfolge wichtig: 5 mal 4 = 20 Möglichkeiten. Dann durch 4 teilen."
+   },
+   {
+    "text": "Die Phönixbrut wächst wie eine alte Zauberfolge: 1, 1, 2, 3, 5, 8, 13, ... Jede Zahl ist die Summe der zwei davor. Welche Zahl steht an achter Stelle, abgelesen auf einer Zwölferuhr (Rest bei Teilung durch 12)?",
+    "stunde": 9,
+    "tipp": "Rechne die Folge bis zur achten Stelle weiter: ..., 13, 21. Dann 21 durch 12 teilen, Rest nehmen."
+   },
+   {
+    "text": "In der Chronik taucht ein Phönix alle 7 hoch 3 Tage auf. Auf welche Stunde zeigt die Zwölferuhr, wenn man ab Null so viele Stunden weiterdreht (Rest bei Teilung durch 12)?",
+    "stunde": 7,
+    "tipp": "7 hoch 3 = 343. Teile durch 12 und nimm den Rest."
+   }
+  ]
+ },
+ "q10_runen": {
+  "teile": [
+   {
+    "id": "sturm",
+    "label": "„Wenn der Sturm im Turm sich aufbäumt,"
+   },
+   {
+    "id": "feder",
+    "label": "Nicht jede Feder, die herabfällt,"
+   },
+   {
+    "id": "schatten",
+    "label": "prüf den Schatten, eh du ihm vertraust.“"
+   },
+   {
+    "id": "nest",
+    "label": "kommt aus einem ehrlichen Nest."
+   }
+  ],
+  "order": [
+   "feder",
+   "nest",
+   "sturm",
+   "schatten"
+  ],
+  "fertig": "q10_ordnen",
+  "win": {
+   "dialog": "q10_geloest",
+   "set": [
+    "q10_ordnen"
+   ],
+   "sound": "fund"
+  },
+  "fail": {
+   "dialog": "q10_falsch"
+  },
+  "failSound": "jaul"
+ },
  "uhrmeister": {
   "titel": "Das Rätsel des Uhrmeisters",
   "fragen": [

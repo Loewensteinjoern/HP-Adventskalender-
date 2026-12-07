@@ -185,6 +185,82 @@
   ],
   "haken": "haken_7"
  },
+ "Q08": {
+  "day": 8,
+  "title": "Die Winterrose",
+  "start": "q08_start",
+  "steps": [
+   {
+    "flag": "zauber_advoco",
+    "text": "Sprich mit Prof. Wurzelgrün im Gewächshaus-Garten. Der Weg führt über einen neuen Gang hinter dem Innenhof."
+   },
+   {
+    "flags": [
+     "q08_waermestein",
+     "q08_mondmoos"
+    ],
+    "text": "Ruf mit Advoco einen Wärmestein und etwas Mondmoos herbei ({n}/2)."
+   },
+   {
+    "flag": "q08_rose",
+    "text": "Bring beide zur Winterrose und sprich sie an (A)."
+   },
+   {
+    "flag": "q08_melodie",
+    "text": "Die aufgetauten Blüten summen eine Melodie. Spiel sie ihnen nach (A an einer Blüte). Vier Durchgänge, jeder länger."
+   }
+  ],
+  "haken": "haken_8"
+ },
+ "Q09": {
+  "day": 9,
+  "title": "Die Kreidekrone",
+  "start": "q09_start",
+  "steps": [
+   {
+    "flag": "q09_knarz",
+    "text": "Hausmeister Knarz hat im Schlosskern etwas über Sägespäne im Ostflügel gehört."
+   },
+   {
+    "flag": "zauber_levitas",
+    "text": "Im Ostflügelgang lehrt dich Prof. Federleicht den Schwebezauber Levitas."
+   },
+   {
+    "flag": "q09_fallen_weg",
+    "text": "Ein Eiszapfen blockiert den Gang. Wirke Levitas, damit er fortschwebt (A am Eiszapfen)."
+   },
+   {
+    "flag": "q09_tafel",
+    "text": "Im verlassenen Klassenzimmer wartet die Tafel mit sechs Denkaufgaben der Phönixkunde. Löse sie (A an der Tafel)."
+   }
+  ],
+  "haken": "haken_9"
+ },
+ "Q10": {
+  "day": 10,
+  "title": "Die Eulenbotschaft",
+  "start": "q10_start",
+  "steps": [
+   {
+    "flags": [
+     "q10_rune_1",
+     "q10_rune_2",
+     "q10_rune_3",
+     "q10_rune_4"
+    ],
+    "text": "Diego schnüffelt vier Runensplitter auf, verstreut zwischen Eulenturm und Eulenstiege ({n}/4)."
+   },
+   {
+    "flag": "q10_ordnen",
+    "text": "Bring die Runensplitter zu Pimpernell und ordne sie zur richtigen Warnung."
+   },
+   {
+    "flag": "q10_versiegelt",
+    "text": "Die Warnung ist noch eisig kalt. Ein Glutsplitter sollte sie auftauen – sprich noch einmal mit Pimpernell."
+   }
+  ],
+  "haken": "haken_10"
+ },
  "N05": {
   "day": 5,
   "neben": true,
@@ -222,6 +298,27 @@
      "n06_bogenstein_dank"
     ],
     "text": "Bring jedem Porträt sein Geschenk ({n}/3)."
+   }
+  ]
+ },
+ "N08": {
+  "day": 8,
+  "neben": true,
+  "title": "Pimpernells verlorene Federn",
+  "steps": [
+   {
+    "flags": [
+     "eulenfeder_1",
+     "eulenfeder_2",
+     "eulenfeder_3",
+     "feder_oben",
+     "eulenfeder_5"
+    ],
+    "text": "Pimpernell hat fünf Federn verloren, verstreut zwischen Eulenstiege, Eulenturm und Innenhof ({n}/5)."
+   },
+   {
+    "flag": "n08_dank",
+    "text": "Bring Pimpernell die Nachricht, dass du alle gefunden hast."
    }
   ]
  },

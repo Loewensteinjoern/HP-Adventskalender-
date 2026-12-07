@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node tools/build.js",
     "test": "node tests/test.js",
-    "smoke": "node tests/smoke.js && node tests/smoke_quests.js && node tests/smoke_kampf.js && node tests/smoke_prolog.js && node tests/smoke_woche1.js && node tests/smoke_tag2_troll.js",
-    "check": "node tools/build.js && node tests/test.js && node tests/smoke.js && node tests/smoke_quests.js && node tests/smoke_kampf.js && node tests/smoke_prolog.js && node tests/smoke_woche1.js && node tests/smoke_tag2_troll.js"
+    "smoke": "node tests/smoke.js && node tests/smoke_quests.js && node tests/smoke_kampf.js && node tests/smoke_prolog.js && node tests/smoke_woche1.js && node tests/smoke_tag2_troll.js && node tests/smoke_woche2.js",
+    "check": "node tools/build.js && node tests/test.js && node tests/smoke.js && node tests/smoke_quests.js && node tests/smoke_kampf.js && node tests/smoke_prolog.js && node tests/smoke_woche1.js && node tests/smoke_tag2_troll.js && node tests/smoke_woche2.js"
   }
 }

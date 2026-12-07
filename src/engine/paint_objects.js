@@ -291,4 +291,45 @@ const PAINT_OBJ = {
     p.r(0, 14, 64, 8, '#8a5a34'); p.r(0, 14, 64, 2, '#b07a48'); p.r(0, 21, 64, 1, '#4a2c18');
     p.r(4, 22, 4, 16, '#4a2c18'); p.r(56, 22, 4, 16, '#4a2c18'); p.r(4, 10, 4, 4, '#4a2c18'); p.r(56, 10, 4, 4, '#4a2c18');
   },
+  // Winterrose: vereist (Standard) oder aufgetaut (v: "warm"), Q08
+  winterrose(p, f, R, W, H, v) {
+    p.r(9, 34, 14, 10, '#8a5632'); p.r(8, 32, 16, 3, '#a86d40'); p.r(9, 43, 14, 2, '#5e3820');
+    const warm = v === 'warm', stem = warm ? '#2f6a32' : '#4a6a6a', bloom = warm ? '#c8282a' : '#bcd8ee';
+    p.r(15, 20, 2, 13, stem);
+    p.ell(16, 18, 7, 6, bloom); p.ell(16, 16, 5, 4, warm ? '#e04a3a' : '#eaf6ff');
+    if (warm) { p.ell(11, 24, 3, 2, '#3a7a3a'); p.ell(21, 24, 3, 2, '#3a7a3a'); }
+    else { p.px(12, 14, '#ffffff'); p.px(20, 15, '#ffffff'); p.px(16, 10, '#eaf6ff'); }
+  },
+  // Singende Blüte, Q08-Rätsel (wie die singenden Kerzen, nur Blumen statt Flammen)
+  bluete(p, f) {
+    p.r(14, 26, 4, 8, '#3a7a3a');
+    const sway = f % 2 ? 1 : -1;
+    p.ell(16 + sway, 20, 6, 5, '#d86a9a'); p.ell(16 + sway, 19, 4, 3, '#f0a0c0'); p.px(16 + sway, 19, '#fff2b0');
+  },
+  // Wärmestein, mit Advoco herangeholt, Q08
+  waermestein(p, f) {
+    p.ell(16, 26, 9, 6, '#8d7c6a'); p.ell(16, 24, 8, 5, '#b0a08a');
+    const g = f % 2 ? '#ffb24a' : '#ff8a2a';
+    p.ell(16, 24, 3, 2, g); p.px(16, 23, '#ffd36a');
+  },
+  // Tafel im vergessenen Klassenzimmer: Phönixkunde-Notizen (Standard) oder Kreide-Krone nach der Lösung (v: "krone"), Q09
+  tafel(p, f, R, W, H, v) {
+    p.r(4, 2, 120, 56, '#6a4a2a'); p.r(4, 2, 120, 4, '#8a6a3a');
+    p.r(10, 6, 108, 46, '#2a3a2a');
+    if (v === 'krone') {
+      const cx = 64, cy = 28;
+      p.line(cx - 14, cy + 8, cx - 14, cy - 4, '#eee'); p.line(cx + 14, cy + 8, cx + 14, cy - 4, '#eee'); p.line(cx - 14, cy + 8, cx + 14, cy + 8, '#eee');
+      p.line(cx - 14, cy - 4, cx - 7, cy + 4, '#eee'); p.line(cx - 7, cy + 4, cx, cy - 8, '#eee'); p.line(cx, cy - 8, cx + 7, cy + 4, '#eee'); p.line(cx + 7, cy + 4, cx + 14, cy - 4, '#eee');
+    } else {
+      for (let i = 0; i < 4; i++) p.r(16, 12 + i * 8, 70, 1, 'rgba(235,235,235,0.5)');
+      p.ell(96, 30, 10, 7, 'rgba(235,235,235,0.35)');
+    }
+  },
+  // Eiszapfen-Falle, hängt quer über dem Gang, mit Levitas wegzuholen, Q09
+  eiszapfen_falle(p, f) {
+    for (let i = 0; i < 3; i++) {
+      const x = 6 + i * 8, len = 18 + (i % 2) * 6;
+      p.r(x, 2, 4, len, 'rgba(190,224,248,0.8)'); p.r(x, 2, 4, 3, '#eaf6ff'); p.ell(x + 2, 2 + len, 2, 3, 'rgba(190,224,248,0.8)');
+    }
+  },
 };

@@ -523,6 +523,16 @@
    "talk": [
     {
      "if": [
+      "quest:Q09",
+      "!flag:q09_knarz"
+     ],
+     "dialog": "q09_knarz_spaene",
+     "set": [
+      "q09_knarz"
+     ]
+    },
+    {
+     "if": [
       "quest:Q02",
       "flag:q02_kerzen",
       "!flag:q02_knarz"

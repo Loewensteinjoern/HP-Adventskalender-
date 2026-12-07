@@ -13,7 +13,7 @@
   "TzzzzzzzzzzT",
   "TzzzzzzzzzzT",
   "TzzzzzzzzzzT",
-  "TzzzzzzzzzzT",
+  "Tzzzzzzzzzz>",
   "TzzzzzzzzzzT",
   "TzzzzzzzzzzT",
   "TTTTTdTTTTTT"
@@ -178,6 +178,68 @@
     },
     {
      "if": [
+      "quest:Q10",
+      "flag:q10_rune_1",
+      "flag:q10_rune_2",
+      "flag:q10_rune_3",
+      "flag:q10_rune_4",
+      "!flag:q10_ordnen"
+     ],
+     "ordnen": "q10_runen"
+    },
+    {
+     "if": [
+      "quest:Q10",
+      "!flag:q10_ordnen"
+     ],
+     "dialog": "pimpernell_q10_warten"
+    },
+    {
+     "if": [
+      "quest:Q10",
+      "flag:q10_ordnen",
+      "!flag:q10_versiegelt",
+      "glut>=1"
+     ],
+     "dialog": "pimpernell_q10_siegel",
+     "set": [
+      "q10_versiegelt"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q10",
+      "flag:q10_ordnen",
+      "!flag:q10_versiegelt"
+     ],
+     "dialog": "pimpernell_q10_kein_glut"
+    },
+    {
+     "if": [
+      "quest:N08",
+      "!flag:n08_dank",
+      "flag:eulenfeder_1",
+      "flag:eulenfeder_2",
+      "flag:eulenfeder_3",
+      "flag:feder_oben",
+      "flag:eulenfeder_5"
+     ],
+     "dialog": "pimpernell_n08_danke",
+     "set": [
+      "n08_dank"
+     ],
+     "glut": "pimpernell",
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "done:Q10"
+     ],
+     "dialog": "pimpernell_q10_danke"
+    },
+    {
+     "if": [
       "done:Q03"
      ],
      "dialog": "pimpernell_danke"
@@ -211,6 +273,14 @@
    "tx": 4,
    "ty": 3,
    "dir": "down"
+  },
+  {
+   "x": 11,
+   "y": 6,
+   "to": "ostfluegelgang",
+   "tx": 1,
+   "ty": 3,
+   "dir": "right"
   }
  ],
  "secrets": [
@@ -224,6 +294,36 @@
    "found": {
     "dialog": "geheim_siegel",
     "sound": "fund"
+   }
+  },
+  {
+   "id": "q10_rune_1",
+   "x": 3,
+   "y": 7,
+   "if": [
+    "quest:Q10"
+   ],
+   "found": {
+    "dialog": "geheim_rune_1",
+    "sound": "spur",
+    "set": [
+     "q10_rune_1"
+    ]
+   }
+  },
+  {
+   "id": "q10_rune_2",
+   "x": 6,
+   "y": 5,
+   "if": [
+    "quest:Q10"
+   ],
+   "found": {
+    "dialog": "geheim_rune_2",
+    "sound": "spur",
+    "set": [
+     "q10_rune_2"
+    ]
    }
   },
   {

@@ -1,5 +1,5 @@
 {
- "version": "0.13 · Woche 1 komplett (Tag 5–7)",
+ "version": "0.14 · Woche 2 (Tag 8–10, N08)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -106,6 +106,9 @@
   "haken_4": "Türchen 4 · Dreizehn Schläge",
   "haken_5": "Türchen 5 · Die fremde Krone",
   "haken_6": "Türchen 6 · Sir Ottokars Warnung",
-  "haken_7": "Türchen 7 · Das Auge im Eis"
+  "haken_7": "Türchen 7 · Das Auge im Eis",
+  "haken_8": "Türchen 8 · Die Winterrose",
+  "haken_9": "Türchen 9 · Die Kreidekrone",
+  "haken_10": "Türchen 10 · Die Eulenbotschaft"
  }
 }
