@@ -111,7 +111,7 @@ const SHOTS = process.argv[2] || null;
   await page.evaluate(() => window.__kampfChance(0));
 
   // 3) Niederlage: kein Game Over, Aufwachen im Warmen mit voller Wärme
-  await go('arkadengang', 18, 3, 'right'); await key('ArrowRight', 1, 900);
+  await go('arkadengang', 18, 3, 'right'); await drain(); await key('ArrowRight', 1, 900); await drain();
   if ((await st()).map !== 'innenhof') errors.push('Arkadengang → Innenhof fehlt');
   const warm = (await page.evaluate(() => window.__warm())).warm;
   if (!warm || warm.map !== 'arkadengang') errors.push('Warmer Ort nicht gemerkt: ' + JSON.stringify(warm));

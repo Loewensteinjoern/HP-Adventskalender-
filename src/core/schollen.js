@@ -1,11 +1,13 @@
 // ===== Wasserbecken-Schollen (Frogger-Prinzip): Charly hüpft mit dem Steuerkreuz über treibende Eisschollen =====
-// Ebenen wechseln ab: Scholle, Ruhestreifen, Scholle, Ruhestreifen, … – P.stufen Schollen-Ebenen insgesamt.
-// Auf einer Scholle treibt Charly mit ihr mit (wie ein Baumstamm); das Tempo jeder Reihe schwankt unregelmäßig.
+// Die Schollen-Reihen laufen nicht mehr strikt im Wechsel mit Ruhestreifen: RUNS legt fest, wie viele
+// Schollen-Reihen jeweils OHNE Ruhestreifen aufeinanderfolgen (auch mal 4–5 hintereinander) – nur zwischen
+// den einzelnen Läufen liegt noch ein einzelner Ruhestreifen. Auf einer Scholle treibt Charly mit ihr mit
+// (wie ein Baumstamm); das Tempo jeder Reihe schwankt unregelmäßig und steigt von Lauf zu Lauf an.
 // Jede einzelne Scholle hat ihren eigenen Rhythmus: fest – beginnt zu sinken – kurz ganz weg – taucht wieder auf.
 // Ein paar Holzstücke schwimmen mit, sinken aber nie. Über den Ruhestreifen fliegen ab und zu Fledermäuse –
 // springt man gerade hinein, wird der Sprung abgewehrt und man bleibt auf der Scholle stehen.
 // Treibt sie über den Rand oder hat sie zu lange keine Scholle unter den Füßen (GRACE): Sturz ins Wasser, von vorn.
-// Kern-Test: schollenSimuliere. Reihen-Index "row": 0 = Startufer, 1..2*stufen-1 abwechselnd Scholle/Rast, letzter = Zielufer.
+// Kern-Test: schollenSimuliere. Reihen-Index "row": 0 = Startufer, 1..lanes-2 nach MUSTER, letzter = Zielufer.
 const SCHOLLEN = {
   COLS: 9,          // Spielfeldbreite in Welteinheiten (x von 0 bis COLS-1)
   GRACE: 0.35,      // kurze Gnadenzeit ohne Scholle unter den Füßen, bevor es als Sturz zählt
@@ -19,9 +21,31 @@ const SCHOLLEN = {
   BAT_W: 0.9,        // Breite einer Fledermaus beim Überflug
 };
 
-function schollenLanes(P) { return 2 * P.stufen + 1; }       // letzter Index = Zielufer
-function schollenIstScholle(row) { return row % 2 === 1; }
-function schollenStufe(row) { return (row + 1) / 2; }         // 1..P.stufen, nur für Scholle-Reihen sinnvoll
+// RUNS: Länge jedes Schollen-Laufs in der Reihenfolge, wie sie überwunden werden; zwischen zwei Läufen
+// liegt genau ein Ruhestreifen (nicht mehr nach jeder einzelnen Scholle). 2+4+3+5 = 14 Schollen-Reihen,
+// nur 3 Ruhestreifen statt früher 8 – und zweimal ein langer Lauf von 4 bzw. 5 Reihen ohne Pause dazwischen.
+const SCHOLLEN_RUNS = [2, 4, 3, 5];
+const SCHOLLEN_MUSTER = [], SCHOLLEN_STUFE_VON = [];
+(() => {
+  let k = 0;
+  SCHOLLEN_RUNS.forEach((n, gi) => {
+    for (let j = 0; j < n; j++) { k++; SCHOLLEN_MUSTER.push('S'); SCHOLLEN_STUFE_VON.push(k); }
+    if (gi < SCHOLLEN_RUNS.length - 1) { SCHOLLEN_MUSTER.push('R'); SCHOLLEN_STUFE_VON.push(0); }
+  });
+})();
+const SCHOLLEN_TOTAL_STUFEN = SCHOLLEN_RUNS.reduce((a, b) => a + b, 0);
+const SCHOLLEN_ERSTER_RUHESTREIFEN = SCHOLLEN_MUSTER.indexOf('R') + 1;   // erste Reihe, die noch kein Lauf ist
+
+function schollenLanes(P) { return SCHOLLEN_MUSTER.length + 2; }       // letzter Index = Zielufer
+function schollenIstScholle(row) { return row >= 1 && row <= SCHOLLEN_MUSTER.length && SCHOLLEN_MUSTER[row - 1] === 'S'; }
+function schollenStufe(row) { return SCHOLLEN_STUFE_VON[row - 1]; }    // 1..SCHOLLEN_TOTAL_STUFEN, nur für Scholle-Reihen sinnvoll
+// Anzeige "Stufe N von TOTAL" auch auf Ruhestreifen/Ufer sinnvoll: zeigt dort die nächste bevorstehende
+// Schollen-Stufe (am Zielufer die letzte).
+function schollenStufeAnzeige(row) {
+  if (schollenIstScholle(row)) return schollenStufe(row);
+  for (let r = row + 1; r <= SCHOLLEN_MUSTER.length; r++) if (SCHOLLEN_MUSTER[r - 1] === 'S') return SCHOLLEN_STUFE_VON[r - 1];
+  return SCHOLLEN_TOTAL_STUFEN;
+}
 
 // Hilfe nach vielen Fehlversuchen: ab dem 4. Fehler etwas langsamer (höchstens 26 %)
 function schollenTempo(P, fehl) { return fehl >= 4 ? Math.max(0.74, 1 - 0.09 * (fehl - 3)) : 1; }
@@ -83,7 +107,7 @@ function schollenDeckt(P, row, x, t, faktor) { const s = schollenSegmentAt(P, ro
 // Fledermäuse über den Ruhestreifen: fliegen von Zeit zu Zeit einmal quer durch die Reihe.
 // Das Startufer, das Zielufer und der allererste Ruhestreifen bleiben bewusst sicher (Eingewöhnung).
 function schollenBatInfo(row, t, lanes) {
-  if (row === 0 || row === 2 || row === lanes - 1 || schollenIstScholle(row)) return null;
+  if (row === 0 || row === SCHOLLEN_ERSTER_RUHESTREIFEN || row === lanes - 1 || schollenIstScholle(row)) return null;
   const ZYKLUS = 4.5 + (row % 3) * 0.7, PHASE = (row * 1.731) % ZYKLUS, FLUG = 1.6;
   const tc = ((t + PHASE) % ZYKLUS + ZYKLUS) % ZYKLUS;
   if (tc >= FLUG) return { active: false };

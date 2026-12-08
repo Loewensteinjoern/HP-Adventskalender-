@@ -104,8 +104,19 @@
    "y": 3,
    "dir": "down",
    "verfolgt": true,
+   "kampf": {
+    "gruppe": "ruestungen_ahnengang",
+    "win": {
+     "dialog": "q06_ruestung_sieg",
+     "set": [
+      "q06_ruestung_sieg"
+     ]
+    },
+    "warnung": "q06_ruestung_warnung",
+    "warnFlag": "q06_ruestung_gesehen"
+   },
    "if": [
-    "quest:Q06",
+    "day>=6",
     "!flag:q06_ruestung_sieg"
    ]
   },
@@ -115,8 +126,19 @@
    "y": 3,
    "dir": "down",
    "verfolgt": true,
+   "kampf": {
+    "gruppe": "ruestungen_ahnengang",
+    "win": {
+     "dialog": "q06_ruestung_sieg",
+     "set": [
+      "q06_ruestung_sieg"
+     ]
+    },
+    "warnung": "q06_ruestung_warnung",
+    "warnFlag": "q06_ruestung_gesehen"
+   },
    "if": [
-    "quest:Q06",
+    "day>=6",
     "!flag:q06_ruestung_sieg"
    ]
   },
@@ -126,8 +148,19 @@
    "y": 7,
    "dir": "up",
    "verfolgt": true,
+   "kampf": {
+    "gruppe": "ruestungen_ahnengang",
+    "win": {
+     "dialog": "q06_ruestung_sieg",
+     "set": [
+      "q06_ruestung_sieg"
+     ]
+    },
+    "warnung": "q06_ruestung_warnung",
+    "warnFlag": "q06_ruestung_gesehen"
+   },
    "if": [
-    "quest:Q06",
+    "day>=6",
     "!flag:q06_ruestung_sieg"
    ]
   },
@@ -137,8 +170,19 @@
    "y": 7,
    "dir": "up",
    "verfolgt": true,
+   "kampf": {
+    "gruppe": "ruestungen_ahnengang",
+    "win": {
+     "dialog": "q06_ruestung_sieg",
+     "set": [
+      "q06_ruestung_sieg"
+     ]
+    },
+    "warnung": "q06_ruestung_warnung",
+    "warnFlag": "q06_ruestung_gesehen"
+   },
    "if": [
-    "quest:Q06",
+    "day>=6",
     "!flag:q06_ruestung_sieg"
    ]
   }

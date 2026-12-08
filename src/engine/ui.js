@@ -569,7 +569,7 @@ const UI = {
     c.fillStyle = 'rgba(8,12,24,0.35)'; c.beginPath(); c.ellipse(px, py + 3, 12, 4, 0, 0, 6.283); c.fill();
     c.drawImage(SPR.get('charly', M.faceDir || 'up', hop > 3 ? 1 : 0), Math.round(px - 16), Math.round(py - hop - 39));
     c.fillStyle = 'rgba(10,14,30,0.74)'; c.fillRect(0, 0, W, 38);
-    const stufeAnzeige = Math.min(P.stufen, Math.max(1, Math.ceil((M.row + 1) / 2)));
+    const stufeAnzeige = schollenStufeAnzeige(M.row);
     R.text('Das Wasserbecken · Stufe ' + stufeAnzeige + ' von ' + P.stufen, 12, 25, { size: 15, weight: 700, color: '#ffd36a', serif: true });
     const bx = W - 158, bw2 = 130, kk = clamp(M.row / (M.lanes - 1), 0, 1);
     p.r(bx, 17, bw2, 6, '#2a3256'); p.r(bx, 17, Math.round(bw2 * kk), 6, '#7fd0ff');

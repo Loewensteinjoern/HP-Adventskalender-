@@ -153,6 +153,50 @@
      "dialog": "rotkehlchen"
     }
    ]
+  },
+  {
+   "char": "ruestung_stark",
+   "x": 7,
+   "y": 4,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "ruestungen_arkadengang",
+    "win": {
+     "dialog": "arkadengang_ruestung_sieg",
+     "set": [
+      "arkadengang_ruestung_sieg"
+     ]
+    },
+    "warnung": "arkadengang_ruestung_warnung",
+    "warnFlag": "arkadengang_ruestung_gesehen"
+   },
+   "if": [
+    "day>=6",
+    "!flag:arkadengang_ruestung_sieg"
+   ]
+  },
+  {
+   "char": "ruestung_stark",
+   "x": 15,
+   "y": 4,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "ruestungen_arkadengang",
+    "win": {
+     "dialog": "arkadengang_ruestung_sieg",
+     "set": [
+      "arkadengang_ruestung_sieg"
+     ]
+    },
+    "warnung": "arkadengang_ruestung_warnung",
+    "warnFlag": "arkadengang_ruestung_gesehen"
+   },
+   "if": [
+    "day>=6",
+    "!flag:arkadengang_ruestung_sieg"
+   ]
   }
  ],
  "doors": [

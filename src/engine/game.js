@@ -304,9 +304,12 @@ const G = {
     this.guideSpawn();   // Führung (Prolog oder Lotse) geht im neuen Raum weiter, sonst keine
     // Verfolger (z. B. vereiste Rüstungen) stehen bei jedem Betreten wieder auf ihrem Ausgangsplatz
     (m.npcs || []).forEach(n => { if (n.verfolgt && n.hx !== undefined) { n.x = n.fx = n.hx; n.y = n.fy = n.hy; n.moving = false; } });
-    if (condsOk(['quest:Q06', '!flag:q06_ruestung_sieg'], this.ctx()) && (m.npcs || []).some(n => n.verfolgt) && !s.flags.q06_ruestung_gesehen) {
-      s.flags.q06_ruestung_gesehen = true; this.queue.push(() => this.say('q06_ruestung_warnung'));
-    }
+    // Jede Verfolger-Gruppe warnt beim ersten Mal (eigener Dialog/Flag in n.kampf, siehe verfolgerFaengtEin)
+    (m.npcs || []).forEach(n => {
+      if (n.verfolgt && n.kampf && n.kampf.warnung && n.kampf.warnFlag && !s.flags[n.kampf.warnFlag]) {
+        s.flags[n.kampf.warnFlag] = true; this.queue.push(() => this.say(n.kampf.warnung));
+      }
+    });
   },
 
   // --- Hilfen für die Darstellung ---
@@ -910,13 +913,14 @@ const G = {
     }
   },
   // Verfolger: ein Schritt pro kurzer Pause, stur Richtung Charly, nie durch Wände oder Türen.
-  // Erreicht er sie (Abstand ≤ 1), beginnt der Kampf.
+  // Erreicht er sie (Abstand ≤ 1), beginnt der Kampf. Während einer geführten Tour (Prolog: Wurzelgrün,
+  // oder ein Lotse wie Mailo führt voraus, this.guide) bleiben sie stehen – kein Kampf mitten in der Führung.
   verfolgerSchritt(n, m, ctx, dt) {
-    if (this.mode !== 'play' || this.alarm || this.fade) return;
+    if (this.mode !== 'play' || this.alarm || this.fade || this.guide) return;
     n.cd = (n.cd || 0) - dt; if (n.cd > 0) return;
     n.cd = 0.55;
     const p = this.player;
-    if (Math.abs(p.x - n.x) + Math.abs(p.y - n.y) <= 1) { this.verfolgerFaengtEin(); return; }
+    if (Math.abs(p.x - n.x) + Math.abs(p.y - n.y) <= 1) { this.verfolgerFaengtEin(n); return; }
     const dx = p.x - n.x, dy = p.y - n.y;
     const tries = Math.abs(dx) >= Math.abs(dy) ? [[Math.sign(dx), 0], [0, Math.sign(dy)]] : [[0, Math.sign(dy)], [Math.sign(dx), 0]];
     for (const [ddx, ddy] of tries) {
@@ -928,9 +932,12 @@ const G = {
       return;
     }
   },
-  verfolgerFaengtEin() {
+  // Jeder Verfolger trägt seinen eigenen Kampf (Gruppe + Sieg-Dialog/Flag) in n.kampf; ohne Angabe
+  // gilt der alte Ahnengang-Kampf als Voreinstellung.
+  verfolgerFaengtEin(n) {
     AU.sfx('knurren'); this.bubble = null; this.trail = null;
-    this.startFight('ruestungen_ahnengang', { win: { dialog: 'q06_ruestung_sieg', set: ['q06_ruestung_sieg'] } });
+    const k = (n && n.kampf) || { gruppe: 'ruestungen_ahnengang', win: { dialog: 'q06_ruestung_sieg', set: ['q06_ruestung_sieg'] } };
+    this.startFight(k.gruppe, { win: k.win });
   },
   // Vorführung eines Rätsels: Töne nacheinander, passende Objekte leuchten
   updateDemo() {

@@ -304,6 +304,22 @@
    "Die sehen aus, als würden sie sich bewegen, wenn man zu nah kommt …"
   ]
  ],
+ "arkadengang_ruestung_warnung": [
+  [
+   "",
+   "Diego knurrt tiefer als sonst. Zwischen den Bögen stehen zwei schwere Garde-Rüstungen – dickeres Eisen, die Visiere glimmen violett."
+  ],
+  [
+   "joern",
+   "Die wirken stabiler gebaut als die anderen. Das könnte dauern …"
+  ]
+ ],
+ "arkadengang_ruestung_sieg": [
+  [
+   "",
+   "Die beiden schweren Rüstungen kippen krachend um. Nur die leeren, erkalteten Harnische bleiben zurück."
+  ]
+ ],
  "q06_ruestung_sieg": [
   [
    "",
@@ -4426,6 +4442,12 @@
   [
    "",
    "In Pimpernells Zimmer liegen vier Runensplitter zu einem Satz geordnet. Draußen pfeift der Wind um den Eulenturm."
+  ]
+ ],
+ "haken_10_schatten": [
+  [
+   "",
+   "Am Turmfenster huscht ein Schatten vorbei. Für einen Herzschlag blitzt unter der Eiskrone ein bleiches Gesicht auf – kalte Augen, die Charly direkt anzusehen scheinen. Dann ist er fort."
   ]
  ],
  "q09_start": [

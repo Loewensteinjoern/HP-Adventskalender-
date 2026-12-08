@@ -161,6 +161,31 @@
    "betaeubt": "Die Gelenke klemmen!",
    "ep": 4
   },
+  "ruestung_stark": {
+   "name": "Schwere Garde-Rüstung",
+   "kraft": 5,
+   "angriff": [
+    1,
+    1,
+    2
+   ],
+   "ausweichen": 0,
+   "schwaeche": "restauro",
+   "angriffe": [
+    "{name} holt mit einem schweren Eisenhieb aus!",
+    "{name} stößt die vereiste Lanze kraftvoll vor!",
+    "{name} stampft heran – das schwere Eisen dröhnt!"
+   ],
+   "ausgewichen": "{name} ist zu schwerfällig zum Nachsetzen.",
+   "treffer": "Ein tiefes Knirschen – Restauro löst die schweren Gelenke!",
+   "aussetzen": "{name} klappert hilflos, die schweren Gelenke klemmen fest.",
+   "hinweis": "Diego schnüffelt: {name} ist dickeres Eisen als die anderen Rüstungen – das dauert länger.",
+   "besiegt": "{name} kippt klirrend um – nur ein leerer, schwerer Harnisch.",
+   "frieren": 0,
+   "frost": "{name} greift nach Charly – aber sie weicht aus.",
+   "betaeubt": "Die schweren Gelenke klemmen!",
+   "ep": 6
+  },
   "schneetroll": {
    "name": "Schneetroll",
    "kraft": 6,
@@ -269,6 +294,13 @@
     "ruestung",
     "ruestung",
     "ruestung"
+   ],
+   "flucht": false
+  },
+  "ruestungen_arkadengang": {
+   "gegner": [
+    "ruestung_stark",
+    "ruestung_stark"
    ],
    "flucht": false
   },

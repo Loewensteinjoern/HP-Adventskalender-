@@ -261,30 +261,33 @@ function drawRobin(dir, fr) {
   outline(c, '#2a1a12'); return c;
 }
 // Vereiste Rüstung: eisengrau, klappert, mit eisig blau glühendem Visier-Schlitz
-function drawArmor(dir, fr) {
+// dunkel: schwere Garde-Rüstung (Arkadengang) – dunkleres Eisen, violett glimmender Kamm und Visier statt Eisblau
+function drawArmor(dir, fr, dunkel) {
   const c = mkCanvas(32, 40), p = Pen(c.getContext('2d'));
   const st = fr === 1 ? 1 : fr === 2 ? -1 : 0, side = dir === 'left' || dir === 'right';
+  const plate = dunkel ? '#5a4a72' : '#7a8292', plateL = dunkel ? '#7a6a92' : '#9aa2b2', plateD = dunkel ? '#3a2e52' : '#5a6270';
+  const plateM = dunkel ? '#4a3a62' : '#6a7280', glow = dunkel ? '#c79aff' : '#5ab8ff', frost = dunkel ? '#d8c2ff' : '#cfe8ff';
   // Füße
   if (side) { p.r(12 + st, 36, 6, 3, '#4a5260'); p.r(14 - st, 36, 6, 3, '#3a4250'); }
   else { p.r(10, 36 - (st > 0 ? 1 : 0), 5, 3, '#3a4250'); p.r(17, 36 - (st < 0 ? 1 : 0), 5, 3, '#3a4250'); }
   // Beine
-  p.r(11, 28, 4, 9, '#6a7280'); p.r(17, 28, 4, 9, '#5a6270'); p.r(11, 28, 1, 9, '#8a92a0');
+  p.r(11, 28, 4, 9, plateM); p.r(17, 28, 4, 9, plateD); p.r(11, 28, 1, 9, plateL);
   // Brustpanzer
-  p.r(8, 17, 16, 13, '#7a8292'); p.r(8, 17, 16, 3, '#9aa2b2'); p.r(14, 20, 4, 9, '#5a6270');
+  p.r(8, 17, 16, 13, plate); p.r(8, 17, 16, 3, plateL); p.r(14, 20, 4, 9, plateD);
   // Schultern
-  p.r(5, 16, 7, 6, '#8a92a0'); p.r(20, 16, 7, 6, '#6a7280');
+  p.r(5, 16, 7, 6, plateL); p.r(20, 16, 7, 6, plateM);
   // Arme
   const ao = side ? 0 : st;
-  p.r(5, 22 + ao, 4, 9, '#6a7280'); p.r(23 - ao * 0, 22 - ao, 4, 9, '#5a6270');
+  p.r(5, 22 + ao, 4, 9, plateM); p.r(23 - ao * 0, 22 - ao, 4, 9, plateD);
   // Helm
-  p.ell(16, 11, 8, 8, '#8a92a0'); p.r(9, 13, 14, 4, '#7a8292'); p.r(9, 9, 14, 2, '#9aa2b2');
-  if (dir === 'down') { p.r(11, 11, 10, 2, '#0e1a3a'); p.px(13, 12, '#5ab8ff'); p.px(18, 12, '#5ab8ff'); }
-  else if (dir === 'up') { p.r(9, 6, 14, 6, '#7a8292'); }
-  else { const ex = dir === 'right' ? 19 : 11; p.r(ex, 11, 3, 2, '#0e1a3a'); p.px(ex + 1, 12, '#5ab8ff'); }
+  p.ell(16, 11, 8, 8, plateL); p.r(9, 13, 14, 4, plate); p.r(9, 9, 14, 2, plateL);
+  if (dir === 'down') { p.r(11, 11, 10, 2, '#0e1a3a'); p.px(13, 12, glow); p.px(18, 12, glow); }
+  else if (dir === 'up') { p.r(9, 6, 14, 6, plate); }
+  else { const ex = dir === 'right' ? 19 : 11; p.r(ex, 11, 3, 2, '#0e1a3a'); p.px(ex + 1, 12, glow); }
   // Helmkamm, vereist
-  p.r(14, 3, 4, 4, '#cfe8ff'); p.px(15, 2, '#ffffff'); p.px(17, 2, '#ffffff');
+  p.r(14, 3, 4, 4, frost); p.px(15, 2, '#ffffff'); p.px(17, 2, '#ffffff');
   // Frostflecken auf dem Eisen
-  [[8, 19], [23, 25], [12, 32], [20, 30]].forEach(([x, y]) => p.px(x, y, '#cfe8ff'));
+  [[8, 19], [23, 25], [12, 32], [20, 30]].forEach(([x, y]) => p.px(x, y, frost));
   if (dir === 'left') { const m = mkCanvas(32, 40), g = m.getContext('2d'); g.translate(32, 0); g.scale(-1, 1); g.drawImage(c, 0, 0); outline(m, '#1a2230'); return m; }
   outline(c, '#1a2230');
   return c;
@@ -315,7 +318,7 @@ function drawWichtWache(dir, fr) {
   outline(c, '#0a1626');
   return c;
 }
-const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, frostwicht_wache: drawWichtWache };
+const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache };
 
 // Charly von der Seite für den Blüten-Lauf (läuft nach rechts, Blüte in der Hand), 44×48, Fußsohle auf Zeile 47
 // pose: 'lauf' (fr 0–3), 'sprung', 'duck' (fr 0–1). Trefferbox: stehend ab x 14 (16 breit), geduckt ab x 12 (22 breit)
