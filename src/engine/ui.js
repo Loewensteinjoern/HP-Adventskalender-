@@ -504,57 +504,45 @@ const UI = {
       klein(M.round + 1 >= P.runden.length ? 'Alle vier Blüten sind im Warmen!' : 'Die ' + blume + ' Blüte ist im Warmen.', 134);
     }
   },
-  // Wasserbecken-Schollen: angedeutete 3D-Sicht von hinten (wie bei einem Frosch-Hüpfspiel) –
-  // Charly hüpft mit dem Steuerkreuz über treibende Eisschollen, mit Ruhestreifen dazwischen.
+  // Wasserbecken-Schollen: echte Draufsicht wie bei Frogger/Crossy Road – flache Bahnen über
+  // die ganze Breite, Charly in ihrem gewohnten Aussehen, die Kamera scrollt sanft mit.
   schollen(G, M, time) {
     const c = R.ctx, p = Pen(c), P = M.raetsel, W = VIEW_W, H = VIEW_H;
-    const horizonY = 104, groundY = 332, baseHw = 172, farScale = 0.22;
-    const clampD = d => Math.max(-0.3, Math.min(1.3, d));
-    const scaleOf = d => Math.max(0.05, 1 - clampD(d) * (1 - farScale));
-    const yOf = d => groundY - clampD(d) * (groundY - horizonY);
-    const hwOf = d => baseHw * scaleOf(d);
-    p.vgrad(0, 0, W, horizonY + 20, '#0a1226', '#1c3350', 6);
-    // Horizont-Dunst
-    c.fillStyle = 'rgba(180,210,255,0.12)'; c.fillRect(0, horizonY - 6, W, 10);
-    const camRow = M.camRow;
-    for (let r = Math.ceil(camRow + 5.5); r >= Math.floor(camRow - 1.5); r--) {
-      if (r < 0 || r >= M.lanes) continue;
-      const dNear = r - camRow, dFar = dNear + 1;
-      const yNear = yOf(dNear), yFar = yOf(dFar), hwNear = hwOf(dNear), hwFar = hwOf(dFar);
-      let farbe;
-      if (r === 0 || r === M.lanes - 1) farbe = '#6b7d93';
-      else if (schollenIstScholle(r)) farbe = '#15284a';
-      else farbe = '#d8e6f4';
-      c.fillStyle = farbe; c.beginPath();
-      c.moveTo(W / 2 - hwNear, yNear); c.lineTo(W / 2 + hwNear, yNear);
-      c.lineTo(W / 2 + hwFar, yFar); c.lineTo(W / 2 - hwFar, yFar); c.closePath(); c.fill();
-      // Fugenlinie zum Nachbarstreifen
-      c.strokeStyle = 'rgba(8,12,22,0.4)'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(W / 2 - hwNear, yNear); c.lineTo(W / 2 + hwNear, yNear); c.stroke();
-      if (!schollenIstScholle(r) || r === 0 || r === M.lanes - 1) continue;
-      // treibende Eisschollen auf dieser Wasserbahn
-      const { dir, speed } = schollenReihe(P, r, M.tempoFaktor), period = SCHOLLEN.FLOE_W + SCHOLLEN.GAP_W;
-      const offset = ((dir * speed * M.tWasser) % period + period) % period;
-      const dMid = clampD((dNear + dFar) / 2), hwMid = hwOf(dMid), yMid = (yNear + yFar) / 2, bandH = Math.max(3, (yNear - yFar) * 0.82);
-      for (let k = -2; offset + k * period <= SCHOLLEN.COLS - 1 + period; k++) {
-        const start = offset + k * period, x0 = Math.max(-0.6, start), x1 = Math.min(SCHOLLEN.COLS - 1 + 0.6, start + SCHOLLEN.FLOE_W);
-        if (x1 <= x0) continue;
-        const sx0 = W / 2 + (x0 / (SCHOLLEN.COLS - 1) - 0.5) * 2 * hwMid, sx1 = W / 2 + (x1 / (SCHOLLEN.COLS - 1) - 0.5) * 2 * hwMid;
-        p.ell((sx0 + sx1) / 2, yMid, Math.max(2, (sx1 - sx0) / 2), bandH / 2, '#dfeefc');
-        p.ell((sx0 + sx1) / 2, yMid - bandH * 0.08, Math.max(1, (sx1 - sx0) / 2 - 3 * scaleOf(dMid)), bandH / 2 - 3 * scaleOf(dMid), '#c3ddf2');
+    const marginX = 48, laneW = W - 2 * marginX, cols = SCHOLLEN.COLS, rowH = 46, anchorY = 228;
+    const screenX = x => marginX + (x / (cols - 1)) * laneW;
+    const yOf = row => anchorY - (row - M.camRow) * rowH;
+    c.fillStyle = '#0a1120'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#060a16'; c.fillRect(0, 0, marginX, H); c.fillRect(W - marginX, 0, marginX, H);
+    const rMin = Math.max(0, Math.floor(M.camRow - 4)), rMax = Math.min(M.lanes - 1, Math.ceil(M.camRow + 5));
+    for (let r = rMin; r <= rMax; r++) {
+      const y = yOf(r);
+      if (y < 24 || y > H - 20) continue;
+      const top = y - rowH / 2, ufer = r === 0 || r === M.lanes - 1, scholle = schollenIstScholle(r);
+      const farbe = ufer ? '#5e7188' : scholle ? '#132544' : '#d8e6f4';
+      p.r(marginX, top, laneW, rowH - 2, farbe);
+      if (ufer) {
+        for (let k = 0; k < 6; k++) p.ell(marginX + 14 + k * (laneW - 28) / 5, top + rowH - 10, 9, 4, 'rgba(255,255,255,0.35)');
+      } else if (!scholle) {
+        for (let k = 0; k < 4; k++) p.line(marginX + 16 + k * laneW / 4, top + 6, marginX + 6 + k * laneW / 4, top + rowH - 10, 'rgba(110,145,190,0.4)');
+      } else {
+        for (let k = 0; k < 3; k++) { const wx = marginX + (((k * 71 + r * 41 - time * 24) % laneW) + laneW) % laneW; p.r(wx, top + 8 + (k % 2) * (rowH - 20), 12, 2, 'rgba(170,205,255,0.28)'); }
+        const { dir, speed } = schollenReihe(P, r, M.tempoFaktor), period = SCHOLLEN.FLOE_W + SCHOLLEN.GAP_W;
+        const offset = ((dir * speed * M.tWasser) % period + period) % period;
+        for (let k = -2; offset + k * period <= cols - 1 + period; k++) {
+          const start = offset + k * period, x0 = Math.max(-0.6, start), x1 = Math.min(cols - 1 + 0.6, start + SCHOLLEN.FLOE_W);
+          if (x1 <= x0) continue;
+          const sx0 = screenX(x0), sx1 = screenX(x1), mx = (sx0 + sx1) / 2, rx = Math.max(5, (sx1 - sx0) / 2), ry = (rowH - 6) / 2;
+          p.ell(mx, y, rx, ry, '#dfeefc'); p.ell(mx, y - ry * 0.12, Math.max(2, rx - 4), Math.max(2, ry - 4), '#c3ddf2');
+          p.px(mx - rx * 0.4, y - ry * 0.4, '#ffffff');
+        }
       }
-      for (let k = 0; k < 3; k++) { const wx = W / 2 + ((k * 61 + r * 37 - time * 26 * dir) % (hwNear * 2)) - hwNear; p.r(wx, yMid + bandH * 0.22, 8 * scaleOf(dMid), 1, 'rgba(170,205,255,0.3)'); }
+      c.strokeStyle = 'rgba(6,10,20,0.45)'; c.lineWidth = 1; c.beginPath(); c.moveTo(marginX, top); c.lineTo(marginX + laneW, top); c.stroke();
     }
-    // Charly (von hinten: Kapuzenumhang, Schal), kleiner kurzer Hüpfer nach jedem Sprung
-    const pd = clampD(M.row - camRow), pScale = scaleOf(pd), pY = yOf(pd), pHw = hwOf(pd);
-    const pX = W / 2 + (M.x / (SCHOLLEN.COLS - 1) - 0.5) * 2 * pHw;
-    const hop = M.phase === 'spiel' ? Math.abs(Math.sin(time * 6)) * 5 * pScale : 0;
-    const bw = 24 * pScale, bh = 32 * pScale;
-    c.fillStyle = 'rgba(8,12,24,0.35)'; c.beginPath(); c.ellipse(pX, pY + 3 * pScale, bw * 0.5, bh * 0.16, 0, 0, 6.283); c.fill();
-    p.r(pX - bw / 2, pY - bh - hop, bw, bh, '#6a3f8a');
-    p.r(pX - bw / 2, pY - hop - bh * 0.18, bw, bh * 0.22, '#55316a');
-    p.circ(pX, pY - bh - hop - 7 * pScale, 9 * pScale, '#3a2a52');
-    p.r(pX - 3 * pScale, pY - hop - bh - 2 * pScale, 6 * pScale, 11 * pScale, '#e0384a');
+    // Charly in ihrem gewohnten Aussehen, von oben gesehen, kleiner Hüpfer bei jedem Sprung
+    const hop = M.phase === 'spiel' ? Math.abs(Math.sin(time * 6)) * 6 : 0;
+    const px = screenX(M.x), py = yOf(M.row);
+    c.fillStyle = 'rgba(8,12,24,0.35)'; c.beginPath(); c.ellipse(px, py + 3, 12, 4, 0, 0, 6.283); c.fill();
+    c.drawImage(SPR.get('charly', M.faceDir || 'up', hop > 3 ? 1 : 0), Math.round(px - 16), Math.round(py - hop - 39));
     c.fillStyle = 'rgba(10,14,30,0.74)'; c.fillRect(0, 0, W, 38);
     const stufeAnzeige = Math.min(P.stufen, Math.max(1, Math.ceil((M.row + 1) / 2)));
     R.text('Das Wasserbecken · Stufe ' + stufeAnzeige + ' von ' + P.stufen, 12, 25, { size: 15, weight: 700, color: '#ffd36a', serif: true });
