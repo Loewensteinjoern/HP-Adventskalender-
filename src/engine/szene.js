@@ -151,7 +151,10 @@ const SZ = {
         const x2 = f.x2 !== undefined ? f.x2 : f.x, y2 = f.y2 !== undefined ? f.y2 : f.y;
         const kk = clamp(k - j * 0.06, 0, 1), x = (f.x + (x2 - f.x) * kk) * TILE + 16 - R.cam.x, y = (f.y + (y2 - f.y) * kk) * TILE - R.cam.y;
         const dir = Math.abs(x2 - f.x) >= Math.abs(y2 - f.y) ? (x2 > f.x ? 'right' : 'left') : (y2 > f.y ? 'down' : 'up');
-        this.schatten(c, x, y, j ? 0.18 / j : 0.85, dir, time, j === 0 && f.gesicht);
+        this.schatten(c, x, y, j ? 0.18 / j : 0.85, dir, time);
+        // Gesicht unter der Krone: als klar sichtbare glühende Augen gezeichnet (wie beim Frostauge-Effekt),
+        // kein Gesicht bei "up" (Rücken zur Kamera).
+        if (j === 0 && f.gesicht && dir !== 'up') { this.gesichtAugen(c, x, y, dir); }
       }
     });
     // Schrift im Raureif (Raureifs Stimme): erscheint langsam, eisblau, gesperrt und glimmend
@@ -187,22 +190,33 @@ const SZ = {
     if (h > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, VIEW_W, h); c.fillRect(0, VIEW_H - h, VIEW_W, h); }
   },
 
-  // Schatten des Winterkönigs: dieselbe Pixelfigur wie Raureif, dunkel eingefärbt, nur die Eiskrone glänzt –
-  // mit gesicht:true bleibt auch das Gesicht unter der Krone für einen Moment sichtbar (Vorbote-Momente).
+  // Schatten des Winterkönigs: dieselbe Pixelfigur wie Raureif, dunkel eingefärbt, nur die Eiskrone glänzt.
+  // Das helle Gesicht unter der Krone (gesicht:true) wird NICHT durch mehr aufgehelltes Sprite erzeugt – die
+  // blasse Haut unterscheidet sich bei dieser winzigen, unscharfen Größe kaum vom dunklen Umhang und wirkt nur
+  // wie ein größerer Fleck. Stattdessen bleibt die Silhouette immer gleich dunkel, und gesichtAugen() zeichnet
+  // zwei klar sichtbare glühende Augen obendrüber – das liest sich auf Anhieb als Gesicht im Dunkeln.
   schattenCache: {},
-  schattenBild(dir, fr, voll) {
-    const k = dir + fr + (voll ? 'g' : ''); if (this.schattenCache[k]) return this.schattenCache[k];
+  schattenBild(dir, fr) {
+    const k = dir + fr; if (this.schattenCache[k]) return this.schattenCache[k];
     const src = SPR.get('raureif', dir, fr), cv = mkCanvas(32, 40), g = cv.getContext('2d');
     g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(6,8,20,0.9)'; g.fillRect(0, 0, 32, 40);
     g.globalCompositeOperation = 'source-over';
-    const h = voll ? 18 : 6; g.drawImage(src, 0, 0, 32, h, 0, 0, 32, h);   // Krone (und bei "voll" das Gesicht darunter) bleibt hell
+    g.drawImage(src, 0, 0, 32, 6, 0, 0, 32, 6);   // nur die Eiskrone bleibt hell
     return (this.schattenCache[k] = cv);
   },
-  schatten(c, x, y, a, dir, time, voll) {
-    const img = this.schattenBild(dir, Math.floor(time * 8) % 2 ? 1 : 2, voll);
-    c.globalAlpha = a; c.shadowColor = voll ? 'rgba(200,235,255,0.95)' : 'rgba(150,200,255,0.9)'; c.shadowBlur = voll ? 8 : 4;
+  schatten(c, x, y, a, dir, time) {
+    const img = this.schattenBild(dir, Math.floor(time * 8) % 2 ? 1 : 2);
+    c.globalAlpha = a; c.shadowColor = 'rgba(150,200,255,0.9)'; c.shadowBlur = 4;
     c.drawImage(img, Math.round(x - 16), Math.round(y - 10));
     c.shadowBlur = 0; c.globalAlpha = 1;
+  },
+  // Zwei (bzw. von der Seite: ein) glühende Augen knapp unter der Krone, in Bildschirm-Pixeln statt
+  // Sprite-Pixeln gezeichnet – sonst geht das Gesicht im kleinen, unscharfen Schatten-Sprite optisch unter.
+  gesichtAugen(c, x, y, dir) {
+    const ey = y + 3, pts = dir === 'down' ? [x - 3.5, x + 2.5] : dir === 'right' ? [x + 4.5] : [x - 5.5];
+    c.save(); c.shadowColor = '#eafcff'; c.shadowBlur = 5; c.fillStyle = '#eafcff';
+    pts.forEach(ex => { c.beginPath(); c.ellipse(ex, ey, 1.3, 1.3, 0, 0, 6.283); c.fill(); });
+    c.restore();
   },
   flackern() { return this.fxList.some(f => f.art === 'flackern' && f.mid === G.mapId); },
   // Haken: andere Karte zeigen, ohne dass Charly dorthin geht
