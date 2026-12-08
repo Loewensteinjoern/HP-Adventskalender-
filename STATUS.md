@@ -1,5 +1,12 @@
 # STATUS
 
+## Stand (08.12.2026, ganz spät)
+- **Jörns Korrektur zur neuen Schollenweg-Optik: echte Draufsicht statt Sicht von hinten, Charly soll wirklich wie Charly aussehen.** Jörn hat ein Foto von Moorfrosch (Frogger-artiges Fließband-Hüpfspiel) als Vorbild geschickt: senkrechte Vogelperspektive, Bahnen über die volle Bildbreite, keine Fluchtpunkt-Perspektive. Die Trapez-Ansicht „von hinten“ von eben ist damit wieder raus.
+  - **Neu in `ui.js` (`schollen()`):** flache Bahnen über die ganze Spielfeldbreite (kein Horizont, keine Verjüngung), die Kamera scrollt senkrecht sanft mit Charlys Reihe (`camRow`). Ufer, Ruhestreifen und Wasserbahnen farblich klar unterschieden (Ufer grau-blau mit Schneeresten, Ruhestreifen hell mit Frostrissen, Wasser dunkel mit treibenden Eisschollen).
+  - **Charly ist jetzt ihre echte Spielfigur** (`SPR.get('charly', …)`, dieselbe Grafik wie überall sonst im Spiel – blonde Haare, grüner Umhang, Schal), von oben/hinten gesehen, mit kleinem Hüpfer bei jedem Sprung; sie dreht sich zur Seite, wenn sie seitlich ausweicht (`M.faceDir` in `game.js`).
+  - Physik (`src/core/schollen.js`), Kern-Tests und der Rauchtest-Mitspieler sind unverändert, da nur die Zeichnung betroffen war.
+  - `npm run check`-relevante Tests einzeln bestätigt (147 Kern-Tests, Grund-Rauchtest, Woche-2-Rauchtest), Build 608 KB.
+
 ## Stand (08.12.2026, noch später)
 - **Jörns drei Korrekturen zu Q09 nach dem Testen:**
   - **Knarz' Hinweis wurde zu früh verraten.** Der automatische Tagesauftakt (`q09_start` in `dialogs.json`) hat schon beim Öffnen der Tür die ganze Sägespäne/Federleicht-Geschichte erzählt – bevor Charly überhaupt losläuft. Jetzt sagt Jörn (Spielerstimme) nur noch „Lass uns mal im Schloss gucken, was es heute so Neues zu entdecken gibt.“ Die eigentliche Geschichte kommt wie vorgesehen erst, wenn man wirklich mit Knarz spricht.

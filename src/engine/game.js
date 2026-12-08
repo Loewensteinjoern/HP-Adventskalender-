@@ -769,7 +769,7 @@ const G = {
   schollenNeu() {
     const M = this.mini, P = M.raetsel;
     M.tempoFaktor = schollenTempo(P, M.fehl); M.lanes = schollenLanes(P);
-    M.row = 0; M.x = (SCHOLLEN.COLS - 1) / 2; M.camRow = 0;
+    M.row = 0; M.x = (SCHOLLEN.COLS - 1) / 2; M.camRow = 0; M.faceDir = 'up';
     M.phase = 'bereit'; M.t = 0; M.tWasser = 0; M.grace = SCHOLLEN.GRACE; M.hilfe = M.tempoFaktor < 1;
   },
   updateSchollen(dt) {
@@ -786,10 +786,10 @@ const G = {
     M.tWasser += dt;
     const vor = IN.take('up'), zurueck = IN.take('down'), links = IN.take('left'), rechts = IN.take('right');
     IN.clear();
-    if (vor && M.row < M.lanes - 1) { M.row++; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
-    else if (zurueck && M.row > 0) { M.row--; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
-    if (links) M.x = Math.max(0, M.x - SCHOLLEN.SCHRITT);
-    if (rechts) M.x = Math.min(SCHOLLEN.COLS - 1, M.x + SCHOLLEN.SCHRITT);
+    if (vor && M.row < M.lanes - 1) { M.row++; M.faceDir = 'up'; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    else if (zurueck && M.row > 0) { M.row--; M.faceDir = 'down'; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    if (links) { M.x = Math.max(0, M.x - SCHOLLEN.SCHRITT); M.faceDir = 'left'; }
+    if (rechts) { M.x = Math.min(SCHOLLEN.COLS - 1, M.x + SCHOLLEN.SCHRITT); M.faceDir = 'right'; }
     if (schollenIstScholle(M.row)) {
       if (schollenDeckt(P, M.row, M.x, M.tWasser, M.tempoFaktor)) {
         M.grace = SCHOLLEN.GRACE;
