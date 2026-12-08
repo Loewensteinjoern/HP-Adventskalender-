@@ -1,5 +1,8 @@
 # STATUS
 
+## Stand (08.12.2026, später)
+- Q09-Erweiterung (Knarz-Hinweis, Wasserbecken-Minispiel) auf Jörns Wunsch auf `main` gemergt und live. Der Testlink https://loewensteinjoern.github.io/HP-Adventskalender-/?testtag=9 zeigt jetzt den neuen Stand.
+
 ## Stand (08.12.2026)
 - **Jörns Wunsch: Q09 um Knarz' Sägespäne-Hinweis und ein neues Minispiel „Das Wasserbecken“ erweitert.**
   - **Knarz' Hinweis erzählt jetzt die ganze Geschichte:** Er hat Sägespäne im Ostflügel gefunden *und* erzählt, dass Prof. Federleicht schon losgezogen ist, um nachzusehen, und seit einer Stunde nicht wiedergekommen ist – Charly soll nach ihm schauen (`q09_knarz_spaene` in `dialogs.json`). Federleicht selbst begrüßt Charly erleichtert („steck hier seit einer Stunde fest“), bevor er wie bisher Levitas lehrt.
