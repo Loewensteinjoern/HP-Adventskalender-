@@ -1,5 +1,13 @@
 # STATUS
 
+## Stand (08.12.2026, noch später)
+- **Jörns drei Korrekturen zu Q09 nach dem Testen:**
+  - **Knarz' Hinweis wurde zu früh verraten.** Der automatische Tagesauftakt (`q09_start` in `dialogs.json`) hat schon beim Öffnen der Tür die ganze Sägespäne/Federleicht-Geschichte erzählt – bevor Charly überhaupt losläuft. Jetzt sagt Jörn (Spielerstimme) nur noch „Lass uns mal im Schloss gucken, was es heute so Neues zu entdecken gibt.“ Die eigentliche Geschichte kommt wie vorgesehen erst, wenn man wirklich mit Knarz spricht.
+  - **Mailo liegt jetzt dauerhaft im Gemeinschaftsraum.** Beim Testsprung auf Tag ≥9 (`?testtag=N`) fehlte das Nacht-Flag, das sein Körbchen freischaltet – `testSprung()` setzt es jetzt mit (wie schon bei `erklaert_schmuck`). Zusätzlich eine Schutzbedingung (`!follower:mailo`), damit er nie doppelt auftaucht, falls er später an einem Tag wieder als Begleiter mitläuft.
+  - **Schollenweg komplett neu gebaut (Wunsch Jörn): angedeutete 3D-Sicht von hinten statt Draufsicht, echtes Treiben wie bei einem Frosch-Hüpfspiel.** Charly steht jetzt mit dem Rücken zur Kamera, die Wasserbahnen laufen perspektivisch zum Horizont; auf einer Scholle treibt sie mit ihr mit (wie auf einem Baumstamm) und muss rechtzeitig weiterhüpfen oder zur Seite ausweichen. Zwischen den Schollenbahnen liegen jetzt feste Ruhestreifen („Pauseebenen“), auf denen nichts treibt. Nur noch **6 Stufen** zum Überwinden statt 20 Reihen. Physik komplett neu in `src/core/schollen.js` (`schollenLanes`/`schollenIstScholle`/`schollenReihe`/`schollenDeckt`/`schollenSimuliere`, kontinuierliche Position statt Gitterspalten), Zeichnung neu in `ui.js` (Horizont, perspektivische Trapez-Bahnen, Kamera folgt sanft). `q09_schollen` in `puzzles.json` jetzt mit `stufen: 6` statt `rows: 20`.
+  - Kern-Tests für den Schollenweg neu geschrieben (6 Stufen, Schollen-/Ruhebahnen wechseln sich ab, mit Mitspieler schaffbar, ohne Bewegung/nur rückwärts nicht schaffbar, letzte Bahn schneller, aufeinanderfolgende Bahnen in Gegenrichtung). Rauchtest-Mitspieler für Q09 auf die neue, kontinuierliche Steuerung umgestellt.
+  - `npm run check` komplett grün (147 Kern-Tests, alle 8 Rauchtests einzeln bestätigt), Build 608 KB.
+
 ## Stand (08.12.2026, später)
 - Q09-Erweiterung (Knarz-Hinweis, Wasserbecken-Minispiel) auf Jörns Wunsch auf `main` gemergt und live. Der Testlink https://loewensteinjoern.github.io/HP-Adventskalender-/?testtag=9 zeigt jetzt den neuen Stand.
 

@@ -504,38 +504,62 @@ const UI = {
       klein(M.round + 1 >= P.runden.length ? 'Alle vier Blüten sind im Warmen!' : 'Die ' + blume + ' Blüte ist im Warmen.', 134);
     }
   },
-  // Wasserbecken-Schollen: Draufsicht, Charly hüpft mit dem Steuerkreuz über treibende Eisschollen
+  // Wasserbecken-Schollen: angedeutete 3D-Sicht von hinten (wie bei einem Frosch-Hüpfspiel) –
+  // Charly hüpft mit dem Steuerkreuz über treibende Eisschollen, mit Ruhestreifen dazwischen.
   schollen(G, M, time) {
     const c = R.ctx, p = Pen(c), P = M.raetsel, W = VIEW_W, H = VIEW_H;
-    const cols = SCHOLLEN.COLS, cell = 54, gx = (W - cols * cell) / 2, rowsVisible = 6;
-    const topRow = clamp(M.row - 1, 0, P.rows + 1 - rowsVisible + 2), gy = 70;
-    const rowY = r => gy + (topRow + rowsVisible - 1 - r) * cell;
-    c.fillStyle = '#0e1a30'; c.fillRect(0, 0, W, H);
-    for (let r = topRow; r < topRow + rowsVisible; r++) {
-      const y = rowY(r);
-      if (y < 40 || y > H - 50) continue;
-      if (r === 0 || r === P.rows + 1) { p.r(gx, y, cols * cell, cell - 2, '#4a6a4a'); continue; }
-      if (r < 1 || r > P.rows) continue;
-      p.r(gx, y, cols * cell, cell - 2, '#1c3a5c');
-      for (let k = 0; k < 4; k++) { const wx = gx + ((k * 97 + r * 53 + time * 30) % (cols * cell)); p.r(wx, y + 6 + (k % 2) * 20, 10, 2, 'rgba(180,210,255,0.35)'); }
-      for (let col = 0; col < cols; col++) {
-        if (!schollenDeckt(P, r, col, M.tWasser, M.tempoFaktor)) continue;
-        const x = gx + col * cell;
-        p.ell(x + cell / 2, y + cell / 2 - 1, cell / 2 - 3, cell / 2 - 7, '#dfeefc');
-        p.ell(x + cell / 2, y + cell / 2 - 1, cell / 2 - 7, cell / 2 - 11, '#c3ddf2');
-        p.px(x + cell / 2 - 6, y + cell / 2 - 4, '#ffffff'); p.px(x + cell / 2 + 7, y + cell / 2 + 2, '#ffffff');
+    const horizonY = 104, groundY = 332, baseHw = 172, farScale = 0.22;
+    const clampD = d => Math.max(-0.3, Math.min(1.3, d));
+    const scaleOf = d => Math.max(0.05, 1 - clampD(d) * (1 - farScale));
+    const yOf = d => groundY - clampD(d) * (groundY - horizonY);
+    const hwOf = d => baseHw * scaleOf(d);
+    p.vgrad(0, 0, W, horizonY + 20, '#0a1226', '#1c3350', 6);
+    // Horizont-Dunst
+    c.fillStyle = 'rgba(180,210,255,0.12)'; c.fillRect(0, horizonY - 6, W, 10);
+    const camRow = M.camRow;
+    for (let r = Math.ceil(camRow + 5.5); r >= Math.floor(camRow - 1.5); r--) {
+      if (r < 0 || r >= M.lanes) continue;
+      const dNear = r - camRow, dFar = dNear + 1;
+      const yNear = yOf(dNear), yFar = yOf(dFar), hwNear = hwOf(dNear), hwFar = hwOf(dFar);
+      let farbe;
+      if (r === 0 || r === M.lanes - 1) farbe = '#6b7d93';
+      else if (schollenIstScholle(r)) farbe = '#15284a';
+      else farbe = '#d8e6f4';
+      c.fillStyle = farbe; c.beginPath();
+      c.moveTo(W / 2 - hwNear, yNear); c.lineTo(W / 2 + hwNear, yNear);
+      c.lineTo(W / 2 + hwFar, yFar); c.lineTo(W / 2 - hwFar, yFar); c.closePath(); c.fill();
+      // Fugenlinie zum Nachbarstreifen
+      c.strokeStyle = 'rgba(8,12,22,0.4)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(W / 2 - hwNear, yNear); c.lineTo(W / 2 + hwNear, yNear); c.stroke();
+      if (!schollenIstScholle(r) || r === 0 || r === M.lanes - 1) continue;
+      // treibende Eisschollen auf dieser Wasserbahn
+      const { dir, speed } = schollenReihe(P, r, M.tempoFaktor), period = SCHOLLEN.FLOE_W + SCHOLLEN.GAP_W;
+      const offset = ((dir * speed * M.tWasser) % period + period) % period;
+      const dMid = clampD((dNear + dFar) / 2), hwMid = hwOf(dMid), yMid = (yNear + yFar) / 2, bandH = Math.max(3, (yNear - yFar) * 0.82);
+      for (let k = -2; offset + k * period <= SCHOLLEN.COLS - 1 + period; k++) {
+        const start = offset + k * period, x0 = Math.max(-0.6, start), x1 = Math.min(SCHOLLEN.COLS - 1 + 0.6, start + SCHOLLEN.FLOE_W);
+        if (x1 <= x0) continue;
+        const sx0 = W / 2 + (x0 / (SCHOLLEN.COLS - 1) - 0.5) * 2 * hwMid, sx1 = W / 2 + (x1 / (SCHOLLEN.COLS - 1) - 0.5) * 2 * hwMid;
+        p.ell((sx0 + sx1) / 2, yMid, Math.max(2, (sx1 - sx0) / 2), bandH / 2, '#dfeefc');
+        p.ell((sx0 + sx1) / 2, yMid - bandH * 0.08, Math.max(1, (sx1 - sx0) / 2 - 3 * scaleOf(dMid)), bandH / 2 - 3 * scaleOf(dMid), '#c3ddf2');
       }
+      for (let k = 0; k < 3; k++) { const wx = W / 2 + ((k * 61 + r * 37 - time * 26 * dir) % (hwNear * 2)) - hwNear; p.r(wx, yMid + bandH * 0.22, 8 * scaleOf(dMid), 1, 'rgba(170,205,255,0.3)'); }
     }
-    // Charly (von oben: Kapuze, Schal)
-    if (M.row >= topRow && M.row < topRow + rowsVisible) {
-      const px = gx + M.col * cell + cell / 2, py = rowY(M.row) + cell / 2 - 1, hop = M.phase === 'spiel' ? Math.abs(Math.sin(time * 5)) * 3 : 0;
-      c.fillStyle = 'rgba(10,16,30,0.35)'; c.beginPath(); c.ellipse(px, py + 10, 11, 4, 0, 0, 6.283); c.fill();
-      p.circ(px, py - hop, 11, '#6a3f8a'); p.circ(px, py - hop - 2, 7, '#f2d9b8'); p.r(px - 6, py - hop - 10, 12, 4, '#e0384a');
-    }
+    // Charly (von hinten: Kapuzenumhang, Schal), kleiner kurzer Hüpfer nach jedem Sprung
+    const pd = clampD(M.row - camRow), pScale = scaleOf(pd), pY = yOf(pd), pHw = hwOf(pd);
+    const pX = W / 2 + (M.x / (SCHOLLEN.COLS - 1) - 0.5) * 2 * pHw;
+    const hop = M.phase === 'spiel' ? Math.abs(Math.sin(time * 6)) * 5 * pScale : 0;
+    const bw = 24 * pScale, bh = 32 * pScale;
+    c.fillStyle = 'rgba(8,12,24,0.35)'; c.beginPath(); c.ellipse(pX, pY + 3 * pScale, bw * 0.5, bh * 0.16, 0, 0, 6.283); c.fill();
+    p.r(pX - bw / 2, pY - bh - hop, bw, bh, '#6a3f8a');
+    p.r(pX - bw / 2, pY - hop - bh * 0.18, bw, bh * 0.22, '#55316a');
+    p.circ(pX, pY - bh - hop - 7 * pScale, 9 * pScale, '#3a2a52');
+    p.r(pX - 3 * pScale, pY - hop - bh - 2 * pScale, 6 * pScale, 11 * pScale, '#e0384a');
     c.fillStyle = 'rgba(10,14,30,0.74)'; c.fillRect(0, 0, W, 38);
-    R.text('Das Wasserbecken · Scholle ' + Math.min(M.row, P.rows) + ' von ' + P.rows, 12, 25, { size: 15, weight: 700, color: '#ffd36a', serif: true });
-    const bx = W - 158, bw = 130, k = clamp(M.row / (P.rows + 1), 0, 1);
-    p.r(bx, 17, bw, 6, '#2a3256'); p.r(bx, 17, Math.round(bw * k), 6, '#7fd0ff');
+    const stufeAnzeige = Math.min(P.stufen, Math.max(1, Math.ceil((M.row + 1) / 2)));
+    R.text('Das Wasserbecken · Stufe ' + stufeAnzeige + ' von ' + P.stufen, 12, 25, { size: 15, weight: 700, color: '#ffd36a', serif: true });
+    const bx = W - 158, bw2 = 130, kk = clamp(M.row / (M.lanes - 1), 0, 1);
+    p.r(bx, 17, bw2, 6, '#2a3256'); p.r(bx, 17, Math.round(bw2 * kk), 6, '#7fd0ff');
     c.fillStyle = 'rgba(10,14,30,0.62)'; c.fillRect(0, H - 24, W, 24);
     R.text('Steuerkreuz: über die Schollen hüpfen · B: aufgeben (später nochmal versuchen)', W / 2, H - 8, { size: 11, align: 'center', color: '#e8ecf8' });
     const gross = (t, y, col) => R.text(t, W / 2, y, { size: 24, weight: 700, align: 'center', color: col || '#ffffff', serif: true });

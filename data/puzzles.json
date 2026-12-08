@@ -217,9 +217,9 @@
  "q09_schollen": {
   "type": "schollen",
   "titel": "Das Wasserbecken",
-  "rows": 20,
+  "stufen": 6,
   "speedStart": 0.55,
-  "speedStep": 0.05,
+  "speedStep": 0.1,
   "failSound": "platsch"
  },
  "q09_phoenixkunde": {

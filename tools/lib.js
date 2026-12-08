@@ -10,7 +10,7 @@ const ENGINE_FILES = ['pixel', 'paint_tiles', 'paint_objects', 'paint_schloss', 
 const CORE_EXPORTS = ['SAVE_VERSION', 'SAVE_KEY', 'TEST_KEY', 'berlinDate', 'unlockedDay', 'daysUntilStart', 'parseTestDay', 'hoursUntilNextDay', 'PROLOG_FLAGS',
   'checkCond', 'condsOk', 'pickTalk', 'newSave', 'migrateSave', 'storeLoad', 'storeWrite', 'exportCode', 'importCode',
   'blockedAt', 'findPath', 'naechsterRaum', 'LAUF', 'laufStrecke', 'laufNeuStand', 'laufSchritt', 'laufTreffer', 'laufTempo', 'laufBot', 'laufSimuliere',
-  'SCHOLLEN', 'schollenTempo', 'schollenReihe', 'schollenDeckt', 'schollenSimuliere', 'schollenBot',
+  'SCHOLLEN', 'schollenLanes', 'schollenIstScholle', 'schollenStufe', 'schollenTempo', 'schollenReihe', 'schollenDeckt', 'schollenSimuliere', 'schollenBot',
   'kampfNeu', 'kampfZug', 'kampfLebend', 'kampfAktionen', 'kampfGruppeWaehlen', 'waermeMax', 'epFuerStufe', 'epGeben', 'stufeWaehlen', 'updateQuests', 'questComplete', 'allSecretIds', 'validateData'];
 
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');

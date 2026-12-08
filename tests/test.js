@@ -266,14 +266,16 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
     ok(max > 70 && max < 95 && t > 0.5 && t < 0.7, 'Blüten-Lauf: Sprung gut 80 px hoch und etwa 0,6 s lang (' + max.toFixed(0) + ' px, ' + t.toFixed(2) + ' s)'); }
 }
 // --- Q09 Wasserbecken (Jörn, 08.12.): Schollenweg wie Crossy Road, vier Richtungen mit dem Steuerkreuz ---
-{ const P = D.puzzles.q09_schollen;
-  ok(P.rows === 20, 'Schollenweg: genau 20 Reihen Eisschollen');
+{ const P = D.puzzles.q09_schollen, letzteReihe = 2 * P.stufen - 1;
+  ok(P.stufen === 6, 'Schollenweg: genau 6 Stufen (Eisschollen-Bahnen) zu überwinden');
+  ok(C.schollenLanes(P) === 2 * P.stufen + 1, 'Schollenweg: Ufer, dann je Stufe eine Schollen- und eine Ruhebahn');
+  ok(C.schollenIstScholle(1) && !C.schollenIstScholle(2) && C.schollenIstScholle(3), 'Schollenweg: Schollen- und Ruhebahnen wechseln sich ab');
   ok(C.schollenSimuliere(P, C.schollenBot, 1).ziel, 'Schollenweg: mit einem Mitspieler, der stets eine freie Scholle sucht, schaffbar');
-  ok(!C.schollenSimuliere(P, () => null, 1).ziel, 'Schollenweg: ohne jede Bewegung fällt man ins Wasser');
+  ok(!C.schollenSimuliere(P, () => null, 1).ziel, 'Schollenweg: ohne jede Bewegung kommt man nie ans andere Ufer');
   ok(!C.schollenSimuliere(P, () => 'down', 1).ziel, 'Schollenweg: nur rückwärts kommt nie ans andere Ufer');
-  const letzte = C.schollenReihe(P, P.rows, 1), erste = C.schollenReihe(P, 1, 1);
-  ok(letzte.speed > erste.speed, 'Schollenweg: die letzte Reihe treibt schneller als die erste');
-  ok(C.schollenReihe(P, 1, 1).dir !== C.schollenReihe(P, 2, 1).dir, 'Schollenweg: Nachbarreihen treiben in Gegenrichtung');
+  const letzte = C.schollenReihe(P, letzteReihe, 1), erste = C.schollenReihe(P, 1, 1);
+  ok(letzte.speed > erste.speed, 'Schollenweg: die letzte Schollenbahn treibt schneller als die erste');
+  ok(C.schollenReihe(P, 1, 1).dir !== C.schollenReihe(P, 3, 1).dir, 'Schollenweg: aufeinanderfolgende Schollenbahnen treiben in Gegenrichtung');
   ok(C.schollenTempo(P, 3) === 1 && C.schollenTempo(P, 4) < 1 && C.schollenTempo(P, 99) >= 0.74 - 1e-9, 'Schollenweg: nach vielen Fehlversuchen etwas langsamer (höchstens 26 %)');
 }
 

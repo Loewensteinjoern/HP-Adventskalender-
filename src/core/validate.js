@@ -186,7 +186,7 @@ function validateData() {
       return;
     }
     if (P.type === 'schollen') {
-      if (!(P.rows >= 10) || !(P.speedStart > 0) || !(P.speedStep >= 0)) E('Rätsel ' + id + ': Schollenweg-Daten ungültig');
+      if (!(P.stufen >= 3) || !(P.speedStart > 0) || !(P.speedStep >= 0)) E('Rätsel ' + id + ': Schollenweg-Daten ungültig');
       if (!schollenSimuliere(P, schollenBot, 1).ziel) E('Rätsel ' + id + ': Schollenweg ist mit dem Test-Mitspieler nicht schaffbar');
       return;
     }

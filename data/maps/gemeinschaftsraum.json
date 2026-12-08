@@ -724,7 +724,8 @@
    "dir": "right",
    "pose": "schlaf",
    "if": [
-    "flag:q08_mailo_bleibt"
+    "flag:q08_mailo_bleibt",
+    "!follower:mailo"
    ],
    "talk": [
     {

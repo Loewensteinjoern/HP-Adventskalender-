@@ -176,11 +176,11 @@ const SHOTS = process.argv[2] || null;
       const m = window.__mini();
       if (!m || m.type !== 'schollen') return;
       const B = window.__schollenLog, S = m.schollen;
-      B.fehl = S.fehl; B.maxRow = Math.max(B.maxRow, S.row);
+      B.fehl = S.fehl; B.maxRow = Math.max(B.maxRow, S.row); B.lanes = S.lanes;
       cd--;
       if (cd <= 0 && m.phase === 'spiel') {
-        const frei = S.frei, col = S.col; let k = null;
-        if (!frei || frei[col]) k = 'ArrowUp';
+        const frei = S.frei, col = Math.round(S.x); let k = null;
+        if (!S.istScholle || !frei || frei[col]) k = 'ArrowUp';
         else for (let d = 1; d < frei.length && !k; d++) {
           if (col + d < frei.length && frei[col + d]) k = 'ArrowRight';
           else if (col - d >= 0 && frei[col - d]) k = 'ArrowLeft';
@@ -193,7 +193,7 @@ const SHOTS = process.argv[2] || null;
   });
   for (let i = 0; i < 2600; i++) { const m = await page.evaluate(() => window.__mini()); if (!m || m.type !== 'schollen') break; await wait(80); }
   const schollenBotLog = await page.evaluate(() => window.__schollenLog);
-  if (!(schollenBotLog.maxRow >= 10)) errors.push('Q09: Schollenweg kommt kaum vom Ufer weg (' + JSON.stringify(schollenBotLog) + ')');
+  if (!(schollenBotLog.maxRow >= 6)) errors.push('Q09: Schollenweg kommt kaum vom Ufer weg (' + JSON.stringify(schollenBotLog) + ')');
   if ((await page.evaluate(() => window.__mini()))) errors.push('Q09: Schollenweg endet nicht');
   await drain();
   await expect('q09_wasserbecken', 'Q09: Schollenweg übers Wasserbecken geschafft');

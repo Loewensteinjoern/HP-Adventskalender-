@@ -768,14 +768,14 @@ const G = {
   // Reihen ohne Scholle unter den Füßen: kurze Gnadenzeit, dann Sturz ins Wasser und von vorn. Physik: src/core/schollen.js
   schollenNeu() {
     const M = this.mini, P = M.raetsel;
-    M.tempoFaktor = schollenTempo(P, M.fehl);
-    M.row = 0; M.col = Math.floor((SCHOLLEN.COLS - 1) / 2);
+    M.tempoFaktor = schollenTempo(P, M.fehl); M.lanes = schollenLanes(P);
+    M.row = 0; M.x = (SCHOLLEN.COLS - 1) / 2; M.camRow = 0;
     M.phase = 'bereit'; M.t = 0; M.tWasser = 0; M.grace = SCHOLLEN.GRACE; M.hilfe = M.tempoFaktor < 1;
   },
   updateSchollen(dt) {
     const M = this.mini, P = M.raetsel;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('schollen_abbruch'); return; }
-    M.t += dt;
+    M.t += dt; M.camRow += (M.row - M.camRow) * Math.min(1, dt * 5);
     if (M.phase === 'bereit') {
       IN.clear();
       if (M.t > (M.versuch ? 1.1 : 2.2)) { M.phase = 'spiel'; M.t = 0; M.tWasser = 0; M.grace = SCHOLLEN.GRACE; }
@@ -784,20 +784,21 @@ const G = {
     if (M.phase === 'fail') { IN.clear(); if (M.t > 1.6) { M.versuch++; this.schollenNeu(); } return; }
     if (M.phase === 'ok') { IN.clear(); if (M.t > 1.8) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); } return; }
     M.tWasser += dt;
-    const dir = ['up', 'right', 'down', 'left'].find(k => IN.take(k));
+    const vor = IN.take('up'), zurueck = IN.take('down'), links = IN.take('left'), rechts = IN.take('right');
     IN.clear();
-    if (dir === 'up' && M.row < P.rows + 1) { M.row++; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
-    else if (dir === 'down' && M.row > 0) { M.row--; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
-    else if (dir === 'left' && M.col > 0) { M.col--; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
-    else if (dir === 'right' && M.col < SCHOLLEN.COLS - 1) { M.col++; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
-    if (M.row >= 1 && M.row <= P.rows) {
-      if (schollenDeckt(P, M.row, M.col, M.tWasser, M.tempoFaktor)) M.grace = SCHOLLEN.GRACE;
-      else {
-        M.grace -= dt;
-        if (M.grace <= 0) { M.phase = 'fail'; M.t = 0; M.fehl++; AU.sfx(P.failSound || 'platsch'); return; }
-      }
+    if (vor && M.row < M.lanes - 1) { M.row++; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    else if (zurueck && M.row > 0) { M.row--; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    if (links) M.x = Math.max(0, M.x - SCHOLLEN.SCHRITT);
+    if (rechts) M.x = Math.min(SCHOLLEN.COLS - 1, M.x + SCHOLLEN.SCHRITT);
+    if (schollenIstScholle(M.row)) {
+      if (schollenDeckt(P, M.row, M.x, M.tWasser, M.tempoFaktor)) {
+        M.grace = SCHOLLEN.GRACE;
+        const { dir, speed } = schollenReihe(P, M.row, M.tempoFaktor);
+        M.x += dir * speed * dt;
+      } else M.grace -= dt;
+      if (M.grace <= 0 || M.x < 0 || M.x > SCHOLLEN.COLS - 1) { M.phase = 'fail'; M.t = 0; M.fehl++; AU.sfx(P.failSound || 'platsch'); return; }
     } else M.grace = SCHOLLEN.GRACE;
-    if (M.row >= P.rows + 1) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
+    if (M.row >= M.lanes - 1) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
   },
   // Nikolaus-Minispiel: Päckchen fallen lassen, verschieben, drehen, Reihen voll machen
   tetrisEmptyBoard() { return Array.from({ length: TETRIS_ROWS }, () => Array(TETRIS_COLS).fill(null)); },
@@ -1028,6 +1029,7 @@ const G = {
         s.done.push(id); s.fragments.push(id);
       });
       if (this.testDay > 1) s.flags.erklaert_schmuck = true;
+      if (this.testDay > 8) s.flags.q08_mailo_bleibt = true;
     }
     return s;
   },
