@@ -769,13 +769,14 @@ const G = {
   schollenNeu() {
     const M = this.mini, P = M.raetsel;
     M.tempoFaktor = schollenTempo(P, M.fehl); M.lanes = schollenLanes(P);
-    M.row = 0; M.x = (SCHOLLEN.COLS - 1) / 2; M.camRow = 0; M.faceDir = 'up';
+    M.row = 0; M.x = (SCHOLLEN.COLS - 1) / 2; M.camRow = 0; M.faceDir = 'up'; M.batWarn = 0;
     M.phase = 'bereit'; M.t = 0; M.tWasser = 0; M.grace = SCHOLLEN.GRACE; M.hilfe = M.tempoFaktor < 1;
   },
   updateSchollen(dt) {
     const M = this.mini, P = M.raetsel;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('schollen_abbruch'); return; }
     M.t += dt; M.camRow += (M.row - M.camRow) * Math.min(1, dt * 5);
+    if (M.batWarn > 0) M.batWarn = Math.max(0, M.batWarn - dt);
     if (M.phase === 'bereit') {
       IN.clear();
       if (M.t > (M.versuch ? 1.1 : 2.2)) { M.phase = 'spiel'; M.t = 0; M.tWasser = 0; M.grace = SCHOLLEN.GRACE; }
@@ -786,15 +787,20 @@ const G = {
     M.tWasser += dt;
     const vor = IN.take('up'), zurueck = IN.take('down'), links = IN.take('left'), rechts = IN.take('right');
     IN.clear();
-    if (vor && M.row < M.lanes - 1) { M.row++; M.faceDir = 'up'; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
-    else if (zurueck && M.row > 0) { M.row--; M.faceDir = 'down'; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    if (vor && M.row < M.lanes - 1) {
+      if (schollenHopBlockiert(M.row + 1, M.x, M.tWasser, M.lanes)) { AU.sfx('fledermaus'); M.batWarn = 0.9; }
+      else { M.row++; M.faceDir = 'up'; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    } else if (zurueck && M.row > 0) {
+      if (schollenHopBlockiert(M.row - 1, M.x, M.tWasser, M.lanes)) { AU.sfx('fledermaus'); M.batWarn = 0.9; }
+      else { M.row--; M.faceDir = 'down'; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    }
     if (links) { M.x = Math.max(0, M.x - SCHOLLEN.SCHRITT); M.faceDir = 'left'; }
     if (rechts) { M.x = Math.min(SCHOLLEN.COLS - 1, M.x + SCHOLLEN.SCHRITT); M.faceDir = 'right'; }
     if (schollenIstScholle(M.row)) {
       if (schollenDeckt(P, M.row, M.x, M.tWasser, M.tempoFaktor)) {
         M.grace = SCHOLLEN.GRACE;
-        const { dir, speed } = schollenReihe(P, M.row, M.tempoFaktor);
-        M.x += dir * speed * dt;
+        const { dir } = schollenReihe(P, M.row, M.tempoFaktor);
+        M.x += dir * schollenSpeedAt(P, M.row, M.tempoFaktor, M.tWasser) * dt;
       } else M.grace -= dt;
       if (M.grace <= 0 || M.x < 0 || M.x > SCHOLLEN.COLS - 1) { M.phase = 'fail'; M.t = 0; M.fehl++; AU.sfx(P.failSound || 'platsch'); return; }
     } else M.grace = SCHOLLEN.GRACE;
