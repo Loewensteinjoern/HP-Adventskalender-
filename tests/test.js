@@ -265,18 +265,43 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   { const S = C.laufNeuStand(200); C.laufSchritt(S, C.LAUF.DT, { sprung: true }); let max = 0, t = C.LAUF.DT; while (!S.boden && t < 2) { C.laufSchritt(S, C.LAUF.DT, {}); max = Math.max(max, S.hoehe); t += C.LAUF.DT; }
     ok(max > 70 && max < 95 && t > 0.5 && t < 0.7, 'Blüten-Lauf: Sprung gut 80 px hoch und etwa 0,6 s lang (' + max.toFixed(0) + ' px, ' + t.toFixed(2) + ' s)'); }
 }
-// --- Q09 Wasserbecken (Jörn, 08.12.): Schollenweg wie Crossy Road, vier Richtungen mit dem Steuerkreuz ---
-{ const P = D.puzzles.q09_schollen, letzteReihe = 2 * P.stufen - 1;
-  ok(P.stufen === 6, 'Schollenweg: genau 6 Stufen (Eisschollen-Bahnen) zu überwinden');
-  ok(C.schollenLanes(P) === 2 * P.stufen + 1, 'Schollenweg: Ufer, dann je Stufe eine Schollen- und eine Ruhebahn');
+// --- Q09 Wasserbecken (Jörn, 08.12., schwieriger gemacht): Schollenweg mit unregelmäßigem Treiben,
+// sinkenden Schollen, Treibholz und Fledermäusen über den Ruhestreifen ---
+{ const P = D.puzzles.q09_schollen, letzteReihe = 2 * P.stufen - 1, lanes = C.schollenLanes(P);
+  ok(P.stufen === 9, 'Schollenweg: genau 9 Stufen (Eisschollen-Bahnen) zu überwinden');
+  ok(lanes === 2 * P.stufen + 1, 'Schollenweg: Ufer, dann je Stufe eine Schollen- und eine Ruhebahn');
   ok(C.schollenIstScholle(1) && !C.schollenIstScholle(2) && C.schollenIstScholle(3), 'Schollenweg: Schollen- und Ruhebahnen wechseln sich ab');
-  ok(C.schollenSimuliere(P, C.schollenBot, 1).ziel, 'Schollenweg: mit einem Mitspieler, der stets eine freie Scholle sucht, schaffbar');
+  ok(C.schollenSimuliere(P, C.schollenBot, 1).ziel, 'Schollenweg: mit einem Mitspieler, der stets eine tragende Stelle sucht, schaffbar');
   ok(!C.schollenSimuliere(P, () => null, 1).ziel, 'Schollenweg: ohne jede Bewegung kommt man nie ans andere Ufer');
   ok(!C.schollenSimuliere(P, () => 'down', 1).ziel, 'Schollenweg: nur rückwärts kommt nie ans andere Ufer');
+  ok(C.schollenSimuliere(P, C.schollenBot, C.schollenTempo(P, 4)).ziel, 'Schollenweg: auch nach vielen Fehlversuchen (langsamer) noch schaffbar');
   const letzte = C.schollenReihe(P, letzteReihe, 1), erste = C.schollenReihe(P, 1, 1);
-  ok(letzte.speed > erste.speed, 'Schollenweg: die letzte Schollenbahn treibt schneller als die erste');
+  ok(letzte.speed > erste.speed, 'Schollenweg: die letzte Schollenbahn treibt im Grundtempo schneller als die erste');
   ok(C.schollenReihe(P, 1, 1).dir !== C.schollenReihe(P, 3, 1).dir, 'Schollenweg: aufeinanderfolgende Schollenbahnen treiben in Gegenrichtung');
   ok(C.schollenTempo(P, 3) === 1 && C.schollenTempo(P, 4) < 1 && C.schollenTempo(P, 99) >= 0.74 - 1e-9, 'Schollenweg: nach vielen Fehlversuchen etwas langsamer (höchstens 26 %)');
+  { let schwankt = false; for (let t = 0; t < 8; t += 0.3) if (Math.abs(C.schollenSpeedAt(P, 1, 1, t) - erste.speed) > 0.01) schwankt = true;
+    ok(schwankt, 'Schollenweg: das Tempo einer Reihe schwankt unregelmäßig um ihr Grundtempo'); }
+  { let holzGefunden = false, holzBleibtFest = true, eisWirdWeg = false;
+    for (let k = 0; k < 20 && (!holzGefunden || !eisWirdWeg); k++) {
+      const h = C.schollenZustandVon(5, k, 0);
+      if (h.holz) { holzGefunden = true; for (let t = 0; t < 12 && holzBleibtFest; t += 0.5) if (C.schollenZustandVon(5, k, t).zustand !== 'fest') holzBleibtFest = false; }
+      else { for (let t = 0; t < 12 && !eisWirdWeg; t += 0.1) if (C.schollenZustandVon(5, k, t).zustand === 'weg') eisWirdWeg = true; }
+    }
+    ok(holzGefunden, 'Schollenweg: es gibt Treibholz-Stücke zwischen den Eisschollen');
+    ok(holzBleibtFest, 'Schollenweg: Treibholz sinkt nie, bleibt immer fest');
+    ok(eisWirdWeg, 'Schollenweg: eine Eisscholle beginnt nach einer Weile zu sinken und ist irgendwann ganz weg'); }
+  { let nieAlleWeg = true;
+    for (let t = 0; t < 10; t += 0.05) { let frei = 0; for (let k = 0; k < 6; k++) if (C.schollenZustandVon(7, k, t).zustand !== 'weg') frei++; if (frei === 0) nieAlleWeg = false; }
+    ok(nieAlleWeg, 'Schollenweg: Nachbar-Schollen sind so versetzt, dass nie alle gleichzeitig weg sind'); }
+  { let flogSchonMal = false, nieAufErstemRuhestreifen = true, nieAufUfer = true;
+    for (let t = 0; t < 20; t += 0.1) {
+      if (C.schollenBatInfo(4, t, lanes) && C.schollenBatInfo(4, t, lanes).active) flogSchonMal = true;
+      if (C.schollenBatBlockiert(2, 3, t, lanes)) nieAufErstemRuhestreifen = false;
+      if (C.schollenBatBlockiert(0, 3, t, lanes) || C.schollenBatBlockiert(lanes - 1, 3, t, lanes)) nieAufUfer = false;
+    }
+    ok(flogSchonMal, 'Schollenweg: über einen Ruhestreifen fliegt ab und zu eine Fledermaus');
+    ok(nieAufErstemRuhestreifen, 'Schollenweg: der erste Ruhestreifen bleibt zur Eingewöhnung von Fledermäusen verschont');
+    ok(nieAufUfer, 'Schollenweg: Start- und Zielufer sind nie von einer Fledermaus blockiert'); }
 }
 
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));

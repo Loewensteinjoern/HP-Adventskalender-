@@ -506,13 +506,17 @@ const UI = {
   },
   // Wasserbecken-Schollen: echte Draufsicht wie bei Frogger/Crossy Road – flache Bahnen über
   // die ganze Breite, Charly in ihrem gewohnten Aussehen, die Kamera scrollt sanft mit.
+  // Eisschollen sind unregelmäßig geformt und sinken nach einer Weile, Treibholz schwimmt mit und sinkt nie,
+  // über den Ruhestreifen fliegen ab und zu Fledermäuse vorbei.
   schollen(G, M, time) {
     const c = R.ctx, p = Pen(c), P = M.raetsel, W = VIEW_W, H = VIEW_H;
     const marginX = 48, laneW = W - 2 * marginX, cols = SCHOLLEN.COLS, rowH = 46, anchorY = 228;
     const screenX = x => marginX + (x / (cols - 1)) * laneW;
     const yOf = row => anchorY - (row - M.camRow) * rowH;
+    const jit = (a, b) => { let h = (a * 2654435761 + b * 2246822519) | 0; h = (h ^ (h >>> 15)) * 2246822519; h = h ^ (h >>> 13); return ((h >>> 0) % 1000) / 1000; };
     c.fillStyle = '#0a1120'; c.fillRect(0, 0, W, H);
     c.fillStyle = '#060a16'; c.fillRect(0, 0, marginX, H); c.fillRect(W - marginX, 0, marginX, H);
+    for (let i = 0; i < 24; i++) p.px(Math.round((i * 53 + time * 14) % W), Math.round((i * 97 + time * 30) % H), 'rgba(255,255,255,0.3)');
     const rMin = Math.max(0, Math.floor(M.camRow - 4)), rMax = Math.min(M.lanes - 1, Math.ceil(M.camRow + 5));
     for (let r = rMin; r <= rMax; r++) {
       const y = yOf(r);
@@ -521,19 +525,40 @@ const UI = {
       const farbe = ufer ? '#5e7188' : scholle ? '#132544' : '#d8e6f4';
       p.r(marginX, top, laneW, rowH - 2, farbe);
       if (ufer) {
-        for (let k = 0; k < 6; k++) p.ell(marginX + 14 + k * (laneW - 28) / 5, top + rowH - 10, 9, 4, 'rgba(255,255,255,0.35)');
+        for (let k = 0; k < 6; k++) { const bx = marginX + 14 + k * (laneW - 28) / 5; p.ell(bx, top + rowH - 10, 9, 4, 'rgba(255,255,255,0.35)'); p.r(bx - 1, top + rowH - 19, 2, 9, '#3f6a3a'); p.r(bx + 3, top + rowH - 16, 2, 6, '#4f7a46'); }
       } else if (!scholle) {
         for (let k = 0; k < 4; k++) p.line(marginX + 16 + k * laneW / 4, top + 6, marginX + 6 + k * laneW / 4, top + rowH - 10, 'rgba(110,145,190,0.4)');
+        for (let k = 0; k < 3; k++) p.ell(marginX + 18 + k * laneW / 3 + jit(r, k) * 16, top + rowH / 2 + (jit(r, k + 9) - 0.5) * 10, 4, 3, 'rgba(160,190,225,0.55)');
+        const bat = schollenBatInfo(r, M.tWasser, M.lanes);
+        if (bat && bat.active) {
+          const bmx = screenX(bat.x), bmy = top + rowH / 2 + Math.sin(time * 9) * 4, flap = Math.sin(time * 24) > 0 ? 2 : 0;
+          p.ell(bmx, bmy, 4, 3, '#1c1424'); p.r(bmx - 10, bmy - flap, 7, 2, '#1c1424'); p.r(bmx + 3, bmy - flap, 7, 2, '#1c1424');
+          p.px(bmx - 2, bmy - 1, '#ffd36a'); p.px(bmx + 2, bmy - 1, '#ffd36a');
+        }
       } else {
         for (let k = 0; k < 3; k++) { const wx = marginX + (((k * 71 + r * 41 - time * 24) % laneW) + laneW) % laneW; p.r(wx, top + 8 + (k % 2) * (rowH - 20), 12, 2, 'rgba(170,205,255,0.28)'); }
-        const { dir, speed } = schollenReihe(P, r, M.tempoFaktor), period = SCHOLLEN.FLOE_W + SCHOLLEN.GAP_W;
-        const offset = ((dir * speed * M.tWasser) % period + period) % period;
-        for (let k = -2; offset + k * period <= cols - 1 + period; k++) {
-          const start = offset + k * period, x0 = Math.max(-0.6, start), x1 = Math.min(cols - 1 + 0.6, start + SCHOLLEN.FLOE_W);
+        const offRaw = schollenOffRaw(P, r, M.tempoFaktor, M.tWasser), period = SCHOLLEN.FLOE_W + SCHOLLEN.GAP_W;
+        for (let k = -2; offRaw + k * period <= cols - 1 + period; k++) {
+          const start = offRaw + k * period, x0 = Math.max(-0.6, start), x1 = Math.min(cols - 1 + 0.6, start + SCHOLLEN.FLOE_W);
           if (x1 <= x0) continue;
-          const sx0 = screenX(x0), sx1 = screenX(x1), mx = (sx0 + sx1) / 2, rx = Math.max(5, (sx1 - sx0) / 2), ry = (rowH - 6) / 2;
-          p.ell(mx, y, rx, ry, '#dfeefc'); p.ell(mx, y - ry * 0.12, Math.max(2, rx - 4), Math.max(2, ry - 4), '#c3ddf2');
-          p.px(mx - rx * 0.4, y - ry * 0.4, '#ffffff');
+          const mx = (screenX(x0) + screenX(x1)) / 2, { holz, zustand } = schollenZustandVon(r, k, M.tWasser);
+          if (zustand === 'weg') { for (let b = 0; b < 3; b++) p.circ(mx + (jit(r, k * 7 + b) - 0.5) * 24, y + (jit(r, k * 5 + b) - 0.5) * 10, 2, 'rgba(200,225,255,0.3)'); continue; }
+          const rx = Math.max(5, (screenX(x1) - screenX(x0)) / 2) * (0.86 + jit(r, k + 1) * 0.26), ry = (rowH - 6) / 2 * (0.8 + jit(r, k + 2) * 0.32);
+          const sinkt = zustand === 'sinkt', my = y + (sinkt ? 4 : 0);
+          if (holz) {
+            c.save(); c.translate(mx, my); c.rotate((jit(r, k + 3) - 0.5) * 0.5);
+            p.r(-rx, -ry * 0.5, rx * 2, ry, '#6a4524'); p.r(-rx, -ry * 0.5, rx * 2, 2, '#8a6038');
+            p.line(Math.round(-rx + 3), 0, Math.round(rx - 3), 0, '#4a3018'); p.circ(Math.round(rx * 0.35), 0, 2, '#4a3018');
+            c.restore();
+          } else {
+            c.globalAlpha = sinkt ? 0.7 : 1;
+            p.ell(mx, my, rx, ry, '#dfeefc');
+            p.ell(mx + rx * 0.18 * (jit(r, k + 4) - 0.5), my - ry * 0.12, Math.max(2, rx - 4), Math.max(2, ry - 4), '#c3ddf2');
+            p.ell(mx - rx * 0.4, my + ry * 0.28, Math.max(1, rx * 0.2), Math.max(1, ry * 0.2), farbe);
+            p.px(mx - rx * 0.4, my - ry * 0.4, '#ffffff');
+            if (sinkt) { c.strokeStyle = 'rgba(200,225,255,0.3)'; c.lineWidth = 1; c.beginPath(); c.ellipse(mx, my, rx + 5, ry + 3, 0, 0, 6.283); c.stroke(); }
+            c.globalAlpha = 1;
+          }
         }
       }
       c.strokeStyle = 'rgba(6,10,20,0.45)'; c.lineWidth = 1; c.beginPath(); c.moveTo(marginX, top); c.lineTo(marginX + laneW, top); c.stroke();
@@ -554,14 +579,15 @@ const UI = {
     const klein = (t, y, col) => R.text(t, W / 2, y, { size: 13, weight: 700, align: 'center', color: col || '#f4ead8' });
     if (M.phase === 'bereit') {
       if (M.versuch) gross('Versuch ' + (M.versuch + 1) + ' – los!', 54);
-      else { gross(M.t < 1.4 ? 'Bereit?' : 'Los!', 50); klein('Hüpf mit dem Steuerkreuz von Scholle zu Scholle ans andere Ufer!', 356); }
+      else { gross(M.t < 1.4 ? 'Bereit?' : 'Los!', 50); klein('Eis sinkt nach einer Weile, Treibholz nie – und weich den Fledermäusen aus!', 356); }
       if (M.hilfe) klein('Die Schollen treiben jetzt etwas langsamer.', 340, '#bfe0ff');
     } else if (M.phase === 'fail') {
       gross('Platsch! Noch mal von vorn.', 54, '#ffb49a');
-      if (M.fehl >= 2) klein('Tipp: Lieber kurz zur Seite hüpfen, wenn unter dir keine Scholle treibt.', 356);
+      if (M.fehl >= 2) klein('Tipp: Lieber kurz zur Seite hüpfen, wenn unter dir keine Scholle mehr trägt.', 356);
     } else if (M.phase === 'ok') {
       gross('Geschafft!', 54, '#b8f08a'); klein('Charly erreicht das andere Ufer.', 356);
     }
+    if (M.batWarn > 0 && M.phase === 'spiel') R.text('Da fliegt eine Fledermaus – zurück auf die Scholle!', W / 2, 54, { size: 13, weight: 700, align: 'center', color: '#ffd36a' });
   },
   // Nikolaus-Minispiel: Päckchen fallen und werden in Reihen gestapelt
   tetris(G, M) {
