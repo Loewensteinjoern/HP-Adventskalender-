@@ -1195,6 +1195,18 @@
    "warte": 0.8
   },
   {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "gesicht",
+    "x": 4,
+    "y": 0,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
    "sag": "haken_9"
   },
   {

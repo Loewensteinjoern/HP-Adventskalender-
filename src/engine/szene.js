@@ -14,9 +14,11 @@
 //   blase: {char, text}
 //   einblenden / ausblenden: Objekt-id, zeit   (einblenden setzt vorher das Flag "sichtbar", ausblenden nachher "weg")
 //   fx: {art, x, y, w, zeit}  Effekte: funken, tropfen, schnee, morgenlicht, frost, flackern, eiswind, schatten (x2,y2,
-//                             optional gesicht:true – dann blitzt unter der Krone für einen Moment das Gesicht auf),
-//                             hauch (Raureif zieht von x,y nach x2,y2), schrift (text im Raureif),
-//                             auge (blinzelndes Frostauge an x,y, öffnet und schließt sich einmal)
+//                             optional gesicht:true – dann blitzt unter der [Eis-]Krone des vorbeihuschenden Schattens
+//                             für einen Moment das Gesicht auf), hauch (Raureif zieht von x,y nach x2,y2),
+//                             schrift (text im Raureif), auge (blinzelndes Frostauge an x,y, öffnet und schließt sich einmal),
+//                             gesicht (Raureifs Gesicht/Augen blitzen kurz an fester Stelle x,y auf und verblassen
+//                             wieder – z. B. unter einer gemalten Krone, die selbst nicht huscht wie bei schatten)
 //   gehe: {map, x, y, dir, nurWennWoanders}   Charly wechselt die Karte (mit Abblende)
 //   schwarz: {set, unset}     kurz abblenden, dabei Flags ändern
 //   tour: 'start'             Führung beginnt
@@ -185,6 +187,15 @@ const SZ = {
       c.shadowColor = '#bdeeff'; c.shadowBlur = 10; c.fillStyle = g; c.fill(); c.shadowBlur = 0;
       if (h > 4) { c.fillStyle = '#0a2030'; c.beginPath(); c.ellipse(0, 0, 2.2, h / 2 - 1, 0, 0, 6.283); c.fill(); }
       c.restore();
+    });
+    // Raureifs Gesicht erscheint kurz an einer festen Stelle (z. B. unter einer gemalten/gezauberten Krone,
+    // die selbst nicht huscht wie der Schatten in schatten): zwei glühende Augen blitzen auf und verblassen wieder.
+    this.fxList.forEach(f => {
+      if (f.art !== 'gesicht' || f.mid !== G.mapId) return;
+      const k = clamp((time - f.t0) / (f.bis - f.t0), 0, 1), a = Math.sin(k * Math.PI);
+      if (a <= 0.02) return;
+      const x = f.x * TILE + 16 - R.cam.x, y = f.y * TILE + 16 - R.cam.y;
+      c.globalAlpha = a; this.gesichtAugen(c, x, y - 3, 'down'); c.globalAlpha = 1;
     });
     const h = Math.round(this.balken * 34);
     if (h > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, VIEW_W, h); c.fillRect(0, VIEW_H - h, VIEW_W, h); }
