@@ -54,7 +54,9 @@ function boot() {
     window.__tuerOk = to => G.tourTuerOk(DATA.maps[G.mapId].doors.find(d => d.to === to));
     window.__npcs = () => visibleNpcs(DATA.maps[G.mapId], G.ctx()).map(n => n.char);
     window.__npcInfo = () => visibleNpcs(DATA.maps[G.mapId], G.ctx()).map(n => ({ char: n.char, x: n.x, y: n.y, pose: n.pose || null }));
-    window.__go = (mid, x, y, d) => { G.trail = null; G.enterMap(mid, x, y, d); };
+    // Wie ein echter Türdurchgang: enterMap() ruft bei echten Übergängen (Abblende) stets anschließend next() auf,
+    // damit eine eben erst eingereihte Warnung (z. B. Verfolger) sofort gezeigt wird statt unbemerkt in der Warteschlange zu bleiben.
+    window.__go = (mid, x, y, d) => { G.trail = null; G.enterMap(mid, x, y, d); if (!DLG.open && G.mode === 'play') G.next(); };
     window.__next = () => G.next();
     window.__talkNpc = ch => { const n = G.npcByChar(ch); if (!n) return false; G.runTalk(pickTalk(n.talk, G.ctx())); return true; };
     window.__secret = id => { const sec = (DATA.maps[G.mapId].secrets || []).find(x => x.id === id && condsOk(x.if, G.ctx())); if (!sec) return false; G.revealed[id] = true; G.findSecret(sec); return true; };

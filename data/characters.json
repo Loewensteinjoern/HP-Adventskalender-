@@ -335,6 +335,10 @@
   "name": "Vereiste Rüstung",
   "sprite": "ruestung"
  },
+ "ruestung_stark": {
+  "name": "Schwere Garde-Rüstung",
+  "sprite": "ruestung_stark"
+ },
  "frostwicht_wache": {
   "name": "Frostwicht-Wächter",
   "sprite": "frostwicht_wache"

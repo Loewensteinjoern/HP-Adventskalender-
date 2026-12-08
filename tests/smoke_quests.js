@@ -92,7 +92,7 @@ const SHOTS = process.argv[2] || null;
   await drain(); await drain(); await expect('q04_uhrmeister', 'Q04: Uhrmeister');
 
   // Übergänge: zu Fuß durch alle Verbindungswege
-  const walk = async (m, x, y, d, ziel) => { await go(m, x, y, d); await key({ up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' }[d], 1, 900); const s2 = await st(); if (s2.map !== ziel) errors.push('Weg ' + m + ' → ' + ziel + ' fehlt (gelandet in ' + s2.map + ')'); };
+  const walk = async (m, x, y, d, ziel) => { await go(m, x, y, d); await drain(); await key({ up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' }[d], 1, 900); await drain(); const s2 = await st(); if (s2.map !== ziel) errors.push('Weg ' + m + ' → ' + ziel + ' fehlt (gelandet in ' + s2.map + ')'); };
   await walk('schlosskern', 1, 8, 'left', 'treppenhaus'); await shot('30_treppenhaus');
   await walk('treppenhaus', 7, 3, 'up', 'bibliothek'); await walk('bibliothek', 18, 7, 'right', 'treppenhaus');
   await walk('schlosskern', 20, 8, 'right', 'wendeltreppe'); await shot('31_wendeltreppe'); await walk('wendeltreppe', 5, 3, 'up', 'uhrenturm');

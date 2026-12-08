@@ -90,31 +90,34 @@ function drawTroll(fr) {
   return c;
 }
 // Vereiste Rüstung: ein leerer Harnisch, von Frost in Gang gehalten, Visier-Schlitz glüht eisig
-function drawRuestung(fr) {
+// dunkel: schwere Garde-Rüstung (Arkadengang) – dunkleres Eisen, violett glimmendes Visier
+function drawRuestung(fr, dunkel) {
   const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0;
+  const plate = dunkel ? '#5a4a72' : '#7a8292', plateL = dunkel ? '#7a6a92' : '#9aa2b2', plateD = dunkel ? '#3a2e52' : '#5a6270';
+  const plateM = dunkel ? '#4a3a62' : '#6a7280', glow = dunkel ? '#c79aff' : '#5ab8ff', glow2 = dunkel ? '#e0c2ff' : '#2ae0ff', frost = dunkel ? '#d8c2ff' : '#cfeaff';
   // Füße
   p.r(9, 36, 6, 3, '#4a5260'); p.r(17, 36, 6, 3, '#3a4250');
   // Beine
-  p.r(10, 28 + b, 5, 9, '#6a7280'); p.r(17, 28 - b, 5, 9, '#5a6270');
+  p.r(10, 28 + b, 5, 9, plateM); p.r(17, 28 - b, 5, 9, plateD);
   // Brustpanzer
-  p.r(7, 16 + b, 18, 14, '#7a8292'); p.r(7, 16 + b, 18, 3, '#9aa2b2'); p.r(15, 19 + b, 4, 10, '#5a6270');
-  p.r(9, 20 + b, 2, 6, '#8a92a0'); p.r(21, 20 + b, 2, 6, '#8a92a0');
+  p.r(7, 16 + b, 18, 14, plate); p.r(7, 16 + b, 18, 3, plateL); p.r(15, 19 + b, 4, 10, plateD);
+  p.r(9, 20 + b, 2, 6, plateL); p.r(21, 20 + b, 2, 6, plateL);
   // Schultern mit Eiszapfen
-  p.r(2, 15 + b, 8, 7, '#8a92a0'); p.r(22, 15 + b, 8, 7, '#6a7280');
-  [[3, 22], [28, 22]].forEach(([x, y]) => p.r(x, y + b, 2, 4, '#cfeaff'));
+  p.r(2, 15 + b, 8, 7, plateL); p.r(22, 15 + b, 8, 7, plateM);
+  [[3, 22], [28, 22]].forEach(([x, y]) => p.r(x, y + b, 2, 4, frost));
   // Arme
-  p.r(1, 22 + b, 5, 10, '#6a7280'); p.r(26, 22 - b, 5, 10, '#5a6270');
+  p.r(1, 22 + b, 5, 10, plateM); p.r(26, 22 - b, 5, 10, plateD);
   // Helm
-  p.ell(16, 10 + b, 9, 8, '#8a92a0'); p.r(8, 12 + b, 16, 4, '#7a8292'); p.r(8, 8 + b, 16, 2, '#9aa2b2');
-  p.r(10, 11 + b, 12, 2, '#0e1a3a'); p.px(13, 12 + b, '#5ab8ff'); p.px(19, 12 + b, '#5ab8ff'); p.px(16, 12 + b, '#2ae0ff');
+  p.ell(16, 10 + b, 9, 8, plateL); p.r(8, 12 + b, 16, 4, plate); p.r(8, 8 + b, 16, 2, plateL);
+  p.r(10, 11 + b, 12, 2, '#0e1a3a'); p.px(13, 12 + b, glow); p.px(19, 12 + b, glow); p.px(16, 12 + b, glow2);
   // Helmkamm, vereist
-  p.r(13, 1 + b, 6, 5, '#cfeaff'); p.px(14, 0 + b, '#ffffff'); p.px(18, 0 + b, '#ffffff');
+  p.r(13, 1 + b, 6, 5, frost); p.px(14, 0 + b, '#ffffff'); p.px(18, 0 + b, '#ffffff');
   // Frostflecken
-  [[6, 18], [26, 24], [11, 32], [21, 30], [16, 20]].forEach(([x, y]) => p.px(x, y + b, '#cfeaff'));
+  [[6, 18], [26, 24], [11, 32], [21, 30], [16, 20]].forEach(([x, y]) => p.px(x, y + b, frost));
   outline(c, '#1a2230');
   return c;
 }
-const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung };
+const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true) };
 const FOE_SCALE = { frostwicht_wache: 1.3 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 

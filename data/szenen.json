@@ -1238,6 +1238,27 @@
    "sag": "haken_10"
   },
   {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 1.6,
+    "x2": 10.6,
+    "y": 1.6,
+    "y2": 1.6,
+    "zeit": 1.4,
+    "warten": true,
+    "gesicht": true
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "haken_10_schatten"
+  },
+  {
    "ort": null
   },
   {
