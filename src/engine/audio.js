@@ -252,6 +252,7 @@ const AU = {
       case 'reim': [1568, 2093].forEach((f, i) => this.tone('spieluhr', f, t + i * 0.12, 0.8, 0.12, B)); break;
       case 'akkord': [523, 659, 784, 1046].forEach(f => this.tone('glocke', f, t, 2.4, 0.11, B)); [262, 392].forEach(f => this.tone('spieluhr', f, t, 2.4, 0.14, B)); break;
       case 'sieg': [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this.tone('glocke', f, t + i * 0.11, 1, 0.18, B)); break;
+      case 'platsch': this.noiseBurst(t, 0.22, 0.45, 900, 1.4); this.tone('sine', 160, t, 0.2, 0.18, B); this.tone('sine', 110, t + 0.06, 0.18, 0.14, B); break;
     }
   },
 };

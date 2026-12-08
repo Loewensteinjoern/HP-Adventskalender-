@@ -31,7 +31,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -183,6 +183,11 @@ function validateData() {
         if (vorher && (st.hind.length <= vorher.n || dauer <= vorher.d)) E('Rätsel ' + id + ': Durchgang ' + (i + 1) + ' muss länger sein');
         vorher = { n: st.hind.length, d: dauer };
       });
+      return;
+    }
+    if (P.type === 'schollen') {
+      if (!(P.rows >= 10) || !(P.speedStart > 0) || !(P.speedStep >= 0)) E('Rätsel ' + id + ': Schollenweg-Daten ungültig');
+      if (!schollenSimuliere(P, schollenBot, 1).ziel) E('Rätsel ' + id + ': Schollenweg ist mit dem Test-Mitspieler nicht schaffbar');
       return;
     }
     if (Array.isArray(P.runden)) {

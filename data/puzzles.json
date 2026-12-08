@@ -214,6 +214,14 @@
   ],
   "failSound": "autsch"
  },
+ "q09_schollen": {
+  "type": "schollen",
+  "titel": "Das Wasserbecken",
+  "rows": 20,
+  "speedStart": 0.55,
+  "speedStep": 0.05,
+  "failSound": "platsch"
+ },
  "q09_phoenixkunde": {
   "titel": "Die Phönixkunde-Tafel",
   "fragen": [

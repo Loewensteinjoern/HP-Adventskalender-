@@ -230,7 +230,7 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(weg.join('>') === 'gemeinschaftsraum>kellergang>schlosskern>arkadengang>innenhof>glashausgang>gewaechshaus', 'Lotse Mailo: Weg ' + weg.join(' → '));
   ok(C.naechsterRaum('gewaechshaus', 'gewaechshaus') === null && Object.keys(D.maps).every(mid => mid === 'gewaechshaus' || C.naechsterRaum(mid, 'gewaechshaus')), 'Lotse: von jedem Raum aus führt ein Weg zum Gewächshaus');
   // Egal durch welche Tür Charly einen Raum betritt: Mailo findet von dort den Weg zur richtigen Tür
-  { const f = { q07_kampf: true, q07_mailo: true, q07_such_offen: true, diego_dabei: true, q08_auftakt: true, prolog_fertig: true, prolog_tor: true, prolog_tour: true, q09_fallen_weg: true }, kein = [];
+  { const f = { q07_kampf: true, q07_mailo: true, q07_such_offen: true, diego_dabei: true, q08_auftakt: true, prolog_fertig: true, prolog_tor: true, prolog_tour: true, q09_fallen_weg: true, q09_wasserbecken: true }, kein = [];
     Object.keys(D.maps).filter(mid => mid !== 'gewaechshaus').forEach(mid => {
       const ziele = (D.maps[mid].doors || []).filter(d => d.to === C.naechsterRaum(mid, 'gewaechshaus')), cx = { flags: f, day: 8, done: ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07'], followers: ['joern', 'diego'], glut: 0, map: mid };
       Object.keys(D.maps).forEach(o => (D.maps[o].doors || []).filter(d => d.to === mid).forEach(d => { if (!ziele.some(z => C.findPath(D.maps[mid], { x: d.tx, y: d.ty }, z, cx, 120))) kein.push(mid + ' von ' + o); }));
@@ -264,6 +264,17 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   { const S = C.laufNeuStand(200); C.laufSchritt(S, C.LAUF.DT, { duckDruck: true }); const sofort = S.duck; for (let i = 0; i < 0.5 / C.LAUF.DT; i++) C.laufSchritt(S, C.LAUF.DT, {}); ok(sofort && !S.duck, 'Blüten-Lauf: B duckt sofort, nach kurzem Druck steht Charly wieder auf'); }
   { const S = C.laufNeuStand(200); C.laufSchritt(S, C.LAUF.DT, { sprung: true }); let max = 0, t = C.LAUF.DT; while (!S.boden && t < 2) { C.laufSchritt(S, C.LAUF.DT, {}); max = Math.max(max, S.hoehe); t += C.LAUF.DT; }
     ok(max > 70 && max < 95 && t > 0.5 && t < 0.7, 'Blüten-Lauf: Sprung gut 80 px hoch und etwa 0,6 s lang (' + max.toFixed(0) + ' px, ' + t.toFixed(2) + ' s)'); }
+}
+// --- Q09 Wasserbecken (Jörn, 08.12.): Schollenweg wie Crossy Road, vier Richtungen mit dem Steuerkreuz ---
+{ const P = D.puzzles.q09_schollen;
+  ok(P.rows === 20, 'Schollenweg: genau 20 Reihen Eisschollen');
+  ok(C.schollenSimuliere(P, C.schollenBot, 1).ziel, 'Schollenweg: mit einem Mitspieler, der stets eine freie Scholle sucht, schaffbar');
+  ok(!C.schollenSimuliere(P, () => null, 1).ziel, 'Schollenweg: ohne jede Bewegung fällt man ins Wasser');
+  ok(!C.schollenSimuliere(P, () => 'down', 1).ziel, 'Schollenweg: nur rückwärts kommt nie ans andere Ufer');
+  const letzte = C.schollenReihe(P, P.rows, 1), erste = C.schollenReihe(P, 1, 1);
+  ok(letzte.speed > erste.speed, 'Schollenweg: die letzte Reihe treibt schneller als die erste');
+  ok(C.schollenReihe(P, 1, 1).dir !== C.schollenReihe(P, 2, 1).dir, 'Schollenweg: Nachbarreihen treiben in Gegenrichtung');
+  ok(C.schollenTempo(P, 3) === 1 && C.schollenTempo(P, 4) < 1 && C.schollenTempo(P, 99) >= 0.74 - 1e-9, 'Schollenweg: nach vielen Fehlversuchen etwas langsamer (höchstens 26 %)');
 }
 
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));

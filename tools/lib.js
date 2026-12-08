@@ -5,11 +5,13 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
-const CORE_FILES = ['util', 'unlock', 'conditions', 'save', 'world', 'lauf', 'quests', 'kampf', 'validate'].map(n => 'src/core/' + n + '.js');
+const CORE_FILES = ['util', 'unlock', 'conditions', 'save', 'world', 'lauf', 'schollen', 'quests', 'kampf', 'validate'].map(n => 'src/core/' + n + '.js');
 const ENGINE_FILES = ['pixel', 'paint_tiles', 'paint_objects', 'paint_schloss', 'paint_chars', 'audio', 'input', 'render', 'dialog', 'szene', 'ui', 'battle', 'game', 'main'].map(n => 'src/engine/' + n + '.js');
 const CORE_EXPORTS = ['SAVE_VERSION', 'SAVE_KEY', 'TEST_KEY', 'berlinDate', 'unlockedDay', 'daysUntilStart', 'parseTestDay', 'hoursUntilNextDay', 'PROLOG_FLAGS',
   'checkCond', 'condsOk', 'pickTalk', 'newSave', 'migrateSave', 'storeLoad', 'storeWrite', 'exportCode', 'importCode',
-  'blockedAt', 'findPath', 'naechsterRaum', 'LAUF', 'laufStrecke', 'laufNeuStand', 'laufSchritt', 'laufTreffer', 'laufTempo', 'laufBot', 'laufSimuliere', 'kampfNeu', 'kampfZug', 'kampfLebend', 'kampfAktionen', 'kampfGruppeWaehlen', 'waermeMax', 'epFuerStufe', 'epGeben', 'stufeWaehlen', 'updateQuests', 'questComplete', 'allSecretIds', 'validateData'];
+  'blockedAt', 'findPath', 'naechsterRaum', 'LAUF', 'laufStrecke', 'laufNeuStand', 'laufSchritt', 'laufTreffer', 'laufTempo', 'laufBot', 'laufSimuliere',
+  'SCHOLLEN', 'schollenTempo', 'schollenReihe', 'schollenDeckt', 'schollenSimuliere', 'schollenBot',
+  'kampfNeu', 'kampfZug', 'kampfLebend', 'kampfAktionen', 'kampfGruppeWaehlen', 'waermeMax', 'epFuerStufe', 'epGeben', 'stufeWaehlen', 'updateQuests', 'questComplete', 'allSecretIds', 'validateData'];
 
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const readJson = p => {

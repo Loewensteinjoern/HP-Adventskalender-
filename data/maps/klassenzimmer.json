@@ -125,7 +125,7 @@
   {
    "x": 0,
    "y": 4,
-   "to": "ostfluegelgang",
+   "to": "wasserbecken",
    "tx": 7,
    "ty": 3,
    "dir": "left"

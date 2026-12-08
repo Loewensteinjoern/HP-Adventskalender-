@@ -230,6 +230,10 @@
     "text": "Ein Eiszapfen blockiert den Gang. Wirke Levitas, damit er fortschwebt (A am Eiszapfen)."
    },
    {
+    "flag": "q09_wasserbecken",
+    "text": "Hinter dem Eiszapfen steht der Gang unter Wasser. Hüpf mit dem Steuerkreuz von Scholle zu Scholle ans andere Ufer."
+   },
+   {
     "flag": "q09_tafel",
     "text": "Im verlassenen Klassenzimmer wartet die Tafel mit sechs Denkaufgaben der Phönixkunde. Löse sie (A an der Tafel)."
    }

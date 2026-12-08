@@ -904,5 +904,12 @@
   "h": 1,
   "up": 0,
   "solid": true
+ },
+ "flutwasser_huegel": {
+  "paint": "flutwasser_huegel",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true
  }
 }

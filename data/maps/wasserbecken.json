@@ -1,0 +1,84 @@
+{
+ "name": "Das Wasserbecken",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.55,
+  "tint": "18,30,36",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTT",
+  "TTTTTTTTT",
+  "TT.TTTTTT",
+  "<IIIIIII>",
+  "TTTTTTTTT",
+  "TTTTTTTTT",
+  "TTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "flutwasser_huegel",
+   "x": 4,
+   "y": 3,
+   "if": [
+    "!flag:q09_wasserbecken"
+   ],
+   "talk": [
+    {
+     "dialog": "federleicht_q09_wasserbecken",
+     "minigame": {
+      "type": "schollen",
+      "raetsel": "q09_schollen"
+     },
+     "win": {
+      "dialog": "q09_wasserbecken_geschafft",
+      "set": [
+       "q09_wasserbecken"
+      ],
+      "leave": "federleicht",
+      "sound": "fund"
+     }
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 3,
+   "to": "ostfluegelgang",
+   "tx": 7,
+   "ty": 3,
+   "dir": "left"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "to": "klassenzimmer",
+   "tx": 1,
+   "ty": 4,
+   "dir": "right"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_wasserbecken",
+   "x": 2,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_wasserbecken",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "glut_wasserbecken",
+   "x": 6,
+   "y": 3,
+   "found": {
+    "dialog": "glut_wasserbecken",
+    "sound": "fund",
+    "glut": "wasserbecken"
+   }
+  }
+ ]
+}

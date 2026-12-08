@@ -4128,12 +4128,20 @@
   [
    "",
    "Charly spricht „Levitas!“ – der Eiszapfen löst sich sacht von der Decke und schwebt zur Seite, als wäre er eine Feder."
+  ],
+  [
+   "federleicht",
+   "Endlich! Komm, lass uns zusammen weiterschauen, was da hinten eigentlich los ist."
   ]
  ],
  "q09_federleicht": [
   [
    "federleicht",
-   "Charly! Vorsicht, hier hängt ein Eiszapfen so groß wie ein Besenstiel."
+   "Charly! Ach, gut, dass du da bist – ich wollte schon selbst nach Hilfe schicken. Ich steck hier seit einer Stunde fest."
+  ],
+  [
+   "federleicht",
+   "Vorsicht, hier hängt ein Eiszapfen so groß wie ein Besenstiel."
   ],
   [
    "federleicht",
@@ -4180,6 +4188,60 @@
   [
    "",
    "Hinter dem geschmolzenen Eiszapfen glimmt ein Glutsplitter im Schnee."
+  ],
+  [
+   "",
+   "Charly steckt ihn ein. Drei Glutsplitter machen sie spürbar wärmer."
+  ]
+ ],
+ "federleicht_q09_wasserbecken": [
+  [
+   "federleicht",
+   "Oooh. Seltsam – hier scheint es reingeregnet zu haben. Mitten im Winter, im Schloss?"
+  ],
+  [
+   "joern",
+   "Reingeregnet? Das klingt fast wie bei der Winterrose, als es in die Wärmekammer schneite, obwohl der Schutzzauber das verhindern sollte."
+  ],
+  [
+   "federleicht",
+   "Wie auch immer – der ganze Gang steht unter Wasser, und das Eis treibt in großen Schollen. Allein kommst du da nicht durch."
+  ],
+  [
+   "federleicht",
+   "Hüpf mit dem Steuerkreuz von Scholle zu Scholle, bevor sie wegtreiben. Ich halt hier die Fackel."
+  ]
+ ],
+ "q09_wasserbecken_geschafft": [
+  [
+   "",
+   "Mit einem letzten Hopser erreicht Charly das trockene Ufer. Hinter ihr treiben die letzten Eisschollen auseinander."
+  ],
+  [
+   "federleicht",
+   "Gut gemacht! Ich bleib noch hier und schau mir das Wasser genauer an – so etwas hab ich noch nie gesehen."
+  ],
+  [
+   "federleicht",
+   "Geh du schon vor ins Klassenzimmer, ja?"
+  ]
+ ],
+ "schollen_abbruch": [
+  [
+   "",
+   "Charly tritt zurück ans trockene Ufer. Die Schollen treiben weiter – sprich noch einmal mit Federleicht, wenn du es erneut versuchen willst."
+  ]
+ ],
+ "geheim_wasserbecken": [
+  [
+   "",
+   "In einer trockenen Nische klemmt ein vergilbter Lageplan des Ostflügels – mit einer handschriftlichen Notiz: „Hier nie allein hingehen.“"
+  ]
+ ],
+ "glut_wasserbecken": [
+  [
+   "",
+   "Zwischen zwei nassen Steinen glimmt ein Glutsplitter, als wäre er vom Wasser völlig unberührt."
   ],
   [
    "",
@@ -4253,7 +4315,11 @@
   ],
   [
    "knarz",
-   "Wenn da wieder jemand rumgeistert – pass auf dich auf, ja? Und auf den Hund."
+   "Professor Federleicht ist gleich losgezogen, um sich das mal anzusehen – und ist seit einer Stunde nicht wiedergekommen."
+  ],
+  [
+   "knarz",
+   "Lauf doch mal hin und schau nach ihm, ja? Und pass auf dich auf, und auf den Hund."
   ]
  ],
  "geheim_eulenfeder_hof": [

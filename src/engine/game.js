@@ -649,6 +649,10 @@ const G = {
       this.mini = { cfg, onWin, type: 'lauf', raetsel: DATA.puzzles[cfg.raetsel], round: 0, fehl: 0, versuch: 0 };
       this.laufNeu(); this.mode = 'mini'; return;
     }
+    if (cfg.type === 'schollen') {
+      this.mini = { cfg, onWin, type: 'schollen', raetsel: DATA.puzzles[cfg.raetsel], fehl: 0, versuch: 0 };
+      this.schollenNeu(); this.mode = 'mini'; return;
+    }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
     this.mini = { cfg, onWin, round: 0, seq, phase: 'show', t: -0.6, idx: -1, pos: 0, lit: null, litT: 0 };
@@ -658,6 +662,7 @@ const G = {
     if (this.mini.type === 'uhr') return this.updateUhr(dt);
     if (this.mini.type === 'tetris') return this.updateTetris(dt);
     if (this.mini.type === 'lauf') return this.updateLauf(dt);
+    if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -758,6 +763,41 @@ const G = {
       if (hit) { M.phase = 'fail'; M.t = 0; M.fehl++; M.treffer = hit; AU.sfx(P.failSound || 'autsch'); return; }
       if (S.x >= M.strecke.ziel) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); return; }
     }
+  },
+  // Wasserbecken-Schollen (wie Crossy Road): Charly hüpft mit dem Steuerkreuz über treibende Eisschollen.
+  // Reihen ohne Scholle unter den Füßen: kurze Gnadenzeit, dann Sturz ins Wasser und von vorn. Physik: src/core/schollen.js
+  schollenNeu() {
+    const M = this.mini, P = M.raetsel;
+    M.tempoFaktor = schollenTempo(P, M.fehl);
+    M.row = 0; M.col = Math.floor((SCHOLLEN.COLS - 1) / 2);
+    M.phase = 'bereit'; M.t = 0; M.tWasser = 0; M.grace = SCHOLLEN.GRACE; M.hilfe = M.tempoFaktor < 1;
+  },
+  updateSchollen(dt) {
+    const M = this.mini, P = M.raetsel;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('schollen_abbruch'); return; }
+    M.t += dt;
+    if (M.phase === 'bereit') {
+      IN.clear();
+      if (M.t > (M.versuch ? 1.1 : 2.2)) { M.phase = 'spiel'; M.t = 0; M.tWasser = 0; M.grace = SCHOLLEN.GRACE; }
+      return;
+    }
+    if (M.phase === 'fail') { IN.clear(); if (M.t > 1.6) { M.versuch++; this.schollenNeu(); } return; }
+    if (M.phase === 'ok') { IN.clear(); if (M.t > 1.8) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); } return; }
+    M.tWasser += dt;
+    const dir = ['up', 'right', 'down', 'left'].find(k => IN.take(k));
+    IN.clear();
+    if (dir === 'up' && M.row < P.rows + 1) { M.row++; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    else if (dir === 'down' && M.row > 0) { M.row--; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    else if (dir === 'left' && M.col > 0) { M.col--; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    else if (dir === 'right' && M.col < SCHOLLEN.COLS - 1) { M.col++; AU.sfx('hupf'); M.grace = SCHOLLEN.GRACE; }
+    if (M.row >= 1 && M.row <= P.rows) {
+      if (schollenDeckt(P, M.row, M.col, M.tWasser, M.tempoFaktor)) M.grace = SCHOLLEN.GRACE;
+      else {
+        M.grace -= dt;
+        if (M.grace <= 0) { M.phase = 'fail'; M.t = 0; M.fehl++; AU.sfx(P.failSound || 'platsch'); return; }
+      }
+    } else M.grace = SCHOLLEN.GRACE;
+    if (M.row >= P.rows + 1) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
   },
   // Nikolaus-Minispiel: Päckchen fallen lassen, verschieben, drehen, Reihen voll machen
   tetrisEmptyBoard() { return Array.from({ length: TETRIS_ROWS }, () => Array(TETRIS_COLS).fill(null)); },

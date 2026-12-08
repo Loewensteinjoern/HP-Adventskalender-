@@ -358,4 +358,10 @@ const PAINT_OBJ = {
       p.r(x, 2, 4, len, 'rgba(190,224,248,0.8)'); p.r(x, 2, 4, 3, '#eaf6ff'); p.ell(x + 2, 2 + len, 2, 3, 'rgba(190,224,248,0.8)');
     }
   },
+  // Geflutete Stelle im Ostflügel-Gang, versperrt den Weg, bis das Schollenweg-Minispiel geschafft ist, Q09
+  flutwasser_huegel(p, f) {
+    p.r(0, 10, 32, 18, '#1c3a5c'); p.r(0, 10, 32, 2, '#3a5a82');
+    p.ell(16, 20, 13, 6, '#dfeefc'); p.ell(16, 20, 8, 3, '#c3ddf2');
+    p.r(4, 14, 7, 2, 'rgba(180,210,255,0.4)'); p.r(20, 24, 7, 2, 'rgba(180,210,255,0.4)');
+  },
 };

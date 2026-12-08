@@ -162,6 +162,42 @@ const SHOTS = process.argv[2] || null;
   await npc('federleicht'); await expect('zauber_levitas', 'Q09: Levitas bei Federleicht gelernt');
   await go('ostfluegelgang', 3, 3, 'right'); await cast('levitas'); await drain(); await expect('q09_fallen_weg', 'Q09: Eiszapfen weggeschwebt');
   await walk(8, 3);
+  if ((await st()).map !== 'wasserbecken') errors.push('Q09: Weg ins Wasserbecken klappt nicht (' + (await st()).map + ')');
+  await shot('w15b_wasserbecken');
+  // Schollenweg wie Crossy Road: echte Tasten (Steuerkreuz), gespielt von einem Mitspieler im Browser,
+  // der je Reihe die nächste freie Scholle sucht und mit dem Steuerkreuz dorthin hüpft.
+  await go('wasserbecken', 3, 3, 'right'); await key('Enter', 1, 150); await drain();
+  if (((await page.evaluate(() => window.__mini())) || {}).type !== 'schollen') errors.push('Q09: Schollenweg startet nicht');
+  await page.evaluate(() => {
+    const down = k => window.dispatchEvent(new KeyboardEvent('keydown', { key: k })), up = k => window.dispatchEvent(new KeyboardEvent('keyup', { key: k }));
+    window.__schollenLog = { fehl: 0, maxRow: 0 };
+    let cd = 0;
+    const tick = () => {
+      const m = window.__mini();
+      if (!m || m.type !== 'schollen') return;
+      const B = window.__schollenLog, S = m.schollen;
+      B.fehl = S.fehl; B.maxRow = Math.max(B.maxRow, S.row);
+      cd--;
+      if (cd <= 0 && m.phase === 'spiel') {
+        const frei = S.frei, col = S.col; let k = null;
+        if (!frei || frei[col]) k = 'ArrowUp';
+        else for (let d = 1; d < frei.length && !k; d++) {
+          if (col + d < frei.length && frei[col + d]) k = 'ArrowRight';
+          else if (col - d >= 0 && frei[col - d]) k = 'ArrowLeft';
+        }
+        if (k) { down(k); setTimeout(() => up(k), 40); cd = 13; }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  for (let i = 0; i < 2600; i++) { const m = await page.evaluate(() => window.__mini()); if (!m || m.type !== 'schollen') break; await wait(80); }
+  const schollenBotLog = await page.evaluate(() => window.__schollenLog);
+  if (!(schollenBotLog.maxRow >= 10)) errors.push('Q09: Schollenweg kommt kaum vom Ufer weg (' + JSON.stringify(schollenBotLog) + ')');
+  if ((await page.evaluate(() => window.__mini()))) errors.push('Q09: Schollenweg endet nicht');
+  await drain();
+  await expect('q09_wasserbecken', 'Q09: Schollenweg übers Wasserbecken geschafft');
+  await walk(8, 3);
   if ((await st()).map !== 'klassenzimmer') errors.push('Q09: Weg ins Klassenzimmer klappt nicht (' + (await st()).map + ')');
   await shot('w16_klassenzimmer');
   await go('klassenzimmer', 3, 1, 'right'); await key('Enter', 1, 150); await drain();
@@ -175,6 +211,7 @@ const SHOTS = process.argv[2] || null;
   await drain(); await drain(); await expect('q09_tafel', 'Q09: Tafel-Rätsel gelöst'); await shot('w17_tafel');
   if ((await st()).done.indexOf('Q09') < 0) errors.push('Q09 nicht abgeschlossen');
   await go('ostfluegelgang', 4, 2, 'down'); await secret('geheim_ostfluegel'); await secret('glut_ostfluegel');
+  await go('wasserbecken', 2, 2, 'down'); await secret('geheim_wasserbecken'); await secret('glut_wasserbecken');
   await go('klassenzimmer', 5, 5, 'down'); await secret('schmuck_9'); await secret('glut_klassenzimmer');
   await tagEnde('haken_9');
   await expect('gesehen_haken_9', 'Haken 9 nicht als gesehen gemerkt');

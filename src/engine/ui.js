@@ -342,6 +342,7 @@ const UI = {
     if (M.type === 'uhr') return this.uhr(G, M, time);
     if (M.type === 'tetris') return this.tetris(G, M);
     if (M.type === 'lauf') return this.lauf(G, M, time);
+    if (M.type === 'schollen') return this.schollen(G, M, time);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -501,6 +502,53 @@ const UI = {
     } else if (M.phase === 'ok') {
       gross('Geschafft!', 108, '#b8f08a');
       klein(M.round + 1 >= P.runden.length ? 'Alle vier Blüten sind im Warmen!' : 'Die ' + blume + ' Blüte ist im Warmen.', 134);
+    }
+  },
+  // Wasserbecken-Schollen: Draufsicht, Charly hüpft mit dem Steuerkreuz über treibende Eisschollen
+  schollen(G, M, time) {
+    const c = R.ctx, p = Pen(c), P = M.raetsel, W = VIEW_W, H = VIEW_H;
+    const cols = SCHOLLEN.COLS, cell = 54, gx = (W - cols * cell) / 2, rowsVisible = 6;
+    const topRow = clamp(M.row - 1, 0, P.rows + 1 - rowsVisible + 2), gy = 70;
+    const rowY = r => gy + (topRow + rowsVisible - 1 - r) * cell;
+    c.fillStyle = '#0e1a30'; c.fillRect(0, 0, W, H);
+    for (let r = topRow; r < topRow + rowsVisible; r++) {
+      const y = rowY(r);
+      if (y < 40 || y > H - 50) continue;
+      if (r === 0 || r === P.rows + 1) { p.r(gx, y, cols * cell, cell - 2, '#4a6a4a'); continue; }
+      if (r < 1 || r > P.rows) continue;
+      p.r(gx, y, cols * cell, cell - 2, '#1c3a5c');
+      for (let k = 0; k < 4; k++) { const wx = gx + ((k * 97 + r * 53 + time * 30) % (cols * cell)); p.r(wx, y + 6 + (k % 2) * 20, 10, 2, 'rgba(180,210,255,0.35)'); }
+      for (let col = 0; col < cols; col++) {
+        if (!schollenDeckt(P, r, col, M.tWasser, M.tempoFaktor)) continue;
+        const x = gx + col * cell;
+        p.ell(x + cell / 2, y + cell / 2 - 1, cell / 2 - 3, cell / 2 - 7, '#dfeefc');
+        p.ell(x + cell / 2, y + cell / 2 - 1, cell / 2 - 7, cell / 2 - 11, '#c3ddf2');
+        p.px(x + cell / 2 - 6, y + cell / 2 - 4, '#ffffff'); p.px(x + cell / 2 + 7, y + cell / 2 + 2, '#ffffff');
+      }
+    }
+    // Charly (von oben: Kapuze, Schal)
+    if (M.row >= topRow && M.row < topRow + rowsVisible) {
+      const px = gx + M.col * cell + cell / 2, py = rowY(M.row) + cell / 2 - 1, hop = M.phase === 'spiel' ? Math.abs(Math.sin(time * 5)) * 3 : 0;
+      c.fillStyle = 'rgba(10,16,30,0.35)'; c.beginPath(); c.ellipse(px, py + 10, 11, 4, 0, 0, 6.283); c.fill();
+      p.circ(px, py - hop, 11, '#6a3f8a'); p.circ(px, py - hop - 2, 7, '#f2d9b8'); p.r(px - 6, py - hop - 10, 12, 4, '#e0384a');
+    }
+    c.fillStyle = 'rgba(10,14,30,0.74)'; c.fillRect(0, 0, W, 38);
+    R.text('Das Wasserbecken · Scholle ' + Math.min(M.row, P.rows) + ' von ' + P.rows, 12, 25, { size: 15, weight: 700, color: '#ffd36a', serif: true });
+    const bx = W - 158, bw = 130, k = clamp(M.row / (P.rows + 1), 0, 1);
+    p.r(bx, 17, bw, 6, '#2a3256'); p.r(bx, 17, Math.round(bw * k), 6, '#7fd0ff');
+    c.fillStyle = 'rgba(10,14,30,0.62)'; c.fillRect(0, H - 24, W, 24);
+    R.text('Steuerkreuz: über die Schollen hüpfen · B: aufgeben (später nochmal versuchen)', W / 2, H - 8, { size: 11, align: 'center', color: '#e8ecf8' });
+    const gross = (t, y, col) => R.text(t, W / 2, y, { size: 24, weight: 700, align: 'center', color: col || '#ffffff', serif: true });
+    const klein = (t, y, col) => R.text(t, W / 2, y, { size: 13, weight: 700, align: 'center', color: col || '#f4ead8' });
+    if (M.phase === 'bereit') {
+      if (M.versuch) gross('Versuch ' + (M.versuch + 1) + ' – los!', 54);
+      else { gross(M.t < 1.4 ? 'Bereit?' : 'Los!', 50); klein('Hüpf mit dem Steuerkreuz von Scholle zu Scholle ans andere Ufer!', 356); }
+      if (M.hilfe) klein('Die Schollen treiben jetzt etwas langsamer.', 340, '#bfe0ff');
+    } else if (M.phase === 'fail') {
+      gross('Platsch! Noch mal von vorn.', 54, '#ffb49a');
+      if (M.fehl >= 2) klein('Tipp: Lieber kurz zur Seite hüpfen, wenn unter dir keine Scholle treibt.', 356);
+    } else if (M.phase === 'ok') {
+      gross('Geschafft!', 54, '#b8f08a'); klein('Charly erreicht das andere Ufer.', 356);
     }
   },
   // Nikolaus-Minispiel: Päckchen fallen und werden in Reihen gestapelt

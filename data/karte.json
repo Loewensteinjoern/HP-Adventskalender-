@@ -121,6 +121,11 @@
       "x": 96,
       "y": 41,
       "kurz": "Verlassenes Klassenzimmer"
+    },
+    "wasserbecken": {
+      "x": 110,
+      "y": 32,
+      "kurz": "Das Wasserbecken"
     }
   }
 }
