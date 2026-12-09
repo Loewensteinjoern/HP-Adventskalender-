@@ -236,36 +236,6 @@
      "eulenfeder_3"
     ]
    }
-  },
-  {
-   "id": "q10_rune_3",
-   "x": 3,
-   "y": 9,
-   "if": [
-    "quest:Q10"
-   ],
-   "found": {
-    "dialog": "geheim_rune_3",
-    "sound": "spur",
-    "set": [
-     "q10_rune_3"
-    ]
-   }
-  },
-  {
-   "id": "q10_rune_4",
-   "x": 6,
-   "y": 10,
-   "if": [
-    "quest:Q10"
-   ],
-   "found": {
-    "dialog": "geheim_rune_4",
-    "sound": "spur",
-    "set": [
-     "q10_rune_4"
-    ]
-   }
   }
  ]
 }

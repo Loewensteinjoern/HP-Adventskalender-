@@ -192,6 +192,21 @@
      "dialog": "eisklotz_wurzelgruen"
     }
    ]
+  },
+  {
+   "type": "eisrune",
+   "x": 9,
+   "y": 6,
+   "if": [
+    "quest:Q10",
+    "flag:q10_erzaehlt",
+    "!flag:q10_rune_see"
+   ],
+   "talk": [
+    {
+     "dialog": "eisrune_ansehen"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -328,6 +343,25 @@
     "dialog": "schmuck_7",
     "sound": "fund",
     "schmuck": "7"
+   }
+  },
+  {
+   "id": "q10_rune_see",
+   "x": 9,
+   "y": 6,
+   "if": [
+    "quest:Q10",
+    "flag:q10_erzaehlt",
+    "!flag:q10_rune_see"
+   ],
+   "found": {
+    "hinweis": "q10_see_hinweis",
+    "zauber": "flammula",
+    "dialog": "q10_see_fund",
+    "sound": "fund",
+    "set": [
+     "q10_rune_see"
+    ]
    }
   }
  ],

@@ -1387,6 +1387,25 @@
     "dialog": "geheim_ewige_kerze",
     "sound": "spur"
    }
+  },
+  {
+   "id": "q10_rune_halle",
+   "x": 17,
+   "y": 11,
+   "if": [
+    "quest:Q10",
+    "flag:q10_erzaehlt",
+    "!flag:q10_rune_halle"
+   ],
+   "found": {
+    "hinweis": "q10_halle_hinweis",
+    "zauber": "advoco",
+    "dialog": "q10_halle_fund",
+    "sound": "fund",
+    "set": [
+     "q10_rune_halle"
+    ]
+   }
   }
  ]
 }

@@ -2,6 +2,7 @@
 // Q10 Die Eulenbotschaft, N08 Pimpernells verlorene Federn.
 // Aufruf: node tests/smoke_woche2.js [ordner-für-bilder]
 'use strict';
+const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const FILE = 'file://' + path.join(__dirname, '..', 'docs', 'index.html');
@@ -220,6 +221,143 @@ const SHOTS = process.argv[2] || null;
   await startClean(10);
   if ((await tag()).tag !== 10) errors.push('Testsprung: Tag 10 erwartet');
   if (!(await st()).flags.zauber_levitas) errors.push('Levitas sollte nach Testsprung 10 schon gelernt sein');
+  if (!(await st()).flags.zauber_restauro) errors.push('Restauro sollte nach Testsprung 10 schon gelernt sein');
+  await page.evaluate(() => window.__kampfChance(0));
+
+  // Q10 zu Fuß: von Raum zu Raum durch die echten Türen (kürzester Weg über die Türen der Karten)
+  const MAPS = {};
+  fs.readdirSync(path.join(__dirname, '..', 'data', 'maps')).forEach(f => { MAPS[f.replace('.json', '')] = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'maps', f), 'utf8')); });
+  const naechsteTuer = (von, ziel) => {
+    const prev = { [von]: null }, q = [von];
+    while (q.length) { const a = q.shift(); if (a === ziel) break; (MAPS[a].doors || []).forEach(d => { if (!(d.to in prev)) { prev[d.to] = { a, d }; q.push(d.to); } }); }
+    if (!(ziel in prev)) return null;
+    let k = ziel; while (prev[k].a !== von) k = prev[k].a;
+    return prev[k].d;
+  };
+  // Unterwegs (z. B. Garde-Rüstungen im Arkadengang) gilt ein Kampf hier als gewonnen – getestet wird der Wächter im Ahnengang
+  const kampfWeg = async () => {
+    for (let i = 0; i < 8; i++) {
+      const s = await st();
+      if (s.mode === 'kampf') { await wait(1300); await page.evaluate(() => window.__kampfEnde('sieg')); await drain(); if ((await st()).mode === 'stufe') await key('Enter', 1, 300); await drain(); }
+      else if (s.dialog) await drain(); else return;
+    }
+  };
+  const reise = async ziel => {
+    for (let i = 0; i < 16; i++) {
+      await kampfWeg();
+      const s = await st(); if (s.map === ziel) return true;
+      const d = naechsteTuer(s.map, ziel); if (!d) break;
+      await walk(d.x, d.y); await kampfWeg();
+    }
+    errors.push('Q10: Weg nach ' + ziel + ' klappt nicht (' + (await st()).map + ')'); return false;
+  };
+  const schnueffeln = async () => { await key('x', 1, 200); await wait(1100); return (await ex()).ziele; };
+  const zaubern = async z => {
+    // Der Hinweis kommt beim Herantreten; steht Charly schon da, öffnet A (Enter) ihn noch einmal
+    for (let i = 0; i < 20 && (await st()).mode !== 'zauber'; i++) { const s = await st(); if (s.dialog || (i === 10 && s.mode === 'play')) await key('Enter', 1, 150); else await wait(100); }
+    if ((await st()).mode !== 'zauber') { errors.push('Q10: Zaubermenü öffnet sich nicht (' + z + ')'); return; }
+    await page.evaluate(n => window.__pickSpell(n), z); await key('Enter', 1, 250); await drain();
+  };
+  const kb = () => page.evaluate(() => window.__kampf());
+  const kaempfe = async () => {
+    for (let r = 0; r < 40; r++) {
+      let k = null;
+      for (let i = 0; i < 120; i++) {
+        if ((await st()).dialog) { await key('Enter', 1, 80); continue; }
+        k = await kb(); if (!k || k.phase === 'menu') break;
+        if (k.phase === 'ev' || k.phase === 'ende') await key('Enter', 1, 120); else await wait(120);
+      }
+      if (!k) return;
+      const ok = a => k.ok[k.aktionen.indexOf(a)];
+      const t = k.gegner.findIndex(g => g.kraft > 0), z = k.schwaeche[t];
+      let art = 'schneeball';
+      if (k.waerme <= 4 && ok('kakao')) art = 'kakao';
+      else if (k.eingefroren) art = 'bellen';
+      else if (ok('zaubern') && k.zauber.indexOf(z) >= 0) art = 'zaubern';
+      for (let n = 0; n < 12; n++) { const kk = await kb(), i = kk.aktionen.indexOf(art); if (kk.sel === i) break; if ((kk.sel ^ 1) === i) await key('ArrowRight', 1, 90); else await key('ArrowDown', 1, 90); }
+      await key('Enter', 1, 200);
+      if (art === 'zaubern') { for (let i = 0; i < 8 && (await kb()).zauber[(await kb()).zsel] !== z; i++) await key('ArrowDown', 1, 90); await key('Enter', 1, 200); }
+      const k2 = await kb(); if (k2 && k2.phase === 'ziel') await key('Enter', 1, 200);
+    }
+  };
+
+  // Vor Pimpernells Geschichte findet Diego noch keinen Splitter
+  if ((await st()).map !== 'gemeinschaftsraum') errors.push('Q10: Tag beginnt nicht im Gemeinschaftsraum');
+  if ((await schnueffeln()).indexOf('q10_rune_raum') >= 0) errors.push('Q10: Splitter schon vor Pimpernells Geschichte zu finden');
+  await reise('eulenturm');
+  if ((await ex()).marken.indexOf('pimpernell') < 0) errors.push('Q10: Pimpernell trägt kein goldenes „!“');
+  await walk(5, 5); await key('ArrowUp', 1, 300); await talk();
+  await expect('q10_erzaehlt', 'Q10: Pimpernell erzählt die Geschichte der Runensplitter');
+  await shot('w18a_pimpernell_geschichte');
+
+  // Ostflügel: stockdunkle Nische – erst falscher Zauber (Stelle bleibt offen), dann Luxa
+  await reise('ostfluegelgang');
+  if ((await schnueffeln()).indexOf('q10_rune_ost') < 0) errors.push('Q10: Diego wittert den Splitter im Ostflügel nicht');
+  await walk(2, 3);
+  if (!(await st()).dialog && (await st()).mode !== 'zauber') errors.push('Q10: An der dunklen Nische kommt kein Hinweis');
+  await zaubern('flammula');
+  if ((await st()).flags.q10_rune_ost) errors.push('Q10: Falscher Zauber holt den Splitter trotzdem');
+  await key('Enter', 1, 250); await zaubern('luxa');
+  await expect('q10_rune_ost', 'Q10: Splitter im Ostflügel mit Luxa');
+
+  // Spiegelsee: im Eis eingefroren – Flammula
+  await reise('spiegelsee');
+  if ((await ex()).objs.indexOf('eisrune@9,6') < 0) errors.push('Q10: Eisbuckel auf dem See fehlt');
+  if ((await schnueffeln()).indexOf('q10_rune_see') < 0) errors.push('Q10: Diego wittert den Splitter im Eis nicht');
+  await walk(9, 5); await shot('w18b_eisbuckel'); await zaubern('flammula');
+  await expect('q10_rune_see', 'Q10: Splitter im Eis mit Flammula');
+
+  // Bibliothek: oben auf dem hohen Bücherschrank – Levitas
+  await reise('bibliothek');
+  if ((await schnueffeln()).indexOf('q10_rune_bib') < 0) errors.push('Q10: Diego wittert den Splitter auf dem Schrank nicht');
+  await walk(15, 11); await zaubern('levitas');
+  await expect('q10_rune_bib', 'Q10: Splitter vom Schrank mit Levitas');
+
+  // Ahnengang: eine schwere Rüstung hält den Splitter und kommt auf Charly zu (nur sie, die vier alten stehen heute nicht)
+  await reise('ahnengang'); await drain();
+  const ruest = await page.evaluate(() => window.__npcs());
+  if (ruest.filter(c => c === 'ruestung').length) errors.push('Q10: Die alten Rüstungen stehen trotzdem im Ahnengang');
+  if (ruest.indexOf('ruestung_stark') < 0) errors.push('Q10: Wächter-Rüstung fehlt im Ahnengang');
+  for (let i = 0; i < 60 && (await st()).mode !== 'kampf'; i++) { if ((await st()).dialog) await drain(); else await wait(150); }
+  if ((await st()).mode !== 'kampf') errors.push('Q10: Wächter-Rüstung greift nicht an');
+  else { await shot('w18c_waechter'); await kaempfe(); }
+  for (let i = 0; i < 30 && (await st()).mode === 'kampf'; i++) await key('Enter', 1, 150);
+  await drain(); if ((await st()).mode === 'stufe') { await key('Enter', 1, 300); await drain(); }
+  await expect('q10_rune_ahnen', 'Q10: Splitter nach dem Sieg über die Wächter-Rüstung');
+
+  // Große Halle: irgendwo im Durcheinander der Tafel – Advoco
+  await reise('grosse_halle');
+  if ((await schnueffeln()).indexOf('q10_rune_halle') < 0) errors.push('Q10: Diego wittert den Splitter auf der Tafel nicht');
+  await walk(17, 10); await zaubern('advoco');
+  await expect('q10_rune_halle', 'Q10: Splitter auf der Tafel mit Advoco');
+
+  // Gemeinschaftsraum: Diego findet ihn einfach so
+  await reise('gemeinschaftsraum');
+  if ((await schnueffeln()).indexOf('q10_rune_raum') < 0) errors.push('Q10: Diego wittert den Splitter im Gemeinschaftsraum nicht');
+  await walk(8, 9); await drain();
+  await expect('q10_rune_raum', 'Q10: Splitter im Gemeinschaftsraum');
+
+  // Zurück zu Pimpernell: sechs Splitter zur Botschaft ordnen
+  await reise('eulenturm');
+  if ((await ex()).marken.indexOf('pimpernell') < 0) errors.push('Q10: Pimpernell trägt beim Ordnen kein goldenes „!“');
+  await walk(5, 5); await key('ArrowUp', 1, 300); await key('Enter', 1, 200);
+  for (let i = 0; i < 30 && !(await page.evaluate(() => window.__frage())); i++) { if ((await st()).dialog) await key('Enter', 1, 150); else await wait(100); }
+  if (!(await page.evaluate(() => window.__frage()))) errors.push('Q10: Ordnen-Rätsel startet nicht');
+  for (const id of ['feder', 'nest', 'sturm', 'schatten', 'suchen', 'ruft']) {
+    const rest = await page.evaluate(() => window.__ordnenRest());
+    const idx = rest ? rest.indexOf(id) : -1;
+    if (idx < 0) { errors.push('Q10: „' + id + '“ fehlt in der Auswahl'); break; }
+    await key('ArrowDown', idx); await key('Enter', 1, 250);
+  }
+  await drain(); await drain();
+  await expect('q10_ordnen', 'Q10: Runen geordnet'); await shot('w18_pimpernell_runen');
+  if ((await st()).flags.q10_versiegelt) errors.push('Q10: Siegel ohne Glutsplitter schon fertig');
+  await npc('pimpernell'); if ((await st()).flags.q10_versiegelt) errors.push('Q10: Siegel öffnet sich ohne Glutsplitter');
+  await reise('innenhof'); await secret('glut_innenhof');
+  await reise('eulenturm');
+  await npc('pimpernell'); await expect('q10_versiegelt', 'Q10: Siegel mit Glutsplitter aufgetaut');
+  if ((await st()).done.indexOf('Q10') < 0) errors.push('Q10 nicht abgeschlossen');
+  if ((await ex()).glut < 1) errors.push('Q10: Glutsplitter fehlt');
 
   // N08: vier leicht erreichbare Federn plus die zauberversiegelte ganz oben im Turm
   await go('eulenstiege', 2, 8, 'down'); await secret('eulenfeder'); await expect('eulenfeder_1', 'N08: Feder 1 (Eulenstiege)');
@@ -233,29 +371,6 @@ const SHOTS = process.argv[2] || null;
   else { await page.evaluate(n => window.__pickSpell(n), 'levitas'); await key('Enter', 1, 200); }
   await drain();
   await expect('feder_oben', 'N08: Feder ganz oben mit Levitas');
-
-  // Q10: vier Runensplitter zwischen Eulenturm und Eulenstiege, bei Pimpernell ordnen
-  await go('eulenturm', 4, 8, 'down'); await secret('q10_rune_1'); await expect('q10_rune_1', 'Q10: Runensplitter 1');
-  await go('eulenturm', 7, 6, 'down'); await secret('q10_rune_2'); await expect('q10_rune_2', 'Q10: Runensplitter 2');
-  await go('eulenstiege', 3, 10, 'down'); await secret('q10_rune_3'); await expect('q10_rune_3', 'Q10: Runensplitter 3');
-  await go('eulenstiege', 6, 11, 'down'); await secret('q10_rune_4'); await expect('q10_rune_4', 'Q10: Runensplitter 4');
-  await go('eulenturm', 5, 5, 'up');
-  await npc('pimpernell');
-  if (!(await page.evaluate(() => window.__frage()))) errors.push('Q10: Ordnen-Rätsel startet nicht');
-  for (const id of ['feder', 'nest', 'sturm', 'schatten']) {
-    const rest = await page.evaluate(() => window.__ordnenRest());
-    const idx = rest ? rest.indexOf(id) : -1;
-    if (idx < 0) { errors.push('Q10: „' + id + '“ fehlt in der Auswahl'); break; }
-    await key('ArrowDown', idx); await key('Enter', 1, 250);
-  }
-  await drain(); await drain();
-  await expect('q10_ordnen', 'Q10: Runen geordnet'); await shot('w18_pimpernell_runen');
-  if ((await st()).flags.q10_versiegelt) errors.push('Q10: Siegel ohne Glutsplitter schon fertig');
-  await npc('pimpernell'); if ((await st()).flags.q10_versiegelt) errors.push('Q10: Siegel öffnet sich ohne Glutsplitter');
-  await go('innenhof', 20, 6, 'down'); await secret('glut_innenhof');
-  await go('eulenturm', 5, 5, 'up');
-  await npc('pimpernell'); await expect('q10_versiegelt', 'Q10: Siegel mit Glutsplitter aufgetaut');
-  if ((await st()).done.indexOf('Q10') < 0) errors.push('Q10 nicht abgeschlossen');
   await npc('pimpernell'); await expect('n08_dank', 'N08: Pimpernell dankt für alle Federn');
   if ((await st()).done.indexOf('N08') < 0) errors.push('N08 nicht abgeschlossen');
   await shot('w19_pimpernell_dank');

@@ -728,6 +728,20 @@ Object.assign(PAINT_OBJ, {
     p.line(8, y0 - 2, 14, y0 + 14, 'rgba(255,255,255,0.45)'); p.line(21, y0 - 4, 25, y0 + 18, 'rgba(255,255,255,0.35)');
     [[3, y0 - 8], [27, y0 - 8], [3, y0 + 30], [27, y0 + 30]].forEach(([x, y]) => p.r(x - 1, y - 2, 3, 4, '#eaf6ff'));
   },
+  // Eisbuckel auf dem Spiegelsee mit einem eingefrorenen, schwach leuchtenden Runensplitter (Q10)
+  eisrune(p, f, R, W, H) {
+    const y0 = H - 30;
+    p.ell(16, y0 + 22, 14, 7, 'rgba(120,170,210,0.35)');
+    p.ell(16, y0 + 17, 13, 11, 'rgba(190,224,248,0.85)');
+    p.ell(13, y0 + 13, 8, 6, 'rgba(232,246,255,0.75)');
+    // Splitter im Eis, mit eingeritzter Rune
+    p.r(14, y0 + 9, 5, 12, f ? '#a8ecff' : '#7ccff2'); p.r(15, y0 + 7, 3, 2, f ? '#a8ecff' : '#7ccff2');
+    p.px(15, y0 + 11, '#ffffff'); p.px(16, y0 + 13, '#1a3a5a'); p.px(16, y0 + 14, '#1a3a5a'); p.px(17, y0 + 15, '#1a3a5a'); p.px(15, y0 + 16, '#1a3a5a');
+    // Glanzkanten und Risse
+    p.line(5, y0 + 15, 10, y0 + 8, 'rgba(255,255,255,0.85)');
+    p.line(20, y0 + 20, 26, y0 + 16, 'rgba(140,180,210,0.6)');
+    p.px(24, y0 + 10, '#ffffff'); if (f) p.px(9, y0 + 20, '#ffffff');
+  },
 });
 
 Object.assign(PAINT_TILE, {

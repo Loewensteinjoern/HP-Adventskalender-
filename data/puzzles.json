@@ -261,15 +261,23 @@
   "teile": [
    {
     "id": "sturm",
-    "label": "„Wenn der Sturm im Turm sich aufbäumt,"
+    "label": "Wenn der Sturm im Turm sich aufbäumt,"
+   },
+   {
+    "id": "ruft",
+    "label": "der für ihn ruft.“"
    },
    {
     "id": "feder",
-    "label": "Nicht jede Feder, die herabfällt,"
+    "label": "„Nicht jede Feder, die herabfällt,"
+   },
+   {
+    "id": "suchen",
+    "label": "Er wird jemanden suchen,"
    },
    {
     "id": "schatten",
-    "label": "prüf den Schatten, eh du ihm vertraust.“"
+    "label": "prüf den Schatten, eh du ihm vertraust."
    },
    {
     "id": "nest",
@@ -280,7 +288,9 @@
    "feder",
    "nest",
    "sturm",
-   "schatten"
+   "schatten",
+   "suchen",
+   "ruft"
   ],
   "fertig": "q10_ordnen",
   "win": {
@@ -293,7 +303,8 @@
   "fail": {
    "dialog": "q10_falsch"
   },
-  "failSound": "jaul"
+  "failSound": "jaul",
+  "frage": "Welcher Splitter kommt zuerst?"
  },
  "uhrmeister": {
   "titel": "Das Rätsel des Uhrmeisters",

@@ -453,6 +453,25 @@
      "pit_seite_1"
     ]
    }
+  },
+  {
+   "id": "q10_rune_bib",
+   "x": 15,
+   "y": 10,
+   "if": [
+    "quest:Q10",
+    "flag:q10_erzaehlt",
+    "!flag:q10_rune_bib"
+   ],
+   "found": {
+    "hinweis": "q10_bib_hinweis",
+    "zauber": "levitas",
+    "dialog": "q10_bib_fund",
+    "sound": "fund",
+    "set": [
+     "q10_rune_bib"
+    ]
+   }
   }
  ]
 }

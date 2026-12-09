@@ -117,6 +117,25 @@
     "sound": "fund",
     "glut": "ostfluegel"
    }
+  },
+  {
+   "id": "q10_rune_ost",
+   "x": 2,
+   "y": 2,
+   "if": [
+    "quest:Q10",
+    "flag:q10_erzaehlt",
+    "!flag:q10_rune_ost"
+   ],
+   "found": {
+    "hinweis": "q10_ost_hinweis",
+    "zauber": "luxa",
+    "dialog": "q10_ost_fund",
+    "sound": "fund",
+    "set": [
+     "q10_rune_ost"
+    ]
+   }
   }
  ]
 }

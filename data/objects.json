@@ -911,5 +911,14 @@
   "h": 1,
   "up": 0,
   "solid": true
+ },
+ "eisrune": {
+  "paint": "eisrune",
+  "w": 1,
+  "h": 1,
+  "up": 8,
+  "solid": true,
+  "frames": 2,
+  "fps": 2
  }
 }

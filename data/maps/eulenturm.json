@@ -179,12 +179,26 @@
     {
      "if": [
       "quest:Q10",
-      "flag:q10_rune_1",
-      "flag:q10_rune_2",
-      "flag:q10_rune_3",
-      "flag:q10_rune_4",
+      "!flag:q10_erzaehlt"
+     ],
+     "dialog": "q10_pimpernell",
+     "set": [
+      "q10_erzaehlt"
+     ],
+     "sound": "piep"
+    },
+    {
+     "if": [
+      "quest:Q10",
+      "flag:q10_rune_see",
+      "flag:q10_rune_bib",
+      "flag:q10_rune_ost",
+      "flag:q10_rune_halle",
+      "flag:q10_rune_raum",
+      "flag:q10_rune_ahnen",
       "!flag:q10_ordnen"
      ],
+     "dialog": "q10_ordnen_start",
      "ordnen": "q10_runen"
     },
     {
@@ -294,36 +308,6 @@
    "found": {
     "dialog": "geheim_siegel",
     "sound": "fund"
-   }
-  },
-  {
-   "id": "q10_rune_1",
-   "x": 3,
-   "y": 7,
-   "if": [
-    "quest:Q10"
-   ],
-   "found": {
-    "dialog": "geheim_rune_1",
-    "sound": "spur",
-    "set": [
-     "q10_rune_1"
-    ]
-   }
-  },
-  {
-   "id": "q10_rune_2",
-   "x": 6,
-   "y": 5,
-   "if": [
-    "quest:Q10"
-   ],
-   "found": {
-    "dialog": "geheim_rune_2",
-    "sound": "spur",
-    "set": [
-     "q10_rune_2"
-    ]
    }
   },
   {

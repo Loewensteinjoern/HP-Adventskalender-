@@ -878,6 +878,23 @@
      "ida_buch"
     ]
    }
+  },
+  {
+   "id": "q10_rune_raum",
+   "x": 8,
+   "y": 10,
+   "if": [
+    "quest:Q10",
+    "flag:q10_erzaehlt",
+    "!flag:q10_rune_raum"
+   ],
+   "found": {
+    "dialog": "q10_raum_fund",
+    "sound": "fund",
+    "set": [
+     "q10_rune_raum"
+    ]
+   }
   }
  ],
  "doors": [

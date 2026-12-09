@@ -305,7 +305,7 @@ const G = {
     // Verfolger (z. B. vereiste Rüstungen) stehen bei jedem Betreten wieder auf ihrem Ausgangsplatz
     (m.npcs || []).forEach(n => { if (n.verfolgt && n.hx !== undefined) { n.x = n.fx = n.hx; n.y = n.fy = n.hy; n.moving = false; } });
     // Jede Verfolger-Gruppe warnt beim ersten Mal (eigener Dialog/Flag in n.kampf, siehe verfolgerFaengtEin)
-    (m.npcs || []).forEach(n => {
+    visibleNpcs(m, this.ctx()).forEach(n => {
       if (n.verfolgt && n.kampf && n.kampf.warnung && n.kampf.warnFlag && !s.flags[n.kampf.warnFlag]) {
         s.flags[n.kampf.warnFlag] = true; this.queue.push(() => this.say(n.kampf.warnung));
       }
@@ -526,7 +526,8 @@ const G = {
   // Hat diese Figur gerade etwas für eine Aufgabe? (goldenes „!“ über dem Kopf)
   hatAufgabe(n, offen) {
     const t = pickTalk(n.talk, this.ctx()); if (!t || t.zauber && !this.spells().length) return false;
-    const sets = (t.set || []).concat(t.win && t.win.set || []);
+    const P = t.ordnen && DATA.puzzles[t.ordnen];
+    const sets = (t.set || []).concat(t.win && t.win.set || [], P && P.win && P.win.set || []);
     return sets.some(f => offen[f]);
   },
   schmuckZahl() { return Object.keys(this.save.flags).filter(k => k.indexOf('schmuck_') === 0).length; },
@@ -551,8 +552,10 @@ const G = {
     if (t.zauber && !cast) {
       const known = this.spells();
       if (!known.length) return this.say('zauber_keine');
-      this.spellAsk = t; this.mode = 'zauber';
-      UI.sel = Math.max(0, known.indexOf(this.lastSpell)); AU.sfx('menue');
+      const menue = () => { this.spellAsk = t; this.mode = 'zauber'; UI.sel = Math.max(0, known.indexOf(this.lastSpell)); AU.sfx('menue'); };
+      // Erst erzählen, wo etwas steckt (ohne den Spruch zu verraten), dann selbst den richtigen Zauber wählen
+      if (t.hinweis) { DLG.show(this.lines(t.hinweis), menue); return; }
+      menue();
       return;
     }
     let id = t.dialog;
@@ -579,7 +582,7 @@ const G = {
   ordnenFrage(id) {
     const rest = this.ordnenRest;
     if (!rest.length) return this.ordnenEnde(id);
-    this.frageStellen(this.ordnenPicks.length ? 'Und dann?' : 'In welcher Reihenfolge erklang es?', rest.map(t => t.label), r => {
+    this.frageStellen(this.ordnenPicks.length ? 'Und dann?' : DATA.puzzles[id].frage || 'In welcher Reihenfolge erklang es?', rest.map(t => t.label), r => {
       if (r < 0) return this.say('ordnen_abbruch');
       this.ordnenPicks.push(rest[r].id); rest.splice(r, 1); this.ordnenFrage(id);
     });
@@ -634,10 +637,12 @@ const G = {
     const known = this.spells(), opts = known.length + 1, r = UI.navigate(opts);
     if (r === null) return;
     const t = this.spellAsk; this.spellAsk = null; this.mode = 'play';
-    if (r < 0 || r === known.length) return;
+    // Zauberstelle eines Verstecks bleibt aufgedeckt, bis der richtige Spruch gewirkt hat
+    const nochmal = () => { if (t.secretId) this.revealed[t.secretId] = true; };
+    if (r < 0 || r === known.length) return nochmal();
     const z = known[r]; this.lastSpell = z;
     if (z === t.zauber) { AU.sfx('zauber'); this.castFx = { t0: this.time, z }; this.runTalk(t, true); }
-    else { AU.sfx('zauber'); DLG.show([['charly', DATA.zauber[z].name + '!'], ['', DATA.zauber[z].falsch]], () => this.next()); }
+    else { nochmal(); AU.sfx('zauber'); DLG.show([['charly', DATA.zauber[z].name + '!'], ['', DATA.zauber[z].falsch]], () => this.next()); }
   },
   startMini(cfg, onWin) {
     if (cfg.type === 'uhr') {
@@ -997,7 +1002,7 @@ const G = {
     if (this.trail && this.trail.spuren) { this.trail.spuren = this.trail.spuren.filter(x => x.s.x !== sec.x || x.s.y !== sec.y); if (!this.trail.spuren.length) this.trail = null; } else this.trail = null;
     AU.sfx('wuff');
     const zaehlt = sec.count !== false;
-    if (sec.found.zauber) return this.runTalk(Object.assign({}, sec.found, zaehlt ? { geheimnis: sec.id } : {}));
+    if (sec.found.zauber) return this.runTalk(Object.assign({}, sec.found, { secretId: sec.id }, zaehlt ? { geheimnis: sec.id } : {}));
     if (zaehlt && this.save.secrets.indexOf(sec.id) < 0) this.save.secrets.push(sec.id);
     this.runTalk(sec.found);
   },
@@ -1041,8 +1046,12 @@ const G = {
         q.steps.forEach(st => stepFlags(st).forEach(f => { s.flags[f] = true; }));
         s.done.push(id); s.fragments.push(id);
       });
+      // Zauber früherer Tage (Clavis, Restauro werden nicht als Quest-Schritt gemerkt)
+      Object.keys(DATA.zauber).forEach(z => { if (DATA.zauber[z].tag < this.testDay) s.flags['zauber_' + z] = true; });
       if (this.testDay > 1) s.flags.erklaert_schmuck = true;
-      if (this.testDay > 8) s.flags.q08_mailo_bleibt = true;
+      // Was unterwegs ohne Quest-Schritt gemerkt wird (sonst stünden Figuren doppelt herum oder alte Szenen kämen wieder)
+      if (this.testDay > 7) ['q07_tau_sternwald', 'q07_tau_wurzelgruen', 'q07_mailo_ankunft', 'q07_such_offen'].forEach(f => { s.flags[f] = true; });
+      if (this.testDay > 8) s.flags.q08_auftakt = s.flags.q08_mailo_bleibt = true;
     }
     return s;
   },

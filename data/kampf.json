@@ -316,6 +316,12 @@
     "schneewolf",
     "schneewolf"
    ]
+  },
+  "ruestung_runenwaechter": {
+   "gegner": [
+    "ruestung_stark"
+   ],
+   "flucht": false
   }
  }
 }

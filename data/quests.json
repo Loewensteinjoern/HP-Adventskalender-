@@ -246,21 +246,27 @@
   "start": "q10_start",
   "steps": [
    {
+    "flag": "q10_erzaehlt",
+    "text": "Jörn hat gehört, dass heute Nacht im Eulenturm etwas los war. Sieh bei Pimpernell nach."
+   },
+   {
     "flags": [
-     "q10_rune_1",
-     "q10_rune_2",
-     "q10_rune_3",
-     "q10_rune_4"
+     "q10_rune_see",
+     "q10_rune_bib",
+     "q10_rune_ost",
+     "q10_rune_halle",
+     "q10_rune_raum",
+     "q10_rune_ahnen"
     ],
-    "text": "Diego schnüffelt vier Runensplitter auf, verstreut zwischen Eulenturm und Eulenstiege ({n}/4)."
+    "text": "Sechs Runensplitter sind übers Schloss verstreut: Spiegelsee, Bibliothek, Ostflügel, Große Halle, Gemeinschaftsraum und Ahnengang ({n}/6). Lass Diego schnüffeln."
    },
    {
     "flag": "q10_ordnen",
-    "text": "Bring die Runensplitter zu Pimpernell und ordne sie zur richtigen Warnung."
+    "text": "Bring die Runensplitter zu Pimpernell und ordne sie zur richtigen Botschaft."
    },
    {
     "flag": "q10_versiegelt",
-    "text": "Die Warnung ist noch eisig kalt. Ein Glutsplitter sollte sie auftauen – sprich noch einmal mit Pimpernell."
+    "text": "Die Botschaft ist noch eisig kalt. Ein Glutsplitter sollte sie auftauen – sprich noch einmal mit Pimpernell."
    }
   ],
   "haken": "haken_10"

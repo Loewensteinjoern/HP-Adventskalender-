@@ -117,7 +117,8 @@
    },
    "if": [
     "day>=6",
-    "!flag:q06_ruestung_sieg"
+    "!flag:q06_ruestung_sieg",
+    "!quest:Q10"
    ]
   },
   {
@@ -139,7 +140,8 @@
    },
    "if": [
     "day>=6",
-    "!flag:q06_ruestung_sieg"
+    "!flag:q06_ruestung_sieg",
+    "!quest:Q10"
    ]
   },
   {
@@ -161,7 +163,8 @@
    },
    "if": [
     "day>=6",
-    "!flag:q06_ruestung_sieg"
+    "!flag:q06_ruestung_sieg",
+    "!quest:Q10"
    ]
   },
   {
@@ -183,7 +186,32 @@
    },
    "if": [
     "day>=6",
-    "!flag:q06_ruestung_sieg"
+    "!flag:q06_ruestung_sieg",
+    "!quest:Q10"
+   ]
+  },
+  {
+   "char": "ruestung_stark",
+   "x": 7,
+   "y": 3,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "ruestung_runenwaechter",
+    "win": {
+     "dialog": "q10_ruestung_sieg",
+     "set": [
+      "q10_rune_ahnen"
+     ],
+     "sound": "fund"
+    },
+    "warnung": "q10_ruestung_warnung",
+    "warnFlag": "q10_ruestung_gesehen"
+   },
+   "if": [
+    "quest:Q10",
+    "flag:q10_erzaehlt",
+    "!flag:q10_rune_ahnen"
    ]
   }
  ],

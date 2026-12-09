@@ -4356,34 +4356,10 @@
    "Hinter der unteren Stange klemmt noch eine Feder. Pimpernell verliert wirklich alles."
   ]
  ],
- "geheim_rune_1": [
-  [
-   "",
-   "In eine kalte Steinfuge ist ein winziges Runenzeichen geritzt. Diego beschnüffelt es neugierig, ehe Charly es löst."
-  ]
- ],
- "geheim_rune_2": [
-  [
-   "",
-   "Hinter einer losen Steinplatte liegt ein zweiter Runensplitter, ganz von Raureif überzogen."
-  ]
- ],
- "geheim_rune_3": [
-  [
-   "",
-   "Unter einer Stufe der Eulenstiege wartet ein weiterer Runensplitter auf Charly."
-  ]
- ],
- "geheim_rune_4": [
-  [
-   "",
-   "Zwischen zwei Steinen der Treppe steckt der letzte Runensplitter."
-  ]
- ],
  "pimpernell_q10_warten": [
   [
    "pimpernell",
-   "Runensplitter? Ich erinnere mich dunkel … so viele Teile. Schuhu, bring mir mehr davon."
+   "Sechs Splitter, Schuhu: Spiegelsee, Bibliothek, Ostflügel, Große Halle, euer Gemeinschaftsraum und der Ahnengang. Lass Diego schnüffeln!"
   ]
  ],
  "pimpernell_q10_siegel": [
@@ -4415,7 +4391,7 @@
  "pimpernell_q10_danke": [
   [
    "pimpernell",
-   "„Nicht jede Feder, die herabfällt, kommt aus einem ehrlichen Nest. Wenn der Sturm im Turm sich aufbäumt, prüf den Schatten, eh du ihm vertraust.“"
+   "„… Er wird jemanden suchen, der für ihn ruft.“ So stand es auf der Tafel der letzten Hüterin."
   ],
   [
    "pimpernell",
@@ -4445,7 +4421,7 @@
  "haken_10": [
   [
    "",
-   "In Pimpernells Zimmer liegen vier Runensplitter zu einem Satz geordnet. Draußen pfeift der Wind um den Eulenturm."
+   "In Pimpernells Zimmer liegen sechs Runensplitter zu einer Botschaft geordnet. Draußen pfeift der Wind um den Eulenturm."
   ]
  ],
  "haken_10_schatten": [
@@ -4464,20 +4440,16 @@
   [
    "joern",
    "Ich hab gehört, im Eulenturm soll heute Nacht irgendwas los gewesen sein. Lass uns da mal nachsehen."
-  ],
-  [
-   "",
-   "Diego schnüffelt aufgeregt im Eulenturm herum, als hätte er etwas Altes gefunden – etwas, das nicht dorthin gehört."
-  ],
-  [
-   "pimpernell",
-   "Schuhu? Da liegt doch was im Stein. Komisch. Das war früher nicht da … oder doch?"
   ]
  ],
  "q10_geloest": [
   [
    "",
-   "„Nicht jede Feder, die herabfällt, kommt aus einem ehrlichen Nest. Wenn der Sturm im Turm sich aufbäumt, prüf den Schatten, eh du ihm vertraust.“ Die Runen hängen kalt im Raum."
+   "„Nicht jede Feder, die herabfällt, kommt aus einem ehrlichen Nest. Wenn der Sturm im Turm sich aufbäumt, prüf den Schatten, eh du ihm vertraust."
+  ],
+  [
+   "",
+   "Er wird jemanden suchen, der für ihn ruft.“ Die Runen hängen kalt im Raum."
   ],
   [
    "joern",
@@ -4528,6 +4500,142 @@
   [
    "",
    "Mailo öffnet kurz ein Auge, klopft zweimal mit dem Schwanz aufs Kissen und schläft gleich weiter."
+  ]
+ ],
+ "q10_pimpernell": [
+  [
+   "pimpernell",
+   "Schuhu! Charly, endlich! Heute Nacht ist ein eisiger Sturm durch mein Turmfenster gefahren. Mir klirren jetzt noch die Federn."
+  ],
+  [
+   "pimpernell",
+   "Er hat meine alte Runentafel vom Sims gefegt – die mit dem Phönixzeichen. Darauf stand eine Botschaft der letzten Hüterin. Was genau … weiß ich nicht mehr."
+  ],
+  [
+   "pimpernell",
+   "Die Tafel ist in sechs Splitter zersprungen, und der Wind hat sie quer durchs ganze Schloss gewirbelt. Ich hab gesehen, wohin sie geflogen sind. Glaube ich."
+  ],
+  [
+   "pimpernell",
+   "Einer zum Spiegelsee, einer in die Bibliothek und einer in den finsteren Ostflügel."
+  ],
+  [
+   "pimpernell",
+   "Einer in die Große Halle, einer zu euch in den Bernfuchs-Gemeinschaftsraum … und einer in den Ahnengang. Den hat sich eine Rüstung geschnappt!"
+  ],
+  [
+   "pimpernell",
+   "Manche Splitter liegen bestimmt nicht einfach so herum. Da musst du dir selbst etwas einfallen lassen, Charly."
+  ],
+  [
+   "joern",
+   "Sechs Splitter an sechs Orten. Diego, deine Nase hat heute viel zu tun."
+  ],
+  [
+   "",
+   "Diego wedelt so heftig, dass sein ganzes Hinterteil mitwackelt."
+  ]
+ ],
+ "q10_ordnen_start": [
+  [
+   "pimpernell",
+   "Alle sechs! Schuhu! Leg sie hier auf den Tisch, Charly. In der richtigen Reihenfolge ergeben sie die Botschaft."
+  ]
+ ],
+ "q10_see_hinweis": [
+  [
+   "",
+   "Mitten auf dem Eis wölbt sich ein kleiner Eisbuckel. Darin steckt ein Runensplitter – steinhart eingefroren. Kratzen hilft nicht, Klopfen auch nicht."
+  ],
+  [
+   "joern",
+   "Mit den Händen kommen wir da nie ran. Hast du eine Idee, Charly?"
+  ]
+ ],
+ "q10_see_fund": [
+  [
+   "",
+   "Es zischt und dampft, das Eis schmilzt weg – und der Runensplitter rutscht Charly warm in die Hand."
+  ]
+ ],
+ "eisrune_ansehen": [
+  [
+   "",
+   "Ein Eisbuckel mitten auf dem See. Darin glitzert etwas. Diego hebt die Nase und schnuppert aufgeregt."
+  ]
+ ],
+ "q10_bib_hinweis": [
+  [
+   "",
+   "Diego stellt sich auf die Hinterpfoten und bellt nach oben: Ganz oben auf dem hohen Bücherschrank glitzert ein Runensplitter."
+  ],
+  [
+   "joern",
+   "Viel zu hoch. Und auf das wacklige Ding klettern wir lieber nicht."
+  ]
+ ],
+ "q10_bib_fund": [
+  [
+   "",
+   "Ganz sacht hebt sich der Runensplitter vom Schrank, schwebt herab und landet in Charlys Hand."
+  ]
+ ],
+ "q10_ost_hinweis": [
+  [
+   "",
+   "In der Nische ist es stockfinster. Irgendwo da drin klirrt es leise – aber Charly sieht nicht einmal die eigene Hand vor Augen."
+  ]
+ ],
+ "q10_ost_fund": [
+  [
+   "",
+   "Helles Licht flutet die Nische. Da, ganz hinten in der Ecke: ein Runensplitter! Charly hebt ihn auf."
+  ]
+ ],
+ "q10_halle_hinweis": [
+  [
+   "",
+   "Diego schnüffelt zwischen Tellern, Krügen, Kerzenständern und Tannenzweigen auf der langen Tafel herum und niest."
+  ],
+  [
+   "joern",
+   "Irgendwo hier liegt er. Aber in diesem Durcheinander finden wir den nie im Leben."
+  ]
+ ],
+ "q10_halle_fund": [
+  [
+   "",
+   "Teller klappern, ein Krug wackelt – dann saust ein Runensplitter unter einem Berg Servietten hervor, genau in Charlys Hand."
+  ]
+ ],
+ "q10_raum_fund": [
+  [
+   "",
+   "Diego wühlt mit der Schnauze im Bücherstapel und schiebt Charly stolz einen Runensplitter hin."
+  ],
+  [
+   "joern",
+   "Der war ja einfach. Braver Hund!"
+  ]
+ ],
+ "q10_ruestung_warnung": [
+  [
+   "",
+   "Eine schwere Rüstung löst sich klirrend von der Wand. In ihrer eisernen Faust glitzert ein Runensplitter – und sie stapft geradewegs auf Charly zu!"
+  ],
+  [
+   "joern",
+   "Die gibt den Splitter bestimmt nicht freiwillig her. Pass auf, Charly!"
+  ]
+ ],
+ "q10_ruestung_sieg": [
+  [
+   "",
+   "Die Rüstung sackt scheppernd in sich zusammen. Aus der eisernen Faust kullert ein Runensplitter – Charly hebt ihn auf."
+  ],
+  [
+   "joern",
+   "Geschafft! Und jetzt schnell weiter, bevor hier noch mehr Eisen lebendig wird."
   ]
  ]
 }

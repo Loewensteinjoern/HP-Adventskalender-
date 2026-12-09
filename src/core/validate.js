@@ -16,6 +16,7 @@ function validateData() {
     if (!a) return;
     checkConds(a.if, where);
     if (a.dialog) checkDialogRef(a.dialog, where);
+    if (a.hinweis) { checkDialogRef(a.hinweis, where + ' Hinweis'); if (!a.zauber) E(where + ': Hinweis ohne Zauber'); }
     (a.set || []).forEach(f => setFlags.add(f));
     if (a.join && !chars[a.join]) E(where + ': Begleiter „' + a.join + '“ unbekannt');
     if (a.leave && !chars[a.leave]) E(where + ': Begleiter „' + a.leave + '“ unbekannt');
@@ -38,7 +39,8 @@ function validateData() {
   function kampfRegel(gid, conds, ab, where) {
     const g = DATA.kampf.gruppen[gid];
     let tag = ab || 0; const flags = [];
-    (conds || []).forEach(c => { let m; if ((m = /^day>=(\d+)$/.exec(c))) tag = Math.max(tag, +m[1]); if ((m = /^flag:zauber_(\w+)$/.exec(c))) flags.push(m[1]); });
+    (conds || []).forEach(c => { let m; if ((m = /^day>=(\d+)$/.exec(c))) tag = Math.max(tag, +m[1]); if ((m = /^flag:zauber_(\w+)$/.exec(c))) flags.push(m[1]);
+      if ((m = /^(?:quest|done):(\w+)$/.exec(c)) && DATA.quests[m[1]]) tag = Math.max(tag, DATA.quests[m[1]].day); });
     g.gegner.forEach(id => {
       const T = DATA.kampf.gegner[id];
       if (!T) return E(where + ': Gegner „' + id + '“ fehlt');
@@ -86,6 +88,12 @@ function validateData() {
       if (!chars[n.char]) E(where + ': NPC-Figur „' + n.char + '“ fehlt');
       if (!inB(n.x, n.y)) E(where + ': NPC ' + n.char + ' außerhalb');
       checkConds(n.if, where + ' NPC ' + n.char); checkTalk(n.talk, where + ' NPC ' + n.char);
+      if (n.kampf) {
+        const w = where + ' Verfolger ' + n.char;
+        if (!DATA.kampf.gruppen[n.kampf.gruppe]) E(w + ': Kampf-Gruppe „' + n.kampf.gruppe + '“ fehlt'); else kampfRegel(n.kampf.gruppe, n.if, null, w);
+        if (!n.kampf.win) E(w + ': Kampf ohne Sieg-Aktion'); else checkAction(n.kampf.win, w + ' Sieg');
+        if (n.kampf.warnung) checkDialogRef(n.kampf.warnung, w);
+      }
     });
     (m.spots || []).forEach((s, i) => { if (!inB(s.x, s.y)) E(where + ': Stelle ' + i + ' außerhalb'); checkConds(s.if, where); checkTalk(s.talk, where + ' Stelle ' + i); });
     (m.secrets || []).forEach(s => {
