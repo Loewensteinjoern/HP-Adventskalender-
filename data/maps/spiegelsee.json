@@ -216,7 +216,8 @@
    "y": 4,
    "dir": "down",
    "if": [
-    "flag:q07_tau_sternwald"
+    "flag:q07_tau_sternwald",
+    "!quest:Q12"
    ],
    "talk": [
     {

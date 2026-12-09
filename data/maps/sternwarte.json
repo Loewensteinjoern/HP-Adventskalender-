@@ -1,0 +1,683 @@
+{
+ "name": "Sternwarte",
+ "music": "turm",
+ "ambient": {
+  "dark": 0.36,
+  "tint": "16,22,56",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "LLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LQQQQQQQQQQQQQQL",
+  "LLLLLLLdLLLLLLLL"
+ ],
+ "objects": [
+  {
+   "type": "windglocke",
+   "v": "eis1",
+   "x": 3,
+   "y": 3,
+   "if": [
+    "!flag:q12_glocke_1"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q12",
+      "flag:q12_sternwald"
+     ],
+     "hinweis": "q12_glocke1_hinweis",
+     "zauber": "flammula",
+     "dialog": "q12_glocke1_heil",
+     "set": [
+      "q12_glocke_1"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q12"
+     ],
+     "dialog": "q12_glocke_warte"
+    },
+    {
+     "dialog": "windglocke_kaputt"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "ok1",
+   "x": 3,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 1,
+   "if": [
+    "flag:q12_glocke_1",
+    "!flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "dialog": "windglocke_heil"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "schild1",
+   "x": 3,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 1,
+   "if": [
+    "flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q12_nordwind",
+      "!flag:q12_lied_bereit"
+     ],
+     "dialog": "q12_lied_hoeren",
+     "set": [
+      "q12_lied_bereit"
+     ],
+     "demo": "q12_lied"
+    },
+    {
+     "if": [
+      "flag:q12_lied_bereit"
+     ],
+     "seq": "q12_lied",
+     "val": 1
+    },
+    {
+     "dialog": "windglocke_schild"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "riss2",
+   "x": 5,
+   "y": 3,
+   "if": [
+    "!flag:q12_glocke_2"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q12",
+      "flag:q12_sternwald"
+     ],
+     "hinweis": "q12_glocke2_hinweis",
+     "zauber": "restauro",
+     "dialog": "q12_glocke2_heil",
+     "set": [
+      "q12_glocke_2"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q12"
+     ],
+     "dialog": "q12_glocke_warte"
+    },
+    {
+     "dialog": "windglocke_kaputt"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "ok2",
+   "x": 5,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 2,
+   "if": [
+    "flag:q12_glocke_2",
+    "!flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "dialog": "windglocke_heil"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "schild2",
+   "x": 5,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 2,
+   "if": [
+    "flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q12_nordwind",
+      "!flag:q12_lied_bereit"
+     ],
+     "dialog": "q12_lied_hoeren",
+     "set": [
+      "q12_lied_bereit"
+     ],
+     "demo": "q12_lied"
+    },
+    {
+     "if": [
+      "flag:q12_lied_bereit"
+     ],
+     "seq": "q12_lied",
+     "val": 2
+    },
+    {
+     "dialog": "windglocke_schild"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "liegt3",
+   "x": 7,
+   "y": 3,
+   "if": [
+    "!flag:q12_glocke_3"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q12",
+      "flag:q12_sternwald"
+     ],
+     "hinweis": "q12_glocke3_hinweis",
+     "zauber": "levitas",
+     "dialog": "q12_glocke3_heil",
+     "set": [
+      "q12_glocke_3"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q12"
+     ],
+     "dialog": "q12_glocke_warte"
+    },
+    {
+     "dialog": "windglocke_kaputt"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "ok3",
+   "x": 7,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 3,
+   "if": [
+    "flag:q12_glocke_3",
+    "!flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "dialog": "windglocke_heil"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "schild3",
+   "x": 7,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 3,
+   "if": [
+    "flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q12_nordwind",
+      "!flag:q12_lied_bereit"
+     ],
+     "dialog": "q12_lied_hoeren",
+     "set": [
+      "q12_lied_bereit"
+     ],
+     "demo": "q12_lied"
+    },
+    {
+     "if": [
+      "flag:q12_lied_bereit"
+     ],
+     "seq": "q12_lied",
+     "val": 3
+    },
+    {
+     "dialog": "windglocke_schild"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "ohne4",
+   "x": 9,
+   "y": 3,
+   "if": [
+    "!flag:q12_glocke_4"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q12",
+      "flag:q12_sternwald"
+     ],
+     "hinweis": "q12_glocke4_hinweis",
+     "zauber": "advoco",
+     "dialog": "q12_glocke4_heil",
+     "set": [
+      "q12_glocke_4"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q12"
+     ],
+     "dialog": "q12_glocke_warte"
+    },
+    {
+     "dialog": "windglocke_kaputt"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "ok4",
+   "x": 9,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 4,
+   "if": [
+    "flag:q12_glocke_4",
+    "!flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "dialog": "windglocke_heil"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "schild4",
+   "x": 9,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 4,
+   "if": [
+    "flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q12_nordwind",
+      "!flag:q12_lied_bereit"
+     ],
+     "dialog": "q12_lied_hoeren",
+     "set": [
+      "q12_lied_bereit"
+     ],
+     "demo": "q12_lied"
+    },
+    {
+     "if": [
+      "flag:q12_lied_bereit"
+     ],
+     "seq": "q12_lied",
+     "val": 4
+    },
+    {
+     "dialog": "windglocke_schild"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "kaefig5",
+   "x": 11,
+   "y": 3,
+   "if": [
+    "!flag:q12_glocke_5"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q12",
+      "flag:q12_sternwald"
+     ],
+     "hinweis": "q12_glocke5_hinweis",
+     "zauber": "clavis",
+     "dialog": "q12_glocke5_heil",
+     "set": [
+      "q12_glocke_5"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q12"
+     ],
+     "dialog": "q12_glocke_warte"
+    },
+    {
+     "dialog": "windglocke_kaputt"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "ok5",
+   "x": 11,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 5,
+   "if": [
+    "flag:q12_glocke_5",
+    "!flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "dialog": "windglocke_heil"
+    }
+   ]
+  },
+  {
+   "type": "windglocke",
+   "v": "schild5",
+   "x": 11,
+   "y": 3,
+   "seq": "q12_lied",
+   "seqVal": 5,
+   "if": [
+    "flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q12_nordwind",
+      "!flag:q12_lied_bereit"
+     ],
+     "dialog": "q12_lied_hoeren",
+     "set": [
+      "q12_lied_bereit"
+     ],
+     "demo": "q12_lied"
+    },
+    {
+     "if": [
+      "flag:q12_lied_bereit"
+     ],
+     "seq": "q12_lied",
+     "val": 5
+    },
+    {
+     "dialog": "windglocke_schild"
+    }
+   ]
+  },
+  {
+   "type": "wetterfahne",
+   "v": "aus",
+   "x": 7,
+   "y": 6,
+   "if": [
+    "!flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q12",
+      "flag:zauber_custodia"
+     ],
+     "hinweis": "q12_fahne_hinweis",
+     "zauber": "custodia",
+     "dialog": "q12_fahne_schild",
+     "set": [
+      "q12_schutz"
+     ],
+     "sound": "zauber"
+    },
+    {
+     "if": [
+      "quest:Q12"
+     ],
+     "dialog": "q12_fahne_warte"
+    },
+    {
+     "dialog": "wetterfahne"
+    }
+   ]
+  },
+  {
+   "type": "wetterfahne",
+   "v": "schild",
+   "x": 7,
+   "y": 6,
+   "if": [
+    "flag:q12_schutz"
+   ],
+   "talk": [
+    {
+     "dialog": "wetterfahne_schild"
+    }
+   ]
+  },
+  {
+   "type": "fernrohr",
+   "x": 12,
+   "y": 7,
+   "talk": [
+    {
+     "if": [
+      "flag:q12_lied"
+     ],
+     "dialog": "fernrohr_norden"
+    },
+    {
+     "dialog": "fernrohr"
+    }
+   ]
+  },
+  {
+   "type": "globus",
+   "x": 2,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "sternwarte_globus"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 1,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 14,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "sternwald",
+   "x": 4,
+   "y": 7,
+   "dir": "up",
+   "if": [
+    "quest:Q12"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q12_kampf"
+     ],
+     "dialog": "q12_sternwald_haelt"
+    },
+    {
+     "if": [
+      "!flag:q12_sternwald"
+     ],
+     "dialog": "q12_sternwald",
+     "set": [
+      "q12_sternwald"
+     ]
+    },
+    {
+     "if": [
+      "flag:q12_glocke_1",
+      "flag:q12_glocke_2",
+      "flag:q12_glocke_3",
+      "flag:q12_glocke_4",
+      "flag:q12_glocke_5",
+      "!flag:zauber_custodia"
+     ],
+     "dialog": "q12_custodia",
+     "set": [
+      "zauber_custodia",
+      "q12_custodia"
+     ],
+     "sound": "zauber"
+    },
+    {
+     "if": [
+      "!flag:zauber_custodia"
+     ],
+     "dialog": "q12_sternwald_glocken"
+    },
+    {
+     "if": [
+      "!flag:q12_schutz"
+     ],
+     "dialog": "q12_sternwald_fahne"
+    },
+    {
+     "if": [
+      "flag:q12_lied_bereit"
+     ],
+     "dialog": "q12_sternwald_nochmal",
+     "demo": "q12_lied"
+    },
+    {
+     "dialog": "q12_sternwald_lied"
+    }
+   ]
+  },
+  {
+   "char": "pixie_wache",
+   "x": 4,
+   "y": 5,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q12_waechter",
+    "win": {
+     "dialog": "q12_kampf_sieg",
+     "set": [
+      "q12_kampf"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q12",
+    "flag:q12_ankunft",
+    "!flag:q12_kampf"
+   ]
+  },
+  {
+   "char": "pixie_wache",
+   "x": 11,
+   "y": 5,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q12_waechter",
+    "win": {
+     "dialog": "q12_kampf_sieg",
+     "set": [
+      "q12_kampf"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q12",
+    "flag:q12_ankunft",
+    "!flag:q12_kampf"
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "schmuck_12",
+   "x": 13,
+   "y": 10,
+   "if": [
+    "day>=12"
+   ],
+   "found": {
+    "dialog": "schmuck_12",
+    "sound": "fund",
+    "schmuck": "12"
+   }
+  },
+  {
+   "id": "glut_sternwarte",
+   "x": 1,
+   "y": 10,
+   "found": {
+    "dialog": "glut_sternwarte",
+    "sound": "fund",
+    "glut": "sternwarte"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 7,
+   "y": 11,
+   "to": "sternstiege",
+   "tx": 7,
+   "ty": 3,
+   "dir": "down"
+  }
+ ]
+}

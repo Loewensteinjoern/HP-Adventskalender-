@@ -537,6 +537,52 @@
    "talk": [
     {
      "if": [
+      "quest:N07",
+      "!flag:n07_auftrag"
+     ],
+     "dialog": "n07_mats",
+     "set": [
+      "n07_auftrag"
+     ]
+    },
+    {
+     "if": [
+      "quest:N07",
+      "flag:n07_faeustlinge",
+      "flag:n07_finn",
+      "!flag:n07_sieg"
+     ],
+     "dialog": "n07_los",
+     "minigame": {
+      "type": "schneeball",
+      "raetsel": "n07_schneeball"
+     },
+     "win": {
+      "dialog": "n07_gewonnen",
+      "set": [
+       "n07_sieg"
+      ],
+      "glut": "schneeball",
+      "sound": "sieg"
+     }
+    },
+    {
+     "if": [
+      "quest:N07"
+     ],
+     "dialog": "n07_mats_warte"
+    },
+    {
+     "if": [
+      "done:N07"
+     ],
+     "dialog": [
+      "n07_mats_danach",
+      "mats_2"
+     ]
+    },
+    {
+     "if": [
       "flag:q02_kerzen",
       "!flag:kampf_probe"
      ],

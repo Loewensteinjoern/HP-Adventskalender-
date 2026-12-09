@@ -393,5 +393,9 @@
    "Wuff?",
    "*schnuppert*"
   ]
+ },
+ "pixie_wache": {
+  "name": "Schneepixie",
+  "sprite": "pixie_wache"
  }
 }

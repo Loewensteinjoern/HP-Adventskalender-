@@ -312,6 +312,34 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(C.schollenStufeAnzeige(1) === 1 && C.schollenStufeAnzeige(3) === 3 && C.schollenStufeAnzeige(lanes - 1) === P.stufen, 'Schollenweg: die Stufenanzeige zeigt auch auf Ruhestreifen/Ufer die richtige (nächste) Stufe');
 }
 
+// --- N07 Schneeballschlacht: schaffbar für flinke und langsamere Spieler, ohne Ausweichen oder Werfen nicht ---
+{ const P = D.puzzles.n07_schneeball, quote = (r, reak, n) => { let w = 0; for (let s = 1; s <= n; s++) if (C.schneeballSimuliere(P, r, C.schneeballBot(reak), s * 7919).ende === 'sieg') w++; return w / n; };
+  ok(P.runden.every((_, r) => quote(r, 0.15, 60) >= 0.9), 'Schneeballschlacht: flink gespielt (0,15 s Reaktion) fast immer zu schaffen');
+  ok(P.runden.every((_, r) => quote(r, 0.3, 60) >= 0.5), 'Schneeballschlacht: auch langsamer (0,3 s Reaktion) jeder Durchgang oft zu schaffen');
+  ok(P.runden.every((_, r) => C.schneeballSimuliere(P, r, () => ({}), 3).ende === 'verloren'), 'Schneeballschlacht: wer stehen bleibt, wird erwischt');
+  ok(P.runden.every((_, r) => C.schneeballSimuliere(P, r, () => ({ wurf: true }), 3).ende === 'verloren'), 'Schneeballschlacht: nur werfen ohne Ausweichen reicht nicht');
+  const S = C.schneeballNeu(P, 0, 5); C.schneeballSchritt(S, C.SCHNEEBALL.DT, { wurf: true }); C.schneeballSchritt(S, C.SCHNEEBALL.DT, { wurf: true });
+  ok(S.baelle.filter(b => b.von === 'charly').length === 1, 'Schneeballschlacht: kurz nach einem Wurf kann Charly nicht gleich wieder werfen');
+  ok(C.schneeballHilfe(2) === 1 && C.schneeballHilfe(3) > 1 && C.schneeballHilfe(99) <= 1.3, 'Schneeballschlacht: ab dem 3. Fehlversuch fliegen die Bälle etwas langsamer (höchstens 30 %)');
+  { let w = 0; for (let s = 1; s <= 60; s++) if (C.schneeballSimuliere(P, 2, C.schneeballBot(0.3), s * 31, 1.3).ende === 'sieg') w++;
+    ok(w / 60 >= 0.9, 'Schneeballschlacht: mit der Hilfe schaffen auch Langsamere den letzten Durchgang fast immer (' + w + '/60)'); }
+  const q = D.quests.N07, orte = new Set();
+  Object.keys(D.maps).forEach(mid => JSON.stringify(D.maps[mid]).replace(/"set":\["(n07_\w+)"/g, (_, f) => { orte.add(mid); return _; }));
+  ok(q.neben && q.day === 12 && orte.size >= 3, 'N07: Nebenaufgabe ab Tag 12 mit Stationen in mindestens drei Räumen (' + [...orte].join(', ') + ')');
+}
+
+// --- Q12 Das Lied des Nordwinds ---
+{ const M = D.maps.sternwarte, glocken = M.objects.filter(o => o.type === 'windglocke' && /^(eis|riss|liegt|ohne|kaefig)/.test(o.v));
+  const sprueche = glocken.map(o => o.talk[0].zauber);
+  ok(glocken.length === 5 && new Set(sprueche).size === 5 && sprueche.every(z => D.zauber[z].tag < 12), 'Q12: fünf beschädigte Glocken, jede braucht einen anderen, schon bekannten Zauber (' + sprueche.join(', ') + ')');
+  ok(glocken.every(o => o.talk[0].hinweis && D.dialogs[o.talk[0].hinweis].every(([, t]) => !/Flammula|Restauro|Levitas|Advoco|Clavis|Luxa/.test(t))), 'Q12: die Hinweise an den Glocken verraten keinen Zauberspruch');
+  const P = D.puzzles.q12_lied;
+  ok(P.notes.length === 5 && P.runden.map(r => r.length).join() === '4,5,6,8', 'Q12: Melodie des Nordwinds aus fünf Tönen, vier Durchgänge (4, 5, 6, 8)');
+  ok(D.zauber.custodia.tag === 12 && JSON.stringify(M).indexOf('"zauber_custodia"') >= 0, 'Q12: Sternwald lehrt Custodia in der Sternwarte');
+  const vorher = { flags: {}, day: 11, done: [], followers: [], glut: 0, map: 'uhrenturm' }, tuer = D.maps.uhrenturm.objects.find(o => o.type === 'turmtuer');
+  ok(C.condsOk(tuer.if, vorher) && !C.condsOk(tuer.if, Object.assign({}, vorher, { day: 12 })), 'Q12: Die Tür zur Sternwarte ist vor Tag 12 verschlossen, ab Tag 12 offen');
+}
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);

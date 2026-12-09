@@ -343,6 +343,7 @@ const UI = {
     if (M.type === 'tetris') return this.tetris(G, M);
     if (M.type === 'lauf') return this.lauf(G, M, time);
     if (M.type === 'schollen') return this.schollen(G, M, time);
+    if (M.type === 'schneeball') return this.schneeball(G, M, time);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -502,6 +503,91 @@ const UI = {
     } else if (M.phase === 'ok') {
       gross('Geschafft!', 108, '#b8f08a');
       klein(M.round + 1 >= P.runden.length ? 'Alle vier Blüten sind im Warmen!' : 'Die ' + blume + ' Blüte ist im Warmen.', 134);
+    }
+  },
+  // Schneeballschlacht (N07): Innenhof am Abend. Oben die Schneeburgen der Tannenhirsche, unten Charly.
+  // Ein Schatten im Schnee zeigt, wo ein Ball landen wird – er wird größer, je näher der Ball kommt.
+  schneeball(G, M, time) {
+    const c = R.ctx, p = Pen(c), P = M.raetsel, S = M.S, W = VIEW_W, H = VIEW_H, COLS = SCHNEEBALL.COLS;
+    const colX = k => Math.round(W / 2 + (k - (COLS - 1) / 2) * 84), BY = 128, CY = 318;
+    // Himmel und Schlossmauer mit Fenstern
+    p.vgrad(0, 0, W, 64, '#141a36', '#2c3a66', 5);
+    for (let i = 0; i < 18; i++) p.px((i * 137 + 29) % W, 6 + (i * 53) % 40, i % 3 ? '#cfd8f0' : '#ffffff');
+    p.r(0, 40, W, 40, '#5a5868'); p.r(0, 40, W, 2, '#eef4ff'); for (let x = 0; x < W; x += 32) { p.r(x, 40, 1, 40, '#44424e'); p.r(x + 16, 60, 1, 20, '#44424e'); } p.r(0, 60, W, 1, '#44424e');
+    [70, 200, 312, 442].forEach(x => { p.r(x, 48, 14, 22, '#2a2032'); p.r(x + 2, 50, 10, 18, '#ffcf6a'); p.r(x + 6, 50, 1, 18, '#2a2032'); });
+    // Banner Tannenhirsch (Tannengrün/Kupfer) und Bernfuchs (Bernstein/Moosgrün)
+    p.r(128, 42, 22, 30, '#2a5a32'); p.r(128, 42, 22, 3, '#c0703a'); p.r(136, 54, 6, 10, '#c0703a');
+    p.r(362, 42, 22, 30, '#e09a2c'); p.r(362, 42, 22, 3, '#4f6b2a'); p.r(370, 54, 6, 10, '#4f6b2a');
+    // Schneefeld
+    p.r(0, 80, W, H - 80, '#e6eefb'); for (let i = 0; i < 70; i++) p.px((i * 89 + 13) % W, 84 + (i * 47) % (H - 110), i % 2 ? '#c6d4ec' : '#ffffff');
+    // Tannenhirsche hinter ihren Schneeburgen
+    const name = n => (P.namen || {})[n] || n;
+    for (let k = 0; k < COLS; k++) {
+      const x = colX(k);
+      S.gegner.filter(g => g.col === k).forEach(g => {
+        let hoch = 0;
+        if (g.phase === 'oben') hoch = Math.min(1, g.t / 0.18) * (g.t > S.oben - 0.18 ? Math.max(0, (S.oben - g.t) / 0.18) : 1);
+        const getroffen = g.getroffen && S.t - g.getroffen < 0.7;
+        if (getroffen) hoch = Math.max(0, 1 - (S.t - g.getroffen) / 0.7);
+        if (hoch <= 0) return;
+        const img = SPR.get(g.name, 'down', 0), y = BY - 6 - Math.round(hoch * 30);
+        c.save(); c.beginPath(); c.rect(x - 24, 40, 48, BY - 30); c.clip(); c.drawImage(img, x - 16, y); c.restore();
+        if (getroffen) for (let i = 0; i < 3; i++) { const a = time * 7 + i * 2.1; p.r(x - 1 + Math.cos(a) * 11, y + 2 + Math.sin(a) * 3, 3, 3, '#ffe27a'); }
+        else if (g.phase === 'oben' && g.warf < S.wuerfe && g.t > S.zielen + g.warf * S.abstand - 0.3) { p.r(x + 9, y + 18, 6, 6, '#ffffff'); p.r(x + 9, y + 18, 6, 1, '#cfe0f8'); }
+      });
+      p.ell(x, BY + 2, 30, 13, '#c6d4ec'); p.ell(x, BY - 1, 28, 11, '#f4f8ff'); p.r(x - 26, BY - 2, 52, 2, '#ffffff');
+      for (let i = -2; i <= 2; i++) p.px(x + i * 9, BY + 4 + (i % 2), '#b4c4e2');
+    }
+    // Schatten, wo die Bälle der Tannenhirsche landen werden
+    S.baelle.filter(b => b.von === 'gegner').forEach(b => {
+      const k = clamp((S.t - b.t0) / b.dauer, 0, 1), x = colX(b.col);
+      c.fillStyle = 'rgba(40,60,110,' + (0.15 + 0.4 * k).toFixed(3) + ')'; c.beginPath(); c.ellipse(x, CY + 2, 6 + 12 * k, 2 + 4 * k, 0, 0, 6.283); c.fill();
+    });
+    // Finn macht Nachschub, Diego feuert an
+    c.drawImage(SPR.get('finn', 'right', 0), 14, CY - 40);
+    for (let i = 0; i < 4; i++) p.circ(50 + (i % 2) * 7, CY - 2 - (i >> 1) * 6, 3, '#ffffff');
+    c.drawImage(SPR.get('diego', 'left', Math.floor(time * 4) % 2), W - 46, CY - 30);
+    // Charly
+    const wackeln = S.wackeln > 0 ? Math.round(Math.sin(time * 50) * 2) : 0, cx = colX(S.x);
+    c.fillStyle = 'rgba(40,60,110,0.25)'; c.beginPath(); c.ellipse(cx, CY + 2, 12, 3, 0, 0, 6.283); c.fill();
+    c.drawImage(SPR.get('charly', 'up', S.cd > 0.2 ? 1 : 0), cx - 16 + wackeln, CY - 38);
+    // Bälle im Flug: Charlys werden kleiner (weg von uns), die der Tannenhirsche größer
+    S.baelle.forEach(b => {
+      const k = clamp((S.t - b.t0) / b.dauer, 0, 1);
+      if (b.von === 'charly') { const x = colX(b.col), y = CY - 30 + (BY - 4 - (CY - 30)) * k - Math.sin(k * 3.14) * 26; p.circ(x, Math.round(y), Math.round(5 - 2 * k), '#ffffff'); p.px(x - 1, Math.round(y) - 1, '#cfe0f8'); }
+      else { const x0 = colX(b.ab), x1 = colX(b.col), x = x0 + (x1 - x0) * k, y = BY - 10 + (CY - 24 - (BY - 10)) * k - Math.sin(k * 3.14) * 40, r = Math.round(3 + 4 * k); p.circ(Math.round(x), Math.round(y), r + 1, '#9cb4d8'); p.circ(Math.round(x), Math.round(y), r, '#ffffff'); }
+    });
+    // Schneespritzer
+    S.spritzer.forEach(sp => {
+      const k = (S.t - sp.t0) / 0.6, x = colX(sp.col), y = sp.oben ? BY - 10 : CY - 10;
+      for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; p.r(Math.round(x + Math.cos(a) * (6 + 16 * k)), Math.round(y + Math.sin(a) * (4 + 8 * k)), 3, 3, 'rgba(255,255,255,' + (1 - k).toFixed(2) + ')'); }
+    });
+    // Anzeige oben
+    c.fillStyle = 'rgba(10,14,30,0.74)'; c.fillRect(0, 0, W, 34);
+    R.text('Durchgang ' + (M.round + 1) + ' von ' + P.runden.length, 12, 22, { size: 14, weight: 700, color: '#ffd36a', serif: true });
+    R.text('Treffer ' + S.treffer + ' / ' + S.ziel, W / 2, 22, { size: 14, weight: 700, align: 'center', color: '#f4ead8' });
+    R.text('Erwischt', W - 96, 22, { size: 12, align: 'right', color: '#c8b898' });
+    for (let i = 0; i < S.leben; i++) { const x = W - 82 + i * 22; p.circ(x, 17, 7, i < S.autsch ? '#7a8ca8' : '#ffffff'); if (i < S.autsch) { p.r(x - 4, 16, 9, 2, '#3a4a6a'); } }
+    // Steuerung unten
+    c.fillStyle = 'rgba(10,14,30,0.62)'; c.fillRect(0, H - 24, W, 24);
+    R.text('◀ ▶: ausweichen  ·  A: werfen  ·  B: aufgeben (später nochmal)', W / 2, H - 8, { size: 11, align: 'center', color: '#e8ecf8' });
+    const gross = (t, y, col) => R.text(t, W / 2, y, { size: 24, weight: 700, align: 'center', color: col || '#ffffff', serif: true });
+    const klein = (t, y, col) => R.text(t, W / 2, y, { size: 13, weight: 700, align: 'center', color: col || '#3a2a1e' });
+    const R0 = P.runden[M.round] || {};
+    if (M.phase === 'bereit') {
+      if (M.versuch) gross('Versuch ' + (M.versuch + 1) + ' – los!', 200, '#2a3a6a');
+      else {
+        gross(M.t < 1.6 ? 'Bereit?' : 'Los!', 196, '#2a3a6a');
+        klein(R0.wuerfe > 1 ? 'Jetzt werfen beide gleich zweimal hintereinander!' : (R0.doppel || []).length ? name(R0.doppel[0]) + ' wirft immer zwei Bälle nebeneinander!' : 'Wirf mit A, wenn ' + name(R0.werfer[0]) + ' auftaucht – und weich seinen Bällen aus!', 224);
+      }
+      if (M.hilfe) klein('Die Bälle fliegen jetzt etwas langsamer.', 246, '#2a5a9a');
+    } else if (M.phase === 'fail') {
+      gross('Erwischt! Noch mal von vorn.', 200, '#b8322a');
+      if (M.fehl >= 2) klein('Tipp: Der Schatten im Schnee zeigt, wo ein Ball landet – geh rechtzeitig zur Seite.', 226);
+      if (schneeballHilfe(M.fehl) > 1) klein('Beim nächsten Versuch fliegen die Bälle etwas langsamer.', 248, '#2a5a9a');
+    } else if (M.phase === 'ok') {
+      gross('Volltreffer!', 196, '#2a7a3a');
+      klein(M.round + 1 >= P.runden.length ? 'Die Tannenhirsche geben auf – Bernfuchs gewinnt!' : 'Durchgang geschafft!', 222);
     }
   },
   // Wasserbecken-Schollen: echte Draufsicht wie bei Frogger/Crossy Road – flache Bahnen über

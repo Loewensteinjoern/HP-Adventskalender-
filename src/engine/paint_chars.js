@@ -318,7 +318,7 @@ function drawWichtWache(dir, fr) {
   outline(c, '#0a1626');
   return c;
 }
-const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache };
+const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr) };
 
 // Charly von der Seite für den Blüten-Lauf (läuft nach rechts, Blüte in der Hand), 44×48, Fußsohle auf Zeile 47
 // pose: 'lauf' (fr 0–3), 'sprung', 'duck' (fr 0–1). Trefferbox: stehend ab x 14 (16 breit), geduckt ab x 12 (22 breit)

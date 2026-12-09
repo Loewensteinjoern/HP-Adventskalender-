@@ -24,6 +24,18 @@
    "y": 3,
    "talk": [
     {
+     "if": [
+      "quest:N07",
+      "flag:n07_auftrag",
+      "!flag:n07_faeustlinge"
+     ],
+     "dialog": "n07_faeustlinge",
+     "set": [
+      "n07_faeustlinge"
+     ],
+     "sound": "fund"
+    },
+    {
      "dialog": "garderobe"
     }
    ]

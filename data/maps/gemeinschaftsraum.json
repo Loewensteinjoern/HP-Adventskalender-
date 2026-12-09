@@ -591,6 +591,17 @@
    "talk": [
     {
      "if": [
+      "quest:N07",
+      "flag:n07_auftrag",
+      "!flag:n07_finn"
+     ],
+     "dialog": "n07_finn",
+     "set": [
+      "n07_finn"
+     ]
+    },
+    {
+     "if": [
       "day>=4",
       "!flag:finn_auftrag"
      ],

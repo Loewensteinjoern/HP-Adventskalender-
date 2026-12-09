@@ -469,5 +469,70 @@
    }
   ],
   "haken": "haken_11"
+ },
+ "Q12": {
+  "day": 12,
+  "title": "Das Lied des Nordwinds",
+  "start": "q12_start",
+  "steps": [
+   {
+    "flag": "q12_ankunft",
+    "text": "„Auf dem höchsten Turm …“ – geh mit Jörn hinauf zur Sternwarte (Schlosskern → Wendeltreppe → Uhrenturm → Sternstiege)."
+   },
+   {
+    "flag": "q12_kampf",
+    "text": "Schneepixies toben um die Windglocken der Sternwarte. Vertreib sie!"
+   },
+   {
+    "flag": "q12_sternwald",
+    "text": "Sprich mit Direktorin Sternwald – sie hält den Nordwind auf."
+   },
+   {
+    "flags": [
+     "q12_glocke_1",
+     "q12_glocke_2",
+     "q12_glocke_3",
+     "q12_glocke_4",
+     "q12_glocke_5"
+    ],
+    "text": "Die Pixies haben alle fünf Windglocken beschädigt. Sieh dir jede genau an und wähle selbst den passenden Zauber ({n}/5)."
+   },
+   {
+    "flag": "q12_custodia",
+    "text": "Alle Glocken hängen wieder. Lass dir von Sternwald den Schutzzauber zeigen."
+   },
+   {
+    "flag": "q12_schutz",
+    "text": "Schütze die Glocken mit Custodia an der Wetterfahne, bevor der Nordwind kommt."
+   },
+   {
+    "flag": "q12_lied",
+    "text": "Der Nordwind singt! Hör ihm an den Windglocken zu und spiel jede Melodie nach (A an den Glocken)."
+   }
+  ],
+  "haken": "haken_12"
+ },
+ "N07": {
+  "day": 12,
+  "neben": true,
+  "title": "Schneeballschlacht",
+  "steps": [
+   {
+    "flag": "n07_auftrag",
+    "text": "Mats fordert Bernfuchs zur Schneeballschlacht heraus. Sprich mit ihm im Innenhof."
+   },
+   {
+    "flag": "n07_faeustlinge",
+    "text": "Ohne Fäustlinge frieren dir die Finger ab. In der Garderobe im Arkadengang liegen welche."
+   },
+   {
+    "flag": "n07_finn",
+    "text": "Allein gegen Tannenhirsch? Frag Finn im Bernfuchs-Raum, ob er Schneebälle für dich macht."
+   },
+   {
+    "flag": "n07_sieg",
+    "text": "Zurück in den Innenhof zu Mats – die Schlacht beginnt!"
+   }
+  ]
  }
 }

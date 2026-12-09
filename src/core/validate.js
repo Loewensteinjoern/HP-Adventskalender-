@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -196,6 +196,17 @@ function validateData() {
     if (P.type === 'schollen') {
       if (!(P.stufen >= 3) || !(P.speedStart > 0) || !(P.speedStep >= 0)) E('Rätsel ' + id + ': Schollenweg-Daten ungültig');
       if (!schollenSimuliere(P, schollenBot, 1).ziel) E('Rätsel ' + id + ': Schollenweg ist mit dem Test-Mitspieler nicht schaffbar');
+      return;
+    }
+    if (P.type === 'schneeball') {
+      // Schneeballschlacht: je Durchgang Werfer (Figuren), Ziel-Treffer und Zeiten in Sekunden; das Ziel muss wachsen
+      if (!Array.isArray(P.runden) || !P.runden.length) return E('Rätsel ' + id + ': Durchgänge fehlen');
+      P.runden.forEach((r, i) => {
+        if (!Array.isArray(r.werfer) || !r.werfer.length || r.werfer.length > 3 || r.werfer.some(w => !DATA.characters[w])) E('Rätsel ' + id + ' Durchgang ' + (i + 1) + ': Werfer unbekannt');
+        if (!(r.ziel > 0) || !(r.oben > r.zielen) || !(r.zielen > 0) || !(r.flug >= 0.8) || !Array.isArray(r.pause) || !(r.pause[1] >= r.pause[0])) E('Rätsel ' + id + ' Durchgang ' + (i + 1) + ': Werte ungültig (Flugzeit mindestens 0,8 s)');
+        if (i && !(r.ziel > P.runden[i - 1].ziel)) E('Rätsel ' + id + ' Durchgang ' + (i + 1) + ': muss mehr Treffer verlangen');
+        if (schneeballSimuliere(P, i, schneeballBot(0.15), 1).ende !== 'sieg') E('Rätsel ' + id + ' Durchgang ' + (i + 1) + ': mit dem Test-Mitspieler nicht schaffbar');
+      });
       return;
     }
     if (Array.isArray(P.runden)) {

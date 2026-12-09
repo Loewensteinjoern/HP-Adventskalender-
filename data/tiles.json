@@ -110,5 +110,19 @@
   },
   "j": {
     "paint": "waldweg"
+  },
+  "Z": {
+    "paint": "sterndach",
+    "solid": true
+  },
+  "q": {
+    "paint": "holzstiege"
+  },
+  "Q": {
+    "paint": "sternboden"
+  },
+  "L": {
+    "paint": "zinne",
+    "solid": true
   }
 }

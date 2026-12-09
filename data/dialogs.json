@@ -4965,5 +4965,473 @@
    "",
    "Unter dem Schnee: eine alte Steinbank. Jemand hat ein kleines Phönixzeichen hineingeritzt und daneben: „Hier ruhte ich. H.“"
   ]
+ ],
+ "turmtuer_zu": [
+  [
+   "",
+   "Eine schmale, fest verschlossene Tür. Dahinter pfeift der Wind."
+  ],
+  [
+   "",
+   "Auf einem Messingschild steht: „Sternwarte – nur mit Erlaubnis der Direktorin.“"
+  ]
+ ],
+ "q12_start": [
+  [
+   "joern",
+   "Ich hab die ganze Nacht über die Inschrift vom Hüterstein nachgedacht. „Der Nordwind kennt das alte Lied. Auf dem höchsten Turm …“"
+  ],
+  [
+   "joern",
+   "Der höchste Turm – das ist die Sternwarte über dem Uhrenturm! Und Pendel sagt, die Direktorin ist seit heute früh dort oben."
+  ],
+  [
+   "joern",
+   "Zieh dir was Warmes an. Da oben pfeift es."
+  ]
+ ],
+ "q12_pendel": [
+  [
+   "pendel",
+   "Die Direktorin? Oben in der Sternwarte. Die Tür hinter dem Uhrwerk steht heute offen."
+  ],
+  [
+   "pendel",
+   "Seien Sie vorsichtig. Der Wind da oben hat heute eine Stimme. Merkwürdig. Sehr merkwürdig."
+  ]
+ ],
+ "sternstiege_fenster": [
+  [
+   "",
+   "Durch die Schießscharte pfeift eiskalter Wind. Draußen funkeln die Sterne über dem verschneiten Schloss."
+  ]
+ ],
+ "geheim_sternritzung": [
+  [
+   "",
+   "In einen Balken hat jemand vor langer Zeit fünf Striche und ein kleines Glöckchen geritzt. Darunter steht: „Für den Nordwind.“"
+  ]
+ ],
+ "geheim_eulenfeder_stiege": [
+  [
+   "",
+   "Zwischen zwei Stufen steckt eine graue Eulenfeder. Pimpernell kommt wohl manchmal heimlich hier herauf, um die Sterne anzusehen."
+  ]
+ ],
+ "q12_ankunft": [
+  [
+   "",
+   "Oben pfeift der Wind über die Zinnen. Direktorin Sternwald steht mit erhobenem Zauberstab da – ein schimmernder Schild hält die ersten eisigen Böen zurück."
+  ],
+  [
+   "sternwald",
+   "Charly! Gut, dass du da bist. Ich kann hier nicht weg."
+  ],
+  [
+   "",
+   "An den Windglocken hängen zwei kichernde Schneepixies. Sie schaukeln an den Klöppeln und hauchen Eis auf das Messing – dann entdecken sie Charly."
+  ],
+  [
+   "joern",
+   "Die kommen direkt auf uns zu!"
+  ]
+ ],
+ "q12_sternwald_haelt": [
+  [
+   "sternwald",
+   "Die Pixies, Charly! Ich muss den Wind halten – kümmere du dich um sie!"
+  ]
+ ],
+ "q12_kampf_sieg": [
+  [
+   "",
+   "Die letzte Pixie quiekt und flattert über die Zinnen davon."
+  ],
+  [
+   "joern",
+   "Die sind wir los. Aber sieh dir die armen Glocken an …"
+  ]
+ ],
+ "q12_sternwald": [
+  [
+   "sternwald",
+   "Danke. Heute Nacht kommt der Nordwind – so stark wie seit über hundert Jahren nicht."
+  ],
+  [
+   "sternwald",
+   "Er singt ein altes Lied. Die fünf Windglocken hier oben fangen es auf. Die letzte Hüterin hat es jeden Winter von hier oben aufgeschrieben."
+  ],
+  [
+   "charly",
+   "Der Hüterstein im Raunwald! „Der Nordwind kennt das alte Lied. Auf dem höchsten Turm …“"
+  ],
+  [
+   "sternwald",
+   "Dann weißt du schon mehr als die meisten. Aber die Pixies haben jede Glocke beschädigt – jede auf ihre eigene Weise."
+  ],
+  [
+   "sternwald",
+   "Sieh sie dir genau an. Du kennst inzwischen genug Zauber, um jede selbst zu heilen. Ich halte so lange den Wind."
+  ]
+ ],
+ "q12_glocke_warte": [
+  [
+   "",
+   "Die Glocke ist stumm. Vielleicht weiß Direktorin Sternwald, was hier passiert ist."
+  ]
+ ],
+ "windglocke_kaputt": [
+  [
+   "",
+   "Eine stumme Windglocke."
+  ]
+ ],
+ "windglocke_heil": [
+  [
+   "",
+   "Die Glocke hängt wieder an ihrem Haken und schwingt leise im Wind."
+  ]
+ ],
+ "windglocke_schild": [
+  [
+   "",
+   "Unter dem goldenen Schimmer zittert die Glocke im Wind. Sie wartet."
+  ]
+ ],
+ "q12_glocke1_hinweis": [
+  [
+   "",
+   "Die größte Glocke steckt in einem dicken Eisklumpen. Kein Ton kommt heraus, so fest man auch dagegen klopft."
+  ]
+ ],
+ "q12_glocke1_heil": [
+  [
+   "",
+   "Flammula! Zischend schmilzt das Eis, Wasser tropft in den Schnee – und die Glocke schwingt frei. Ein tiefer, warmer Ton."
+  ]
+ ],
+ "q12_glocke2_hinweis": [
+  [
+   "",
+   "Quer über den Rand der zweiten Glocke läuft ein feiner Riss. Stößt man sie an, scheppert sie nur."
+  ]
+ ],
+ "q12_glocke2_heil": [
+  [
+   "",
+   "Restauro! Der Riss zieht sich zusammen wie eine Naht, bis nichts mehr zu sehen ist. Die Glocke klingt wieder klar."
+  ]
+ ],
+ "q12_glocke3_hinweis": [
+  [
+   "",
+   "Die mittlere Glocke ist vom Haken gerissen und liegt im Schnee. Sie ist viel zu schwer, um sie wieder hinaufzuheben."
+  ]
+ ],
+ "q12_glocke3_heil": [
+  [
+   "",
+   "Levitas! Die Glocke hebt sich aus dem Schnee, schwebt langsam nach oben und hakt sich mit einem Klick wieder ein."
+  ]
+ ],
+ "q12_glocke4_hinweis": [
+  [
+   "",
+   "In der vierten Glocke fehlt der Klöppel. Irgendwo draußen in der Dunkelheit hört man ihn noch leise klingeln – sehen kann man ihn nicht."
+  ]
+ ],
+ "q12_glocke4_heil": [
+  [
+   "",
+   "Advoco! Aus der Nacht schießt ein kleiner Messingklöppel heran und hängt sich zurück in die Glocke. Ding!"
+  ]
+ ],
+ "q12_glocke5_hinweis": [
+  [
+   "",
+   "Die Pixies haben das kleinste Glöckchen in Sternwalds Sturmkäfig gesperrt und das Vorhängeschloss zuschnappen lassen. Ein Schlüsselloch gibt es – einen Schlüssel nicht."
+  ]
+ ],
+ "q12_glocke5_heil": [
+  [
+   "",
+   "Clavis! Das Schloss springt auf, die Käfigtür klappt zur Seite. Das Glöckchen bimmelt hell, als würde es sich bedanken."
+  ]
+ ],
+ "q12_custodia": [
+  [
+   "sternwald",
+   "Alle fünf Glocken – wunderbar gemacht."
+  ],
+  [
+   "sternwald",
+   "Aber der Nordwind bringt Frost. Fährt sein Lied durch kaltes Messing, springen die Glocken – wenn sie niemand schützt."
+  ],
+  [
+   "sternwald",
+   "Darum zeige ich dir jetzt Custodia, den Schutzzauber. Stell dir vor, du legst einen warmen Mantel um alles, was dir lieb ist – und nichts Kaltes kommt hindurch."
+  ],
+  [
+   "",
+   "Charly hebt den Zauberstab. Ein goldener Schimmer legt sich wie eine Kuppel um sie, Jörn und Diego – und hält. Sie hat den Zauber Custodia gelernt!"
+  ],
+  [
+   "sternwald",
+   "Von der Wetterfahne in der Mitte erreichst du alle fünf Glocken auf einmal. Beeil dich – er kommt."
+  ]
+ ],
+ "q12_sternwald_glocken": [
+  [
+   "sternwald",
+   "Sieh dir jede Glocke genau an. Jede braucht etwas anderes."
+  ]
+ ],
+ "q12_sternwald_fahne": [
+  [
+   "sternwald",
+   "Die Wetterfahne, Charly! Von dort erreichst du alle Glocken."
+  ]
+ ],
+ "q12_sternwald_nochmal": [
+  [
+   "sternwald",
+   "Hör noch einmal genau hin."
+  ]
+ ],
+ "q12_sternwald_lied": [
+  [
+   "sternwald",
+   "Hörst du ihn? Er singt nur, wenn jemand antwortet."
+  ]
+ ],
+ "q12_fahne_hinweis": [
+  [
+   "",
+   "Die Wetterfahne dreht sich wild und zeigt nach Norden. Von hier aus sieht man alle fünf Glocken im Halbkreis."
+  ],
+  [
+   "joern",
+   "Er kommt. Die Glocken dürfen nicht zerspringen!"
+  ]
+ ],
+ "q12_fahne_schild": [
+  [
+   "",
+   "Custodia! An der Wetterfahne steigt ein goldener Schimmer auf und legt sich wie eine Kuppel über alle fünf Glocken."
+  ]
+ ],
+ "q12_fahne_warte": [
+  [
+   "",
+   "Die Wetterfahne quietscht im Wind und zeigt nach Norden."
+  ]
+ ],
+ "wetterfahne": [
+  [
+   "",
+   "Eine alte Wetterfahne mit Messingpfeil. Sie zeigt nach Norden."
+  ]
+ ],
+ "wetterfahne_schild": [
+  [
+   "",
+   "Der goldene Schild über der Sternwarte hält. Die Wetterfahne zeigt ruhig nach Norden."
+  ]
+ ],
+ "fernrohr": [
+  [
+   "",
+   "Ein großes Messingfernrohr. Durch die Linse sieht man viel mehr Sterne als mit bloßem Auge – und Wolken, die von Norden heranziehen."
+  ]
+ ],
+ "fernrohr_norden": [
+  [
+   "",
+   "Durch das Fernrohr sieht man weit im Norden die Berge. Dahinter, ganz klein, dunkle Mauern im Schnee. Ruinen?"
+  ]
+ ],
+ "sternwarte_globus": [
+  [
+   "",
+   "Ein Himmelsglobus mit goldenen Sternbildern. Jemand hat mit Kreide drei davon umkringelt."
+  ]
+ ],
+ "q12_nordwind": [
+  [
+   "",
+   "Plötzlich wird es still. Dann fällt ein eisiger Wind von Norden über die Zinnen."
+  ],
+  [
+   "",
+   "Er heult – und in seinem Heulen klingt eine Melodie. Die Glocken schwingen unter dem goldenen Schild, ohne zu zerspringen, und fangen jeden Ton auf."
+  ],
+  [
+   "sternwald",
+   "Das ist sein Lied. Er singt es nur stückweise – und nur weiter, wenn jemand antwortet."
+  ],
+  [
+   "sternwald",
+   "Geh an die Glocken, Charly. Hör ihm zu und spiel nach, was er singt. Ton für Ton."
+  ]
+ ],
+ "q12_lied_hoeren": [
+  [
+   "",
+   "Der Wind holt Luft. Dann singt er – und die Glocken klingen mit."
+  ]
+ ],
+ "q12_lied_falsch": [
+  [
+   "",
+   "Ein falscher Ton! Der Wind verstummt kurz … und singt das Stück noch einmal."
+  ]
+ ],
+ "q12_lied_weiter": [
+  [
+   "",
+   "Der Nordwind antwortet – und singt weiter, diesmal ein längeres Stück."
+  ]
+ ],
+ "q12_lied_geschafft": [
+  [
+   "",
+   "Der letzte Ton schwebt über den Zinnen. Der Nordwind singt die ganze Melodie mit dir zusammen – leise, dann immer leiser."
+  ],
+  [
+   "sternwald",
+   "Seit hundert Jahren hat niemand mehr mit ihm gesungen. Jetzt kennst du sein Lied, Charly. Vergiss es nicht."
+  ]
+ ],
+ "q12_joern": [
+  [
+   "",
+   "Hinter dem Fernrohr steht Jörn, ein kleines Notizbuch auf dem Knie. Er schreibt schnell – fünf Linien, darauf Punkte und Striche …"
+  ],
+  [
+   "charly",
+   "Was schreibst du da?"
+  ],
+  [
+   "joern",
+   "Nichts! Sterne. Ich … zähl die Sterne. Für Juna."
+  ],
+  [
+   "",
+   "Er klappt das Buch so schnell zu, dass Diego erschrocken bellt."
+  ]
+ ],
+ "haken_12": [
+  [
+   "",
+   "In der Nacht trägt der Nordwind die Melodie weiter – über den Raunwald, über die Berge, immer weiter nach Norden."
+  ],
+  [
+   "",
+   "Weit hinten, wo im Schnee alte Mauern liegen, glimmt für einen Augenblick ein blaues Licht auf. Dann ist es wieder dunkel."
+  ]
+ ],
+ "schmuck_12": [
+  [
+   "",
+   "Zwischen den Zinnen hängt ein kleines goldenes Glöckchen an einem roten Band."
+  ],
+  [
+   "",
+   "Das kommt an den großen Baum in der Großen Halle."
+  ]
+ ],
+ "glut_sternwarte": [
+  [
+   "",
+   "In einer Ecke der Brüstung, geschützt vor dem Wind, glimmt es warm – ein Glutsplitter!"
+  ]
+ ],
+ "n07_mats": [
+  [
+   "mats",
+   "Charly! Heute ist es so weit: Schneeballschlacht! Tannenhirsch gegen Bernfuchs!"
+  ],
+  [
+   "mats",
+   "Oskar und ich gegen dich. Aber nicht mit nackten Händen – hol dir Fäustlinge. Und such dir jemanden, der dir Bälle formt, sonst bist du nach drei Würfen fertig."
+  ],
+  [
+   "joern",
+   "Fäustlinge liegen in der Garderobe im Arkadengang. Und Finn ist bestimmt im Bernfuchs-Raum."
+  ]
+ ],
+ "n07_mats_warte": [
+  [
+   "mats",
+   "Fäustlinge und jemand für den Nachschub, Charly! Wir warten hier."
+  ]
+ ],
+ "n07_faeustlinge": [
+  [
+   "",
+   "Ganz unten in der Garderobe liegen dicke Fäustlinge in Bernstein und Moosgrün."
+  ],
+  [
+   "joern",
+   "Bernfuchs-Farben. Perfekt."
+  ]
+ ],
+ "n07_finn": [
+  [
+   "finn",
+   "Schneeballschlacht gegen Mats und Oskar? Ich bin dabei! Ich forme dir die Bälle, du wirfst."
+  ],
+  [
+   "finn",
+   "Kleiner Tipp: Wo im Schnee ein Schatten wächst, landet gleich ein Ball. Rechtzeitig zur Seite gehen!"
+  ],
+  [
+   "finn",
+   "Ich lauf schon mal vor in den Innenhof."
+  ]
+ ],
+ "n07_los": [
+  [
+   "mats",
+   "Na endlich! Hinter die Schneeburgen, Oskar!"
+  ],
+  [
+   "oskar",
+   "Bernfuchs friert gleich ein!"
+  ],
+  [
+   "finn",
+   "Los, Charly!"
+  ]
+ ],
+ "n07_gewonnen": [
+  [
+   "mats",
+   "Uff … okay, okay! Bernfuchs gewinnt."
+  ],
+  [
+   "oskar",
+   "Ich hab überall Schnee. Überall!"
+  ],
+  [
+   "mats",
+   "Hier – den hab ich hinter unserer Schneeburg gefunden. Der hält dich warm."
+  ],
+  [
+   "",
+   "Mats drückt Charly einen glimmenden Glutsplitter in die Fäustlinge."
+  ]
+ ],
+ "n07_mats_danach": [
+  [
+   "mats",
+   "Revanche gibt's nächstes Jahr. Dann zu dritt!"
+  ]
+ ],
+ "n07_abbruch": [
+  [
+   "joern",
+   "Kurz verschnaufen? Mats wartet – sprich ihn einfach noch mal an."
+  ]
  ]
 }

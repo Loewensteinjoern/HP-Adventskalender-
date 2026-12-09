@@ -260,6 +260,31 @@
    "frost": "{name} pustet einen eisigen Hauch – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
    "betaeubt": "Er muss erst wieder zusammenfrieren.",
    "ep": 5
+  },
+  "schneepixie_klein": {
+   "name": "Kleine Schneepixie",
+   "kraft": 7,
+   "angriff": [
+    1,
+    1,
+    1
+   ],
+   "ausweichen": 0.15,
+   "schwaeche": "luxa",
+   "angriffe": [
+    "{name} wirft eine Handvoll Schnee in Charlys Kragen!",
+    "{name} zupft kichernd an Charlys Schal.",
+    "{name} pustet eiskalten Glitzer!"
+   ],
+   "ausgewichen": "{name} flitzt kichernd zur Seite. Daneben!",
+   "treffer": "Grelles Licht! {name} kreischt und taumelt zurück.",
+   "aussetzen": "{name} reibt sich die Augen und tut nichts.",
+   "hinweis": "Diego schnüffelt: {name} ist winzig und riecht nach Nacht – helles Licht mag sie gar nicht.",
+   "besiegt": "{name} quiekt und flattert über die Zinnen davon.",
+   "frieren": 0.15,
+   "frost": "{name} wirbelt einen Glitzerschauer um Charly – ihre Hände frieren fest! Sie muss eine Runde aussetzen.",
+   "betaeubt": "Sie ist geblendet!",
+   "ep": 5
   }
  },
  "gruppen": {
@@ -352,6 +377,13 @@
    "gegner": [
     "frostwicht_jung",
     "frostwicht_jung"
+   ],
+   "flucht": false
+  },
+  "q12_waechter": {
+   "gegner": [
+    "schneepixie_klein",
+    "schneepixie_klein"
    ],
    "flucht": false
   }

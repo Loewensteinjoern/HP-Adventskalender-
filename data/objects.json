@@ -981,5 +981,39 @@
   "h": 1,
   "up": 0,
   "solid": true
+ },
+ "windglocke": {
+  "paint": "windglocke",
+  "w": 1,
+  "h": 1,
+  "up": 40,
+  "solid": true,
+  "frames": 2,
+  "fps": 2
+ },
+ "wetterfahne": {
+  "paint": "wetterfahne",
+  "w": 1,
+  "h": 1,
+  "up": 44,
+  "solid": true,
+  "frames": 4,
+  "fps": 3
+ },
+ "fernrohr": {
+  "paint": "fernrohr",
+  "w": 2,
+  "h": 1,
+  "up": 30,
+  "solid": true,
+  "frames": 2,
+  "fps": 1
+ },
+ "turmtuer": {
+  "paint": "turmtuer",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true
  }
 }

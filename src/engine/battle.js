@@ -138,8 +138,8 @@ function drawRuestung(fr, dunkel) {
   outline(c, '#1a2230');
   return c;
 }
-const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true) };
-const FOE_SCALE = { frostwicht_wache: 1.3, frostwicht_jung: 0.8 };
+const FOES = { schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true) };
+const FOE_SCALE = { frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };

@@ -1,5 +1,15 @@
 # STATUS
 
+## Stand (09.12.2026, nachts) – Q12 und N07 gebaut
+- **Q12 „Das Lied des Nordwinds“ und N07 „Schneeballschlacht“ fertig, beide ab Tag 12 (Jörns Vorgabe; Story-Bibel hatte N07 ab Tag 8). Version 0.16.** Gebaut ohne Hilfs-Agenten.
+  - **Q12-Ablauf:** Uhrenturm – neue Turmtür (bis Tag 11 zu) → **Sternstiege** (Übergangsraum, Zickzack-Holztreppe, 2 Diego-Geheimnisse) → **Sternwarte** auf dem Dach: Ankunftsszene, zwei kleine Schneepixies bewachen die Glocken (Verfolger-Kampf `q12_waechter`, Stufe 1 ≈ 95 %) → Sternwald erzählt vom Nordwind → **fünf kaputte Windglocken**, je Hinweis + Zaubermenü, Charly wählt selbst (vereist = Flammula, Riss = Restauro, heruntergefallen = Levitas, Klöppel fehlt = Advoco, im Käfig = Clavis; Hinweise nennen nie den Spruch) → Sternwald lehrt **Custodia** → Custodia an der Wetterfahne, Schutzkuppel → der Nordwind singt → **Melodie-Rätsel** an den Glocken, 4 Durchgänge 4/5/6/8 mit Vorführung, Fehler = nur dieser Durchgang → Jörn kritzelt heimlich die Melodie ins Notizbuch (Szene) → Haken 12. Tagesschmuck 12 (Glöckchen), Glutsplitter `sternwarte`, Fernrohr zeigt danach das blaue Licht im Norden.
+  - **N07:** Mats (Innenhof) fordert heraus → Fäustlinge aus der Garderobe (Arkadengang) → Finn als Mitspieler (Bernfuchs-Raum) → **Schneeball-Minispiel** im Innenhof: 5 Spalten, Mats/Oskar tauchen hinter Schneeburgen auf, Schatten zeigt, wo ihr Ball landet; ausweichen ◀▶, A wirft. 3 Durchgänge (4/6/8 Treffer, 3 Leben), Oskar wirft doppelt, im 3. Durchgang zwei Würfe pro Auftauchen. Ab dem 3. Fehlversuch wird es etwas langsamer, ab dem 2. ein Tipp. Belohnung Glutsplitter `schneeball`.
+  - **Neu im Code:** `src/core/schneeball.js` (Simulation + Bot, testbar), `src/engine/paint_stern.js` (Sternwarten-Kacheln, Glocken, Wetterfahne, Fernrohr, Turmtür), Minispiel in `game.js`/`ui.js`, Datenprüfung für Schneeball-Rätsel (Bot muss gewinnen).
+  - **Abweichung:** Custodia kommt jetzt in Q12 statt Q15 (Lied des Nordwinds braucht die Schutzkuppel). Sternwald steht an Tag 12 nur auf der Sternwarte (nicht in Großer Halle/am See).
+  - **Tests:** Kern-Tests 180 (Schneeball: schneller Bot ≥ 90 %, langsamer ≥ 50 %, Stillstehen/Nur-Werfen verliert; Q12: fünf verschiedene bekannte Zauber, Hinweise verraten nichts, Melodie 4/5/6/8, Turmtür vor Tag 12 zu). Neuer Rauchtest `tests/smoke_woche2c.js` spielt alles zu Fuß (falscher Zauber an Glocke 1, absichtlich falsche Glocke in der Melodie, Kampf übers Menü, echte Tasten im Minispiel). Bilder selbst angesehen.
+- **Offene Punkte:** N09 Junas Sternkarte fehlt noch (passt jetzt zur Sternwarte). Q08-Faden (Schnee in der Wärmekammer) ist bewusst noch nicht aufgegriffen – Frage an Jörn.
+- **Nächster Schritt:** Q13 „Das geheime Archiv“.
+
 ## Stand (09.12.2026, abends) – Beginn U2: Q11 gebaut
 - **Q11 „Schatten im Raunwald“ (Tag 11) fertig, Version 0.15.** Gebaut ohne Hilfs-Agenten auf Opus (Jörns Entscheidung: kein Sonnet-Agent, da die Kostenersparnis nur bei Opus-Hauptsitzung trägt und das Prüfen doppelte Arbeit wäre).
   - **Ablauf:** Tagesstart: Jörn erzählt, Moosbrunn wolle sie mit Mailo sehen → Mailo wacht im Körbchen auf und kommt als Begleiter mit (Szene `q11_auftakt`) → Wildhüterhütte: Moosbrunn erzählt von Frostschatten im Raunwald und drei erloschenen Waldlaternen, schließt die neue **Hintertür** auf → **Waldpfad** (Übergangsraum) → **Raunwald**: Diego wittert alle drei Laternen, an jeder Hinweis + Zaubermenü (Flammula; falscher Zauber: Stelle bleibt offen) → mit allen Laternen tauchen vier Wegsteine auf: **Doppelschnüffeln** (Diego + Mailo führen den Weg der Hüterin vor) = Folgen-Rätsel `q11_nebel`, 4 Durchgänge 4/5/6/8, Fehler = nur dieser Durchgang → Nebelwand verschwindet → **Hüterlichtung**: Diego und Mailo verjagen einen Pixie-Schwarm (Szene), zwei **junge Frostwichte** laufen auf Charly zu (Verfolger, bewachter Schatz) → vereister **Hüterstein**: Hinweis, Flammula → Inschrift der letzten Hüterin („Die Schatten gehören dem König, der nicht taut … Der Nordwind kennt das alte Lied. Auf dem höchsten Turm …“) als Brücke zu Q12 (Sternwarte) → Haken 11: Ein Frostschatten steht am Waldrand und sieht Charly nur nach.
@@ -292,7 +302,7 @@
 - Spielstand: `winterphoenix_save` + `_backup` (vorheriger gültiger Stand) + `_defekt` (unlesbarer Stand wird aufgehoben, nie gelöscht). Migrationskette `MIGRATIONS` in `src/core/save.js`.
 - Quest-Schritte hängen an Flags; `"teilweise": true` erlaubt Quests, deren Rest erst später gebaut wird (Build warnt).
 - Fragment-System: ein Winterfragment pro Quest (24 Zeilen „Phönixlied“).
-- Zauber-Reihenfolge: Luxa Q02, Clavis Q03, Restauro Q04, Advoco Q08, Levitas Q09, Flammula Q11, Custodia Q15, Phoenix Hiemis Q22.
+- Zauber-Reihenfolge: Luxa Q02, Clavis Q03, Restauro Q04, Advoco Q08, Levitas Q09, Flammula Q11, Custodia Q12 (vorgezogen, 09.12.), Phoenix Hiemis Q22.
 - Glutberg-Vorlage (https://claude.ai/artifact/B31G6yek3y8CZfhDK3Tyt1) nur gelesen; nichts davon im Repo.
 - Modelle: Stufe 1–3 Opus allein; ab Stufe 4 plant/prüft Opus, Sonnet-Agent schreibt Inhalte.
 - Auslieferung wie Anatomie-3d (Pages + Manifest + Apple-Icons), ohne Service Worker, Pages aus `/docs`.
@@ -308,6 +318,7 @@
 5. Kampfwerte: Es gelten die Werte in `data/kampf.json` (Stand 0.6: Pixie 10, Frostwicht 14, Energie, begrenzter Kakao, Stufen mit Wahl Kraft/Lebenspunkte, Mindest-Stufen für Zufallskämpfe). Story-Bibel V2 Abschnitt 8 ist nur der Rahmen; „kein Stufen-Sammeln“ ist durch Jörns Entscheidung (19.11.) überholt.
 
 ## Nächster Schritt
+**Q12 + N07 gebaut (siehe oben), noch nicht von Jörn gespielt.** Jörn: `?testtag=12` – Sternwarte über den Uhrenturm, Schneeballschlacht bei Mats im Innenhof. Danach Q13.
 **Q10 neu (Pimpernell erzählt zuerst, sechs Runensplitter mit Diego + selbst gewähltem Zauber, Wächter-Rüstung im Ahnengang) – noch nicht von Jörn gespielt.** Jörn: `?testtag=10` durchspielen. Türchen 10 öffnet am 10.12. um 0:00 – vorher auf `main`, wenn Jörn es freigibt.
 **Schollenweg jetzt viel schwerer (unregelmäßiges Treiben, sinkende Schollen, Treibholz, 9 Stufen, Fledermäuse) – noch nicht von Jörn gespielt, nur per Simulation/Bot geprüft.** Jörn: `?testtag=9` den Schollenweg selbst spielen – ist es schaffbar, aber wirklich fordernd? Fühlt sich die Fledermaus-Abwehr richtig an (nur Rückwurf, kein Fehlversuch)? Danach sagen, ob dieser Stand auf `main` soll.
 **Q08-Korrekturen (Mailo führt, neuer Blüten-Lauf, Körbchen erst nachts) sind auf `main` und live.** Jörn testet `?testtag=8` (Lauf zu schwer/leicht? Mailo-Führung?).

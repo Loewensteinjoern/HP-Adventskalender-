@@ -1253,7 +1253,10 @@
      "dialog": "sternwald_1"
     }
    ],
-   "turn": true
+   "turn": true,
+   "if": [
+    "!quest:Q12"
+   ]
   },
   {
    "char": "mats",

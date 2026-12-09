@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTTTTTT",
   "TXXXXXXXXXXXXXXT",
-  "TXXXXXXXXXXXXXXT",
+  "TXXXXXXXXOXXXXXT",
   "TMMMMMMMMMXMMMMT",
   "TMMMMMMMMMXMMMMT",
   "TMMMMMMMMMXMMMMT",
@@ -203,6 +203,19 @@
     "done:Q04",
     "day>=5"
    ]
+  },
+  {
+   "type": "turmtuer",
+   "x": 9,
+   "y": 2,
+   "if": [
+    "day<12"
+   ],
+   "talk": [
+    {
+     "dialog": "turmtuer_zu"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -256,6 +269,12 @@
       "quest:Q04"
      ],
      "dialog": "pendel_tipp_uhrmeister"
+    },
+    {
+     "if": [
+      "quest:Q12"
+     ],
+     "dialog": "q12_pendel"
     },
     {
      "if": [
@@ -381,6 +400,14 @@
    "tx": 5,
    "ty": 3,
    "dir": "down"
+  },
+  {
+   "x": 9,
+   "y": 2,
+   "to": "sternstiege",
+   "tx": 4,
+   "ty": 9,
+   "dir": "up"
   }
  ]
 }

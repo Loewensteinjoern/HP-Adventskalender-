@@ -1,0 +1,82 @@
+{
+ "name": "Sternstiege",
+ "music": "turm",
+ "ambient": {
+  "dark": 0.5,
+  "tint": "18,18,44",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "ZZZZZZZZZZ",
+  "ZZZZZZZZZZ",
+  "ZZZZZZZOZZ",
+  "ZqqqqqqqqZ",
+  "ZqbbbbbbbZ",
+  "ZqqqqqqqqZ",
+  "ZbbbbbbbqZ",
+  "ZqqqqqqqqZ",
+  "ZqbbbbbbbZ",
+  "ZqqqqqqqqZ",
+  "ZZZZdZZZZZ"
+ ],
+ "objects": [
+  {
+   "type": "schiessscharte",
+   "x": 3,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "sternstiege_fenster"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 5,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_sternritzung",
+   "x": 8,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_sternritzung",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "geheim_eulenfeder_stiege",
+   "x": 1,
+   "y": 8,
+   "found": {
+    "dialog": "geheim_eulenfeder_stiege",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 10,
+   "to": "uhrenturm",
+   "tx": 9,
+   "ty": 3,
+   "dir": "down"
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "to": "sternwarte",
+   "tx": 7,
+   "ty": 10,
+   "dir": "up"
+  }
+ ]
+}

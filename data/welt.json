@@ -1,5 +1,5 @@
 {
- "version": "0.15 · Woche 2 (Tag 8–11, N08)",
+ "version": "0.16 · Woche 2 (Tag 8–12, N07, N08)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -128,6 +128,23 @@
     "flag:q11_nebel",
     "!flag:q11_pixies"
    ]
+  },
+  {
+   "szene": "q12_ankunft",
+   "if": [
+    "map:sternwarte",
+    "quest:Q12",
+    "!flag:q12_ankunft"
+   ]
+  },
+  {
+   "szene": "q12_nordwind",
+   "if": [
+    "map:sternwarte",
+    "quest:Q12",
+    "flag:q12_schutz",
+    "!flag:q12_nordwind"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -144,7 +161,8 @@
   "haken_8": "Türchen 8 · Die Winterrose",
   "haken_9": "Türchen 9 · Die Kreidekrone",
   "haken_10": "Türchen 10 · Die Eulenbotschaft",
-  "haken_11": "Türchen 11 · Der Schatten am Waldrand"
+  "haken_11": "Türchen 11 · Der Schatten am Waldrand",
+  "haken_12": "Türchen 12 · Das blaue Licht im Norden"
  },
  "lotsen": [
   {

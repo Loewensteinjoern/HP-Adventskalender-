@@ -2525,5 +2525,213 @@
   {
    "balken": false
   }
+ ],
+ "q12_ankunft": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    4
+   ],
+   "zeit": 0.9
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 2.2
+   }
+  },
+  {
+   "blase": {
+    "char": "sternwald",
+    "text": "Haltet euch fest!"
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q12_ankunft"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q12_ankunft"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q12_nordwind": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7.5,
+    3.5
+   ],
+   "zeit": 0.9
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 3.4
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "note": "A4"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "D5"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "warte": 0.7
+  },
+  {
+   "sag": "q12_nordwind"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q12_nordwind"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q12_joern": [
+  {
+   "balken": true
+  },
+  {
+   "figur": {
+    "char": "joern",
+    "nach": [
+     12,
+     9
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "kamera": [
+    12,
+    8
+   ],
+   "zeit": 0.8
+  },
+  {
+   "blase": {
+    "char": "joern",
+    "text": "*kritzel, kritzel*"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "q12_joern"
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "Wuff?"
+   }
+  },
+  {
+   "ton": "wuff"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "haken_12": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "sternwarte",
+    "kamera": [
+     7.5,
+     2
+    ],
+    "nacht": true,
+    "musik": "turm"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 3
+   }
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "A4"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "haken_12"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

@@ -661,6 +661,10 @@ const G = {
       this.mini = { cfg, onWin, type: 'schollen', raetsel: DATA.puzzles[cfg.raetsel], fehl: 0, versuch: 0 };
       this.schollenNeu(); this.mode = 'mini'; return;
     }
+    if (cfg.type === 'schneeball') {
+      this.mini = { cfg, onWin, type: 'schneeball', raetsel: DATA.puzzles[cfg.raetsel], round: 0, fehl: 0, versuch: 0 };
+      this.schneeballStart(); this.mode = 'mini'; return;
+    }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
     this.mini = { cfg, onWin, round: 0, seq, phase: 'show', t: -0.6, idx: -1, pos: 0, lit: null, litT: 0 };
@@ -671,6 +675,7 @@ const G = {
     if (this.mini.type === 'tetris') return this.updateTetris(dt);
     if (this.mini.type === 'lauf') return this.updateLauf(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
+    if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -813,6 +818,39 @@ const G = {
       if (M.grace <= 0 || M.x < 0 || M.x > SCHOLLEN.COLS - 1) { M.phase = 'fail'; M.t = 0; M.fehl++; AU.sfx(P.failSound || 'platsch'); return; }
     } else M.grace = SCHOLLEN.GRACE;
     if (M.row >= M.lanes - 1) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
+  },
+  // Schneeballschlacht (N07): ◀ ▶ ausweichen, A werfen. Zu oft erwischt: der Durchgang beginnt von vorn. Regeln: src/core/schneeball.js
+  schneeballStart() {
+    const M = this.mini;
+    M.S = schneeballNeu(M.raetsel, M.round, (Date.now() + M.versuch * 7919 + M.round * 104729) >>> 0, schneeballHilfe(M.fehl));
+    M.phase = 'bereit'; M.t = 0; M.acc = 0; M.hilfe = M.S.hilfe > 1;
+  },
+  updateSchneeball(dt) {
+    const M = this.mini, P = M.raetsel, S = M.S;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('n07_abbruch'); return; }
+    M.t += dt;
+    if (M.phase !== 'spiel') {
+      IN.clear();
+      if (M.phase === 'bereit' && M.t > (M.versuch ? 1.1 : 2.4)) { M.phase = 'spiel'; M.t = 0; }
+      else if (M.phase === 'fail' && M.t > 1.8) { M.versuch++; this.schneeballStart(); }
+      else if (M.phase === 'ok' && M.t > 1.8) {
+        M.round++; M.fehl = 0; M.versuch = 0;
+        if (M.round >= P.runden.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
+        this.schneeballStart();
+      }
+      return;
+    }
+    let ein = this.miniBot ? null : { links: IN.take('left'), rechts: IN.take('right'), wurf: IN.take('a') || IN.take('up') };
+    IN.clear();
+    if (this.miniBot && !M.bot) M.bot = schneeballBot(0.15);
+    M.acc += Math.min(dt, 0.1);
+    while (M.acc >= SCHNEEBALL.DT) {
+      M.acc -= SCHNEEBALL.DT;
+      schneeballSchritt(S, SCHNEEBALL.DT, ein || M.bot(S)); if (ein) ein = {};
+      S.ev.splice(0).forEach(e => { const ton = { wurf: 'schneeball', gegnerwurf: 'duck', treffer: 'treffer', autsch: 'autsch' }[e]; if (ton) AU.sfx(ton); });
+      if (S.ende === 'sieg') { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); return; }
+      if (S.ende === 'verloren') { M.phase = 'fail'; M.t = 0; M.fehl++; return; }
+    }
   },
   // Nikolaus-Minispiel: Päckchen fallen lassen, verschieben, drehen, Reihen voll machen
   tetrisEmptyBoard() { return Array.from({ length: TETRIS_ROWS }, () => Array(TETRIS_COLS).fill(null)); },
