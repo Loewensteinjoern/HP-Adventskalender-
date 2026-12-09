@@ -143,6 +143,22 @@ const KB = {
     this.onEnd = onEnd; this.phase = 'intro'; this.t = 0; this.sel = 0; this.evs = []; this.ev = null; this.pend = null; this.shake = 0;
     this.vis = this.F.gegner.map(e => ({ kraft: e.kraft, alpha: 1, gone: false, erkannt: false }));
     this.visW = this.F.waerme; this.visMut = 0; this.visE = this.F.energie; this.visK = this.F.kakao; this.visKochen = false; this.visFrost = false;
+    this.charlyTaps = 0;
+  },
+  // Testhilfe (Jörn): zehn Tipps auf Charly während des Kampfs gewinnen ihn sofort
+  tapCharly(x, y) {
+    if (!this.F || this.F.ende) return;
+    const ch = this.partyPos().find(q => q.k === 'charly'); if (!ch) return;
+    const w = 64, h = 80, x0 = ch.x, y0 = ch.y - h + 2;
+    if (x < x0 || x > x0 + w || y < y0 || y > y0 + h) return;
+    this.charlyTaps++;
+    if (this.charlyTaps >= 10) { this.charlyTaps = 0; this.siegDurchTippen(); }
+  },
+  siegDurchTippen() {
+    this.F.gegner.forEach((e, i) => { e.kraft = 0; this.vis[i].gone = true; });
+    this.F.ende = 'sieg';
+    this.evs = []; this.ev = null; this.phase = 'ende'; this.endT = this.t;
+    AU.sfx('sieg');
   },
   akts() { return kampfAktionen(this.F); },
   lebend() { return this.F.gegner.filter((e, i) => !this.vis[i].gone && e.kraft > 0); },

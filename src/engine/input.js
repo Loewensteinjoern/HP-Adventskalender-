@@ -24,6 +24,14 @@ const IN = {
     addEventListener('keyup', e => { const k = KMAP[e.key]; if (k) this.release(k); });
     addEventListener('blur', () => { this.held.length = 0; this.down = {}; });
 
+    // Im Kampf: zehnmal auf Charly tippen gewinnt den Kampf sofort (Testhilfe)
+    const cv = document.getElementById('c');
+    cv.addEventListener('pointerdown', e => {
+      if (G.mode !== 'kampf' || !KB.F || KB.F.ende) return;
+      const r = cv.getBoundingClientRect();
+      KB.tapCharly((e.clientX - r.left) / r.width * VIEW_W, (e.clientY - r.top) / r.height * VIEW_H);
+    });
+
     // Steuerkreuz: Richtung aus der Lage zum Mittelpunkt
     const dpad = document.getElementById('dpad'), arrows = {};
     dpad.querySelectorAll('.ar').forEach(el => { arrows[el.dataset.d] = el; });
