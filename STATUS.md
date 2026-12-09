@@ -8,6 +8,7 @@
   - **Nebenbei gefundener alter Fehler behoben:** Der Schneewolf (Seeweg/Spiegelsee ab Stufe 3) hatte **keine Kampfgrafik** – ein Wolfskampf wäre ohne sichtbare Gegner hängen geblieben (Fehler in jedem Bild). Jetzt eigener Wolf-Sprite, per Bild geprüft.
   - **Tests:** neuer Rauchtest `tests/smoke_woche2b.js` spielt Q11 komplett zu Fuß (echte Türen vom Gemeinschaftsraum bis zur Lichtung, falscher Zauber an einer Laterne, absichtlich falscher Wegstein, Kampf über das Kampfmenü, Hüterstein, Geheimnisse, Tagesende mit Haken 11, Mailo danach wieder im Körbchen); in `npm run check`/`smoke` eingebunden. Der Lotsen-Test (Mailo findet aus jedem Raum die Tür) setzt jetzt `q11_nebel`, weil man die Hüterlichtung nur ohne Nebel erreicht.
 - **Offene Punkte:** Q12 (Sternwarte, Custodia, Lied des Nordwinds) und Q13 (geheimes Archiv, Gandalf) als nächste Sitzungen. Woche 2 hat erst eine fertige Nebenquest (N08) – N07 Schneeballschlacht und N09 Junas Sternkarte (passt zur Sternwarte in Q12) fehlen noch. Offener Faden aus Q08 (Schnee in der Wärmekammer trotz Schutzzauber) könnte in Q12 beim Custodia-Lernen aufgegriffen werden – nur nach Jörns Zustimmung.
+- Q11 auf Jörns Wunsch auf `main` gebracht (Testlink `?testtag=11`).
 - **Nächster Schritt:** Q12 „Das Lied des Nordwinds“.
 
 ## Stand (09.12.2026, später)
