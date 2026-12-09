@@ -441,7 +441,7 @@ const G = {
     const s = this.save; this.kampfTalk = talk;
     this.mode = 'kampf'; this.bubble = null; this.trail = null;
     AU.sfx('kampf'); AU.playMusic('kampf');
-    KB.start(gruppe, { kulisse: (DATA.kampf.gruppen[gruppe] || {}).kulisse || null, max: waermeMax(s), waerme: s.waerme, energie: s.energie, kakao: s.kakao, kraft: s.kraft, zauber: this.spells(), diego: s.followers.indexOf('diego') >= 0, joern: s.followers.indexOf('joern') >= 0 },
+    KB.start(gruppe, { kulisse: (DATA.kampf.gruppen[gruppe] || {}).kulisse || DATA.maps[this.mapId].kulisse || null, max: waermeMax(s), waerme: s.waerme, energie: s.energie, kakao: s.kakao, kraft: s.kraft, zauber: this.spells(), diego: s.followers.indexOf('diego') >= 0, joern: s.followers.indexOf('joern') >= 0 },
       (ende, F) => this.endFight(ende, F, talk));
   },
   endFight(ende, F, talk) {

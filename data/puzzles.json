@@ -340,5 +340,66 @@
     "tipp": "1 + 2 + 3 + … + 100 – der kleine Gauß hilft. Dann die vollen Runden abziehen."
    }
   ]
+ },
+ "q11_nebel": {
+  "notes": [
+   "A4",
+   "C5",
+   "E5",
+   "A5"
+  ],
+  "win": {
+   "dialog": "q11_nebel_geschafft",
+   "set": [
+    "q11_nebel"
+   ],
+   "sound": "fund"
+  },
+  "fail": {
+   "dialog": "q11_nebel_falsch",
+   "demo": "q11_nebel"
+  },
+  "failSound": "jaul",
+  "focus": [
+   8.5,
+   3.5
+  ],
+  "runden": [
+   [
+    3,
+    1,
+    4,
+    2
+   ],
+   [
+    2,
+    4,
+    1,
+    1,
+    3
+   ],
+   [
+    4,
+    1,
+    3,
+    2,
+    4,
+    1
+   ],
+   [
+    1,
+    3,
+    2,
+    4,
+    2,
+    3,
+    1,
+    4
+   ]
+  ],
+  "fertig": "q11_nebel",
+  "weiter": {
+   "dialog": "q11_nebel_weiter"
+  }
  }
 }

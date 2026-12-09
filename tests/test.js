@@ -230,7 +230,8 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(weg.join('>') === 'gemeinschaftsraum>kellergang>schlosskern>arkadengang>innenhof>glashausgang>gewaechshaus', 'Lotse Mailo: Weg ' + weg.join(' → '));
   ok(C.naechsterRaum('gewaechshaus', 'gewaechshaus') === null && Object.keys(D.maps).every(mid => mid === 'gewaechshaus' || C.naechsterRaum(mid, 'gewaechshaus')), 'Lotse: von jedem Raum aus führt ein Weg zum Gewächshaus');
   // Egal durch welche Tür Charly einen Raum betritt: Mailo findet von dort den Weg zur richtigen Tür
-  { const f = { q07_kampf: true, q07_mailo: true, q07_such_offen: true, diego_dabei: true, q08_auftakt: true, prolog_fertig: true, prolog_tor: true, prolog_tour: true, q09_fallen_weg: true, q09_wasserbecken: true }, kein = [];
+  // q11_nebel: Die Hüterlichtung ist erst erreichbar, wenn der Nebel im Raunwald weg ist
+  { const f = { q07_kampf: true, q07_mailo: true, q07_such_offen: true, diego_dabei: true, q08_auftakt: true, prolog_fertig: true, prolog_tor: true, prolog_tour: true, q09_fallen_weg: true, q09_wasserbecken: true, q11_nebel: true }, kein = [];
     Object.keys(D.maps).filter(mid => mid !== 'gewaechshaus').forEach(mid => {
       const ziele = (D.maps[mid].doors || []).filter(d => d.to === C.naechsterRaum(mid, 'gewaechshaus')), cx = { flags: f, day: 8, done: ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07'], followers: ['joern', 'diego'], glut: 0, map: mid };
       Object.keys(D.maps).forEach(o => (D.maps[o].doors || []).filter(d => d.to === mid).forEach(d => { if (!ziele.some(z => C.findPath(D.maps[mid], { x: d.tx, y: d.ty }, z, cx, 120))) kein.push(mid + ' von ' + o); }));

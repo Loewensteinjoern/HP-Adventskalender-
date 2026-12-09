@@ -4637,5 +4637,333 @@
    "joern",
    "Geschafft! Und jetzt schnell weiter, bevor hier noch mehr Eisen lebendig wird."
   ]
+ ],
+ "q11_start": [
+  [
+   "joern",
+   "Moosbrunn war gestern Abend noch hier, da hast du schon geschlafen. Er bittet uns, heute mit Mailo zu ihm in die Hütte zu kommen. Irgendwas stimmt nicht im Raunwald."
+  ]
+ ],
+ "q11_mailo_auftakt": [
+  [
+   "",
+   "Beim Wort „Moosbrunn“ hebt Mailo den Kopf. Er streckt sich, springt aus dem Körbchen und tappt erwartungsvoll zu Charly."
+  ],
+  [
+   "joern",
+   "Der weiß ganz genau, wohin es geht. Innenhof, Seeweg, Hütte – den Weg kennen wir ja."
+  ]
+ ],
+ "hintertuer_zu": [
+  [
+   "",
+   "Eine schwere Hintertür, fest verriegelt. Dahinter beginnt der Raunwald."
+  ]
+ ],
+ "q11_moosbrunn": [
+  [
+   "moosbrunn",
+   "Da seid ihr ja. Und Mailo, alter Junge – komm her."
+  ],
+  [
+   "moosbrunn",
+   "Heute Nacht sind Schatten vom Eulenturm herunter in den Raunwald gezogen. Ganz still, wie Nebel, der gegen den Wind läuft."
+  ],
+  [
+   "moosbrunn",
+   "Und heute früh waren meine drei Waldlaternen aus. Die brennen, seit ich denken kann. Ohne ihr Licht verliert man da drin den Weg."
+  ],
+  [
+   "moosbrunn",
+   "Mitten im Wald liegt eine Lichtung mit einem alten Stein – den Hüterstein nennen sie ihn. Wenn die Schatten irgendwohin wollen, dann dahin."
+  ],
+  [
+   "moosbrunn",
+   "Mailo kennt den Wald besser als ich, auch im Nebel. Ich schließ euch die Hintertür auf. Passt auf euch auf."
+  ],
+  [
+   "joern",
+   "Laternen anzünden, Stein finden. Machen wir."
+  ]
+ ],
+ "q11_moosbrunn_warte": [
+  [
+   "moosbrunn",
+   "Die drei Laternen, Charly. Und dann zur Lichtung. Mailo bringt euch hin."
+  ]
+ ],
+ "q11_moosbrunn_danach": [
+  [
+   "moosbrunn",
+   "Meine Laternen brennen wieder – ich hab sie von hier aus gesehen. Danke, Charly. Der Wald hat dich gern, das merk ich."
+  ]
+ ],
+ "wegweiser_wald": [
+  [
+   "",
+   "Ein verwitterter Wegweiser: „Raunwald – nur mit Licht.“ Darunter, kleiner und offenbar später dazugekritzelt: „Und mit Hund.“"
+  ]
+ ],
+ "q11_laterne1_hinweis": [
+  [
+   "",
+   "Eine von Moosbrunns Waldlaternen. Das Glas ist von innen mit Raureif zugewachsen, der Docht ist eiskalt."
+  ],
+  [
+   "joern",
+   "Die Schatten haben sie ausgepustet. Kriegst du sie wieder an?"
+  ]
+ ],
+ "q11_laterne2_hinweis": [
+  [
+   "",
+   "Diese Laterne steht schief im Schnee. Raureif kriecht wie dünne Finger über das Glas, drinnen ist es stockdunkel."
+  ]
+ ],
+ "q11_laterne3_hinweis": [
+  [
+   "",
+   "Noch eine erloschene Laterne. Um ihren Pfahl ist der Schnee zertreten – als hätte hier etwas lange gestanden und gewartet."
+  ]
+ ],
+ "q11_laterne1_an": [
+  [
+   "",
+   "Ein Flämmchen springt in den Docht. Warmes Licht fällt auf den Schnee, und der Raureif am Glas schmilzt zu Tropfen."
+  ],
+  [
+   "joern",
+   "Sie brennt wieder. Sehr gut, Charly!"
+  ]
+ ],
+ "q11_laterne2_an": [
+  [
+   "",
+   "Die Laterne flackert auf. Ein paar Schritte weiter weicht der Nebel ein Stück zurück."
+  ],
+  [
+   "",
+   "Mailo wedelt und schnuppert zufrieden in den Wind."
+  ]
+ ],
+ "q11_laterne3_an": [
+  [
+   "",
+   "Licht! Die Laterne brennt hell und ruhig. Diego bellt einmal kurz und fröhlich."
+  ],
+  [
+   "joern",
+   "Je mehr Laternen brennen, desto dünner wird der Nebel da oben am Weg."
+  ]
+ ],
+ "waldlaterne_an": [
+  [
+   "",
+   "Die Waldlaterne brennt warm und ruhig. Ringsum glitzert der Schnee."
+  ]
+ ],
+ "nebelwand": [
+  [
+   "",
+   "Eine Wand aus Nebel, so dicht, dass Charly die eigene Hand nicht mehr sieht. Wer hier blind hineinläuft, kommt nie wieder heraus."
+  ]
+ ],
+ "wegstein_dunkel": [
+  [
+   "",
+   "Ein alter Wegstein, halb im Nebel versunken. In diesem Dämmerlicht ist darauf nichts zu erkennen."
+  ],
+  [
+   "joern",
+   "Erst brauchen wir mehr Licht hier drin, würde ich sagen."
+  ]
+ ],
+ "wegstein_ansehen": [
+  [
+   "",
+   "Ein alter Wegstein mit einer eingeritzten Rune. Der Nebel ist fort, der Weg zur Lichtung frei."
+  ]
+ ],
+ "q11_doppelschnueffeln": [
+  [
+   "",
+   "Im Laternenlicht tauchen vier alte Wegsteine aus dem Nebel auf, jeder mit einer eingeritzten Rune. Dahinter verschwindet der Weg in einer weißen Wand."
+  ],
+  [
+   "joern",
+   "Da durch? Man sieht ja die Hand vor Augen nicht."
+  ],
+  [
+   "",
+   "Mailo drückt die Nase in den Schnee. Diego stellt sich dicht neben ihn – und dann schnüffeln beide gleichzeitig, Nase an Nase."
+  ],
+  [
+   "",
+   "Vor langer Zeit ist hier jemand von Stein zu Stein gegangen, um sicher durch den Nebel zu kommen. Die zwei Hunde riechen diesen Weg noch – und zeigen ihn Stein für Stein."
+  ],
+  [
+   "joern",
+   "Merk dir die Reihenfolge, Charly. Dann gehen wir genau denselben Weg nach (A an den Steinen)."
+  ]
+ ],
+ "q11_nebel_weiter": [
+  [
+   "",
+   "Der Nebel weicht ein Stück zurück. Doch dahinter ist er noch dichter – Diego und Mailo schnüffeln schon das nächste, längere Stück."
+  ]
+ ],
+ "q11_nebel_falsch": [
+  [
+   "",
+   "Der Nebel schlägt über Charly zusammen – falscher Stein! Mailo winselt leise, dann schnüffeln die beiden das Stück noch einmal vor."
+  ]
+ ],
+ "q11_nebel_geschafft": [
+  [
+   "",
+   "Mit dem letzten Stein reißt der Nebel auf wie ein Vorhang. Dahinter führt ein schmaler Pfad zu einer hellen Lichtung."
+  ],
+  [
+   "joern",
+   "Du hast es! Mailo, Diego – ihr seid die besten Nasen der Welt."
+  ]
+ ],
+ "q11_pixies": [
+  [
+   "",
+   "Auf der Lichtung steht ein großer, alter Stein, ganz in Eis gehüllt. Um ihn herum wirbelt ein ganzer Schwarm kichernder Schneepixies."
+  ],
+  [
+   "",
+   "Diego knurrt. Mailo stellt sich neben ihn. Ein Blick zwischen den beiden – und dann stürmen sie los."
+  ]
+ ],
+ "q11_pixies_weg": [
+  [
+   "",
+   "Zweistimmiges Gebell hallt durch den Wald! Die Pixies kreischen auf und stieben in alle Richtungen davon."
+  ],
+  [
+   "",
+   "Doch zwei Gestalten bleiben am Stein zurück: Frostwichte. Langsam drehen sie sich zu Charly um – und stapfen los."
+  ],
+  [
+   "joern",
+   "Die lassen uns nicht freiwillig an den Stein. Charly – Achtung!"
+  ]
+ ],
+ "q11_kampf_sieg": [
+  [
+   "",
+   "Die beiden Frostwichte zerrinnen zu Pfützen. Die Lichtung wird still – nur der vereiste Stein glitzert im Licht."
+  ],
+  [
+   "joern",
+   "Geschafft! Jetzt lass uns den Stein ansehen."
+  ]
+ ],
+ "q11_stein_bewacht": [
+  [
+   "",
+   "Die Frostwichte lassen niemanden an den Stein."
+  ]
+ ],
+ "q11_stein_hinweis": [
+  [
+   "",
+   "Der Hüterstein steckt unter einer dicken Eisschicht. Darunter schimmern eingeritzte Zeichen, aber lesen kann man nichts."
+  ],
+  [
+   "joern",
+   "Da musst du dir selbst etwas einfallen lassen, Charly."
+  ]
+ ],
+ "q11_stein_frei": [
+  [
+   "",
+   "Das Eis zischt, dampft und rinnt in Bächen herunter. Die Zeichen auf dem Stein beginnen golden zu glühen."
+  ],
+  [
+   "",
+   "„Wer nach mir kommt: Die Schatten gehören dem König, der nicht taut. Sie suchen, sie lauschen – doch singen können sie nicht.“"
+  ],
+  [
+   "",
+   "„Der Nordwind aber kennt das alte Lied. Auf dem höchsten Turm singt er es den Glocken vor. Wer es auffängt, kann den Phönix rufen.“"
+  ],
+  [
+   "",
+   "Darunter ein Zeichen, das Charly schon kennt: dasselbe Phönixsiegel wie auf dem alten Brief aus dem Eulenturm."
+  ],
+  [
+   "joern",
+   "Die letzte Hüterin war hier. Und der höchste Turm … das muss die Sternwarte sein."
+  ],
+  [
+   "joern",
+   "Komm, Charly. Moosbrunn wird wissen wollen, dass seine Laternen wieder brennen."
+  ]
+ ],
+ "hueterstein_eis": [
+  [
+   "",
+   "Ein alter Stein unter dickem Eis."
+  ]
+ ],
+ "hueterstein_lesen": [
+  [
+   "",
+   "„Der Nordwind kennt das alte Lied. Auf dem höchsten Turm singt er es den Glocken vor. Wer es auffängt, kann den Phönix rufen.“"
+  ]
+ ],
+ "haken_11": [
+  [
+   "",
+   "Am Waldrand, zwischen den letzten Tannen, steht ein Frostschatten. Er greift nicht an."
+  ],
+  [
+   "",
+   "Er sieht Charly nur nach – so lange, bis sie hinter der Hütte verschwunden ist."
+  ]
+ ],
+ "geheim_eichhorn": [
+  [
+   "",
+   "In einer hohlen Wurzel hat ein Eichhörnchen seinen Wintervorrat versteckt – Haselnüsse, ordentlich gestapelt. Diego wedelt, rührt aber nichts an."
+  ]
+ ],
+ "geheim_kratzspuren": [
+  [
+   "",
+   "An einem Tannenstamm: lange, eisige Kratzspuren, ganz oben, viel höher als ein Mensch reicht. Etwas Großes ist hier entlanggestrichen."
+  ]
+ ],
+ "glut_raunwald": [
+  [
+   "",
+   "Unter einer verschneiten Wurzel glimmt es warm – ein Glutsplitter!"
+  ]
+ ],
+ "schmuck_11": [
+  [
+   "",
+   "Im Unterholz hängt ein kleiner geschnitzter Holzfuchs an einem roten Faden."
+  ],
+  [
+   "",
+   "Der kommt an den großen Baum in der Großen Halle."
+  ]
+ ],
+ "glut_lichtung": [
+  [
+   "",
+   "Am Rand der Lichtung, wo der Schnee ein wenig weggeschmolzen ist, liegt ein Glutsplitter."
+  ]
+ ],
+ "geheim_hueterbank": [
+  [
+   "",
+   "Unter dem Schnee: eine alte Steinbank. Jemand hat ein kleines Phönixzeichen hineingeritzt und daneben: „Hier ruhte ich. H.“"
+  ]
  ]
 }

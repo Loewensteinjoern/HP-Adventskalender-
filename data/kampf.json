@@ -235,6 +235,31 @@
    "frost": "{name} heult – ein eisiger Windstoß umweht Charly. Sie muss eine Runde aussetzen.",
    "betaeubt": "Er schüttelt sich geblendet!",
    "ep": 6
+  },
+  "frostwicht_jung": {
+   "name": "Junger Frostwicht",
+   "kraft": 6,
+   "angriff": [
+    1,
+    1,
+    1
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "angriffe": [
+    "{name} haucht eisigen Frost!",
+    "{name} schleudert spitze Eiskristalle!",
+    "{name} stampft – kalter Schnee stiebt hoch!"
+   ],
+   "ausgewichen": "{name} duckt sich weg.",
+   "treffer": "Ein Flämmchen tanzt los – {name} zischt und schmilzt ein Stück!",
+   "aussetzen": "{name} muss erst wieder zusammenfrieren.",
+   "hinweis": "Diego schnüffelt: {name} ist noch klein, aber aus hartem Eis – Feuer würde ihn schmelzen.",
+   "besiegt": "{name} zerrinnt zu einer kleinen Pfütze. Puh!",
+   "frieren": 0.3,
+   "frost": "{name} pustet einen eisigen Hauch – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
+   "betaeubt": "Er muss erst wieder zusammenfrieren.",
+   "ep": 5
   }
  },
  "gruppen": {
@@ -320,6 +345,13 @@
   "ruestung_runenwaechter": {
    "gegner": [
     "ruestung_stark"
+   ],
+   "flucht": false
+  },
+  "q11_waechter": {
+   "gegner": [
+    "frostwicht_jung",
+    "frostwicht_jung"
    ],
    "flucht": false
   }

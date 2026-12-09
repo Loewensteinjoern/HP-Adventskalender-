@@ -54,6 +54,27 @@ function drawWicht(fr) {
   return c;
 }
 // Frostrad: ein vom Frost verhextes Zahnrad mit Augen, Eiszacken an den Zähnen
+// Schneewolf: grau-weißer Wolf mit eisblauen Augen, von der Seite
+function drawWolf(fr) {
+  // Leinwand im Seitenverhältnis der anderen Gegner (4:5), Wolf steht unten
+  const c = mkCanvas(40, 50), g = c.getContext('2d'); g.translate(0, 17); const p = Pen(g);
+  const b = fr % 2 ? 1 : 0;
+  // Beine
+  [[9, 0], [14, 1], [25, 1], [30, 0]].forEach(([x, o]) => p.r(x, 23 + (b ? o : 1 - o), 3, 7, '#8a94a8'));
+  // Schwanz
+  p.r(2, 13 - b, 6, 3, '#c8d0dc'); p.r(1, 11 - b, 3, 3, '#eef2f8');
+  // Körper
+  p.ell(20, 18, 13, 7, '#a8b2c4'); p.ell(20, 16, 12, 5, '#c8d0dc'); p.r(12, 20, 16, 3, '#eef2f8');
+  // Kopf mit Schnauze und Ohren
+  p.ell(32, 12 + b, 6, 5, '#c8d0dc'); p.r(35, 13 + b, 5, 3, '#dfe5ee'); p.px(39, 13 + b, '#1a1a24');
+  p.r(28, 5 + b, 2, 4, '#a8b2c4'); p.r(31, 5 + b, 2, 4, '#a8b2c4');
+  p.r(32, 10 + b, 2, 2, '#2ae0ff'); p.px(33, 10 + b, '#e8ffff');
+  p.r(34, 16 + b, 4, 1, '#ffffff'); p.px(35, 17 + b, '#ffffff');
+  // Raureif im Fell
+  [[14, 13], [22, 12], [18, 15], [26, 14]].forEach(([x, y]) => p.px(x, y, '#ffffff'));
+  outline(c, '#16263e');
+  return c;
+}
 function drawFrostrad(fr) {
   const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), cx = 16, cy = 22, rot = fr % 2 ? 0.31 : 0;
   for (let k = 0; k < 8; k++) { const a = rot + k / 8 * 6.283; p.r(Math.round(cx + Math.cos(a) * 12 - 2), Math.round(cy + Math.sin(a) * 12 - 2), 5, 5, '#a88a3a'); p.px(Math.round(cx + Math.cos(a) * 14), Math.round(cy + Math.sin(a) * 14), '#e4f4ff'); }
@@ -117,8 +138,8 @@ function drawRuestung(fr, dunkel) {
   outline(c, '#1a2230');
   return c;
 }
-const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true) };
-const FOE_SCALE = { frostwicht_wache: 1.3 };
+const FOES = { schneepixie: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true) };
+const FOE_SCALE = { frostwicht_wache: 1.3, frostwicht_jung: 0.8 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };
@@ -275,6 +296,21 @@ const KB = {
       for (let y = 196; y < VIEW_H; y += 16) for (let x = (y / 16 % 2) * 16; x < VIEW_W; x += 32) p.r(x, y, 30, 14, '#565068');
       for (let i = 0; i < 120; i++) p.px(Rn() * VIEW_W, 200 + Rn() * 70, Rn() < 0.6 ? '#cfe8ff' : '#ffffff');
       p.ell(130, 252, 110, 10, 'rgba(200,230,255,0.35)'); p.ell(385, 250, 110, 10, 'rgba(200,230,255,0.35)');
+      return (this.bg = c);
+    }
+    if (this.kulisse === 'wald') {
+      // Raunwald: Nachthimmel, Reihen dunkler Tannen, Nebelschleier, verschneiter Waldboden
+      p.vgrad(0, 0, VIEW_W, 200, '#081420', '#1e3448', 7);
+      for (let i = 0; i < 40; i++) p.px(Rn() * VIEW_W, Rn() * 110, Rn() < 0.7 ? '#c8d0f0' : '#ffffff');
+      p.circ(420, 40, 14, '#e8f0ff'); p.circ(425, 37, 12, '#122236');
+      const tanne = (x, y, s, col) => { for (let i = 0; i < 5; i++) { const w = (8 + i * 7) * s, yy = y + i * 10 * s; p.ell(x, yy + 7 * s, w / 2, 6 * s, col); p.ell(x - 1, yy + 4 * s, w / 2 - 3, 2 * s, '#dfe8f6'); } p.r(x - 3, y + 52 * s, 6, 12 * s, '#2a1a12'); };
+      for (let x = -10; x < VIEW_W + 20; x += 34) tanne(x + Rn() * 12, 70 + Rn() * 16, 1.1, '#10301e');
+      p.r(0, 150, VIEW_W, 20, 'rgba(200,214,236,0.25)');
+      for (let x = 6; x < VIEW_W + 20; x += 52) tanne(x + Rn() * 16, 100 + Rn() * 14, 1.45, '#1a4a2a');
+      p.r(0, 196, VIEW_W, VIEW_H - 196, '#c8d6ea');
+      for (let x = -10; x < VIEW_W; x += 40) p.ell(x + Rn() * 20, 198 + Rn() * 6, 30, 7, '#e4ecf8');
+      for (let i = 0; i < 90; i++) p.px(Rn() * VIEW_W, 210 + Rn() * 60, Rn() < 0.5 ? '#b4c4dc' : '#ffffff');
+      p.ell(130, 252, 110, 10, '#b8c8e0'); p.ell(385, 250, 110, 10, '#b8c8e0');
       return (this.bg = c);
     }
     p.vgrad(0, 0, VIEW_W, 200, '#0c1030', '#30305a', 7);

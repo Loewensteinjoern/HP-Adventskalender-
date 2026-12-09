@@ -1,0 +1,457 @@
+{
+ "name": "Raunwald",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.44,
+  "tint": "12,28,40",
+  "particles": "schnee"
+ },
+ "kulisse": "wald",
+ "kampf": {
+  "if": [
+   "day>=11"
+  ],
+  "chance": 0.09,
+  "schonung": 5,
+  "gruppen": [
+   {
+    "g": "pixie1",
+    "ab": 2,
+    "w": 3
+   },
+   {
+    "g": "wicht1",
+    "ab": 7,
+    "w": 3,
+    "stufe": 3
+   },
+   {
+    "g": "wicht_pixie",
+    "ab": 8,
+    "w": 1,
+    "stufe": 8
+   }
+  ]
+ },
+ "tiles": [
+  "VVVVVVVVjjVVVVVVVV",
+  "VVVVVVVVjjVVVVVVVV",
+  "VVVVUnnnnnnnnUVVVV",
+  "VVVUnnnnnnnnnnUVVV",
+  "VVUUnnnnnnnnnnUUVV",
+  "VVUnnnnVVVnnnnnUVV",
+  "VUUnnnVVVVVnnnnUUV",
+  "VUnnnnnVVVnnnnnnUV",
+  "VUUnnnnnnnnnnnnUUV",
+  "jjjnnnnnnnnnnnnnUV",
+  "VUUnnnnnUUnnnnnnUV",
+  "VVUUUnnUUUUnnnUUVV",
+  "VVVVVVVVVVVVVVVVVV"
+ ],
+ "objects": [
+  {
+   "type": "waldlaterne",
+   "v": "aus",
+   "x": 3,
+   "y": 7,
+   "if": [
+    "!flag:q11_laterne_1"
+   ]
+  },
+  {
+   "type": "waldlaterne_an",
+   "v": "an",
+   "x": 3,
+   "y": 7,
+   "if": [
+    "flag:q11_laterne_1"
+   ],
+   "talk": [
+    {
+     "dialog": "waldlaterne_an"
+    }
+   ]
+  },
+  {
+   "type": "waldlaterne",
+   "v": "aus",
+   "x": 14,
+   "y": 10,
+   "if": [
+    "!flag:q11_laterne_2"
+   ]
+  },
+  {
+   "type": "waldlaterne_an",
+   "v": "an",
+   "x": 14,
+   "y": 10,
+   "if": [
+    "flag:q11_laterne_2"
+   ],
+   "talk": [
+    {
+     "dialog": "waldlaterne_an"
+    }
+   ]
+  },
+  {
+   "type": "waldlaterne",
+   "v": "aus",
+   "x": 14,
+   "y": 5,
+   "if": [
+    "!flag:q11_laterne_3"
+   ]
+  },
+  {
+   "type": "waldlaterne_an",
+   "v": "an",
+   "x": 14,
+   "y": 5,
+   "if": [
+    "flag:q11_laterne_3"
+   ],
+   "talk": [
+    {
+     "dialog": "waldlaterne_an"
+    }
+   ]
+  },
+  {
+   "type": "nebelwand",
+   "x": 7,
+   "y": 2,
+   "if": [
+    "!flag:q11_nebel"
+   ],
+   "talk": [
+    {
+     "dialog": "nebelwand"
+    }
+   ]
+  },
+  {
+   "type": "wegstein",
+   "v": "1",
+   "x": 5,
+   "y": 4,
+   "seq": "q11_nebel",
+   "seqVal": 1,
+   "talk": [
+    {
+     "if": [
+      "quest:Q11",
+      "flag:q11_laterne_1",
+      "flag:q11_laterne_2",
+      "flag:q11_laterne_3",
+      "!flag:q11_nebel_bereit"
+     ],
+     "dialog": "q11_doppelschnueffeln",
+     "set": [
+      "q11_nebel_bereit"
+     ],
+     "demo": "q11_nebel"
+    },
+    {
+     "if": [
+      "flag:q11_nebel_bereit",
+      "!flag:q11_nebel"
+     ],
+     "seq": "q11_nebel",
+     "val": 1
+    },
+    {
+     "if": [
+      "!flag:q11_nebel"
+     ],
+     "dialog": "wegstein_dunkel"
+    },
+    {
+     "dialog": "wegstein_ansehen"
+    }
+   ]
+  },
+  {
+   "type": "wegstein",
+   "v": "2",
+   "x": 7,
+   "y": 3,
+   "seq": "q11_nebel",
+   "seqVal": 2,
+   "talk": [
+    {
+     "if": [
+      "quest:Q11",
+      "flag:q11_laterne_1",
+      "flag:q11_laterne_2",
+      "flag:q11_laterne_3",
+      "!flag:q11_nebel_bereit"
+     ],
+     "dialog": "q11_doppelschnueffeln",
+     "set": [
+      "q11_nebel_bereit"
+     ],
+     "demo": "q11_nebel"
+    },
+    {
+     "if": [
+      "flag:q11_nebel_bereit",
+      "!flag:q11_nebel"
+     ],
+     "seq": "q11_nebel",
+     "val": 2
+    },
+    {
+     "if": [
+      "!flag:q11_nebel"
+     ],
+     "dialog": "wegstein_dunkel"
+    },
+    {
+     "dialog": "wegstein_ansehen"
+    }
+   ]
+  },
+  {
+   "type": "wegstein",
+   "v": "3",
+   "x": 10,
+   "y": 3,
+   "seq": "q11_nebel",
+   "seqVal": 3,
+   "talk": [
+    {
+     "if": [
+      "quest:Q11",
+      "flag:q11_laterne_1",
+      "flag:q11_laterne_2",
+      "flag:q11_laterne_3",
+      "!flag:q11_nebel_bereit"
+     ],
+     "dialog": "q11_doppelschnueffeln",
+     "set": [
+      "q11_nebel_bereit"
+     ],
+     "demo": "q11_nebel"
+    },
+    {
+     "if": [
+      "flag:q11_nebel_bereit",
+      "!flag:q11_nebel"
+     ],
+     "seq": "q11_nebel",
+     "val": 3
+    },
+    {
+     "if": [
+      "!flag:q11_nebel"
+     ],
+     "dialog": "wegstein_dunkel"
+    },
+    {
+     "dialog": "wegstein_ansehen"
+    }
+   ]
+  },
+  {
+   "type": "wegstein",
+   "v": "4",
+   "x": 12,
+   "y": 4,
+   "seq": "q11_nebel",
+   "seqVal": 4,
+   "talk": [
+    {
+     "if": [
+      "quest:Q11",
+      "flag:q11_laterne_1",
+      "flag:q11_laterne_2",
+      "flag:q11_laterne_3",
+      "!flag:q11_nebel_bereit"
+     ],
+     "dialog": "q11_doppelschnueffeln",
+     "set": [
+      "q11_nebel_bereit"
+     ],
+     "demo": "q11_nebel"
+    },
+    {
+     "if": [
+      "flag:q11_nebel_bereit",
+      "!flag:q11_nebel"
+     ],
+     "seq": "q11_nebel",
+     "val": 4
+    },
+    {
+     "if": [
+      "!flag:q11_nebel"
+     ],
+     "dialog": "wegstein_dunkel"
+    },
+    {
+     "dialog": "wegstein_ansehen"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 4,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 2,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 16,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 11,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 6,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "q11_laterne_1",
+   "x": 3,
+   "y": 7,
+   "if": [
+    "quest:Q11",
+    "flag:q11_moosbrunn",
+    "!flag:q11_laterne_1"
+   ],
+   "found": {
+    "hinweis": "q11_laterne1_hinweis",
+    "zauber": "flammula",
+    "dialog": "q11_laterne1_an",
+    "sound": "fund",
+    "set": [
+     "q11_laterne_1"
+    ]
+   }
+  },
+  {
+   "id": "q11_laterne_2",
+   "x": 14,
+   "y": 10,
+   "if": [
+    "quest:Q11",
+    "flag:q11_moosbrunn",
+    "!flag:q11_laterne_2"
+   ],
+   "found": {
+    "hinweis": "q11_laterne2_hinweis",
+    "zauber": "flammula",
+    "dialog": "q11_laterne2_an",
+    "sound": "fund",
+    "set": [
+     "q11_laterne_2"
+    ]
+   }
+  },
+  {
+   "id": "q11_laterne_3",
+   "x": 14,
+   "y": 5,
+   "if": [
+    "quest:Q11",
+    "flag:q11_moosbrunn",
+    "!flag:q11_laterne_3"
+   ],
+   "found": {
+    "hinweis": "q11_laterne3_hinweis",
+    "zauber": "flammula",
+    "dialog": "q11_laterne3_an",
+    "sound": "fund",
+    "set": [
+     "q11_laterne_3"
+    ]
+   }
+  },
+  {
+   "id": "schmuck_11",
+   "x": 12,
+   "y": 7,
+   "if": [
+    "day>=11"
+   ],
+   "found": {
+    "dialog": "schmuck_11",
+    "sound": "fund",
+    "schmuck": "11"
+   }
+  },
+  {
+   "id": "glut_raunwald",
+   "x": 6,
+   "y": 11,
+   "found": {
+    "dialog": "glut_raunwald",
+    "sound": "fund",
+    "glut": "raunwald"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 9,
+   "to": "waldpfad",
+   "tx": 12,
+   "ty": 4,
+   "dir": "left"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "to": "hueterlichtung",
+   "tx": 5,
+   "ty": 8,
+   "dir": "up"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "to": "hueterlichtung",
+   "tx": 6,
+   "ty": 8,
+   "dir": "up"
+  }
+ ]
+}

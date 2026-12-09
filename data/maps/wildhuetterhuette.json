@@ -12,7 +12,7 @@
   "T..........T",
   "T..........T",
   "T..........T",
-  "<..........T",
+  "<..........>",
   "T..........T",
   "T..........T",
   "TTTTTTTTTTTT"
@@ -77,6 +77,19 @@
      "dialog": "pflanze"
     }
    ]
+  },
+  {
+   "type": "hintertuer",
+   "x": 11,
+   "y": 5,
+   "if": [
+    "!flag:q11_moosbrunn"
+   ],
+   "talk": [
+    {
+     "dialog": "hintertuer_zu"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -135,6 +148,48 @@
      ]
     }
    ]
+  },
+  {
+   "char": "moosbrunn",
+   "x": 6,
+   "y": 6,
+   "dir": "down",
+   "wander": 1,
+   "if": [
+    "day>=11",
+    "!quest:Q07"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q11",
+      "!flag:q11_moosbrunn"
+     ],
+     "dialog": "q11_moosbrunn",
+     "set": [
+      "q11_moosbrunn"
+     ],
+     "sound": "tuer"
+    },
+    {
+     "if": [
+      "quest:Q11"
+     ],
+     "dialog": "q11_moosbrunn_warte"
+    },
+    {
+     "if": [
+      "done:Q11"
+     ],
+     "dialog": "q11_moosbrunn_danach"
+    },
+    {
+     "dialog": [
+      "moosbrunn_1",
+      "moosbrunn_2"
+     ]
+    }
+   ]
   }
  ],
  "secrets": [
@@ -166,6 +221,14 @@
    "tx": 10,
    "ty": 5,
    "dir": "left"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "to": "waldpfad",
+   "tx": 1,
+   "ty": 4,
+   "dir": "right"
   }
  ]
 }

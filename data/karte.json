@@ -126,6 +126,24 @@
       "x": 110,
       "y": 32,
       "kurz": "Das Wasserbecken"
+    },
+    "waldpfad": {
+      "x": 104,
+      "y": 86,
+      "kurz": "Waldpfad",
+      "draussen": true
+    },
+    "raunwald": {
+      "x": 118,
+      "y": 84,
+      "kurz": "Raunwald",
+      "draussen": true
+    },
+    "hueterlichtung": {
+      "x": 121,
+      "y": 74,
+      "kurz": "Hüterlichtung",
+      "draussen": true
     }
   }
 }

@@ -1,5 +1,5 @@
 {
- "version": "0.14 · Woche 2 (Tag 8–10, N08)",
+ "version": "0.15 · Woche 2 (Tag 8–11, N08)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -111,6 +111,23 @@
     "flag:q08_auftakt",
     "!flag:q08_ankunft"
    ]
+  },
+  {
+   "szene": "q11_auftakt",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q11",
+    "!flag:q11_auftakt"
+   ]
+  },
+  {
+   "szene": "q11_pixies",
+   "if": [
+    "map:hueterlichtung",
+    "quest:Q11",
+    "flag:q11_nebel",
+    "!flag:q11_pixies"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -126,7 +143,8 @@
   "haken_7": "Türchen 7 · Das Auge im Eis",
   "haken_8": "Türchen 8 · Die Winterrose",
   "haken_9": "Türchen 9 · Die Kreidekrone",
-  "haken_10": "Türchen 10 · Die Eulenbotschaft"
+  "haken_10": "Türchen 10 · Die Eulenbotschaft",
+  "haken_11": "Türchen 11 · Der Schatten am Waldrand"
  },
  "lotsen": [
   {

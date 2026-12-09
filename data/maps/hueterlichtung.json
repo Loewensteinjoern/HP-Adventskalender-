@@ -1,0 +1,186 @@
+{
+ "name": "Hüterlichtung",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.3,
+  "tint": "20,32,60",
+  "particles": "schnee"
+ },
+ "kulisse": "wald",
+ "tiles": [
+  "VVVVVVVVVVVV",
+  "VVVVUnnUVVVV",
+  "VVUnnnnnnUVV",
+  "VVnnnnnnnnVV",
+  "VUnnnnnnnnUV",
+  "VnnnnnnnnnnV",
+  "VUnnnnnnnnUV",
+  "VVUnnnnnnUVV",
+  "VVVnnjjnnVVV",
+  "VVVVVjjVVVVV"
+ ],
+ "objects": [
+  {
+   "type": "hueterstein",
+   "v": "eis",
+   "x": 5,
+   "y": 3,
+   "if": [
+    "!flag:q11_stein"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q11",
+      "flag:q11_kampf"
+     ],
+     "hinweis": "q11_stein_hinweis",
+     "zauber": "flammula",
+     "dialog": "q11_stein_frei",
+     "set": [
+      "q11_stein"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q11"
+     ],
+     "dialog": "q11_stein_bewacht"
+    },
+    {
+     "dialog": "hueterstein_eis"
+    }
+   ]
+  },
+  {
+   "type": "hueterstein",
+   "v": "frei",
+   "x": 5,
+   "y": 3,
+   "if": [
+    "flag:q11_stein"
+   ],
+   "talk": [
+    {
+     "dialog": "hueterstein_lesen"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 2,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 9,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 2,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "frostwicht_wache",
+   "x": 3,
+   "y": 5,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q11_waechter",
+    "win": {
+     "dialog": "q11_kampf_sieg",
+     "set": [
+      "q11_kampf"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q11",
+    "flag:q11_pixies",
+    "!flag:q11_kampf"
+   ]
+  },
+  {
+   "char": "frostwicht_wache",
+   "x": 8,
+   "y": 5,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q11_waechter",
+    "win": {
+     "dialog": "q11_kampf_sieg",
+     "set": [
+      "q11_kampf"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q11",
+    "flag:q11_pixies",
+    "!flag:q11_kampf"
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_lichtung",
+   "x": 10,
+   "y": 5,
+   "found": {
+    "dialog": "glut_lichtung",
+    "sound": "fund",
+    "glut": "lichtung"
+   }
+  },
+  {
+   "id": "geheim_hueterbank",
+   "x": 3,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_hueterbank",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 9,
+   "to": "raunwald",
+   "tx": 8,
+   "ty": 1,
+   "dir": "down"
+  },
+  {
+   "x": 6,
+   "y": 9,
+   "to": "raunwald",
+   "tx": 9,
+   "ty": 1,
+   "dir": "down"
+  }
+ ]
+}

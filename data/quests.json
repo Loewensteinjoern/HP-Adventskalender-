@@ -437,5 +437,37 @@
     "text": "Bring Finn seine Zimtsterne."
    }
   ]
+ },
+ "Q11": {
+  "day": 11,
+  "title": "Schatten im Raunwald",
+  "start": "q11_start",
+  "steps": [
+   {
+    "flag": "q11_moosbrunn",
+    "text": "Mailo will unbedingt los: Geh mit ihm zu Moosbrunn in die Wildhüterhütte (Innenhof → Seeweg)."
+   },
+   {
+    "flags": [
+     "q11_laterne_1",
+     "q11_laterne_2",
+     "q11_laterne_3"
+    ],
+    "text": "Frostschatten haben Moosbrunns drei Waldlaternen im Raunwald gelöscht. Lass Diego schnüffeln und bring sie wieder zum Leuchten ({n}/3)."
+   },
+   {
+    "flag": "q11_nebel",
+    "text": "Oben im Raunwald versperrt dichter Nebel den Weg. Diego und Mailo zeigen dir an den vier Wegsteinen den Weg der Hüterin – geh ihn genauso nach (A an den Steinen)."
+   },
+   {
+    "flag": "q11_kampf",
+    "text": "Auf der Hüterlichtung wartet etwas am alten Stein."
+   },
+   {
+    "flag": "q11_stein",
+    "text": "Der Hüterstein steckt unter dickem Eis. Bring ihn zum Sprechen."
+   }
+  ],
+  "haken": "haken_11"
  }
 }

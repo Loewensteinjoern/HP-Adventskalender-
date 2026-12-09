@@ -99,5 +99,16 @@
   },
   "I": {
     "paint": "eis"
+  },
+  "V": {
+    "paint": "tannenwald",
+    "solid": true
+  },
+  "U": {
+    "paint": "unterholz",
+    "kampf": true
+  },
+  "j": {
+    "paint": "waldweg"
   }
 }

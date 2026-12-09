@@ -47,7 +47,7 @@
     11,
     2
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "aktion": {
@@ -169,7 +169,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "sag": "fest_4"
@@ -602,7 +602,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "sag": "haken_0"
@@ -706,7 +706,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ton": "wuff"
@@ -731,7 +731,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "sag": "haken_1"
@@ -806,7 +806,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "sag": "haken_2_stimme"
@@ -896,7 +896,7 @@
    "ton": "schnarch"
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ort": null
@@ -965,7 +965,7 @@
    "sag": "haken_5"
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ausblenden": "krone",
@@ -1024,7 +1024,7 @@
    "ton": "schnarch"
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "sag": "haken_6"
@@ -1077,7 +1077,7 @@
     "art": "auge",
     "x": 6.5,
     "y": 6.5,
-    "zeit": 1.0,
+    "zeit": 1,
     "warten": true
    }
   },
@@ -1116,7 +1116,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ton": "zauber"
@@ -1131,7 +1131,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "blase": {
@@ -1168,7 +1168,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ton": "zauber"
@@ -1183,7 +1183,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "blase": {
@@ -1232,7 +1232,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ton": "piep"
@@ -1293,7 +1293,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ton": "turmschlag"
@@ -1410,7 +1410,7 @@
    "ton": "kalt"
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "ort": null
@@ -1555,7 +1555,7 @@
    }
   },
   {
-   "warte": 1.0
+   "warte": 1
   },
   {
    "sag": "tor_schrift"
@@ -1753,7 +1753,7 @@
     19,
     5
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "ton": "stein"
@@ -1863,7 +1863,7 @@
     15,
     6
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "ton": "tuer"
@@ -1901,7 +1901,7 @@
     15,
     4
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "ton": "tuer"
@@ -1975,7 +1975,7 @@
     4,
     4
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "sag": "q07_ankunft_eisfiguren"
@@ -1985,7 +1985,7 @@
     6,
     6
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "sag": "q07_ankunft_frostwicht"
@@ -2307,7 +2307,7 @@
     9,
     5
    ],
-   "zeit": 1.0
+   "zeit": 1
   },
   {
    "ton": "tuer"
@@ -2353,6 +2353,174 @@
   },
   {
    "sag": "q06_sternwald_3"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q11_auftakt": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    11,
+    4
+   ],
+   "zeit": 0.8
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "*spitzt die Ohren*"
+   }
+  },
+  {
+   "warte": 0.7
+  },
+  {
+   "pose": {
+    "char": "mailo",
+    "pose": null
+   }
+  },
+  {
+   "sag": "q11_mailo_auftakt"
+  },
+  {
+   "aktion": {
+    "join": "mailo",
+    "set": [
+     "q11_auftakt"
+    ]
+   }
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Wuff!"
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q11_pixies": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    5.5,
+    4
+   ],
+   "zeit": 1
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "schnee",
+    "x": 5.5,
+    "y": 3,
+    "w": 6,
+    "h": 3,
+    "zeit": 2.4
+   }
+  },
+  {
+   "sag": "q11_pixies"
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "WUFF!"
+   }
+  },
+  {
+   "ton": "wuff"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "WUFF! WUFF!"
+   }
+  },
+  {
+   "ton": "wuff"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 5.5,
+    "y": 2,
+    "w": 6,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "q11_pixies_weg"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q11_pixies"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "haken_11": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "waldpfad",
+    "kamera": [
+     8,
+     4
+    ],
+    "nacht": true,
+    "musik": "hof"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 11,
+    "x2": 11,
+    "y": 2,
+    "y2": 2,
+    "zeit": 9
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "sag": "haken_11"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ort": null
   },
   {
    "balken": false

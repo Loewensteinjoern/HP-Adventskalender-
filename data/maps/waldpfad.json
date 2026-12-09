@@ -1,0 +1,137 @@
+{
+ "name": "Waldpfad",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.38,
+  "tint": "14,30,44",
+  "particles": "schnee"
+ },
+ "kulisse": "wald",
+ "kampf": {
+  "if": [
+   "day>=11"
+  ],
+  "chance": 0.09,
+  "schonung": 5,
+  "gruppen": [
+   {
+    "g": "pixie1",
+    "ab": 2,
+    "w": 3
+   },
+   {
+    "g": "wicht1",
+    "ab": 7,
+    "w": 3,
+    "stufe": 3
+   },
+   {
+    "g": "wicht_pixie",
+    "ab": 8,
+    "w": 1,
+    "stufe": 8
+   }
+  ]
+ },
+ "tiles": [
+  "VVVVVVVVVVVVVV",
+  "VVVUUUVVVVUUVV",
+  "VVUUnnnUUUnnUV",
+  "VUUnnjjjjnnnUV",
+  "jjjjjjnnjjjjjj",
+  "VUnnnnnnnjjnUV",
+  "VUUUnnUUnnnUUV",
+  "VVVUUUUVVUUVVV",
+  "VVVVVVVVVVVVVV"
+ ],
+ "objects": [
+  {
+   "type": "laterne",
+   "x": 3,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 5,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 10,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 6,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  },
+  {
+   "type": "wegweiser",
+   "x": 10,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "wegweiser_wald"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_eichhorn",
+   "x": 4,
+   "y": 6,
+   "found": {
+    "dialog": "geheim_eichhorn",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "geheim_kratzspuren",
+   "x": 11,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_kratzspuren",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 4,
+   "to": "wildhuetterhuette",
+   "tx": 10,
+   "ty": 5,
+   "dir": "left"
+  },
+  {
+   "x": 13,
+   "y": 4,
+   "to": "raunwald",
+   "tx": 1,
+   "ty": 9,
+   "dir": "right"
+  }
+ ]
+}
