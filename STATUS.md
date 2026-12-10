@@ -8,6 +8,7 @@
   - **Abweichung:** Custodia kommt jetzt in Q12 statt Q15 (Lied des Nordwinds braucht die Schutzkuppel). Sternwald steht an Tag 12 nur auf der Sternwarte (nicht in Großer Halle/am See).
   - **Tests:** Kern-Tests 180 (Schneeball: schneller Bot ≥ 90 %, langsamer ≥ 50 %, Stillstehen/Nur-Werfen verliert; Q12: fünf verschiedene bekannte Zauber, Hinweise verraten nichts, Melodie 4/5/6/8, Turmtür vor Tag 12 zu). Neuer Rauchtest `tests/smoke_woche2c.js` spielt alles zu Fuß (falscher Zauber an Glocke 1, absichtlich falsche Glocke in der Melodie, Kampf übers Menü, echte Tasten im Minispiel). Bilder selbst angesehen.
 - **Offene Punkte:** N09 Junas Sternkarte fehlt noch (passt jetzt zur Sternwarte). Q08-Faden (Schnee in der Wärmekammer) ist bewusst noch nicht aufgegriffen – Frage an Jörn.
+- Q12 + N07 auf Jörns Wunsch auf `main` gebracht (10.12., Testlink `?testtag=12`).
 - **Nächster Schritt:** Q13 „Das geheime Archiv“.
 
 ## Stand (09.12.2026, abends) – Beginn U2: Q11 gebaut
