@@ -127,14 +127,18 @@ const SHOTS = process.argv[2] || null;
   await expect('q12_ankunft', 'Q12: Ankunft auf der Sternwarte');
   if ((await page.evaluate(() => window.__npcs())).filter(c => c === 'pixie_wache').length !== 2) errors.push('Q12: Zwei Schneepixies an den Glocken erwartet');
   await shot('q12b_ankunft');
-  for (let i = 0; i < 80 && (await st()).mode !== 'kampf'; i++) { if ((await st()).dialog) await drain(); else await wait(150); }
-  if ((await st()).mode !== 'kampf') errors.push('Q12: Die Pixies greifen nicht an');
-  else {
-    const k0 = await kb(); if (!k0 || k0.gegner.length !== 2 || k0.gegner.some(g => g.id !== 'schneepixie_klein')) errors.push('Q12: Kampf hat nicht zwei kleine Schneepixies');
-    await wait(1200); await shot('q12c_kampf'); await kaempfe();
+  for (let versuch = 0; versuch < 4 && !(await st()).flags.q12_kampf; versuch++) {
+    for (let i = 0; i < 80 && (await st()).mode !== 'kampf'; i++) { if ((await st()).dialog) await drain(); else await wait(150); }
+    if ((await st()).mode !== 'kampf') { errors.push('Q12: Die Pixies greifen nicht an'); break; }
+    if (versuch === 0) {
+      const k0 = await kb(); if (!k0 || k0.gegner.length !== 2 || k0.gegner.some(g => g.id !== 'schneepixie_klein')) errors.push('Q12: Kampf hat nicht zwei kleine Schneepixies');
+      await wait(1200); await shot('q12c_kampf');
+    }
+    await kaempfe();
+    for (let i = 0; i < 30 && (await st()).mode === 'kampf'; i++) await key('Enter', 1, 150);
+    await drain(); if ((await st()).mode === 'stufe') { await key('Enter', 1, 300); await drain(); }
+    if (!(await st()).flags.q12_kampf) console.log('Hinweis: Pixie-Kampf verloren (Versuch ' + (versuch + 1) + '), es geht kurz davor weiter');
   }
-  for (let i = 0; i < 30 && (await st()).mode === 'kampf'; i++) await key('Enter', 1, 150);
-  await drain(); if ((await st()).mode === 'stufe') { await key('Enter', 1, 300); await drain(); }
   await expect('q12_kampf', 'Q12: Pixies vertrieben');
   if ((await ex()).marken.indexOf('sternwald') < 0) errors.push('Q12: Sternwald trägt kein goldenes „!“');
   await npc('sternwald'); await expect('q12_sternwald', 'Q12: Sternwald erzählt vom Nordwind');
