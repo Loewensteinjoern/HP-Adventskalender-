@@ -495,9 +495,34 @@
    "talk": [
     {
      "if": [
-      "flag:q12_lied"
+      "flag:q12_lied",
+      "!flag:sternbilder"
      ],
-     "dialog": "fernrohr_norden"
+     "dialog": "fernrohr_karte",
+     "minigame": {
+      "type": "fernrohr",
+      "raetsel": "sternbilder"
+     },
+     "win": {
+      "dialog": "fernrohr_geschafft",
+      "set": ["sternbilder"],
+      "glut": "fernrohr",
+      "sound": "fund"
+     }
+    },
+    {
+     "if": [
+      "flag:sternbilder"
+     ],
+     "dialog": "fernrohr_frei",
+     "minigame": {
+      "type": "fernrohr",
+      "raetsel": "sternbilder",
+      "frei": true
+     },
+     "win": {
+      "dialog": "fernrohr_zu"
+     }
     },
     {
      "dialog": "fernrohr"

@@ -5262,12 +5262,10 @@
   [
    "",
    "Ein großes Messingfernrohr. Durch die Linse sieht man viel mehr Sterne als mit bloßem Auge – und Wolken, die von Norden heranziehen."
-  ]
- ],
- "fernrohr_norden": [
+  ],
   [
    "",
-   "Durch das Fernrohr sieht man weit im Norden die Berge. Dahinter, ganz klein, dunkle Mauern im Schnee. Ruinen?"
+   "Jetzt ist keine Zeit zum Sterneschauen. Später vielleicht."
   ]
  ],
  "sternwarte_globus": [
@@ -5344,10 +5342,6 @@
   [
    "",
    "In der Nacht trägt der Nordwind die Melodie weiter – über den Raunwald, über die Berge, immer weiter nach Norden."
-  ],
-  [
-   "",
-   "Weit hinten, wo im Schnee alte Mauern liegen, glimmt für einen Augenblick ein blaues Licht auf. Dann ist es wieder dunkel."
   ]
  ],
  "schmuck_12": [
@@ -5452,6 +5446,62 @@
   [
    "joern",
    "Kurz verschnaufen? Mats wartet – sprich ihn einfach noch mal an."
+  ]
+ ],
+ "fernrohr_karte": [
+  [
+   "",
+   "Am Fernrohr klemmt eine alte Sternkarte. Fünf Sternbilder sind mit verblasster Tinte eingekreist – in derselben Handschrift wie auf dem Hüterstein."
+  ],
+  [
+   "joern",
+   "Die hat die letzte Hüterin gezeichnet. Ob du die fünf am Himmel findest?"
+  ],
+  [
+   "",
+   "Schwenke das Fernrohr mit dem Steuerkreuz. Liegt das gesuchte Sternbild im Fadenkreuz, wähle es mit A."
+  ]
+ ],
+ "fernrohr_abbruch": [
+  [
+   "",
+   "Charly nimmt das Auge vom Fernrohr. Die Sternkarte bleibt hier – was sie gefunden hat, ist eingetragen."
+  ]
+ ],
+ "fernrohr_geschafft": [
+  [
+   "charly",
+   "Alle fünf! Der Phönix, die Eule, die Glocke, der Fuchs – und der kleine Hund."
+  ],
+  [
+   "joern",
+   "Der kleine Hund sieht ja aus wie Diego."
+  ],
+  [
+   "diego",
+   "Wuff!"
+  ],
+  [
+   "",
+   "Unter der Karte steckt etwas Warmes: ein Glutsplitter. Die Hüterin hat ihn für jemanden aufgehoben, der ihre Sterne findet."
+  ]
+ ],
+ "fernrohr_frei": [
+  [
+   "",
+   "Charly schaut noch einmal durch das Fernrohr. Die Sternbilder der Hüterin funkeln golden."
+  ]
+ ],
+ "fernrohr_zu": [
+  [
+   "",
+   "Charly nimmt das Auge vom Fernrohr. Der Himmel ist plötzlich wieder ganz groß."
+  ]
+ ],
+ "haken_12_licht": [
+  [
+   "",
+   "Weit hinten, wo im Schnee alte Mauern liegen, glimmt für einen Augenblick ein blaues Licht auf. Dann ist es wieder dunkel."
   ]
  ]
 }

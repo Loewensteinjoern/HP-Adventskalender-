@@ -86,12 +86,14 @@ function boot() {
     window.__frage = () => (G.frage ? { titel: G.frage.titel, opts: G.frage.opts.slice() } : null);
     window.__ordnenRest = () => (G.ordnenRest ? G.ordnenRest.map(t => t.id) : null);
     window.__mini = () => (G.mini ?{ type: G.mini.type || 'takt', phase: G.mini.phase, seq: G.mini.seq ? G.mini.seq.slice() : [], round: G.mini.round, hour: G.mini.hour, ziel: G.mini.fragen ? (G.mini.fragen[G.mini.round] || {}).stunde : null, muster: G.mini.muster, idx: G.mini.idx,
+      fernrohr: G.mini.type === 'fernrohr' ? { az: G.mini.v.az, alt: G.mini.v.alt, aktiv: G.mini.aktiv, ziel: G.fernrohrZiel(), tipp: G.mini.tipp, msg: G.mini.msgT > 0 ? G.mini.msg : null, phase: G.mini.phase } : null,
       schneeball: G.mini.type === 'schneeball' ? { x: G.mini.S.x, treffer: G.mini.S.treffer, ziel: G.mini.S.ziel, autsch: G.mini.S.autsch, baelle: G.mini.S.baelle.length, geworfen: G.mini.S.geworfen || 0, phase: G.mini.phase, fehl: G.mini.fehl, hilfe: G.mini.hilfe, versuch: G.mini.versuch } : null,
       lauf: G.mini.type === 'lauf' ? { S: Object.assign({}, G.mini.S), strecke: G.mini.strecke, fehl: G.mini.fehl, hilfe: G.mini.hilfe } : null,
       schollen: G.mini.type === 'schollen' ? { row: G.mini.row, x: G.mini.x, lanes: G.mini.lanes, raetsel: G.mini.cfg.raetsel, fehl: G.mini.fehl, tWasser: G.mini.tWasser, tempoFaktor: G.mini.tempoFaktor,
         istScholle: schollenIstScholle(G.mini.row),
         frei: schollenIstScholle(G.mini.row) ? Array.from({ length: SCHOLLEN.COLS }, (_, c) => schollenDeckt(G.mini.raetsel, G.mini.row, c, G.mini.tWasser, G.mini.tempoFaktor)) : null } : null } : null);
     window.__miniBot = an => { G.miniBot = !!an; };
+    window.__fernrohrBlick = (az, alt) => { if (G.mini && G.mini.type === 'fernrohr') G.mini.v = { az, alt }; };
     window.__pickSpell = z => { UI.sel = G.spells().indexOf(z); return G.mode; };
     window.__teleport = (x, y, d) => { G.enterMap(G.mapId, x, y, d); };
     window.__kampf = () => (G.mode === 'kampf' && KB.F ? { phase: KB.phase, ende: KB.F.ende, waerme: KB.F.waerme, max: KB.F.max, gegner: KB.F.gegner.map(e => ({ id: e.id, kraft: e.kraft })), aktionen: KB.akts().map(a => a.art), ok: KB.akts().map(a => a.ok), energie: KB.F.energie, kakao: KB.F.kakao, eingefroren: KB.F.eingefroren, kochen: KB.F.kochen, schwaeche: KB.F.gegner.map(e => DATA.kampf.gegner[e.id].schwaeche), sel: KB.sel, zsel: KB.zsel, zauber: KB.F.zauber.slice(), ziel: KB.pend ? KB.pend.ziel : null } : null);

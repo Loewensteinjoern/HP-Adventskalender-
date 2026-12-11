@@ -185,6 +185,41 @@ const SHOTS = process.argv[2] || null;
   if ((await st()).done.indexOf('Q12') < 0) errors.push('Q12 nicht abgeschlossen');
   await shot('q12g_joern');
   await secret('schmuck_12'); await secret('glut_sternwarte');
+  // Fernrohr: Sternkarte der Hüterin – fünf Sternbilder am Himmel suchen
+  const fr = () => page.evaluate(() => (window.__mini() || {}).fernrohr || null);
+  const anFernrohr = async () => { await walk(12, 8); await key('ArrowUp', 1, 300); await key('Enter', 1, 300); await drain(); };
+  await anFernrohr();
+  let F = await fr();
+  if (!F || F.ziel !== 'phoenix') errors.push('Fernrohr: Sternkarten-Spiel startet nicht (oder sucht nicht zuerst den Phönix)');
+  else {
+    await page.keyboard.down('ArrowRight'); await wait(600); await page.keyboard.up('ArrowRight'); await wait(150);
+    await page.keyboard.down('ArrowUp'); await wait(400); await page.keyboard.up('ArrowUp'); await wait(150);
+    const F2 = await fr(); if (!(F2.az > F.az + 5) || !(F2.alt > F.alt + 3)) errors.push('Fernrohr: Steuerkreuz schwenkt das Fernrohr nicht');
+    await shot('q12h_fernrohr');
+    const B = {"phoenix": [10, 55], "eule": [-55, 40], "glocke": [-20, 22], "fuchs": [60, 25], "hund": [35, 45], "hirsch": [-70, 65], "laterne": [75, 55], "schluessel": [-45, 14], "krone": [-15, 74]};
+    await page.evaluate(b => window.__fernrohrBlick(b[0], b[1]), [0, 6]); await wait(300);
+    if ((await fr()).aktiv !== 'ruine' || !(await st()).flags.ruine_gesehen) errors.push('Fernrohr: Ruine im Norden nicht zu sehen');
+    await shot('q12i_ruine');
+    // zweimal ein falsches Sternbild → Tipp erscheint
+    await page.evaluate(b => window.__fernrohrBlick(b[0], b[1]), B.laterne); await wait(200); await key('Enter', 1, 200);
+    if ((await st()).flags.stern_phoenix) errors.push('Fernrohr: falsches Sternbild zählt trotzdem');
+    await key('Enter', 1, 200); if (!(await fr()).tipp) errors.push('Fernrohr: Nach zwei Fehlern kommt kein Tipp');
+    await page.evaluate(b => window.__fernrohrBlick(b[0], b[1]), B.phoenix); await wait(200); await key('Enter', 1, 300);
+    if (!(await st()).flags.stern_phoenix) errors.push('Fernrohr: Phönix im Fadenkreuz wird nicht erkannt');
+    // zwischendurch weggehen: Fortschritt bleibt
+    await key('x', 1, 300); await drain();
+    if ((await st()).mode === 'mini') errors.push('Fernrohr: B beendet den Blick nicht');
+    await anFernrohr();
+    if (((await fr()) || {}).ziel !== 'eule') errors.push('Fernrohr: Fortschritt nach dem Weggehen verloren');
+    for (const id of ['eule', 'glocke', 'fuchs', 'hund']) {
+      await page.evaluate(b => window.__fernrohrBlick(b[0], b[1]), B[id]); await wait(200); await key('Enter', 1, 300);
+      if (!(await st()).flags['stern_' + id]) errors.push('Fernrohr: ' + id + ' nicht erkannt');
+    }
+    for (let i = 0; i < 30 && (await st()).mode === 'mini'; i++) await wait(200);
+    await drain();
+  }
+  await expect('sternbilder', 'Fernrohr: alle fünf Sternbilder gefunden');
+  if ((await page.evaluate(() => window.__warm())).glut.indexOf('fernrohr') < 0) errors.push('Fernrohr: Glutsplitter fehlt');
   if ((await ex()).schmuck < 1) errors.push('Q12: Tagesschmuck fehlt');
   await reise('sternstiege'); await secret('geheim_sternritzung'); await secret('geheim_eulenfeder_stiege');
 
@@ -234,5 +269,5 @@ const SHOTS = process.argv[2] || null;
 
   await browser.close();
   if (errors.length) { console.error('Q12/N07-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q12/N07-Test ok: Sternwarte zu Fuß, Pixie-Kampf, fünf Glocken, Custodia, Nordwind-Melodie, Schneeballschlacht, Haken 12, keine Konsolenfehler.');
+  console.log('Q12/N07-Test ok: Sternwarte zu Fuß, Pixie-Kampf, fünf Glocken, Custodia, Nordwind-Melodie, Fernrohr mit fünf Sternbildern und Ruine, Schneeballschlacht, Haken 12, keine Konsolenfehler.');
 })().catch(e => { console.error(e); process.exit(1); });

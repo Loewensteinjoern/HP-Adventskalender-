@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -119,7 +119,7 @@ function validateData() {
 
   // Szenen (data/szenen.json)
   const objIds = new Set(); Object.keys(maps).forEach(mid => (maps[mid].objects || []).forEach(o => { if (o.id) objIds.add(o.id); }));
-  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour', 'lotse', 'pose'];
+  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour', 'lotse', 'pose', 'fernrohr'];
   const posOk = (mid, x, y) => maps[mid] && !tileSolid(maps[mid], x, y);
   Object.keys(DATA.szenen || {}).forEach(id => {
     const where = 'Szene ' + id;
@@ -196,6 +196,21 @@ function validateData() {
     if (P.type === 'schollen') {
       if (!(P.stufen >= 3) || !(P.speedStart > 0) || !(P.speedStep >= 0)) E('Rätsel ' + id + ': Schollenweg-Daten ungültig');
       if (!schollenSimuliere(P, schollenBot, 1).ziel) E('Rätsel ' + id + ': Schollenweg ist mit dem Test-Mitspieler nicht schaffbar');
+      return;
+    }
+    if (P.type === 'fernrohr') {
+      // Fernrohr: fünf verschiedene Ziel-Sternbilder; alle Sternbilder erreichbar, weit genug auseinander, im Fadenkreuz eindeutig
+      const B = P.sternbilder || {}, ids = Object.keys(B);
+      if (!Array.isArray(P.ziele) || P.ziele.length !== 5 || new Set(P.ziele).size !== 5 || P.ziele.some(z => !B[z])) E('Rätsel ' + id + ': braucht fünf verschiedene Ziel-Sternbilder');
+      if (!P.start || P.start.alt < HIMMEL.ALT_MIN || P.start.alt > HIMMEL.ALT_MAX) E('Rätsel ' + id + ': Startblick ungültig');
+      ids.forEach(b => {
+        const S = B[b];
+        if (!S.name || !Array.isArray(S.sterne) || S.sterne.length < 5) E('Rätsel ' + id + ': Sternbild ' + b + ' unvollständig');
+        if (S.az < HIMMEL.AZ_MIN || S.az > HIMMEL.AZ_MAX || S.alt < HIMMEL.ALT_MIN || S.alt > HIMMEL.ALT_MAX) E('Rätsel ' + id + ': Sternbild ' + b + ' liegt außerhalb des Schwenkbereichs');
+        (S.linien || []).forEach(l => { if (!S.sterne[l[0]] || !S.sterne[l[1]]) E('Rätsel ' + id + ': Sternbild ' + b + ' hat eine Linie ohne Stern'); });
+        if (himmelImKreuz(P, { az: S.az, alt: S.alt }) !== b) E('Rätsel ' + id + ': Sternbild ' + b + ' im Fadenkreuz nicht eindeutig');
+        ids.forEach(b2 => { if (b2 > b && Math.hypot(S.az - B[b2].az, S.alt - B[b2].alt) < 3 * HIMMEL.FANG) E('Rätsel ' + id + ': Sternbilder ' + b + ' und ' + b2 + ' liegen zu dicht'); });
+      });
       return;
     }
     if (P.type === 'schneeball') {

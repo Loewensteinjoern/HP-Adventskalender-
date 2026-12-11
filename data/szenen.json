@@ -2725,7 +2725,66 @@
    "sag": "haken_12"
   },
   {
-   "warte": 0.5
+   "kamera": [
+    11.5,
+    6
+   ],
+   "zeit": 1.4
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "fernrohr": {
+    "an": true,
+    "von": [
+     12,
+     7
+    ],
+    "az": 0,
+    "alt": 34,
+    "zeit": 2.2
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "fernrohr": {
+    "az": 0,
+    "alt": 9,
+    "zeit": 3
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "fernrohr": {
+    "licht": true,
+    "zeit": 1.2
+   }
+  },
+  {
+   "sag": "haken_12_licht"
+  },
+  {
+   "fernrohr": {
+    "licht": false,
+    "zeit": 1
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "fernrohr": {
+    "an": false,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 0.4
   },
   {
    "ort": null

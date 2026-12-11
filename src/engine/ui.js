@@ -344,6 +344,7 @@ const UI = {
     if (M.type === 'lauf') return this.lauf(G, M, time);
     if (M.type === 'schollen') return this.schollen(G, M, time);
     if (M.type === 'schneeball') return this.schneeball(G, M, time);
+    if (M.type === 'fernrohr') return this.fernrohr(G, M, time);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -507,6 +508,44 @@ const UI = {
   },
   // Schneeballschlacht (N07): Innenhof am Abend. Oben die Schneeburgen der Tannenhirsche, unten Charly.
   // Ein Schatten im Schnee zeigt, wo ein Ball landen wird – er wird größer, je näher der Ball kommt.
+  // Blick durchs Fernrohr: links die Sternkarte der Hüterin, rechts die Linse
+  fernrohr(G, M, time) {
+    const c = R.ctx, p = Pen(c), P = M.raetsel, f = G.save.flags, W = VIEW_W, H = VIEW_H;
+    p.r(0, 0, W, H, '#05060c');
+    const LX = 326, LY = 178, LR = 166;
+    himmelBild(c, P, M.v, time, { cx: LX, cy: LY, r: LR, k: 6, aktiv: M.aktiv, gefunden: Object.fromEntries(P.ziele.filter(id => f['stern_' + id]).map(id => [id, true])), kreuz: true });
+    // Richtung und Höhe unter der Linse
+    const ri = M.v.az < -67 ? 'Westen' : M.v.az < -22 ? 'Nordwesten' : M.v.az <= 22 ? 'Norden' : M.v.az <= 67 ? 'Nordosten' : 'Osten';
+    R.text(ri + ' · Höhe ' + Math.round(M.v.alt) + '°', LX, 368, { size: 11, align: 'center', color: '#c8b898' });
+    // Sternkarte (Pergament)
+    p.r(8, 10, 150, 336, '#d9c49a'); p.r(8, 10, 150, 2, '#f0e0b8'); p.r(8, 344, 150, 2, '#9a7a4a'); p.r(8, 10, 2, 336, '#b8a070'); p.r(156, 10, 2, 336, '#9a7a4a');
+    R.text(M.frei ? 'Sternkarte' : 'Sternkarte der Hüterin', 83, 30, { size: 12, align: 'center', color: '#3a2a1e', serif: true, weight: 700, shadow: false });
+    const ziel = G.fernrohrZiel();
+    if (ziel) {
+      const b = P.sternbilder[ziel];
+      R.text('Gesucht:', 83, 50, { size: 10, align: 'center', color: '#6a5030', shadow: false });
+      R.text(b.name, 83, 66, { size: 13, align: 'center', color: '#3a2a1e', weight: 700, shadow: false });
+      p.r(22, 74, 122, 92, '#cdb688'); himmelSkizze(c, b, 83, 120, 3.4);
+      if (M.tipp) R.wrap('Tipp: Es steht ' + himmelRichtung(b.az, b.alt) + '.', 126, 10, 600).forEach((l, i) => R.text(l, 83, 182 + i * 13, { size: 10, align: 'center', color: '#8a3a1e', weight: 600, shadow: false }));
+    } else {
+      R.wrap(M.frei ? 'Alle fünf Sternbilder sind gefunden. Schau dich in Ruhe um.' : 'Alle gefunden!', 126, 10, 600).forEach((l, i) => R.text(l, 83, 56 + i * 13, { size: 10, align: 'center', color: '#3a2a1e', shadow: false }));
+    }
+    P.ziele.forEach((id, i) => {
+      const y = 224 + i * 18, ok = f['stern_' + id], aktuell = id === ziel;
+      p.r(18, y - 9, 10, 10, ok ? '#4f6b2a' : '#b8a070'); if (ok) R.text('✓', 23, y, { size: 10, align: 'center', color: '#fff2b0', shadow: false, weight: 700 });
+      R.text(ok || aktuell ? P.sternbilder[id].name : '? ? ?', 34, y, { size: 10, color: aktuell ? '#3a2a1e' : ok ? '#4f6b2a' : '#8a7050', weight: aktuell ? 700 : 600, shadow: false });
+    });
+    R.text('◀▲▼▶ schwenken', 83, 326, { size: 9, align: 'center', color: '#5a4228', shadow: false });
+    R.text('A: auswählen · B: zurück', 83, 339, { size: 9, align: 'center', color: '#5a4228', shadow: false });
+    // Ruine beschreiben, wenn sie im Blick ist; sonst Meldungen
+    let msg = M.msgT > 0 ? M.msg : null;
+    if (!msg && M.aktiv === 'ruine') msg = 'Weit im Norden, hinter den Bergen: dunkle Mauern im Schnee. Ruinen?';
+    if (msg) {
+      const lines = R.wrap(msg, 280, 12, 600), y0 = 292;
+      c.fillStyle = 'rgba(8,6,16,0.78)'; c.fillRect(LX - 148, y0 - 14, 296, lines.length * 16 + 10);
+      lines.forEach((l, i) => R.text(l, LX, y0 + 2 + i * 16, { size: 12, align: 'center', color: M.aktiv === 'ruine' && !(M.msgT > 0) ? '#bfe0ff' : '#ffd36a', weight: 600 }));
+    }
+  },
   schneeball(G, M, time) {
     const c = R.ctx, p = Pen(c), P = M.raetsel, S = M.S, W = VIEW_W, H = VIEW_H, COLS = SCHNEEBALL.COLS;
     const colX = k => Math.round(W / 2 + (k - (COLS - 1) / 2) * 84), BY = 128, CY = 318;

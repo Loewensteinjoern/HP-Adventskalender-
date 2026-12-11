@@ -340,6 +340,24 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(C.condsOk(tuer.if, vorher) && !C.condsOk(tuer.if, Object.assign({}, vorher, { day: 12 })), 'Q12: Die Tür zur Sternwarte ist vor Tag 12 verschlossen, ab Tag 12 offen');
 }
 
+// --- Fernrohr der Sternwarte: Sternbilder suchen ---
+{
+  const P = D.puzzles.sternbilder, B = P.sternbilder, ids = Object.keys(B), H = C.HIMMEL;
+  ok(P.type === 'fernrohr' && P.ziele.length === 5 && new Set(P.ziele).size === 5 && ids.length > 5, 'Fernrohr: fünf verschiedene gesuchte Sternbilder und weitere zum Verwechseln');
+  ok(H.AZ_MAX - H.AZ_MIN === 180 && H.ALT_MAX >= 75, 'Fernrohr: Schwenkbereich 180° nach links/rechts und fast bis senkrecht nach oben');
+  ok(ids.every(id => C.himmelImKreuz(P, { az: B[id].az, alt: B[id].alt }) === id), 'Fernrohr: jedes Sternbild lässt sich ins Fadenkreuz nehmen und ist dort eindeutig');
+  ok(ids.every(a => ids.every(b => a === b || Math.hypot(B[a].az - B[b].az, B[a].alt - B[b].alt) >= 3 * H.FANG)), 'Fernrohr: Sternbilder liegen weit genug auseinander');
+  const form = id => JSON.stringify(B[id].sterne);
+  ok(new Set(ids.map(form)).size === ids.length, 'Fernrohr: kein Sternbild sieht aus wie ein anderes');
+  ok(C.himmelImKreuz(P, { az: P.ruine.az, alt: H.ALT_MIN }) === 'ruine', 'Fernrohr: Die Ruine im Norden ist tief am Horizont zu sehen');
+  let v = { az: 0, alt: 20 }; for (let i = 0; i < 600; i++) v = C.himmelSchwenk(v, 1, 1, 0.05);
+  ok(v.az === H.AZ_MAX && v.alt === H.ALT_MAX, 'Fernrohr: Schwenken bleibt im erlaubten Bereich');
+  ok(/Nordosten/.test(C.himmelRichtung(45, 40)) && /hoch oben/.test(C.himmelRichtung(0, 70)), 'Fernrohr: Tipps nennen Himmelsrichtung und Höhe');
+  const fr = D.maps.sternwarte.objects.find(o => o.type === 'fernrohr');
+  ok(C.condsOk(fr.talk[0].if, { flags: { q12_lied: true }, day: 12, done: ['Q12'], followers: [], glut: 0, map: 'sternwarte' }) && !C.condsOk(fr.talk[0].if, { flags: {}, day: 12, done: [], followers: [], glut: 0, map: 'sternwarte' }), 'Fernrohr: Die Sternkarte gibt es erst nach dem Lied des Nordwinds');
+  ok(D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.licht) && D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.an === true), 'Haken 12: zoomt ins Fernrohr und zeigt das blaue Licht in der Ruine');
+}
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);

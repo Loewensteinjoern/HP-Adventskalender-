@@ -665,6 +665,11 @@ const G = {
       this.mini = { cfg, onWin, type: 'schneeball', raetsel: DATA.puzzles[cfg.raetsel], round: 0, fehl: 0, versuch: 0 };
       this.schneeballStart(); this.mode = 'mini'; return;
     }
+    if (cfg.type === 'fernrohr') {
+      const P = DATA.puzzles[cfg.raetsel];
+      this.mini = { cfg, onWin, type: 'fernrohr', raetsel: P, frei: !!cfg.frei, v: { az: P.start.az, alt: P.start.alt }, phase: 'such', t: 0, such: 0, fehl: 0, tipp: false, msg: null, msgT: 0, aktiv: null };
+      this.mode = 'mini'; AU.sfx('zahnrad'); return;
+    }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
     this.mini = { cfg, onWin, round: 0, seq, phase: 'show', t: -0.6, idx: -1, pos: 0, lit: null, litT: 0 };
@@ -676,6 +681,7 @@ const G = {
     if (this.mini.type === 'lauf') return this.updateLauf(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
+    if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -851,6 +857,37 @@ const G = {
       if (S.ende === 'sieg') { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); return; }
       if (S.ende === 'verloren') { M.phase = 'fail'; M.t = 0; M.fehl++; return; }
     }
+  },
+  // Fernrohr der Sternwarte: den Nachthimmel absuchen und die Sternbilder der Sternkarte finden (Fortschritt bleibt gespeichert)
+  fernrohrZiel() {
+    const M = this.mini, f = this.save.flags;
+    return M.frei ? null : M.raetsel.ziele.find(id => !f['stern_' + id]) || null;
+  },
+  updateFernrohr(dt) {
+    const M = this.mini, P = M.raetsel, f = this.save.flags;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say(M.frei ? 'fernrohr_zu' : 'fernrohr_abbruch'); return; }
+    M.t += dt; if (M.msgT > 0) M.msgT -= dt;
+    if (M.phase === 'fertig') { IN.clear(); if (M.t > 2.2) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); } return; }
+    const dx = (IN.isDown('right') ? 1 : 0) - (IN.isDown('left') ? 1 : 0), dy = (IN.isDown('up') ? 1 : 0) - (IN.isDown('down') ? 1 : 0);
+    if (dx || dy) M.v = himmelSchwenk(M.v, dx, dy, Math.min(dt, 0.1));
+    M.aktiv = himmelImKreuz(P, M.v);
+    if (M.aktiv === 'ruine' && !f.ruine_gesehen) { f.ruine_gesehen = true; this.persist(); }
+    const ziel = this.fernrohrZiel();
+    if (ziel) { M.such += dt; if (M.such > 45) M.tipp = true; }
+    const a = IN.take('a'); IN.clear();
+    if (!a) return;
+    if (!M.aktiv || M.aktiv === 'ruine') { M.msg = M.aktiv === 'ruine' ? 'Die Mauern im Norden – kein Sternbild.' : 'Da ist nur Himmel. Schwenk das Fernrohr weiter!'; M.msgT = 1.8; AU.sfx('blip'); return; }
+    const name = P.sternbilder[M.aktiv].name;
+    if (M.frei || !ziel) { M.msg = name; M.msgT = 2; AU.note('E5'); return; }
+    if (M.aktiv === ziel) {
+      f['stern_' + ziel] = true; this.persist(); AU.sfx('fund');
+      M.such = 0; M.tipp = false; M.fehl = 0;
+      if (!this.fernrohrZiel()) { M.phase = 'fertig'; M.t = 0; M.msg = 'Alle fünf Sternbilder gefunden!'; M.msgT = 3; return; }
+      M.msg = name + ' – gefunden!'; M.msgT = 2.2; return;
+    }
+    if (f['stern_' + M.aktiv]) { M.msg = name + ' hast du schon gefunden.'; M.msgT = 1.8; return; }
+    M.fehl++; if (M.fehl >= 2) M.tipp = true;
+    M.msg = 'Das ist ' + name.replace(/^Der /, 'der ').replace(/^Die /, 'die ') + ' – nicht das gesuchte Sternbild.'; M.msgT = 2.2; AU.sfx('puff');
   },
   // Nikolaus-Minispiel: Päckchen fallen lassen, verschieben, drehen, Reihen voll machen
   tetrisEmptyBoard() { return Array.from({ length: TETRIS_ROWS }, () => Array(TETRIS_COLS).fill(null)); },

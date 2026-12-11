@@ -45,7 +45,7 @@ const SZ = {
   },
   ende() {
     const a = this.a; this.a = null;
-    this.balkenZiel = 0; this.kamera = null; G.autoPath = null;
+    this.balkenZiel = 0; this.kamera = null; G.autoPath = null; this.fern = null;
     if (G.ortAlt) this.ortZurueck();
     G.mode = 'play';
     if (a && a.cb) a.cb(); else G.next();
@@ -101,6 +101,18 @@ const SZ = {
       this.warten('fade');
     }
     else if (st.schwarz) { G.fade = { t: 0, door: null, done: false, aktion: st.schwarz }; this.warten('fade'); }
+    else if (st.fernrohr) {
+      // Blick durchs Fernrohr (Haken): an (Linse wächst aus dem Fernrohr), schwenken (az/alt), licht (blaues Licht in der Ruine), an:false
+      const o = st.fernrohr, dauer = o.zeit || 1.5, F = this.fern;
+      if (o.an === true) this.fern = { v0: { az: o.az || 0, alt: o.alt || 20 }, v1: { az: o.az || 0, alt: o.alt || 20 }, vt0: G.time, vd: 0.01, auf0: 0, auf1: 1, at0: G.time, ad: dauer, von: o.von || null, licht: null };
+      else if (o.an === false && F) { F.auf0 = this.fernAuf(); F.auf1 = 0; F.at0 = G.time; F.ad = dauer; }
+      else if (F) {
+        if ('az' in o || 'alt' in o) { F.v0 = this.fernBlick(); F.v1 = { az: 'az' in o ? o.az : F.v0.az, alt: 'alt' in o ? o.alt : F.v0.alt }; F.vt0 = G.time; F.vd = dauer; }
+        if (o.licht === true) { F.licht = G.time; F.lichtAus = null; }
+        if (o.licht === false) F.lichtAus = G.time;
+      }
+      this.warten('zeit', { dauer, fertig: o.an === false ? () => { this.fern = null; } : null });
+    }
     else if (st.tour) G.tourStart();
     else if (st.lotse) G.guideSpawn(Array.isArray(st.lotse) ? { x: st.lotse[0], y: st.lotse[1] } : null);
   },
@@ -136,6 +148,18 @@ const SZ = {
     });
   },
   // Overlays über der Welt (unter der Dialogbox)
+  fernAuf() { const F = this.fern; if (!F) return 0; const k = clamp((G.time - F.at0) / F.ad, 0, 1), e = k * k * (3 - 2 * k); return F.auf0 + (F.auf1 - F.auf0) * e; },
+  fernBlick() { const F = this.fern, k = clamp((G.time - F.vt0) / F.vd, 0, 1), e = k * k * (3 - 2 * k); return { az: F.v0.az + (F.v1.az - F.v0.az) * e, alt: F.v0.alt + (F.v1.alt - F.v0.alt) * e }; },
+  // Linse wächst aus dem Fernrohr heraus bis fast über das ganze Bild, außen wird es schwarz
+  fernZeichnen(c, time) {
+    const F = this.fern, k = this.fernAuf(); if (!F || k <= 0.001) return;
+    const P = DATA.puzzles.sternbilder;
+    const sx = F.von ? F.von[0] * TILE + 16 - R.cam.x : VIEW_W / 2, sy = F.von ? F.von[1] * TILE - 14 - R.cam.y : VIEW_H / 2;
+    const cx = sx + (VIEW_W / 2 - sx) * k, cy = sy + (VIEW_H / 2 - sy) * k, r = 6 + 142 * k;
+    c.fillStyle = 'rgba(0,0,0,' + Math.min(1, k * 1.4).toFixed(3) + ')'; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    const L = F.licht === null ? 0 : clamp((time - F.licht) / 0.9, 0, 1) * (0.8 + 0.2 * Math.sin(time * 5.3)) * Math.min(1, k * 1.2) * (F.lichtAus ? clamp(1 - (time - F.lichtAus) / 0.9, 0, 1) : 1);
+    himmelBild(c, P, this.fernBlick(), time, { cx, cy, r, k: 6 * (0.55 + 0.45 * k), licht: L });
+  },
   draw(time) {
     const c = R.ctx;
     this.fxList.forEach(f => {
@@ -197,6 +221,7 @@ const SZ = {
       const x = f.x * TILE + 16 - R.cam.x, y = f.y * TILE + 16 - R.cam.y;
       c.globalAlpha = a; this.gesichtAugen(c, x, y - 3, 'down'); c.globalAlpha = 1;
     });
+    this.fernZeichnen(c, time);
     const h = Math.round(this.balken * 34);
     if (h > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, VIEW_W, h); c.fillRect(0, VIEW_H - h, VIEW_W, h); }
   },
