@@ -326,7 +326,7 @@
 5. Kampfwerte: Es gelten die Werte in `data/kampf.json` (Stand 0.6: Pixie 10, Frostwicht 14, Energie, begrenzter Kakao, Stufen mit Wahl Kraft/Lebenspunkte, Mindest-Stufen für Zufallskämpfe). Story-Bibel V2 Abschnitt 8 ist nur der Rahmen; „kein Stufen-Sammeln“ ist durch Jörns Entscheidung (19.11.) überholt.
 
 ## Nächster Schritt
-**Fernrohr-Minispiel + Haken 12 mit Fernrohrblick (11.12.) auf Jörns Wunsch auf `main`, noch nicht von Jörn gespielt.** Jörn: `?testtag=12` – Sternwarte über den Uhrenturm, Schneeballschlacht bei Mats im Innenhof. Danach Q13.
+**Tag 12 (Q12, N07, Fernrohr, Haken 12) von Jörn gespielt und abgenommen (11.12.: „super so“). Ab jetzt nur mit besonderer Vorsicht ändern.** Jörn: `?testtag=12` – Sternwarte über den Uhrenturm, Schneeballschlacht bei Mats im Innenhof. Danach Q13.
 **Q10 neu (Pimpernell erzählt zuerst, sechs Runensplitter mit Diego + selbst gewähltem Zauber, Wächter-Rüstung im Ahnengang) – noch nicht von Jörn gespielt.** Jörn: `?testtag=10` durchspielen. Türchen 10 öffnet am 10.12. um 0:00 – vorher auf `main`, wenn Jörn es freigibt.
 **Schollenweg jetzt viel schwerer (unregelmäßiges Treiben, sinkende Schollen, Treibholz, 9 Stufen, Fledermäuse) – noch nicht von Jörn gespielt, nur per Simulation/Bot geprüft.** Jörn: `?testtag=9` den Schollenweg selbst spielen – ist es schaffbar, aber wirklich fordernd? Fühlt sich die Fledermaus-Abwehr richtig an (nur Rückwurf, kein Fehlversuch)? Danach sagen, ob dieser Stand auf `main` soll.
 **Q08-Korrekturen (Mailo führt, neuer Blüten-Lauf, Körbchen erst nachts) sind auf `main` und live.** Jörn testet `?testtag=8` (Lauf zu schwer/leicht? Mailo-Führung?).
