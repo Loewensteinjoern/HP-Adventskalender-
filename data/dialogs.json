@@ -5523,21 +5523,21 @@
  "q13_regal_hinweis": [
   [
    "",
-   "Diego hat die Nase tief in der Fuge zwischen den Büchern. Hinter dem Regal rattert und fiept es leise."
+   "Diego hat die Nase tief in der Fuge zwischen den Büchern. Hinter dem Regal rattert es leise."
   ],
   [
    "",
-   "Beim genaueren Hinsehen entdeckt Charly vier lose Buchrücken, jeder mit frischen Kratzern in der Ecke – aber ganz unterschiedlich viel Staub darauf liegt auf den Kratzern."
+   "Beim genaueren Hinsehen entdeckt Charly vier lose Buchrücken. In jeden ist ein kleines, drehbares Zahlenschloss eingelassen."
   ],
   [
    "joern",
-   "Je mehr Staub auf einem Kratzer liegt, desto älter ist er. Kannst du die vier von der ältesten bis zur frischesten Spur ordnen?"
+   "Vier Schlösser, vier Rätsel. Jedes Buch verrät dir eine Aufgabe – die Lösung ist der Code. Dreh die Räder, bis es passt."
   ]
  ],
  "q13_regal_geloest": [
   [
    "",
-   "Charly schiebt die vier Buchrücken in der richtigen Reihenfolge hinein. Ein leises Klacken – und ein ganzes Stück Regal schwingt lautlos nach hinten auf."
+   "Das vierte Schloss klickt ein. Ein leises Rattern – und ein ganzes Stück Regal schwingt lautlos nach hinten auf."
   ],
   [
    "",
@@ -5548,10 +5548,10 @@
    "Na, dann wollen wir mal sehen, was Knarz uns die ganzen Jahre verschwiegen hat."
   ]
  ],
- "q13_regal_falsch": [
+ "zahlenschloss_abbruch": [
   [
    "",
-   "Die Buchrücken klemmen und rutschen alle wieder zurück an ihren Platz. Das war wohl nicht die richtige Reihenfolge."
+   "Charly lässt die Zahlenräder los. Die Schlösser bleiben stehen, wie sie sind – sprich das Regal noch einmal an, wenn du weitermachen willst."
   ]
  ],
  "regal_archiv1": [

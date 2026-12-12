@@ -670,6 +670,10 @@ const G = {
       this.mini = { cfg, onWin, type: 'fernrohr', raetsel: P, frei: !!cfg.frei, v: { az: P.start.az, alt: P.start.alt }, phase: 'such', t: 0, such: 0, fehl: 0, tipp: false, msg: null, msgT: 0, aktiv: null };
       this.mode = 'mini'; AU.sfx('zahnrad'); return;
     }
+    if (cfg.type === 'zahlenschloss') {
+      this.mini = { cfg, onWin, type: 'zahlenschloss', raetsel: DATA.puzzles[cfg.raetsel], round: 0, digits: [0, 0], active: 0, phase: 'frage', t: 0, fehler: {} };
+      this.mode = 'mini'; AU.sfx('zahnrad'); return;
+    }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
     this.mini = { cfg, onWin, round: 0, seq, phase: 'show', t: -0.6, idx: -1, pos: 0, lit: null, litT: 0 };
@@ -682,6 +686,7 @@ const G = {
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
     if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);
+    if (this.mini.type === 'zahlenschloss') return this.updateZahlenschloss(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -742,6 +747,28 @@ const G = {
     if (IN.take('left') || IN.take('down')) { M.hour = (M.hour + 10) % 12 + 1; AU.sfx('zahnrad'); }
     if (IN.take('a') && M.phase === 'frage') {
       if (M.hour === M.fragen[M.round].stunde) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
+      else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
+    }
+  },
+  // Zahlenschloss-Rätsel (Regal-Bücher): zwei Zahlenräder drehen, bis der berechnete Code passt
+  updateZahlenschloss(dt) {
+    const M = this.mini, P = M.raetsel; M.t += dt;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('zahlenschloss_abbruch'); return; }
+    if (M.phase === 'ok') {
+      if (M.t > 1.6) {
+        M.round++;
+        if (M.round >= P.schloesser.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
+        M.phase = 'frage'; M.t = 0; M.digits = [0, 0]; M.active = 0;
+      }
+      return;
+    }
+    if (M.phase === 'falsch' && M.t > 1.6) { M.phase = 'frage'; M.t = 0; }
+    if (IN.take('left') || IN.take('right')) { M.active = 1 - M.active; AU.sfx('zahnrad'); }
+    if (IN.take('up')) { M.digits[M.active] = (M.digits[M.active] + 1) % 10; AU.sfx('zahnrad'); }
+    if (IN.take('down')) { M.digits[M.active] = (M.digits[M.active] + 9) % 10; AU.sfx('zahnrad'); }
+    if (IN.take('a') && M.phase === 'frage') {
+      const code = M.digits[0] * 10 + M.digits[1];
+      if (code === P.schloesser[M.round].code) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
     }
   },

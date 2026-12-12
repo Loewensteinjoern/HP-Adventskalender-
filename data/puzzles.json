@@ -1147,43 +1147,30 @@
   }
  },
  "q13_regal": {
-  "teile": [
+  "type": "zahlenschloss",
+  "titel": "Vier Bücher mit Zahlenschlössern",
+  "schloesser": [
    {
-    "id": "eins",
-    "label": "Kratzer mit hauchdünnem Staubfilm"
+    "text": "Zwei zur siebten Potenz, davon sieben zum Quadrat abgezogen – wie lautet das Ergebnis?",
+    "code": 79,
+    "tipp": "Rechne zuerst beide Potenzen einzeln aus, dann subtrahiere."
    },
    {
-    "id": "zwei",
-    "label": "Kratzer dick verstaubt, fast grau"
+    "text": "Ein gleichschenkliges Dreieck hat an der Spitze einen Winkel von 38°. Wie groß ist einer der beiden gleich großen Winkel an der Grundseite?",
+    "code": 71,
+    "tipp": "Die Innenwinkelsumme im Dreieck beträgt immer 180°, und die beiden Basiswinkel sind gleich groß."
    },
    {
-    "id": "drei",
-    "label": "Kratzer blitzsauber, ganz frisch"
+    "text": "Wie groß ist die Summe aller ganzen Zahlen von 1 bis 13?",
+    "code": 91,
+    "tipp": "Für die Summe von 1 bis n gilt: n·(n+1) durch 2."
    },
    {
-    "id": "vier",
-    "label": "Kratzer mit einer dünnen Staubschicht"
+    "text": "Eine Folge beginnt mit 1, 1, und jede weitere Zahl ist die Summe der beiden davor. Welchen Rest lässt das elfte Glied dieser Folge bei Division durch 13?",
+    "code": 11,
+    "tipp": "Schreib dir die Folge bis zum elften Glied auf (1, 1, 2, 3, 5, 8, …) und teile dann mit Rest durch 13."
    }
-  ],
-  "order": [
-   "zwei",
-   "vier",
-   "eins",
-   "drei"
-  ],
-  "fertig": "q13_regal",
-  "frage": "In welcher Reihenfolge sind die Kratzer entstanden – von der ältesten bis zur frischesten Staubspur?",
-  "win": {
-   "dialog": "q13_regal_geloest",
-   "set": [
-    "q13_regal"
-   ],
-   "sound": "fund"
-  },
-  "fail": {
-   "dialog": "q13_regal_falsch"
-  },
-  "failSound": "jaul"
+  ]
  },
  "junas_sternkarte": {
   "type": "fernrohr",

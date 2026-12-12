@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -212,6 +212,14 @@ function validateData() {
         ids.forEach(b2 => { if (b2 > b && Math.hypot(S.az - B[b2].az, S.alt - B[b2].alt) < 3 * HIMMEL.FANG) E('Rätsel ' + id + ': Sternbilder ' + b + ' und ' + b2 + ' liegen zu dicht'); });
       });
       (P.ziele || []).forEach(z => setFlags.add('stern_' + z));
+      return;
+    }
+    if (P.type === 'zahlenschloss') {
+      // Zahlenschloss: vier (oder mehr) Bücher mit je einer Rechenaufgabe und einem zweistelligen Code
+      if (!Array.isArray(P.schloesser) || P.schloesser.length < 2) return E('Rätsel ' + id + ': zu wenige Zahlenschlösser');
+      const codes = P.schloesser.map(s => s.code);
+      if (new Set(codes).size !== codes.length) E('Rätsel ' + id + ': Codes doppelt');
+      P.schloesser.forEach((s, i) => { if (!s.text || !s.tipp || !(s.code >= 0 && s.code <= 99) || s.code !== Math.round(s.code)) E('Rätsel ' + id + ' Schloss ' + (i + 1) + ': Aufgabe, Tipp oder Code ungültig (0–99)'); });
       return;
     }
     if (P.type === 'schneeball') {

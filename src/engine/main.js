@@ -91,7 +91,8 @@ function boot() {
       lauf: G.mini.type === 'lauf' ? { S: Object.assign({}, G.mini.S), strecke: G.mini.strecke, fehl: G.mini.fehl, hilfe: G.mini.hilfe } : null,
       schollen: G.mini.type === 'schollen' ? { row: G.mini.row, x: G.mini.x, lanes: G.mini.lanes, raetsel: G.mini.cfg.raetsel, fehl: G.mini.fehl, tWasser: G.mini.tWasser, tempoFaktor: G.mini.tempoFaktor,
         istScholle: schollenIstScholle(G.mini.row),
-        frei: schollenIstScholle(G.mini.row) ? Array.from({ length: SCHOLLEN.COLS }, (_, c) => schollenDeckt(G.mini.raetsel, G.mini.row, c, G.mini.tWasser, G.mini.tempoFaktor)) : null } : null } : null);
+        frei: schollenIstScholle(G.mini.row) ? Array.from({ length: SCHOLLEN.COLS }, (_, c) => schollenDeckt(G.mini.raetsel, G.mini.row, c, G.mini.tWasser, G.mini.tempoFaktor)) : null } : null,
+      zahlenschloss: G.mini.type === 'zahlenschloss' ? { round: G.mini.round, von: G.mini.raetsel.schloesser.length, digits: G.mini.digits.slice(), active: G.mini.active, phase: G.mini.phase, code: G.mini.raetsel.schloesser[G.mini.round] ? G.mini.raetsel.schloesser[G.mini.round].code : null } : null } : null);
     window.__miniBot = an => { G.miniBot = !!an; };
     window.__fernrohrBlick = (az, alt) => { if (G.mini && G.mini.type === 'fernrohr') G.mini.v = { az, alt }; };
     window.__pickSpell = z => { UI.sel = G.spells().indexOf(z); return G.mode; };

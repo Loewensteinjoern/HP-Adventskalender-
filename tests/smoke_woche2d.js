@@ -123,24 +123,25 @@ const SHOTS = process.argv[2] || null;
   await reise('bibliothek');
   if ((await ex()).objs.indexOf('regal_geheim@9,2') < 0) errors.push('Q13: Das geheime Regal steht nicht in der Bibliothek');
   await shot('q13a_bibliothek');
-  // Regal: Rätsel, erst absichtlich eine falsche Reihenfolge, dann die richtige
+  // Regal: vier Zahlenschlösser, erst absichtlich ein falscher Code (00 ist nie die Lösung), dann die richtigen
   await walk(9, 3); await key('ArrowUp', 1, 300); await key('Enter', 1, 200); await drain();
-  const frage1 = await page.evaluate(() => window.__frage());
-  if (!frage1) errors.push('Q13: Regal-Rätsel startet nicht');
+  let zs = (await page.evaluate(() => window.__mini())).zahlenschloss;
+  if (!zs) errors.push('Q13: Zahlenschloss-Rätsel startet nicht');
   else {
-    const rest0 = await page.evaluate(() => window.__ordnenRest());
-    if (!rest0 || rest0.length !== 4) errors.push('Q13: Regal-Rätsel hat nicht vier Teile');
-    // Falsche Reihenfolge (einfach die gegebene Auswahlreihenfolge, die nicht "zwei,vier,eins,drei" ist)
-    for (let i = 0; i < 4; i++) { await key('Enter', 1, 250); }
-    await drain();
-    if ((await st()).flags.q13_regal) errors.push('Q13: Falsche Reihenfolge löst das Rätsel trotzdem');
-  }
-  await walk(9, 3); await key('ArrowUp', 1, 300); await key('Enter', 1, 200); await drain();
-  for (const id of ['zwei', 'vier', 'eins', 'drei']) {
-    const rest = await page.evaluate(() => window.__ordnenRest());
-    const idx = rest ? rest.indexOf(id) : -1;
-    if (idx < 0) { errors.push('Q13: „' + id + '“ fehlt in der Regal-Auswahl'); break; }
-    await key('ArrowDown', idx); await key('Enter', 1, 250);
+    await key('Enter', 1, 250); await drain();
+    if ((await st()).flags.q13_regal) errors.push('Q13: Falscher Code löst das Rätsel trotzdem');
+    await wait(1800); // Schloss klemmt, danach wieder bedienbar
+    for (let round = 0; round < 4; round++) {
+      zs = (await page.evaluate(() => window.__mini())).zahlenschloss;
+      if (!zs || zs.round !== round) { errors.push('Q13: Zahlenschloss-Runde ' + (round + 1) + ' fehlt'); break; }
+      const zehner = Math.floor(zs.code / 10), einer = zs.code % 10;
+      for (let i = 0; i < 10 && zs.digits[0] !== zehner; i++) { await key('ArrowUp', 1, 70); zs = (await page.evaluate(() => window.__mini())).zahlenschloss; }
+      await key('ArrowRight', 1, 100);
+      for (let i = 0; i < 10 && zs.digits[1] !== einer; i++) { await key('ArrowUp', 1, 70); zs = (await page.evaluate(() => window.__mini())).zahlenschloss; }
+      await key('Enter', 1, 250);
+      await wait(1800); // Schloss springt auf, nächste Runde beginnt
+      await drain();
+    }
   }
   await drain(); await drain();
   await expect('q13_regal', 'Q13: Regal-Rätsel richtig gelöst');

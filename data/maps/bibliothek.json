@@ -37,7 +37,17 @@
       "flag:start_Q13"
      ],
      "dialog": "q13_regal_hinweis",
-     "ordnen": "q13_regal"
+     "minigame": {
+      "type": "zahlenschloss",
+      "raetsel": "q13_regal"
+     },
+     "win": {
+      "dialog": "q13_regal_geloest",
+      "set": [
+       "q13_regal"
+      ],
+      "sound": "fund"
+     }
     },
     {
      "dialog": "regal_geheim_mauer"

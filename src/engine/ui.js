@@ -345,6 +345,7 @@ const UI = {
     if (M.type === 'schollen') return this.schollen(G, M, time);
     if (M.type === 'schneeball') return this.schneeball(G, M, time);
     if (M.type === 'fernrohr') return this.fernrohr(G, M, time);
+    if (M.type === 'zahlenschloss') return this.zahlenschloss(G, M, time);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -389,6 +390,28 @@ const UI = {
     const msg = M.phase === 'ok' ? 'TICK. RICHTIG.' : M.phase === 'falsch' ? 'TICK. FALSCH. DENK. NACH.' : '◀ ▶ Zeiger drehen · A: Uhr stellen';
     // Nach einem Fehler: Tipp des Uhrmeisters (bleibt für diese Frage stehen)
     if (q.tipp && M.fehler && M.fehler[Math.min(M.round, M.fragen.length - 1)]) R.wrap('Tipp: ' + q.tipp, 400, 11, 600).forEach((l, i) => R.text(l, cx, 148 + i * 14, { size: 11, align: 'center', color: '#9ad0ff', weight: 600 }));
+    R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'falsch' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
+    R.text('B: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
+  },
+  // Zahlenschloss-Rätsel: zwei Zahlenräder drehen, Code aus der Rechenaufgabe einstellen
+  zahlenschloss(G, M, time) {
+    const c = R.ctx, p = Pen(c), cx = VIEW_W / 2, cy = 210, P = M.raetsel, idx = Math.min(M.round, P.schloesser.length - 1), S = P.schloesser[idx];
+    c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    R.panel(40, 16, 432, 352);
+    R.text(P.titel || 'Ein Zahlenschloss', cx, 42, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
+    R.text('Buch ' + (idx + 1) + ' von ' + P.schloesser.length, cx, 60, { size: 11, align: 'center', color: '#c8b898' });
+    R.wrap(S.text, 390, 13, 600).forEach((l, i) => R.text(l, cx, 82 + i * 17, { size: 13, align: 'center', color: '#f4ead8', weight: 600 }));
+    [cx - 32, cx + 32].forEach((x, i) => {
+      const active = M.active === i && M.phase === 'frage';
+      p.r(x - 22, cy - 34, 44, 68, '#2a1f16'); p.r(x - 18, cy - 28, 36, 56, active ? '#3a2c1c' : '#241a10');
+      for (let o = -1; o <= 1; o++) {
+        const d = (M.digits[i] + o + 10) % 10, yy = cy + o * 24;
+        R.text(String(d), x, yy + 6, { size: o === 0 ? 24 : 15, align: 'center', weight: 700, color: o === 0 ? (active ? '#ffd36a' : '#f4ead8') : '#7a6a54', shadow: false });
+      }
+      if (active) { c.strokeStyle = '#ffd36a'; c.lineWidth = 2; c.strokeRect(x - 22, cy - 34, 44, 68); c.lineWidth = 1; }
+    });
+    if (S.tipp && M.fehler && M.fehler[idx]) R.wrap('Tipp: ' + S.tipp, 400, 11, 600).forEach((l, i) => R.text(l, cx, 270 + i * 14, { size: 11, align: 'center', color: '#9ad0ff', weight: 600 }));
+    const msg = M.phase === 'ok' ? 'KLICK. Das Schloss springt auf!' : M.phase === 'falsch' ? 'Das Schloss klemmt – das ist nicht der Code.' : '◀ ▶ Rad wählen · ▲ ▼ drehen · A: Schloss prüfen';
     R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'falsch' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
     R.text('B: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
   },
