@@ -2792,5 +2792,41 @@
   {
    "balken": false
   }
+ ],
+ "haken_13": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "archiv",
+    "kamera": [
+     4,
+     2
+    ],
+    "musik": "schloss"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "ton": "piep"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "haken_13"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

@@ -1,0 +1,235 @@
+{
+ "name": "Geheimes Archiv",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.65,
+  "tint": "26,16,34",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTT",
+  "TXXXXXXXXT",
+  "TX......XT",
+  "TX......XT",
+  "TX......XT",
+  "TX......XT",
+  "TX......XT",
+  "TX......XT",
+  "TX......XT",
+  "TTTTOTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "gandalf_nest",
+   "x": 4,
+   "y": 1,
+   "talk": [
+    {
+     "if": [
+      "flag:q13_kampf2",
+      "!flag:q13_legende"
+     ],
+     "dialog": "gandalf_legende",
+     "set": [
+      "q13_legende"
+     ],
+     "sound": "piep"
+    },
+    {
+     "if": [
+      "flag:q13_legende"
+     ],
+     "dialog": "gandalf_danach"
+    },
+    {
+     "dialog": "gandalf_noch_nicht"
+    }
+   ]
+  },
+  {
+   "type": "regal_hoch",
+   "x": 1,
+   "y": 2,
+   "seed": 31,
+   "talk": [
+    {
+     "dialog": "regal_archiv1"
+    }
+   ]
+  },
+  {
+   "type": "regal_hoch",
+   "x": 7,
+   "y": 2,
+   "seed": 32,
+   "talk": [
+    {
+     "dialog": "regal_archiv2"
+    }
+   ]
+  },
+  {
+   "type": "pult",
+   "x": 7,
+   "y": 7,
+   "if": [
+    "flag:q13_legende",
+    "!flag:q13_fund"
+   ],
+   "talk": [
+    {
+     "dialog": "archiv_fund",
+     "set": [
+      "q13_fund"
+     ],
+     "glut": "archiv",
+     "schmuck": "13",
+     "sound": "fund"
+    }
+   ]
+  },
+  {
+   "type": "pult",
+   "x": 7,
+   "y": 7,
+   "if": [
+    "flag:q13_fund"
+   ],
+   "talk": [
+    {
+     "dialog": "pult"
+    }
+   ]
+  },
+  {
+   "type": "stehlampe",
+   "x": 2,
+   "y": 7,
+   "talk": [
+    {
+     "dialog": "lampe"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "beissendes_buch",
+   "x": 3,
+   "y": 5,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q13_buecher",
+    "win": {
+     "dialog": "q13_buecher_sieg",
+     "set": [
+      "q13_kampf1"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q13",
+    "flag:q13_regal",
+    "!flag:q13_kampf1"
+   ]
+  },
+  {
+   "char": "beissendes_buch",
+   "x": 6,
+   "y": 5,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q13_buecher",
+    "win": {
+     "dialog": "q13_buecher_sieg",
+     "set": [
+      "q13_kampf1"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q13",
+    "flag:q13_regal",
+    "!flag:q13_kampf1"
+   ]
+  },
+  {
+   "char": "fliegendes_tintenfass",
+   "x": 3,
+   "y": 3,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q13_tintenfaesser",
+    "win": {
+     "dialog": "q13_tinte_sieg",
+     "set": [
+      "q13_kampf2"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q13",
+    "flag:q13_kampf1",
+    "!flag:q13_kampf2"
+   ]
+  },
+  {
+   "char": "fliegendes_tintenfass",
+   "x": 6,
+   "y": 3,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q13_tintenfaesser",
+    "win": {
+     "dialog": "q13_tinte_sieg",
+     "set": [
+      "q13_kampf2"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q13",
+    "flag:q13_kampf1",
+    "!flag:q13_kampf2"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 9,
+   "to": "bibliothek",
+   "tx": 2,
+   "ty": 3,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_archiv1",
+   "x": 2,
+   "y": 4,
+   "found": {
+    "dialog": "geheim_archiv1",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "geheim_archiv2",
+   "x": 6,
+   "y": 7,
+   "found": {
+    "dialog": "geheim_archiv2",
+    "sound": "spur"
+   }
+  }
+ ]
+}

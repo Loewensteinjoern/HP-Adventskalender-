@@ -201,7 +201,7 @@ function validateData() {
     if (P.type === 'fernrohr') {
       // Fernrohr: fünf verschiedene Ziel-Sternbilder; alle Sternbilder erreichbar, weit genug auseinander, im Fadenkreuz eindeutig
       const B = P.sternbilder || {}, ids = Object.keys(B);
-      if (!Array.isArray(P.ziele) || P.ziele.length !== 5 || new Set(P.ziele).size !== 5 || P.ziele.some(z => !B[z])) E('Rätsel ' + id + ': braucht fünf verschiedene Ziel-Sternbilder');
+      if (!Array.isArray(P.ziele) || P.ziele.length < 3 || new Set(P.ziele).size !== P.ziele.length || P.ziele.some(z => !B[z])) E('Rätsel ' + id + ': braucht mindestens drei verschiedene Ziel-Sternbilder');
       if (!P.start || P.start.alt < HIMMEL.ALT_MIN || P.start.alt > HIMMEL.ALT_MAX) E('Rätsel ' + id + ': Startblick ungültig');
       ids.forEach(b => {
         const S = B[b];
@@ -211,6 +211,7 @@ function validateData() {
         if (himmelImKreuz(P, { az: S.az, alt: S.alt }) !== b) E('Rätsel ' + id + ': Sternbild ' + b + ' im Fadenkreuz nicht eindeutig');
         ids.forEach(b2 => { if (b2 > b && Math.hypot(S.az - B[b2].az, S.alt - B[b2].alt) < 3 * HIMMEL.FANG) E('Rätsel ' + id + ': Sternbilder ' + b + ' und ' + b2 + ' liegen zu dicht'); });
       });
+      (P.ziele || []).forEach(z => setFlags.add('stern_' + z));
       return;
     }
     if (P.type === 'schneeball') {

@@ -296,6 +296,16 @@ Object.assign(PAINT_OBJ, {
   mauseloch(p) {
     p.ell(16, 28, 5, 4, '#1a120e'); p.r(11, 28, 10, 4, '#1a120e'); p.px(14, 27, '#3a2a20');
   },
+  // Gandalfs Nest im geheimen Archiv: ein Loch unter schiefen alten Büchern, mit Fäden aus Papierstreifen
+  gandalf_nest(p, f, R) {
+    p.r(2, 2, 28, 26, '#3a2414'); p.r(2, 2, 28, 4, '#5a3a22');
+    [[3, 2, 10, 4], [15, 4, 9, 2], [22, 3, 7, 3]].forEach(([x, y, w, h]) => p.r(x, y, w, h, '#2a1810'));
+    p.ell(16, 40, 10, 8, '#120a06'); p.r(8, 36, 16, 8, '#120a06');
+    const blink = f % 2 === 0;
+    if (blink) { p.px(12, 36, '#ffcf6a'); p.px(20, 36, '#ffcf6a'); p.px(12, 37, '#c89a3a'); p.px(20, 37, '#c89a3a'); }
+    p.r(2, 30, 6, 1, '#8a5a2a'); p.r(24, 32, 6, 1, '#8a5a2a'); p.r(6, 33, 4, 1, '#c8c0a0');
+    p.px(28, 28, '#c8c0a0'); p.px(4, 44, '#c8c0a0');
+  },
   tanne(p, f, R) {
     p.r(14, 66, 4, 10, '#5e3820');
     for (let i = 0; i < 4; i++) {

@@ -534,5 +534,52 @@
     "text": "Zurück in den Innenhof zu Mats – die Schlacht beginnt!"
    }
   ]
+ },
+ "N09": {
+  "day": 12,
+  "neben": true,
+  "title": "Junas Sternkarte",
+  "steps": [
+   {
+    "flag": "n09_auftrag",
+    "text": "Juna Nachtblau sucht in der Sternwarte jemanden, der ihr beim Beobachten hilft."
+   },
+   {
+    "flags": [
+     "stern_hirsch",
+     "stern_schluessel",
+     "stern_krone"
+    ],
+    "text": "Juna möchte drei besondere Sternbilder für ihre eigene Sternkarte: den Hirsch, den Schlüssel und die Krone ({n}/3). Nicht alle sind in derselben Nacht zu sehen – schau in den nächsten Nächten immer wieder durchs Fernrohr, die Suche zieht sich über mehrere Tage."
+   },
+   {
+    "flag": "n09_dank",
+    "text": "Bring Juna die Nachricht, dass du alle drei gefunden hast."
+   }
+  ]
+ },
+ "Q13": {
+  "day": 13,
+  "title": "Die Bibliothek unter der Bibliothek",
+  "start": "q13_start",
+  "steps": [
+   {
+    "flag": "q13_regal",
+    "text": "Diego hat in der Bibliothek ein verdächtiges Regal erschnüffelt. Hör dir das Fiepen dahinter genau an."
+   },
+   {
+    "flag": "q13_kampf1",
+    "text": "Hinter dem Regal liegt ein geheimes Archiv – und etwas darin schnappt nach Charlys Fingern."
+   },
+   {
+    "flag": "q13_kampf2",
+    "text": "Tief im Archiv wirbeln Tintenfässer umher."
+   },
+   {
+    "flag": "q13_legende",
+    "text": "Ganz hinten im Archiv wartet jemand, der die Legende des Winterphönix kennt."
+   }
+  ],
+  "haken": "haken_13"
  }
 }

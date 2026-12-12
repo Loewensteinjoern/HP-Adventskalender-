@@ -5503,5 +5503,213 @@
    "",
    "Weit hinten, wo im Schnee alte Mauern liegen, glimmt für einen Augenblick ein blaues Licht auf. Dann ist es wieder dunkel."
   ]
+ ],
+ "q13_start": [
+  [
+   "joern",
+   "Hast du das gehört? Im Regal in der Bibliothek hat's heute Nacht ganz schön gerattert."
+  ],
+  [
+   "joern",
+   "Lass uns mal nachsehen gehen, bevor noch was runterfällt."
+  ]
+ ],
+ "regal_geheim_mauer": [
+  [
+   "",
+   "Ein unauffälliges Bücherregal, dicht an die Wand gerückt. Nichts Ungewöhnliches – jedenfalls heute nicht."
+  ]
+ ],
+ "q13_regal_hinweis": [
+  [
+   "",
+   "Diego hat die Nase tief in der Fuge zwischen den Büchern. Hinter dem Regal rattert und fiept es lauter als sonst."
+  ],
+  [
+   "",
+   "Beim genaueren Hinsehen entdeckt Charly vier lose Buchrücken. Jeder trägt ein paar frische Kratzer in der Ecke – einer, zwei, drei, vier."
+  ],
+  [
+   "joern",
+   "Hörst du das Fiepen dahinter? Es kommt immer in kleinen Grüppchen. Vielleicht will dir da jemand was sagen – zähl doch mal mit, wie oft es jedesmal fiept."
+  ]
+ ],
+ "q13_regal_geloest": [
+  [
+   "",
+   "Charly schiebt die vier Buchrücken in der gefiepten Reihenfolge hinein. Ein leises Klacken – und ein ganzes Stück Regal schwingt lautlos nach hinten auf."
+  ],
+  [
+   "",
+   "Dahinter liegt ein schmaler, staubiger Gang. Diego schnuppert aufgeregt hinein und verschwindet fast in der Dunkelheit."
+  ],
+  [
+   "joern",
+   "Na, dann wollen wir mal sehen, was Knarz uns die ganzen Jahre verschwiegen hat."
+  ]
+ ],
+ "q13_regal_falsch": [
+  [
+   "",
+   "Die Buchrücken klemmen und rutschen alle wieder zurück an ihren Platz. Das war wohl nicht die richtige Reihenfolge."
+  ]
+ ],
+ "regal_archiv1": [
+  [
+   "",
+   "Uralte, in Leder gebundene Wälzer stehen hier dicht an dicht. Der Staub auf den Einbänden ist jahrzehntealt."
+  ]
+ ],
+ "regal_archiv2": [
+  [
+   "",
+   "Ein Regal voller vergilbter Schriftrollen – zu brüchig, um sie aufzurollen, ohne dass sie zerbröseln."
+  ]
+ ],
+ "q13_buecher_sieg": [
+  [
+   "",
+   "Die beiden Bücher klappen zu und liegen still da – ordentlich zugeklappt wie jedes andere Buch im Regal."
+  ],
+  [
+   "",
+   "Der Weg weiter ins Archiv ist frei."
+  ]
+ ],
+ "q13_tinte_sieg": [
+  [
+   "",
+   "Die Tintenfässer sinken zu Boden und bleiben brav stehen, die Deckel fest verschlossen."
+  ],
+  [
+   "",
+   "Hinten im Dunkeln raschelt etwas – und zwei kleine, aufgeregte Augen blitzen auf."
+  ]
+ ],
+ "gandalf_noch_nicht": [
+  [
+   "",
+   "Aus der Nische unter dem Bücherstapel blitzen kurz zwei schwarze Knopfaugen auf – und verschwinden sofort wieder im Dunkeln."
+  ],
+  [
+   "joern",
+   "Der traut sich wohl erst raus, wenn hier nichts mehr nach ihm schnappt."
+  ]
+ ],
+ "gandalf_legende": [
+  [
+   "gandalf",
+   "Pssst. Komm näher, Kind. Lange hat mich niemand mehr gefragt, was ich weiß."
+  ],
+  [
+   "gandalf",
+   "Der Winterphönix schläft nicht aus Müdigkeit. Er wartet darauf, gerufen zu werden – von jemandem, der bereit ist."
+  ],
+  [
+   "gandalf",
+   "Raureif kann ihn nicht rufen. Das konnte er nie. Darum hat er all die Jahre nur zugesehen, wie andere es versuchen."
+  ],
+  [
+   "gandalf",
+   "Er hat dich nie aufgehalten, weißt du. Er hat dich beobachtet."
+  ],
+  [
+   "charly",
+   "Beobachtet? Wieso das denn?"
+  ],
+  [
+   "gandalf",
+   "Weil er wissen will, ob du es bist. Die, die ihn endlich rufen kann."
+  ],
+  [
+   "",
+   "Gandalf verschwindet tief in sein Nest aus alten Buchseiten. Nur seine Stimme bleibt noch kurz in der Dunkelheit hängen."
+  ],
+  [
+   "gandalf",
+   "Pass auf, Kind. Je näher du ihm kommst, desto genauer schaut er zu."
+  ]
+ ],
+ "gandalf_danach": [
+  [
+   "gandalf",
+   "Mehr weiß ich auch nicht, Kind. Der Rest liegt wohl noch vor dir."
+  ]
+ ],
+ "archiv_fund": [
+  [
+   "",
+   "Auf dem alten Schreibpult liegt, halb unter Papieren vergraben, ein kleiner Anhänger aus Federkiel und Siegelwachs."
+  ],
+  [
+   "joern",
+   "Den hängen wir heute Abend an den Baum. Passt gut zur Bibliothek, findest du nicht?"
+  ]
+ ],
+ "haken_13": [
+  [
+   "gandalf",
+   "Er schläft nicht mehr, Kind. Er wartet auf dich."
+  ]
+ ],
+ "n09_auftrag": [
+  [
+   "juna",
+   "Oh – du bist doch die, die sich mit dem Fernrohr auskennt. Ich führe meine eigene Sternkarte, weißt du. Ganz ohne die der Hüterin."
+  ],
+  [
+   "juna",
+   "Drei Sternbilder fehlen mir noch: der Hirsch, der Schlüssel und die Krone. Hilfst du mir, sie zu finden?"
+  ],
+  [
+   "juna",
+   "Aber Vorsicht – nicht jedes zeigt sich gleich. Manche sieht man erst in einer späteren Nacht richtig deutlich. Komm einfach in den nächsten Nächten immer wieder vorbei."
+  ]
+ ],
+ "n09_erinnerung": [
+  [
+   "juna",
+   "Noch nicht alle gefunden? Macht nichts. Manche Sternbilder brauchen eben ihre Zeit – schau einfach in ein paar Nächten wieder durchs Fernrohr."
+  ]
+ ],
+ "n09_dank": [
+  [
+   "juna",
+   "Alle drei! Der Hirsch, der Schlüssel, die Krone – meine Sternkarte ist endlich vollständig."
+  ],
+  [
+   "juna",
+   "Hier, das hast du dir verdient. Ein kleiner Stern für die Spitze eures Baums."
+  ]
+  ],
+ "n09_idle": [
+  [
+   "juna",
+   "Die Sterne stehen heute komisch, findest du nicht?"
+  ]
+ ],
+ "fernrohr_juna_suche": [
+  [
+   "",
+   "Charly legt das Auge wieder ans Fernrohr – diesmal auf der Suche nach Junas Sternbildern."
+  ]
+ ],
+ "fernrohr_juna_fertig": [
+  [
+   "",
+   "Alle drei Sternbilder gefunden! Das muss Charly Juna sofort erzählen."
+  ]
+ ],
+ "geheim_archiv1": [
+  [
+   "",
+   "Zwischen zwei Büchern klemmt ein loser Zettel, vollgekritzelt mit krakeligen kleinen Pfotenabdrücken statt Buchstaben."
+  ]
+ ],
+ "geheim_archiv2": [
+  [
+   "",
+   "Unter dem Lesetisch liegt ein verstaubter Tintenfass-Deckel – vermutlich schon seit Jahren vermisst."
+  ]
  ]
 }

@@ -186,6 +186,56 @@
    "betaeubt": "Die schweren Gelenke klemmen!",
    "ep": 6
   },
+  "beissendes_buch": {
+   "name": "Beißendes Buch",
+   "kraft": 5,
+   "angriff": [
+    1,
+    2,
+    1
+   ],
+   "ausweichen": 0,
+   "schwaeche": "clavis",
+   "angriffe": [
+    "{name} schnappt nach Charlys Hand!",
+    "{name} schlägt die Seiten auf und zwickt mit den Ecken!",
+    "{name} knallt seinen Einband zu, ganz nah an Charlys Fingern!"
+   ],
+   "ausgewichen": "{name} schnappt daneben – nur Luft.",
+   "treffer": "Ein Klick – das Schloss springt auf, {name} klappt von selbst zu!",
+   "aussetzen": "{name} liegt zugeklappt da und rührt sich nicht.",
+   "hinweis": "Diego schnüffelt: {name} hält sein Schloss mit Magie offen – löse das Schloss, und es klappt von selbst zu.",
+   "besiegt": "{name} liegt still, friedlich zugeklappt wie jedes andere Buch.",
+   "frieren": 0,
+   "frost": "{name} schnappt zu – aber Charly ist schon zurückgewichen.",
+   "betaeubt": "Es ist fest zugeklappt!",
+   "ep": 6
+  },
+  "fliegendes_tintenfass": {
+   "name": "Fliegendes Tintenfass",
+   "kraft": 4,
+   "angriff": [
+    1,
+    1,
+    1
+   ],
+   "ausweichen": 0.2,
+   "schwaeche": "advoco",
+   "angriffe": [
+    "{name} kippt im Flug und kleckst Tinte!",
+    "{name} spritzt einen Tintenschwall!",
+    "{name} wirbelt heran und verspritzt dicke Tropfen!"
+   ],
+   "ausgewichen": "{name} flattert vorbei – die Tinte verfehlt Charly.",
+   "treffer": "Ein Ruck – Advoco zieht {name} aus der Luft heran, mitten in Charlys Hand!",
+   "aussetzen": "{name} schwimmt benommen in der Luft.",
+   "hinweis": "Diego schnüffelt: {name} schwebt nur, solange niemand daran zieht.",
+   "besiegt": "{name} sinkt zu Boden, der Deckel klappert zufrieden.",
+   "frieren": 0.25,
+   "frost": "{name} verspritzt Charly einen dicken Tintentropfen mitten ins Gesicht – sie muss kurz blinzeln und eine Runde aussetzen.",
+   "betaeubt": "Sie blinzelt die Tinte aus den Augen!",
+   "ep": 5
+  },
   "schneetroll": {
    "name": "Schneetroll",
    "kraft": 6,
@@ -384,6 +434,20 @@
    "gegner": [
     "schneepixie_klein",
     "schneepixie_klein"
+   ],
+   "flucht": false
+  },
+  "q13_buecher": {
+   "gegner": [
+    "beissendes_buch",
+    "beissendes_buch"
+   ],
+   "flucht": false
+  },
+  "q13_tintenfaesser": {
+   "gegner": [
+    "fliegendes_tintenfass",
+    "fliegendes_tintenfass"
    ],
    "flucht": false
   }

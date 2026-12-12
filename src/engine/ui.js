@@ -528,7 +528,7 @@ const UI = {
       p.r(22, 74, 122, 92, '#cdb688'); himmelSkizze(c, b, 83, 120, 3.4);
       if (M.tipp) R.wrap('Tipp: Es steht ' + himmelRichtung(b.az, b.alt) + '.', 126, 10, 600).forEach((l, i) => R.text(l, 83, 182 + i * 13, { size: 10, align: 'center', color: '#8a3a1e', weight: 600, shadow: false }));
     } else {
-      R.wrap(M.frei ? 'Alle fünf Sternbilder sind gefunden. Schau dich in Ruhe um.' : 'Alle gefunden!', 126, 10, 600).forEach((l, i) => R.text(l, 83, 56 + i * 13, { size: 10, align: 'center', color: '#3a2a1e', shadow: false }));
+      R.wrap(M.frei ? 'Alle gesuchten Sternbilder sind gefunden. Schau dich in Ruhe um.' : 'Alle gefunden!', 126, 10, 600).forEach((l, i) => R.text(l, 83, 56 + i * 13, { size: 10, align: 'center', color: '#3a2a1e', shadow: false }));
     }
     P.ziele.forEach((id, i) => {
       const y = 224 + i * 18, ok = f['stern_' + id], aktuell = id === ziel;

@@ -512,6 +512,22 @@
     },
     {
      "if": [
+      "quest:N09",
+      "flag:n09_auftrag"
+     ],
+     "dialog": "fernrohr_juna_suche",
+     "minigame": {
+      "type": "fernrohr",
+      "raetsel": "junas_sternkarte"
+     },
+     "win": {
+      "dialog": "fernrohr_juna_fertig",
+      "set": ["n09_sterne"],
+      "sound": "fund"
+     }
+    },
+    {
+     "if": [
       "flag:sternbilder"
      ],
      "dialog": "fernrohr_frei",
@@ -561,6 +577,49 @@
   }
  ],
  "npcs": [
+  {
+   "char": "juna",
+   "x": 9,
+   "y": 9,
+   "dir": "down",
+   "if": [
+    "flag:sternbilder"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:N09",
+      "!flag:n09_auftrag"
+     ],
+     "dialog": "n09_auftrag",
+     "set": [
+      "n09_auftrag"
+     ]
+    },
+    {
+     "if": [
+      "flag:n09_sterne",
+      "!flag:n09_dank"
+     ],
+     "dialog": "n09_dank",
+     "set": [
+      "n09_dank"
+     ],
+     "schmuck": "sternkarte",
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "flag:n09_auftrag",
+      "!flag:n09_sterne"
+     ],
+     "dialog": "n09_erinnerung"
+    },
+    {
+     "dialog": "n09_idle"
+    }
+   ]
+  },
   {
    "char": "sternwald",
    "x": 4,

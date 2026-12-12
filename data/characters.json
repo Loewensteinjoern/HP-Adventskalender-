@@ -108,6 +108,17 @@
  "frieda": {
   "name": "Frieda"
  },
+ "gandalf": {
+  "name": "Gandalf"
+ },
+ "beissendes_buch": {
+  "name": "Beißendes Buch",
+  "sprite": "beissendes_buch"
+ },
+ "fliegendes_tintenfass": {
+  "name": "Fliegendes Tintenfass",
+  "sprite": "fliegendes_tintenfass"
+ },
  "pit": {
   "name": "Pit Honigwabe",
   "sprite": "pit",

@@ -27,6 +27,11 @@
       "y": 22,
       "kurz": "Bibliothek"
     },
+    "archiv": {
+      "x": 4,
+      "y": 2,
+      "kurz": "Geheimes Archiv"
+    },
     "kellergang": {
       "x": 29,
       "y": 56,

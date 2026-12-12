@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTTTTTTTTTT",
   "TWWWWWWWWWWWWWWWWWWT",
-  "TWWWWWWWWWWWWWWWWWWT",
+  "TWWWWWWWWOWWWWWWWWWT",
   "T..................T",
   "T..................T",
   "T..................T",
@@ -23,6 +23,27 @@
   "TTTTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
+  {
+   "type": "regal_geheim",
+   "x": 9,
+   "y": 2,
+   "if": [
+    "!flag:q13_regal"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q13",
+      "flag:start_Q13"
+     ],
+     "dialog": "q13_regal_hinweis",
+     "ordnen": "q13_regal"
+    },
+    {
+     "dialog": "regal_geheim_mauer"
+    }
+   ]
+  },
   {
    "type": "regal_hoch",
    "x": 1,
@@ -392,6 +413,14 @@
    "tx": 7,
    "ty": 3,
    "dir": "down"
+  },
+  {
+   "x": 9,
+   "y": 2,
+   "to": "archiv",
+   "tx": 4,
+   "ty": 8,
+   "dir": "up"
   }
  ],
  "secrets": [

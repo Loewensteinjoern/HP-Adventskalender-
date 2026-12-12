@@ -138,7 +138,49 @@ function drawRuestung(fr, dunkel) {
   outline(c, '#1a2230');
   return c;
 }
-const FOES = { schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true) };
+// Beißendes Buch: ein aufgeschlagenes Buch, das wie ein Mund auf- und zuklappt, mit zwei Knopfaugen über dem Einband
+function drawBuch(fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), auf = fr % 2 === 1;
+  const y0 = 22;
+  // Einband (Rücken) liegt flach
+  p.r(3, y0 + 10, 26, 4, '#7a3a2a'); p.r(3, y0 + 10, 26, 1, '#9a5a3a');
+  if (auf) {
+    // aufgeklappt wie ein weit geöffneter Mund, Papier-„Zähne“ am Rand
+    p.r(5, y0 - 4, 22, 14, '#f0e4c8'); p.r(5, y0 - 4, 22, 3, '#fff8e8');
+    for (let x = 6; x < 26; x += 3) { p.r(x, y0 - 4, 2, 3, '#ffffff'); p.r(x, y0 + 7, 2, 3, '#ffffff'); }
+    p.r(6, y0 - 1, 20, 7, '#2a1a12');
+    p.px(10, y0 - 9, '#1a1410'); p.px(22, y0 - 9, '#1a1410'); p.circ(10, y0 - 10, 2, '#f0e4c8'); p.circ(22, y0 - 10, 2, '#f0e4c8');
+    p.px(10, y0 - 10, '#1a1410'); p.px(22, y0 - 10, '#1a1410');
+  } else {
+    // zugeklappt, Seiten nur als dünner Streifen sichtbar
+    p.r(5, y0 + 2, 22, 8, '#f0e4c8'); p.r(5, y0 + 2, 22, 1, '#fff8e8');
+    for (let x = 6; x < 26; x += 3) p.r(x, y0 + 9, 2, 1, '#d8c8a0');
+    p.circ(11, y0 - 1, 2, '#f0e4c8'); p.circ(21, y0 - 1, 2, '#f0e4c8'); p.px(11, y0 - 1, '#1a1410'); p.px(21, y0 - 1, '#1a1410');
+  }
+  // Ecken, abgewetzt
+  [[4, y0 + 9], [27, y0 + 9]].forEach(([x, y]) => p.r(x, y, 2, 2, '#9a5a3a'));
+  outline(c, '#3a1e14');
+  return c;
+}
+// Fliegendes Tintenfass: ein kleines Fass mit schmalen Flügeln, tropft dunkle Tinte
+function drawTintenfass(fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2 ? 2 : 0;
+  // Flügel (zwei Stellungen)
+  p.ell(7, 20 - b, 6, 3, 'rgba(60,40,70,0.7)'); p.ell(25, 20 - b, 6, 3, 'rgba(60,40,70,0.7)');
+  p.ell(8, 19 - b, 3, 2, 'rgba(120,90,140,0.8)'); p.ell(24, 19 - b, 3, 2, 'rgba(120,90,140,0.8)');
+  // Fass-Körper aus dunklem Glas
+  p.r(11, 16 + b, 10, 14, '#2a2432'); p.r(12, 17 + b, 8, 11, '#120e1a'); p.ell(16, 16 + b, 5, 2, '#3a3242');
+  p.px(14, 20 + b, '#6a5aa0'); p.px(18, 24 + b, '#6a5aa0');
+  // Deckel mit Knopf
+  p.r(13, 13 + b, 6, 3, '#4a3a28'); p.r(15, 10 + b, 2, 3, '#6a5238');
+  // Knopfaugen auf dem Glas
+  p.circ(14, 22 + b, 2, '#e8e0f0'); p.circ(19, 22 + b, 2, '#e8e0f0'); p.px(14, 22 + b, '#120e1a'); p.px(19, 22 + b, '#120e1a');
+  // tropfende Tinte
+  p.r(15, 30 + b, 2, 3, '#1a1422'); p.px(16, 34 + b, '#1a1422'); p.r(20, 28 + b, 1, 4, '#1a1422');
+  outline(c, '#120e1a');
+  return c;
+}
+const FOES = { schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
 const FOE_SCALE = { frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 

@@ -863,6 +863,11 @@ const G = {
     const M = this.mini, f = this.save.flags;
     return M.frei ? null : M.raetsel.ziele.find(id => !f['stern_' + id]) || null;
   },
+  // Manche Sternkarten (z. B. Junas) zeigen ein Sternbild erst ab einem bestimmten Tag – die Suche zieht sich über mehrere Nächte.
+  fernrohrVerfuegbar(ziel) {
+    const tage = this.mini.raetsel.tage;
+    return !ziel || !tage || this.day >= (tage[ziel] || 0);
+  },
   updateFernrohr(dt) {
     const M = this.mini, P = M.raetsel, f = this.save.flags;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say(M.frei ? 'fernrohr_zu' : 'fernrohr_abbruch'); return; }
@@ -873,16 +878,17 @@ const G = {
     M.aktiv = himmelImKreuz(P, M.v);
     if (M.aktiv === 'ruine' && !f.ruine_gesehen) { f.ruine_gesehen = true; this.persist(); }
     const ziel = this.fernrohrZiel();
-    if (ziel) { M.such += dt; if (M.such > 45) M.tipp = true; }
+    if (ziel && this.fernrohrVerfuegbar(ziel)) { M.such += dt; if (M.such > 45) M.tipp = true; }
     const a = IN.take('a'); IN.clear();
     if (!a) return;
     if (!M.aktiv || M.aktiv === 'ruine') { M.msg = M.aktiv === 'ruine' ? 'Die Mauern im Norden – kein Sternbild.' : 'Da ist nur Himmel. Schwenk das Fernrohr weiter!'; M.msgT = 1.8; AU.sfx('blip'); return; }
     const name = P.sternbilder[M.aktiv].name;
     if (M.frei || !ziel) { M.msg = name; M.msgT = 2; AU.note('E5'); return; }
     if (M.aktiv === ziel) {
+      if (!this.fernrohrVerfuegbar(ziel)) { M.msg = name + ' schimmert heute nur blass. Komm in einer späteren Nacht wieder.'; M.msgT = 2.6; AU.sfx('blip'); return; }
       f['stern_' + ziel] = true; this.persist(); AU.sfx('fund');
       M.such = 0; M.tipp = false; M.fehl = 0;
-      if (!this.fernrohrZiel()) { M.phase = 'fertig'; M.t = 0; M.msg = 'Alle fünf Sternbilder gefunden!'; M.msgT = 3; return; }
+      if (!this.fernrohrZiel()) { M.phase = 'fertig'; M.t = 0; M.msg = 'Alle gesuchten Sternbilder gefunden!'; M.msgT = 3; return; }
       M.msg = name + ' – gefunden!'; M.msgT = 2.2; return;
     }
     if (f['stern_' + M.aktiv]) { M.msg = name + ' hast du schon gefunden.'; M.msgT = 1.8; return; }

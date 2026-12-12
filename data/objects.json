@@ -65,6 +65,22 @@
   "up": 44,
   "solid": true
  },
+ "regal_geheim": {
+  "paint": "regal_geheim",
+  "w": 1,
+  "h": 1,
+  "up": 40,
+  "solid": true,
+  "wall": true
+ },
+ "gandalf_nest": {
+  "paint": "gandalf_nest",
+  "w": 1,
+  "h": 1,
+  "up": 20,
+  "solid": true,
+  "wall": true
+ },
  "sessel": {
   "paint": "sessel",
   "w": 1,

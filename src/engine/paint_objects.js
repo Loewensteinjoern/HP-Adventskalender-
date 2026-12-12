@@ -115,6 +115,17 @@ const PAINT_OBJ = {
     p.r(44, 64, 6, 6, '#c0603a'); p.r(45, 60, 4, 4, '#3a7a3a'); // kleine Topfpflanze
     p.r(1, 70, 62, 6, '#3a2214'); p.r(1, 74, 62, 2, '#24140a');
   },
+  // Geheimes Regal in der Bibliothek: wie regal_hoch, aber ein Tisch schmal, mit feinem Mittelspalt und Kratzspuren unten (Q13)
+  regal_geheim(p, f, R) {
+    p.r(0, 0, 32, 72, '#4a2c18'); p.r(0, 0, 32, 4, '#6e4428'); p.r(0, 0, 32, 2, '#8a5a34');
+    p.r(2, 4, 28, 60, '#2a180e');
+    [18, 34, 50].forEach(y => { p.r(2, y, 28, 3, '#6e4428'); p.r(2, y, 28, 1, '#8a5a34'); });
+    bookRow(p, R, 3, 29, 18, 13); bookRow(p, R, 3, 29, 34, 13); bookRow(p, R, 3, 29, 50, 13);
+    p.r(2, 56, 28, 8, '#3a2214'); bookRow(p, R, 4, 24, 64, 8);
+    p.r(0, 68, 32, 4, '#24140a');
+    [[3, 65], [6, 65], [9, 65], [12, 65]].forEach(([x, y], i) => { for (let k = 0; k <= i; k++) p.px(x + k, y, '#1a0e08'); });
+    p.r(15, 6, 1, 58, '#140a06');
+  },
   sessel(p) {
     p.r(5, 2, 22, 22, '#4f6b2a'); p.r(5, 2, 22, 2, '#6f8f3a');
     p.px(11, 9, '#33481a'); p.px(20, 9, '#33481a'); p.px(16, 14, '#33481a');
