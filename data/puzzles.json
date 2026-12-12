@@ -1150,19 +1150,19 @@
   "teile": [
    {
     "id": "eins",
-    "label": "Ein Kratzer in der Ecke"
+    "label": "Kratzer mit hauchdünnem Staubfilm"
    },
    {
     "id": "zwei",
-    "label": "Zwei Kratzer in der Ecke"
+    "label": "Kratzer dick verstaubt, fast grau"
    },
    {
     "id": "drei",
-    "label": "Drei Kratzer in der Ecke"
+    "label": "Kratzer blitzsauber, ganz frisch"
    },
    {
     "id": "vier",
-    "label": "Vier Kratzer in der Ecke"
+    "label": "Kratzer mit einer dünnen Staubschicht"
    }
   ],
   "order": [
@@ -1172,7 +1172,7 @@
    "drei"
   ],
   "fertig": "q13_regal",
-  "frage": "In welcher Reihenfolge fiepte es gerade eben hinter der Wand?",
+  "frage": "In welcher Reihenfolge sind die Kratzer entstanden – von der ältesten bis zur frischesten Staubspur?",
   "win": {
    "dialog": "q13_regal_geloest",
    "set": [
