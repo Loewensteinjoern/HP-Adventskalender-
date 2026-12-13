@@ -8,7 +8,7 @@
  },
  "tiles": [
   "TTTTTTTTTTTTTTTT",
-  "TWWWWWWWWWWWWWWT",
+  "TWWWWWWWWWWWWOWT",
   "TggggggggggggggT",
   "T..............T",
   "T..............T",
@@ -214,6 +214,29 @@
    "type": "buecherstapel",
    "x": 2,
    "y": 8
+  },
+  {
+   "type": "gemaelde",
+   "x": 13,
+   "y": 1,
+   "v": "hirsch",
+   "talk": [
+    {
+     "dialog": "q14_bild_hirsch_galerie"
+    }
+   ],
+   "if": [
+    "!flag:q14_angekuendigt"
+   ]
+  },
+  {
+   "type": "hauslaterne_an",
+   "x": 13,
+   "y": 2,
+   "v": "tannenhirsch:an",
+   "if": [
+    "flag:q14_angekuendigt"
+   ]
   }
  ],
  "npcs": [
@@ -273,6 +296,14 @@
    "tx": 1,
    "ty": 5,
    "dir": "right"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "to": "gang_tannenhirsch",
+   "tx": 3,
+   "ty": 8,
+   "dir": "up"
   }
  ]
 }

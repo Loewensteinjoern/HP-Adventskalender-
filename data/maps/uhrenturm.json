@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTTTTTT",
   "TXXXXXXXXXXXXXXT",
-  "TXXXXXXXXOXXXXXT",
+  "TXXXXXXOXOXXXXXT",
   "TMMMMMMMMMXMMMMT",
   "TMMMMMMMMMXMMMMT",
   "TMMMMMMMMMXMMMMT",
@@ -216,6 +216,28 @@
      "dialog": "turmtuer_zu"
     }
    ]
+  },
+  {
+   "type": "wanduhr",
+   "x": 7,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "q14_wanduhr_turm"
+    }
+   ],
+   "if": [
+    "!flag:q14_angekuendigt"
+   ]
+  },
+  {
+   "type": "hauslaterne_an",
+   "x": 7,
+   "y": 3,
+   "v": "sternbaer:an",
+   "if": [
+    "flag:q14_angekuendigt"
+   ]
   }
  ],
  "npcs": [
@@ -407,6 +429,14 @@
    "to": "sternstiege",
    "tx": 4,
    "ty": 9,
+   "dir": "up"
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "to": "gang_sternbaer",
+   "tx": 7,
+   "ty": 6,
    "dir": "up"
   }
  ]

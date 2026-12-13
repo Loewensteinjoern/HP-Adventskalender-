@@ -1038,5 +1038,14 @@
   "h": 1,
   "up": 0,
   "solid": true
+ },
+ "zuschauer": {
+  "paint": "zuschauer",
+  "w": 1,
+  "h": 1,
+  "up": 14,
+  "solid": true,
+  "frames": 2,
+  "fps": 2
  }
 }

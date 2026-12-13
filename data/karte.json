@@ -1,185 +1,195 @@
 {
-  "titel": "Schloss Løvestein",
-  "hinweis": "Lage jedes Raums in Kacheln (Grundriss). Räume dürfen sich nicht überlappen.",
-  "orte": {
-    "grosse_halle": {
-      "x": 39,
-      "y": 12,
-      "kurz": "Große Halle"
-    },
-    "vorhalle": {
-      "x": 44,
-      "y": 29,
-      "kurz": "Vorhalle"
-    },
-    "schlosskern": {
-      "x": 40,
-      "y": 40,
-      "kurz": "Schlosskern"
-    },
-    "treppenhaus": {
-      "x": 22,
-      "y": 40,
-      "kurz": "Treppenhaus"
-    },
-    "bibliothek": {
-      "x": 8,
-      "y": 22,
-      "kurz": "Bibliothek"
-    },
-    "archiv": {
-      "x": 4,
-      "y": 2,
-      "kurz": "Geheimes Archiv"
-    },
-    "kellergang": {
-      "x": 29,
-      "y": 56,
-      "kurz": "Kellergang"
-    },
-    "gemeinschaftsraum": {
-      "x": 20,
-      "y": 64,
-      "kurz": "Bernfuchs-Raum"
-    },
-    "arkadengang": {
-      "x": 48,
-      "y": 56,
-      "kurz": "Arkadengang"
-    },
-    "innenhof": {
-      "x": 70,
-      "y": 56,
-      "kurz": "Innenhof",
-      "draussen": true
-    },
-    "eulenstiege": {
-      "x": 84,
-      "y": 41,
-      "kurz": "Eulenstiege",
-      "draussen": true
-    },
-    "eulenturm": {
-      "x": 83,
-      "y": 30,
-      "kurz": "Eulenturm"
-    },
-    "wendeltreppe": {
-      "x": 64,
-      "y": 39,
-      "kurz": "Wendeltreppe"
-    },
-    "uhrenturm": {
-      "x": 66,
-      "y": 26,
-      "kurz": "Uhrenturm"
-    },
-    "ahnengang": {
-      "x": 4,
-      "y": 40,
-      "kurz": "Ahnengang"
-    },
-    "portraetgalerie": {
-      "x": 4,
-      "y": 54,
-      "kurz": "Porträtgalerie"
-    },
-    "seeweg": {
-      "x": 70,
-      "y": 72,
-      "kurz": "Seeweg",
-      "draussen": true
-    },
-    "spiegelsee": {
-      "x": 70,
-      "y": 82,
-      "kurz": "Spiegelsee",
-      "draussen": true
-    },
-    "wildhuetterhuette": {
-      "x": 92,
-      "y": 86,
-      "kurz": "Wildhüterhütte"
-    },
-    "glashausgang": {
-      "x": 92,
-      "y": 58,
-      "kurz": "Glashausgang",
-      "draussen": true
-    },
-    "gewaechshaus": {
-      "x": 92,
-      "y": 67,
-      "kurz": "Gewächshaus"
-    },
-    "gewaechshaus_kammer": {
-      "x": 108,
-      "y": 67,
-      "kurz": "Wärmekammer"
-    },
-    "ostfluegelgang": {
-      "x": 96,
-      "y": 32,
-      "kurz": "Ostflügelgang"
-    },
-    "klassenzimmer": {
-      "x": 96,
-      "y": 41,
-      "kurz": "Verlassenes Klassenzimmer"
-    },
-    "wasserbecken": {
-      "x": 110,
-      "y": 32,
-      "kurz": "Das Wasserbecken"
-    },
-    "waldpfad": {
-      "x": 104,
-      "y": 86,
-      "kurz": "Waldpfad",
-      "draussen": true
-    },
-    "raunwald": {
-      "x": 118,
-      "y": 84,
-      "kurz": "Raunwald",
-      "draussen": true
-    },
-    "hueterlichtung": {
-      "x": 121,
-      "y": 74,
-      "kurz": "Hüterlichtung",
-      "draussen": true
-    },
-    "sternstiege": {
-      "x": 69,
-      "y": 14,
-      "kurz": "Sternstiege"
-    },
-    "sternwarte": {
-      "x": 66,
-      "y": 1,
-      "kurz": "Sternwarte",
-      "draussen": true
-    },
-    "haeuserflur": {
-      "x": 14,
-      "y": 0,
-      "kurz": "Häuserflur"
-    },
-    "tannenhirsch": {
-      "x": 28,
-      "y": 0,
-      "kurz": "Tannenhirsch-Raum"
-    },
-    "eisvogel": {
-      "x": 42,
-      "y": 0,
-      "kurz": "Eisvogel-Raum"
-    },
-    "sternbaer": {
-      "x": 14,
-      "y": 12,
-      "kurz": "Sternbär-Raum"
-    }
+ "titel": "Schloss Løvestein",
+ "hinweis": "Lage jedes Raums in Kacheln (Grundriss). Räume dürfen sich nicht überlappen.",
+ "orte": {
+  "grosse_halle": {
+   "x": 39,
+   "y": 12,
+   "kurz": "Große Halle"
+  },
+  "vorhalle": {
+   "x": 44,
+   "y": 29,
+   "kurz": "Vorhalle"
+  },
+  "schlosskern": {
+   "x": 40,
+   "y": 40,
+   "kurz": "Schlosskern"
+  },
+  "treppenhaus": {
+   "x": 22,
+   "y": 40,
+   "kurz": "Treppenhaus"
+  },
+  "bibliothek": {
+   "x": 8,
+   "y": 22,
+   "kurz": "Bibliothek"
+  },
+  "archiv": {
+   "x": 4,
+   "y": 2,
+   "kurz": "Geheimes Archiv"
+  },
+  "kellergang": {
+   "x": 29,
+   "y": 56,
+   "kurz": "Kellergang"
+  },
+  "gemeinschaftsraum": {
+   "x": 20,
+   "y": 64,
+   "kurz": "Bernfuchs-Raum"
+  },
+  "arkadengang": {
+   "x": 48,
+   "y": 56,
+   "kurz": "Arkadengang"
+  },
+  "innenhof": {
+   "x": 70,
+   "y": 56,
+   "kurz": "Innenhof",
+   "draussen": true
+  },
+  "eulenstiege": {
+   "x": 84,
+   "y": 41,
+   "kurz": "Eulenstiege",
+   "draussen": true
+  },
+  "eulenturm": {
+   "x": 83,
+   "y": 30,
+   "kurz": "Eulenturm"
+  },
+  "wendeltreppe": {
+   "x": 64,
+   "y": 39,
+   "kurz": "Wendeltreppe"
+  },
+  "uhrenturm": {
+   "x": 66,
+   "y": 26,
+   "kurz": "Uhrenturm"
+  },
+  "ahnengang": {
+   "x": 4,
+   "y": 40,
+   "kurz": "Ahnengang"
+  },
+  "portraetgalerie": {
+   "x": 4,
+   "y": 54,
+   "kurz": "Porträtgalerie"
+  },
+  "seeweg": {
+   "x": 70,
+   "y": 72,
+   "kurz": "Seeweg",
+   "draussen": true
+  },
+  "spiegelsee": {
+   "x": 70,
+   "y": 82,
+   "kurz": "Spiegelsee",
+   "draussen": true
+  },
+  "wildhuetterhuette": {
+   "x": 92,
+   "y": 86,
+   "kurz": "Wildhüterhütte"
+  },
+  "glashausgang": {
+   "x": 92,
+   "y": 58,
+   "kurz": "Glashausgang",
+   "draussen": true
+  },
+  "gewaechshaus": {
+   "x": 92,
+   "y": 67,
+   "kurz": "Gewächshaus"
+  },
+  "gewaechshaus_kammer": {
+   "x": 108,
+   "y": 67,
+   "kurz": "Wärmekammer"
+  },
+  "ostfluegelgang": {
+   "x": 96,
+   "y": 32,
+   "kurz": "Ostflügelgang"
+  },
+  "klassenzimmer": {
+   "x": 96,
+   "y": 41,
+   "kurz": "Verlassenes Klassenzimmer"
+  },
+  "wasserbecken": {
+   "x": 110,
+   "y": 32,
+   "kurz": "Das Wasserbecken"
+  },
+  "waldpfad": {
+   "x": 104,
+   "y": 86,
+   "kurz": "Waldpfad",
+   "draussen": true
+  },
+  "raunwald": {
+   "x": 118,
+   "y": 84,
+   "kurz": "Raunwald",
+   "draussen": true
+  },
+  "hueterlichtung": {
+   "x": 121,
+   "y": 74,
+   "kurz": "Hüterlichtung",
+   "draussen": true
+  },
+  "sternstiege": {
+   "x": 69,
+   "y": 14,
+   "kurz": "Sternstiege"
+  },
+  "sternwarte": {
+   "x": 66,
+   "y": 1,
+   "kurz": "Sternwarte",
+   "draussen": true
+  },
+  "gang_tannenhirsch": {
+   "x": 6,
+   "y": 66,
+   "kurz": "Moosgang"
+  },
+  "tannenhirsch": {
+   "x": 1,
+   "y": 77,
+   "kurz": "Tannenhirsch-Raum"
+  },
+  "gang_eisvogel": {
+   "x": 84,
+   "y": 19,
+   "kurz": "Federstiege"
+  },
+  "eisvogel": {
+   "x": 96,
+   "y": 15,
+   "kurz": "Eisvogel-Raum"
+  },
+  "gang_sternbaer": {
+   "x": 55,
+   "y": 1,
+   "kurz": "Sternenschacht"
+  },
+  "sternbaer": {
+   "x": 37,
+   "y": 0,
+   "kurz": "Sternbär-Raum"
   }
+ }
 }

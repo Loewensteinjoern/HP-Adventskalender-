@@ -1,5 +1,12 @@
 # STATUS
 
+## Stand (13.12.2026, abends) – Q14 umgebaut (Wunsch Jörn)
+- **Fehler behoben:** Wer zuerst in die Hausräume ging, bekam von Sternwald keine Aufgabe. Jetzt startet beim Betreten der Großen Halle an Tag 14 automatisch der Startfilm `q14_auftakt` (welt.auto): volle Festtafeln (Gäste-Kopien mit `flag:q14_fest`, eigene Fest-Sternwald, Schüler-NPCs solange ausgeblendet), Sternwald kündigt den jährlichen Wettstreit an, Charly meldet sich, Sternwald nennt die Geheimgänge → `q14_angekuendigt`.
+- **Häuserflur entfernt** (Karte, Torbogen und Wegweiser in der Halle). Neu drei Geheimgänge als eigene Übergangsräume: **Moosgang** (Porträtgalerie, hinter dem Hirschbild (13,1)) → Tannenhirsch; **Federstiege** (Eulenturm, hinter dem Vogelbild (10,2)) → Eisvogel; **Sternenschacht** (Uhrenturm, hinter der Wanduhr (7,1)) → Sternbär. Vor dem Film verdeckt ein festes Bild/Uhr-Objekt die Tür (`!flag:q14_angekuendigt`), danach leuchtet dort eine Hauslaterne. Bernfuchs-Truhe und Finns Hinweis ebenfalls erst nach dem Film.
+- **Hausräume neu** (18×13 bzw. 18×12), reich eingerichtet, mit 7–8 jubelnden Zuschauern (neues Objekt `zuschauer`, Maler in paint_schloss.js, `if quest:Q14`). Prüfungen, NPC-Konfiguration und Geheimnisse unverändert übernommen. Neue Bildvarianten `gemaelde` `hirsch`/`eisvogel`.
+- **Abschlussfeier** `q14_feier` (welt.auto, sobald alle vier Flammen brennen): Sprung in die volle Halle, die Flammen einzeln mit Ton und Funken, Rede, Jubel → `q14_feier`. Q14 hat dafür einen dritten Schritt (Flag `q14_feier`), damit der Haken erst danach kommt.
+- **Tests:** smoke_woche3 prüft jetzt: Gänge und Truhe vor dem Film zu, Film startet beim Betreten der Halle zu Fuß, alle Häuser zu Fuß durch die Gänge, Feier vor dem Haken. Bau-/Prüfskript lag im Scratchpad (nicht im Repo).
+
 ## Stand (13.12.2026) – Q14 gebaut
 - **Q14 „Die Prüfung der vier Häuser“ (Tag 14) fertig, Version 0.17.** Gebaut ohne Hilfs-Agenten.
   - **Ablauf:** Sternwald kündigt in der Großen Halle die Hausprüfung an (vier erloschene Hausflammen) → Knarz vermisst nebenbei seinen Schraubendreher (Spur für später) → neuer Übergangsraum **Häuserflur** (von der Großen Halle aus) verbindet drei neue Gemeinschaftsräume:

@@ -7,52 +7,21 @@
   "particles": "staub"
  },
  "tiles": [
-  "TTTTTTTTTTTTTT",
-  "TWWWWWWWWWWWWT",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "<............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "TTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWWWWWT",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "<................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "TTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
-  {
-   "type": "fenster_hoch",
-   "x": 6,
-   "y": 1,
-   "talk": [
-    {
-     "dialog": "fenster_halle"
-    }
-   ]
-  },
-  {
-   "type": "banner_haus",
-   "x": 2,
-   "y": 1,
-   "v": "eisvogel",
-   "talk": [
-    {
-     "dialog": "banner_eisvogel"
-    }
-   ]
-  },
-  {
-   "type": "langtisch",
-   "x": 4,
-   "y": 2,
-   "v": "eisvogel",
-   "talk": [
-    {
-     "dialog": "tisch_eisvogel"
-    }
-   ]
-  },
   {
    "type": "regal_hoch",
    "x": 1,
@@ -76,9 +45,109 @@
    ]
   },
   {
-   "type": "beistelltisch",
+   "type": "fenster_hoch",
+   "x": 5,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "fenster_halle"
+    }
+   ]
+  },
+  {
+   "type": "banner_haus",
+   "x": 7,
+   "y": 1,
+   "v": "eisvogel",
+   "talk": [
+    {
+     "dialog": "banner_eisvogel"
+    }
+   ]
+  },
+  {
+   "type": "gemaelde",
    "x": 8,
-   "y": 8,
+   "y": 1,
+   "v": "eisvogel",
+   "talk": [
+    {
+     "dialog": "q14_bild_eisvogel"
+    }
+   ]
+  },
+  {
+   "type": "banner_haus",
+   "x": 9,
+   "y": 1,
+   "v": "eisvogel",
+   "talk": [
+    {
+     "dialog": "banner_eisvogel"
+    }
+   ]
+  },
+  {
+   "type": "fenster_hoch",
+   "x": 10,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "fenster_halle"
+    }
+   ]
+  },
+  {
+   "type": "regal_hoch",
+   "x": 12,
+   "y": 2,
+   "seed": 41,
+   "talk": [
+    {
+     "dialog": "regal_1"
+    }
+   ]
+  },
+  {
+   "type": "regal_hoch",
+   "x": 14,
+   "y": 2,
+   "seed": 58,
+   "talk": [
+    {
+     "dialog": "regal_2"
+    }
+   ]
+  },
+  {
+   "type": "wanduhr",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "kerzen_schwebend",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "kerzen_schwebend",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "kronleuchter",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "teppich",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "pult",
+   "x": 2,
+   "y": 5,
    "talk": [
     {
      "dialog": "buecher"
@@ -86,9 +155,39 @@
    ]
   },
   {
-   "type": "stehlampe",
-   "x": 9,
+   "type": "globus",
+   "x": 16,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "q14_globus"
+    }
+   ]
+  },
+  {
+   "type": "lesetisch",
+   "x": 13,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "tisch_eisvogel"
+    }
+   ]
+  },
+  {
+   "type": "sessel",
+   "x": 16,
    "y": 8,
+   "talk": [
+    {
+     "dialog": "sessel"
+    }
+   ]
+  },
+  {
+   "type": "stehlampe",
+   "x": 16,
+   "y": 9,
    "talk": [
     {
      "dialog": "lampe"
@@ -96,17 +195,163 @@
    ]
   },
   {
-   "type": "teppich",
-   "x": 6,
-   "y": 6
+   "type": "buecherstapel",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "buecherstapel",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "beistelltisch",
+   "x": 4,
+   "y": 11,
+   "talk": [
+    {
+     "dialog": "buecher"
+    }
+   ]
   },
   {
    "type": "pflanze",
-   "x": 1,
-   "y": 9,
+   "x": 6,
+   "y": 11,
    "talk": [
     {
      "dialog": "pflanze"
+    }
+   ]
+  },
+  {
+   "type": "farn",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "zuschauer",
+   "x": 5,
+   "y": 6,
+   "v": "eisvogel",
+   "seed": 1,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_eisvogel_1",
+      "q14_zuschauer_eisvogel_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 5,
+   "y": 8,
+   "v": "eisvogel",
+   "seed": 2,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_eisvogel_1",
+      "q14_zuschauer_eisvogel_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 11,
+   "y": 6,
+   "v": "eisvogel",
+   "seed": 3,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_eisvogel_1",
+      "q14_zuschauer_eisvogel_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 11,
+   "y": 8,
+   "v": "eisvogel",
+   "seed": 4,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_eisvogel_1",
+      "q14_zuschauer_eisvogel_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 7,
+   "y": 10,
+   "v": "eisvogel",
+   "seed": 5,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_eisvogel_1",
+      "q14_zuschauer_eisvogel_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 9,
+   "y": 10,
+   "v": "eisvogel",
+   "seed": 6,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_eisvogel_1",
+      "q14_zuschauer_eisvogel_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 13,
+   "y": 7,
+   "v": "eisvogel",
+   "seed": 7,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_eisvogel_1",
+      "q14_zuschauer_eisvogel_2"
+     ]
     }
    ]
   }
@@ -114,8 +359,8 @@
  "npcs": [
   {
    "char": "lotte",
-   "x": 6,
-   "y": 5,
+   "x": 8,
+   "y": 4,
    "dir": "down",
    "turn": true,
    "talk": [
@@ -154,18 +399,18 @@
  "doors": [
   {
    "x": 0,
-   "y": 6,
-   "to": "haeuserflur",
-   "tx": 12,
-   "ty": 6,
+   "y": 7,
+   "to": "gang_eisvogel",
+   "tx": 8,
+   "ty": 3,
    "dir": "left"
   }
  ],
  "secrets": [
   {
    "id": "geheim_eisvogel",
-   "x": 12,
-   "y": 2,
+   "x": 15,
+   "y": 6,
    "found": {
     "dialog": "geheim_eisvogel",
     "sound": "fund"
@@ -173,7 +418,7 @@
   },
   {
    "id": "glut_eisvogel",
-   "x": 1,
+   "x": 3,
    "y": 8,
    "if": [
     "flag:q14_flamme_eisvogel"

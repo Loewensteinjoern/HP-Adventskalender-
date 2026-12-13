@@ -7,23 +7,24 @@
   "particles": "funken"
  },
  "tiles": [
-  "TTTTTTTTTTTTTT",
-  "TWWWWWWWWWWWWT",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "TTTTTTddTTTTTT"
+  "TTTTTTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWWWWWT",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "TTTTTTTTddTTTTTTTT"
  ],
  "objects": [
   {
    "type": "kamin",
-   "x": 10,
+   "x": 2,
    "y": 1,
    "talk": [
     {
@@ -33,7 +34,7 @@
   },
   {
    "type": "banner_haus",
-   "x": 2,
+   "x": 6,
    "y": 1,
    "v": "tannenhirsch",
    "talk": [
@@ -43,19 +44,60 @@
    ]
   },
   {
-   "type": "langtisch",
-   "x": 4,
-   "y": 2,
+   "type": "fenster_hoch",
+   "x": 8,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "fenster_halle"
+    }
+   ]
+  },
+  {
+   "type": "banner_haus",
+   "x": 11,
+   "y": 1,
    "v": "tannenhirsch",
    "talk": [
     {
-     "dialog": "tisch_tannenhirsch"
+     "dialog": "banner_tannenhirsch"
+    }
+   ]
+  },
+  {
+   "type": "gemaelde",
+   "x": 13,
+   "y": 1,
+   "v": "hirsch",
+   "talk": [
+    {
+     "dialog": "q14_bild_hirsch"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "wandkerze",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "ruestung",
+   "x": 12,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "q14_ruestung_mut"
     }
    ]
   },
   {
    "type": "regal_hoch",
-   "x": 1,
+   "x": 14,
    "y": 2,
    "seed": 5,
    "talk": [
@@ -65,9 +107,54 @@
    ]
   },
   {
+   "type": "tannenbaum",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "teppich",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "teppich",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "tisch_rund",
+   "x": 2,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "tisch_tannenhirsch"
+    }
+   ]
+  },
+  {
+   "type": "sessel",
+   "x": 4,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "sessel"
+    }
+   ]
+  },
+  {
+   "type": "sofa_ruecken",
+   "x": 1,
+   "y": 7,
+   "talk": [
+    {
+     "dialog": "sofa"
+    }
+   ]
+  },
+  {
    "type": "statue",
-   "x": 11,
-   "y": 8,
+   "x": 9,
+   "y": 4,
    "v": "ritter",
    "talk": [
     {
@@ -82,24 +169,39 @@
    ]
   },
   {
-   "type": "teppich",
-   "x": 6,
-   "y": 6
-  },
-  {
-   "type": "sessel",
-   "x": 3,
-   "y": 8,
+   "type": "stehlampe",
+   "x": 16,
+   "y": 5,
    "talk": [
     {
-     "dialog": "sessel"
+     "dialog": "lampe"
     }
    ]
+  },
+  {
+   "type": "kommode",
+   "x": 14,
+   "y": 11,
+   "talk": [
+    {
+     "dialog": "kommode"
+    }
+   ]
+  },
+  {
+   "type": "buecherstapel",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "korb2",
+   "x": 11,
+   "y": 11
   },
   {
    "type": "pflanze",
    "x": 1,
-   "y": 9,
+   "y": 11,
    "talk": [
     {
      "dialog": "pflanze"
@@ -107,12 +209,156 @@
    ]
   },
   {
-   "type": "pflanze",
-   "x": 12,
-   "y": 9,
+   "type": "farn",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "kronleuchter",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "zuschauer",
+   "x": 7,
+   "y": 3,
+   "v": "tannenhirsch",
+   "seed": 1,
+   "if": [
+    "quest:Q14"
+   ],
    "talk": [
     {
-     "dialog": "pflanze"
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 11,
+   "y": 3,
+   "v": "tannenhirsch",
+   "seed": 2,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 4,
+   "y": 9,
+   "v": "tannenhirsch",
+   "seed": 3,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 5,
+   "y": 10,
+   "v": "tannenhirsch",
+   "seed": 4,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 12,
+   "y": 10,
+   "v": "tannenhirsch",
+   "seed": 5,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 13,
+   "y": 9,
+   "v": "tannenhirsch",
+   "seed": 6,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 15,
+   "y": 7,
+   "v": "tannenhirsch",
+   "seed": 7,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 15,
+   "y": 9,
+   "v": "tannenhirsch",
+   "seed": 8,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_tannenhirsch_1",
+      "q14_zuschauer_tannenhirsch_2"
+     ]
     }
    ]
   }
@@ -120,7 +366,7 @@
  "npcs": [
   {
    "char": "mats",
-   "x": 5,
+   "x": 6,
    "y": 4,
    "dir": "down",
    "turn": true,
@@ -157,9 +403,9 @@
   },
   {
    "char": "frostwicht_wache",
-   "x": 10,
-   "y": 7,
-   "dir": "down",
+   "x": 13,
+   "y": 6,
+   "dir": "left",
    "verfolgt": true,
    "kampf": {
     "gruppe": "q14_mutprobe",
@@ -180,18 +426,18 @@
  ],
  "doors": [
   {
-   "x": 6,
-   "y": 11,
-   "to": "haeuserflur",
-   "tx": 6,
+   "x": 8,
+   "y": 12,
+   "to": "gang_tannenhirsch",
+   "tx": 3,
    "ty": 2,
    "dir": "down"
   },
   {
-   "x": 7,
-   "y": 11,
-   "to": "haeuserflur",
-   "tx": 7,
+   "x": 9,
+   "y": 12,
+   "to": "gang_tannenhirsch",
+   "tx": 4,
    "ty": 2,
    "dir": "down"
   }
@@ -199,8 +445,8 @@
  "secrets": [
   {
    "id": "geheim_tannenhirsch",
-   "x": 12,
-   "y": 4,
+   "x": 16,
+   "y": 8,
    "found": {
     "dialog": "geheim_tannenhirsch",
     "sound": "fund"
@@ -208,8 +454,8 @@
   },
   {
    "id": "glut_tannenhirsch",
-   "x": 1,
-   "y": 8,
+   "x": 2,
+   "y": 10,
    "if": [
     "flag:q14_flamme_tannenhirsch"
    ],

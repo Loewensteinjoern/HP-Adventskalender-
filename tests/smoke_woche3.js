@@ -118,9 +118,23 @@ const SHOTS = process.argv[2] || null;
   await drain();
   await expect('start_Q14', 'Q14: Türchen-Auftakt (q14_start) wird nicht gespielt');
 
+  // Vor dem Startfilm: Geheimgänge sind Wand, die Bernfuchs-Truhe prüft noch nicht
+  for (const [m, x, y, d] of [['portraetgalerie', 13, 2, 'ArrowUp'], ['eulenturm', 10, 3, 'ArrowUp'], ['uhrenturm', 7, 3, 'ArrowUp']]) {
+    await go(m, x, y, 'up'); await wait(300); await key(d, 1, 900); await drain();
+    if ((await st()).map !== m) errors.push('Q14: Geheimgang in ' + m + ' ist schon vor dem Startfilm offen');
+  }
+  await go('gemeinschaftsraum', 10, 10, 'up'); await key('Enter', 1, 200);
+  if (await page.evaluate(() => window.__frage())) errors.push('Q14: Bernfuchs-Truhe prüft schon vor dem Startfilm');
+  await drain();
+  if ((await st()).flags.q14_angekuendigt) errors.push('Q14: angekündigt, ohne in der Halle gewesen zu sein');
+
+  // Startfilm: startet von selbst beim Betreten der Großen Halle (zu Fuß)
   await reise('grosse_halle');
+  for (let i = 0; i < 40 && !(await st()).flags.q14_angekuendigt; i++) { if (busy(await st())) await drain(); else await wait(150); }
+  await drain();
+  await expect('q14_angekuendigt', 'Q14: Startfilm in der Großen Halle läuft nicht');
+  if ((await st()).flags.q14_fest) errors.push('Q14: Festtafel bleibt nach dem Film stehen');
   await npc('sternwald');
-  await expect('q14_angekuendigt', 'Q14: Sternwald kündigt die Hausprüfung nicht an');
   await shot('q14a_halle');
 
   // Knarz' Spur (Vorwarnung für N10, nebenbei mitgenommen)
@@ -167,7 +181,7 @@ const SHOTS = process.argv[2] || null;
   // Sternbär: Geduld – Junas Kugel-Labyrinth, bei der ersten Falle ein absichtlicher Fehlversuch
   await reise('sternbaer');
   await npc('juna');
-  let lab = (await mini()).labyrinth;
+  let lab = ((await mini()) || {}).labyrinth;
   if (!lab) errors.push('Q14: Junas Kugel-Labyrinth startet nicht');
   else {
     const ARROW = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
@@ -225,6 +239,12 @@ const SHOTS = process.argv[2] || null;
   await expect('q14_flamme_bernfuchs', 'Q14: Flamme Bernfuchs nicht entzündet');
   await shot('q14e_bernfuchs');
 
+  // Abschlussfeier läuft von selbst, vor dem Haken
+  for (let i = 0; i < 60 && !(await st()).flags.q14_feier; i++) { if (busy(await st())) await drain(); else await wait(150); }
+  await drain();
+  await expect('q14_feier', 'Q14: Abschlussfeier in der Großen Halle läuft nicht');
+  if ((await st()).map !== 'grosse_halle') errors.push('Q14: Feier spielt nicht in der Großen Halle');
+  await shot('q14e2_feier');
   if ((await st()).done.indexOf('Q14') < 0) errors.push('Q14 nicht abgeschlossen');
   await tagEnde('haken_14');
   await expect('gesehen_haken_14', 'Haken 14 nicht als gesehen gemerkt');
@@ -233,5 +253,5 @@ const SHOTS = process.argv[2] || null;
 
   await browser.close();
   if (errors.length) { console.error('Q14-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q14-Test ok: alle vier Häuser zu Fuß, Uhr-Rätsel und Kugel-Labyrinth (mit Fehlversuch), Wächterkampf, Ordnen-Rätsel (mit Fehlversuch), vier Flammen, Haken 14, keine Konsolenfehler.');
+  console.log('Q14-Test ok: Startfilm, Geheimgänge vorher zu, alle vier Häuser zu Fuß durch die Geheimgänge, Abschlussfeier, Uhr-Rätsel und Kugel-Labyrinth (mit Fehlversuch), Wächterkampf, Ordnen-Rätsel (mit Fehlversuch), vier Flammen, Haken 14, keine Konsolenfehler.');
 })().catch(e => { console.error(e); process.exit(1); });

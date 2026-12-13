@@ -436,7 +436,8 @@
     },
     {
      "if": [
-      "quest:Q14"
+      "quest:Q14",
+      "flag:q14_angekuendigt"
      ],
      "dialog": "q14_bernfuchs_kiste",
      "ordnen": "q14_bernfuchs"
@@ -615,7 +616,8 @@
     {
      "if": [
       "quest:Q14",
-      "!flag:q14_finn_hinweis"
+      "!flag:q14_finn_hinweis",
+      "flag:q14_angekuendigt"
      ],
      "dialog": "q14_finn_hinweis",
      "set": [

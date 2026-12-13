@@ -1,0 +1,90 @@
+{
+ "name": "Moosgang",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.6,
+  "tint": "20,34,24",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTT",
+  "TXXOOXXT",
+  "TXeeeeXT",
+  "TXeeeeXT",
+  "TXppppXT",
+  "TXppppXT",
+  "TXppppXT",
+  "TXppppXT",
+  "TXppppXT",
+  "TTTdTTTT"
+ ],
+ "objects": [
+  {
+   "type": "farn",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "waldlaterne",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "farn",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "waldlaterne",
+   "x": 2,
+   "y": 7
+  }
+ ],
+ "npcs": [],
+ "doors": [
+  {
+   "x": 3,
+   "y": 1,
+   "to": "tannenhirsch",
+   "tx": 8,
+   "ty": 11,
+   "dir": "up"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "to": "tannenhirsch",
+   "tx": 9,
+   "ty": 11,
+   "dir": "up"
+  },
+  {
+   "x": 3,
+   "y": 9,
+   "to": "portraetgalerie",
+   "tx": 13,
+   "ty": 2,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_moosgang",
+   "x": 2,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_moosgang",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "geheim_moosgang2",
+   "x": 5,
+   "y": 8,
+   "found": {
+    "dialog": "geheim_moosgang2",
+    "sound": "fund"
+   }
+  }
+ ]
+}

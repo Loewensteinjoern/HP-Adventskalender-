@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTT",
   "TXXXXXXXXXXT",
-  "TXXXXXXXXXXT",
+  "TXXXXXXXXXOT",
   "TzzzzzzzzzzT",
   "TzzzzzzzzzzT",
   "TzzzzzzzzzzT",
@@ -114,6 +114,29 @@
    "y": 3,
    "if": [
     "day>=4"
+   ]
+  },
+  {
+   "type": "gemaelde",
+   "x": 10,
+   "y": 2,
+   "v": "eisvogel",
+   "talk": [
+    {
+     "dialog": "q14_bild_eisvogel_turm"
+    }
+   ],
+   "if": [
+    "!flag:q14_angekuendigt"
+   ]
+  },
+  {
+   "type": "hauslaterne_an",
+   "x": 10,
+   "y": 3,
+   "v": "eisvogel:an",
+   "if": [
+    "flag:q14_angekuendigt"
    ]
   }
  ],
@@ -295,6 +318,14 @@
    "tx": 1,
    "ty": 3,
    "dir": "right"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "to": "gang_eisvogel",
+   "tx": 2,
+   "ty": 6,
+   "dir": "up"
   }
  ],
  "secrets": [

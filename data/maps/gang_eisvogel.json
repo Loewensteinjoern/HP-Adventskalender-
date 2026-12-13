@@ -1,0 +1,90 @@
+{
+ "name": "Federstiege",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.5,
+  "tint": "20,30,40",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTT",
+  "TWWWWWWWWT",
+  "TqqqqqqqqT",
+  "Tqqqqqqqq>",
+  "TqqqqqqqqT",
+  "TqqqqqqqqT",
+  "TqqqqqqqqT",
+  "TTdTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "wandkerze",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "federn",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "federn",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "federn",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "buecherstapel",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "npcs": [],
+ "doors": [
+  {
+   "x": 9,
+   "y": 3,
+   "to": "eisvogel",
+   "tx": 1,
+   "ty": 7,
+   "dir": "right"
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "to": "eulenturm",
+   "tx": 10,
+   "ty": 3,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_federstiege",
+   "x": 1,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_federstiege",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "geheim_federstiege2",
+   "x": 7,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_federstiege2",
+    "sound": "fund"
+   }
+  }
+ ]
+}

@@ -1362,12 +1362,6 @@
    "Durch den schmalen Schlitz pfeift kalter Wind. Draußen tanzt der Schnee."
   ]
  ],
- "wegweiser_haeuser": [
-  [
-   "",
-   "→ Zu den Häusern. Der Durchgang liegt dort hinten zwischen den beiden Standbildern."
-  ]
- ],
  "wegweiser_turm": [
   [
    "",
@@ -5674,24 +5668,6 @@
    "Lass uns hingehen und nachsehen, was los ist."
   ]
  ],
- "q14_sternwald_ankuendigung": [
-  [
-   "sternwald",
-   "Schön, dass du da bist, Charly. Heute Abend ist eine alte Tradition dran: die Prüfung der vier Häuser."
-  ],
-  [
-   "sternwald",
-   "Jedes Haus hat seine eigene Flamme hier in der Halle – aber sie sind seit Jahren kalt. Nur wer die Prüfung seines Hauses besteht, entzündet sie wieder."
-  ],
-  [
-   "sternwald",
-   "Geh zu jedem der vier Häuser. Dort wartet schon jemand auf dich."
-  ],
-  [
-   "sternwald",
-   "Der Durchgang liegt dort hinten an der Ostwand, zwischen den beiden Standbildern."
-  ]
- ],
  "q14_knarz_schraubendreher": [
   [
    "knarz",
@@ -5830,18 +5806,6 @@
    "Ein alter, grob behauener Stein mit eingeritzten Runen. Er fühlt sich kalt an – und irgendwie wach."
   ]
  ],
- "geheim_haeuserflur": [
-  [
-   "",
-   "Ein loser Stein in der Wand. Dahinter: nichts als Staub – aber ein hübsches Versteck."
-  ]
- ],
- "geheim_haeuserflur2": [
-  [
-   "",
-   "Unter dem Läufer liegt eine alte Münze mit vier Wappen – wohl aus den Anfangstagen der Schule."
-  ]
- ],
  "geheim_tannenhirsch": [
   [
    "",
@@ -5921,7 +5885,7 @@
    "juna",
    "Hier, das hast du dir verdient. Ein kleiner Stern für die Spitze eures Baums."
   ]
-  ],
+ ],
  "n09_idle": [
   [
    "juna",
@@ -5950,6 +5914,244 @@
   [
    "",
    "Unter dem Lesetisch liegt ein verstaubter Tintenfass-Deckel – vermutlich schon seit Jahren vermisst."
+  ]
+ ],
+ "q14_fest_1": [
+  [
+   "sternwald",
+   "Liebe Schülerinnen und Schüler, wie jedes Jahr um diese Zeit beginnt heute der Wettstreit der vier Häuser!"
+  ],
+  [
+   "sternwald",
+   "Tannenhirsch prüft den Mut, Eisvogel das Wissen, Sternbär die Geduld – und Bernfuchs die Freundschaft."
+  ]
+ ],
+ "q14_fest_2": [
+  [
+   "sternwald",
+   "Seht ihr die vier Flammenschalen? Seit Jahren sind sie kalt. Nur wer alle vier Prüfungen besteht, entzündet sie wieder."
+  ],
+  [
+   "sternwald",
+   "Und das hat schon lange niemand mehr geschafft."
+  ]
+ ],
+ "q14_fest_3": [
+  [
+   "sternwald",
+   "Wer tritt dieses Jahr für alle vier Häuser an?"
+  ]
+ ],
+ "q14_fest_4": [
+  [
+   "charly",
+   "Ich! Ich mach das!"
+  ],
+  [
+   "",
+   "Die ganze Halle dreht sich um. Am Bernfuchs-Tisch jubelt jemand laut."
+  ]
+ ],
+ "q14_fest_5": [
+  [
+   "sternwald",
+   "Charly also. Sehr mutig – das wäre schon die halbe Tannenhirsch-Prüfung."
+  ],
+  [
+   "sternwald",
+   "Die Gemeinschaftsräume der anderen Häuser liegen verborgen. Hört gut zu:"
+  ]
+ ],
+ "q14_fest_6": [
+  [
+   "sternwald",
+   "Zu Tannenhirsch führt ein Gang hinter dem Hirschbild in der Porträtgalerie."
+  ],
+  [
+   "sternwald",
+   "Zu Eisvogel geht es hinter dem Vogelbild oben im Eulenturm."
+  ],
+  [
+   "sternwald",
+   "Und Sternbär erreichst du hinter der Wanduhr im Uhrenturm."
+  ],
+  [
+   "sternwald",
+   "Bernfuchs prüft dich in deinem eigenen Gemeinschaftsraum. Ab heute Abend stehen alle Gänge offen. Viel Glück!"
+  ]
+ ],
+ "q14_fest_7": [
+  [
+   "joern",
+   "Porträtgalerie, Eulenturm, Uhrenturm – und unser eigener Raum. Wo fangen wir an?"
+  ]
+ ],
+ "q14_sternwald_wege": [
+  [
+   "sternwald",
+   "Die Gänge stehen offen: hinter dem Hirschbild in der Porträtgalerie, hinter dem Vogelbild im Eulenturm und hinter der Wanduhr im Uhrenturm."
+  ],
+  [
+   "sternwald",
+   "Und Bernfuchs wartet in deinem eigenen Gemeinschaftsraum."
+  ]
+ ],
+ "q14_feier_1": [
+  [
+   "sternwald",
+   "Ruhe bitte! Zum ersten Mal seit vielen Jahren brennen alle vier Flammen wieder."
+  ]
+ ],
+ "q14_feier_2": [
+  [
+   "sternwald",
+   "Bernfuchs, Eisvogel, Tannenhirsch und Sternbär – heute brennt jede Flamme für alle Häuser zusammen."
+  ],
+  [
+   "sternwald",
+   "Und das verdanken wir Charly. Ein Hoch auf Charly!"
+  ]
+ ],
+ "q14_feier_3": [
+  [
+   "",
+   "Die ganze Halle jubelt. Mats pfeift auf zwei Fingern, Lotte klatscht, Juna lächelt still, und Finn ruft am lautesten."
+  ],
+  [
+   "charly",
+   "Danke! Das war ziemlich schön."
+  ]
+ ],
+ "q14_feier_4": [
+  [
+   "joern",
+   "Was für ein Tag. Lass uns zurück ans Kaminfeuer im Bernfuchs-Raum gehen."
+  ]
+ ],
+ "q14_bild_hirsch": [
+  [
+   "",
+   "Ein stolzer Hirsch in Öl. Er sieht aus, als würde er vor nichts zurückweichen."
+  ]
+ ],
+ "q14_bild_hirsch_galerie": [
+  [
+   "",
+   "Ein alter Hirsch in Öl. Der Rahmen sitzt seltsam locker in der Wand."
+  ]
+ ],
+ "q14_bild_eisvogel": [
+  [
+   "",
+   "Ein Eisvogel auf einem Ast, so fein gemalt, dass man jede Feder zählen könnte."
+  ]
+ ],
+ "q14_bild_eisvogel_turm": [
+  [
+   "",
+   "Ein kleines Bild von einem Eisvogel. Dahinter pfeift ein feiner Luftzug."
+  ]
+ ],
+ "q14_wanduhr_turm": [
+  [
+   "",
+   "Eine alte Wanduhr. Ihr Pendel steht still, und dahinter klingt es hohl."
+  ]
+ ],
+ "q14_ruestung_mut": [
+  [
+   "",
+   "Eine alte Rüstung mit einem Hirschgeweih auf dem Helm. Auf dem Schild steht: „Mut heißt, trotzdem zu gehen.“"
+  ]
+ ],
+ "q14_globus": [
+  [
+   "",
+   "Ein Globus aus Messing. Jemand hat mit Kreide winzige Sterne darauf gemalt."
+  ]
+ ],
+ "q14_sternenuhr": [
+  [
+   "",
+   "Eine Sternenuhr. Sie zeigt nicht die Zeit, sondern wann welcher Stern aufgeht."
+  ]
+ ],
+ "q14_fernrohr_sternbaer": [
+  [
+   "",
+   "Ein kleines Fernrohr, auf das Fenster gerichtet. Auf dem Okular klebt ein Zettel: „Nur schauen, nicht drehen. – Juna“"
+  ]
+ ],
+ "q14_zuschauer_tannenhirsch_1": [
+  [
+   "",
+   "„Los, Charly! Zeig dem Mutstein, was du kannst!“"
+  ]
+ ],
+ "q14_zuschauer_tannenhirsch_2": [
+  [
+   "",
+   "„Ich hätte mich das nie getraut. Ehrlich nicht.“"
+  ]
+ ],
+ "q14_zuschauer_eisvogel_1": [
+  [
+   "",
+   "„Lotte stellt die schwersten Fragen im ganzen Schloss. Viel Glück!“"
+  ]
+ ],
+ "q14_zuschauer_eisvogel_2": [
+  [
+   "",
+   "„Psst – nicht vorsagen, das zählt sonst nicht!“"
+  ]
+ ],
+ "q14_zuschauer_sternbaer_1": [
+  [
+   "",
+   "„Langsam, ganz langsam. Die Kugel weiß, wohin sie will.“"
+  ]
+ ],
+ "q14_zuschauer_sternbaer_2": [
+  [
+   "",
+   "„Bei Sternbär hat noch nie jemand gedrängelt.“"
+  ]
+ ],
+ "geheim_moosgang": [
+  [
+   "",
+   "Zwischen den Steinen wächst Moos in der Form eines kleinen Geweihs."
+  ]
+ ],
+ "geheim_moosgang2": [
+  [
+   "",
+   "Ein verbogener Hufnagel liegt in einer Ritze – wohl ein Glücksbringer."
+  ]
+ ],
+ "geheim_federstiege": [
+  [
+   "",
+   "Unter der Stufe klemmt eine blau schimmernde Feder."
+  ]
+ ],
+ "geheim_federstiege2": [
+  [
+   "",
+   "In das Geländer hat jemand winzige Rechenaufgaben geritzt."
+  ]
+ ],
+ "geheim_sternenschacht": [
+  [
+   "",
+   "Ein Zahnrad mit sieben Zacken, jede wie ein Stern geformt."
+  ]
+ ],
+ "geheim_sternenschacht2": [
+  [
+   "",
+   "Auf einem Stein ist das Sternbild des Bären eingekratzt, sehr geduldig, Punkt für Punkt."
   ]
  ]
 }

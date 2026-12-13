@@ -459,6 +459,8 @@ Object.assign(PAINT_OBJ, {
     else if (k === 'dame') { p.r(x0, y0, w, h, '#3a2a40'); p.ell(x0 + w / 2, y0 + 10, 5, 6, '#f0caae'); p.r(x0 + w / 2 - 6, y0 + 4, 12, 5, '#8a4a2a'); p.r(x0 + w / 2 - 8, y0 + 16, 16, 8, '#7a2a3a'); p.r(x0 + w / 2 - 1, y0 + 18, 2, 2, '#e8c050'); }
     else if (k === 'herr') { p.r(x0, y0, w, h, '#2a3a2a'); p.ell(x0 + w / 2, y0 + 10, 5, 6, '#eec4a2'); p.r(x0 + w / 2 - 5, y0 + 3, 10, 4, '#3a3a3a'); p.r(x0 + w / 2 - 4, y0 + 13, 8, 2, '#c8c8c8'); p.r(x0 + w / 2 - 8, y0 + 16, 16, 8, '#2a2a4a'); }
     else if (k === 'hund') { p.r(x0, y0, w, h, '#4a5a3a'); p.ell(x0 + w / 2, y0 + 15, 8, 6, '#e3bd78'); p.ell(x0 + w / 2 + 6, y0 + 9, 5, 5, '#e3bd78'); p.r(x0 + w / 2 + 2, y0 + 5, 3, 6, '#3e2a1c'); p.r(x0 + w / 2 - 4, y0 + 12, 5, 4, '#3e2a1c'); p.px(x0 + w / 2 + 7, y0 + 8, '#1a1210'); }
+    else if (k === 'hirsch') { p.r(x0, y0, w, h, '#24402a'); p.ell(x0 + w / 2, y0 + 15, 6, 5, '#9a6a3a'); p.r(x0 + w / 2 - 2, y0 + 16, 5, 8, '#9a6a3a'); p.r(x0 + w / 2 - 8, y0 + 3, 2, 8, '#d8c8a0'); p.r(x0 + w / 2 + 6, y0 + 3, 2, 8, '#d8c8a0'); p.r(x0 + w / 2 - 10, y0 + 5, 4, 1, '#d8c8a0'); p.r(x0 + w / 2 + 6, y0 + 5, 4, 1, '#d8c8a0'); p.r(x0 + w / 2 - 6, y0 + 10, 12, 2, '#d8c8a0'); p.px(x0 + w / 2 - 2, y0 + 14, '#1a1210'); p.px(x0 + w / 2 + 2, y0 + 14, '#1a1210'); }
+    else if (k === 'eisvogel') { p.vgrad(x0, y0, w, h, '#1a3a4a', '#5a8a9a', 3); p.r(x0 + 2, y0 + 17, w - 4, 2, '#5a3a20'); p.ell(x0 + w / 2, y0 + 12, 6, 5, '#2a9ab8'); p.ell(x0 + w / 2 + 4, y0 + 8, 4, 4, '#2a9ab8'); p.r(x0 + w / 2 - 3, y0 + 13, 7, 3, '#e8762a'); p.r(x0 + w / 2 + 7, y0 + 8, 5, 1, '#2a2a2a'); p.px(x0 + w / 2 + 5, y0 + 7, '#ffffff'); }
     else if (k === 'obst') { p.r(x0, y0, w, h, '#2a1e18'); p.ell(x0 + w / 2, y0 + 18, 10, 3, '#c8a040'); p.circ(x0 + w / 2 - 4, y0 + 14, 3, '#c83a2a'); p.circ(x0 + w / 2 + 3, y0 + 14, 3, '#e8b030'); p.circ(x0 + w / 2, y0 + 11, 3, '#6a9a3a'); }
     else { p.r(x0, y0, w, h, '#2a3a5a'); p.r(x0, y0 + 16, w, 8, '#1a4a6a'); p.r(x0 + w / 2 - 5, y0 + 10, 10, 6, '#7a4a2a'); p.r(x0 + w / 2 - 1, y0 + 2, 1, 9, '#5a3a20'); p.r(x0 + w / 2, y0 + 3, 5, 6, '#f4ead8'); }
   },
@@ -574,6 +576,27 @@ Object.assign(PAINT_OBJ, {
       p.ell(x, 10, 7, 7, hair); p.r(x - 6, 10, 12, 7, hair); if (lang) p.r(x - 6, 14, 12, 8, hair);
       p.r(x - 3, 5, 4, 2, shade(hair, 0.25));
     }
+  },
+  // Zuschauer bei der Hausprüfung: ein stehender Schüler mit Schal in Hausfarbe, jubelt abwechselnd
+  zuschauer(p, f, R, W, H, v) {
+    const T = hausTeile(v), c = HAUS[T.h] || HAUS.bernfuchs;
+    R(); R(); // erste Werte bei kleinem Startwert fast gleich
+    const hair = GAST_HAAR[Math.floor(R() * GAST_HAAR.length)], skin = GAST_HAUT[Math.floor(R() * GAST_HAUT.length)], lang = R() < 0.45, takt = Math.floor(R() * 2);
+    const x = 16, fuss = H - 3, jubel = (f + takt) % 2 === 1, hupf = jubel ? 1 : 0;
+    p.ell(x, fuss, 9, 3, 'rgba(0,0,0,0.25)');
+    p.r(x - 5, fuss - 7 - hupf, 4, 7, '#2a2a34'); p.r(x + 1, fuss - 7 - hupf, 4, 7, '#2a2a34');
+    p.r(x - 6, fuss - 2 - hupf, 5, 2, '#1a1218'); p.r(x + 1, fuss - 2 - hupf, 5, 2, '#1a1218');
+    const by = fuss - 24 - hupf;
+    p.r(x - 8, by, 16, 18, '#2a2228'); p.r(x - 9, by + 4, 18, 13, '#2a2228'); p.r(x - 1, by + 2, 2, 15, '#1c161c');
+    if (jubel) { p.r(x - 12, by - 8, 4, 12, '#2a2228'); p.r(x - 12, by - 11, 4, 4, skin); p.r(x + 8, by - 8, 4, 12, '#2a2228'); p.r(x + 8, by - 11, 4, 4, skin); }
+    else { p.r(x - 11, by + 3, 3, 12, '#2a2228'); p.r(x - 11, by + 14, 3, 3, skin); p.r(x + 8, by + 3, 3, 12, '#2a2228'); p.r(x + 8, by + 14, 3, 3, skin); }
+    p.r(x - 8, by - 1, 16, 4, c.b); p.r(x - 8, by + 1, 16, 1, c.a); p.r(x + 3, by + 2, 4, 9, c.b); p.r(x + 3, by + 5, 4, 1, c.a); p.r(x + 3, by + 8, 4, 1, c.a);
+    const hy = by - 9;
+    if (lang) { p.r(x - 7, hy - 3, 3, 12, hair); p.r(x + 4, hy - 3, 3, 12, hair); }
+    p.ell(x, hy, 6, 6, skin); p.r(x - 5, hy + 2, 10, 3, skin);
+    p.ell(x, hy - 5, 7, 4, hair); p.r(x - 7, hy - 5, 3, 5, hair); p.r(x + 4, hy - 5, 3, 5, hair);
+    p.r(x - 3, hy, 2, 2, '#2a1a14'); p.r(x + 2, hy, 2, 2, '#2a1a14');
+    if (jubel) p.r(x - 1, hy + 3, 3, 2, '#8a3a2a'); else p.r(x - 1, hy + 4, 3, 1, '#b86a5a');
   },
   // Haupttor in der rechten Seitenwand (von oben-schräg gesehen): Steinrahmen, zwei Holzflügel, Eisenbänder
   haupttor_seite(p, f, R, W, H, v) {

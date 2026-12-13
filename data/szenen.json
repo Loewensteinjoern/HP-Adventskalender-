@@ -2884,5 +2884,305 @@
   {
    "balken": false
   }
+ ],
+ "q14_auftakt": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q14_fest"
+    ]
+   }
+  },
+  {
+   "musik": "halle"
+  },
+  {
+   "spieler": [
+    11,
+    8
+   ],
+   "dir": "up"
+  },
+  {
+   "kamera": [
+    11.5,
+    4
+   ],
+   "zeit": 1.4
+  },
+  {
+   "ton": "turmschlag"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q14_fest_1"
+  },
+  {
+   "kamera": [
+    11.5,
+    8
+   ],
+   "zeit": 1
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 11,
+    "y": 5.5,
+    "w": 2,
+    "zeit": 1.2
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 11,
+    "y": 9.5,
+    "w": 2,
+    "zeit": 1.2
+   }
+  },
+  {
+   "sag": "q14_fest_2"
+  },
+  {
+   "kamera": [
+    11.5,
+    4
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q14_fest_3"
+  },
+  {
+   "blick": {
+    "char": "spieler",
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "q14_fest_4"
+  },
+  {
+   "ton": "mut"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q14_fest_5"
+  },
+  {
+   "sag": "q14_fest_6"
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q14_angekuendigt"
+    ],
+    "unset": [
+     "q14_fest"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.4
+  },
+  {
+   "sag": "q14_fest_7"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q14_feier": [
+  {
+   "gehe": {
+    "map": "grosse_halle",
+    "x": 11,
+    "y": 8,
+    "dir": "up",
+    "nurWennWoanders": true
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q14_fest"
+    ]
+   }
+  },
+  {
+   "musik": "halle"
+  },
+  {
+   "spieler": [
+    11,
+    8
+   ],
+   "dir": "up"
+  },
+  {
+   "kamera": [
+    11.5,
+    4
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "q14_feier_1"
+  },
+  {
+   "kamera": [
+    11,
+    6
+   ],
+   "zeit": 0.9
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 11,
+    "y": 5.5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.9
+  },
+  {
+   "kamera": [
+    12,
+    6
+   ],
+   "zeit": 0.6
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 12,
+    "y": 5.5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.9
+  },
+  {
+   "kamera": [
+    11,
+    10
+   ],
+   "zeit": 0.6
+  },
+  {
+   "note": "B4"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 11,
+    "y": 9.5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.9
+  },
+  {
+   "kamera": [
+    12,
+    10
+   ],
+   "zeit": 0.6
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 12,
+    "y": 9.5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.9
+  },
+  {
+   "kamera": [
+    11.5,
+    8
+   ],
+   "zeit": 0.8
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 7,
+    "w": 4,
+    "zeit": 2.2
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "q14_feier_2"
+  },
+  {
+   "ton": "sieg"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q14_feier_3"
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q14_feier"
+    ],
+    "unset": [
+     "q14_fest"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.4
+  },
+  {
+   "sag": "q14_feier_4"
+  },
+  {
+   "balken": false
+  }
  ]
 }

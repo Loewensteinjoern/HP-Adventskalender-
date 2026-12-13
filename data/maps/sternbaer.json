@@ -7,21 +7,33 @@
   "particles": "staub"
  },
  "tiles": [
-  "TTTTTTTTTTTTTT",
-  "TWWWWWWWWWWWWT",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............T",
-  "T............>",
-  "T............T",
-  "T............T",
-  "TTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWWWWWT",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................>",
+  "T................T",
+  "T................T",
+  "T................T",
+  "T................T",
+  "TTTTTTTTTTTTTTTTTT"
  ],
  "objects": [
   {
+   "type": "sternenuhr",
+   "x": 1,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "q14_sternenuhr"
+    }
+   ]
+  },
+  {
    "type": "fenster_hoch",
-   "x": 6,
+   "x": 3,
    "y": 1,
    "talk": [
     {
@@ -31,7 +43,7 @@
   },
   {
    "type": "banner_haus",
-   "x": 2,
+   "x": 6,
    "y": 1,
    "v": "sternbaer",
    "talk": [
@@ -41,15 +53,60 @@
    ]
   },
   {
-   "type": "langtisch",
-   "x": 4,
-   "y": 2,
+   "type": "fenster_hoch",
+   "x": 8,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "fenster_halle"
+    }
+   ]
+  },
+  {
+   "type": "banner_haus",
+   "x": 11,
+   "y": 1,
    "v": "sternbaer",
    "talk": [
     {
-     "dialog": "tisch_sternbaer"
+     "dialog": "banner_sternbaer"
     }
    ]
+  },
+  {
+   "type": "kamin",
+   "x": 13,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "kamin_halle"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "wandkerze",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "globus",
+   "x": 16,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "q14_globus"
+    }
+   ]
+  },
+  {
+   "type": "kronleuchter",
+   "x": 7,
+   "y": 3
   },
   {
    "type": "teppich",
@@ -57,19 +114,34 @@
    "y": 5
   },
   {
-   "type": "beistelltisch",
-   "x": 2,
-   "y": 6,
+   "type": "teppich",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "fernrohr",
+   "x": 1,
+   "y": 8,
    "talk": [
     {
-     "dialog": "buecher"
+     "dialog": "q14_fernrohr_sternbaer"
+    }
+   ]
+  },
+  {
+   "type": "tisch_rund",
+   "x": 13,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "tisch_sternbaer"
     }
    ]
   },
   {
    "type": "sessel",
-   "x": 3,
-   "y": 6,
+   "x": 12,
+   "y": 8,
    "talk": [
     {
      "dialog": "sessel"
@@ -77,12 +149,168 @@
    ]
   },
   {
+   "type": "sessel",
+   "x": 15,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "sessel"
+    }
+   ]
+  },
+  {
+   "type": "tannenbaum",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "beistelltisch",
+   "x": 3,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "buecher"
+    }
+   ]
+  },
+  {
    "type": "pflanze",
    "x": 1,
-   "y": 7,
+   "y": 10,
    "talk": [
     {
      "dialog": "pflanze"
+    }
+   ]
+  },
+  {
+   "type": "farn",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "zuschauer",
+   "x": 5,
+   "y": 5,
+   "v": "sternbaer",
+   "seed": 1,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_sternbaer_1",
+      "q14_zuschauer_sternbaer_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 5,
+   "y": 7,
+   "v": "sternbaer",
+   "seed": 2,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_sternbaer_1",
+      "q14_zuschauer_sternbaer_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 11,
+   "y": 5,
+   "v": "sternbaer",
+   "seed": 3,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_sternbaer_1",
+      "q14_zuschauer_sternbaer_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 11,
+   "y": 3,
+   "v": "sternbaer",
+   "seed": 4,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_sternbaer_1",
+      "q14_zuschauer_sternbaer_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 7,
+   "y": 9,
+   "v": "sternbaer",
+   "seed": 5,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_sternbaer_1",
+      "q14_zuschauer_sternbaer_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 9,
+   "y": 9,
+   "v": "sternbaer",
+   "seed": 6,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_sternbaer_1",
+      "q14_zuschauer_sternbaer_2"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "x": 4,
+   "y": 3,
+   "v": "sternbaer",
+   "seed": 7,
+   "if": [
+    "quest:Q14"
+   ],
+   "talk": [
+    {
+     "dialog": [
+      "q14_zuschauer_sternbaer_1",
+      "q14_zuschauer_sternbaer_2"
+     ]
     }
    ]
   }
@@ -90,7 +318,7 @@
  "npcs": [
   {
    "char": "juna",
-   "x": 7,
+   "x": 8,
    "y": 4,
    "dir": "down",
    "turn": true,
@@ -129,19 +357,19 @@
  ],
  "doors": [
   {
-   "x": 13,
+   "x": 17,
    "y": 6,
-   "to": "haeuserflur",
+   "to": "gang_sternbaer",
    "tx": 1,
-   "ty": 6,
+   "ty": 3,
    "dir": "right"
   }
  ],
  "secrets": [
   {
    "id": "geheim_sternbaer",
-   "x": 12,
-   "y": 2,
+   "x": 1,
+   "y": 5,
    "found": {
     "dialog": "geheim_sternbaer",
     "sound": "fund"
@@ -149,8 +377,8 @@
   },
   {
    "id": "glut_sternbaer",
-   "x": 1,
-   "y": 6,
+   "x": 4,
+   "y": 9,
    "if": [
     "flag:q14_flamme_sternbaer"
    ],

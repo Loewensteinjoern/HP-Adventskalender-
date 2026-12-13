@@ -589,7 +589,7 @@
   "steps": [
    {
     "flag": "q14_angekuendigt",
-    "text": "Sprich in der Großen Halle mit Direktorin Sternwald – irgendwas Besonderes steht an."
+    "text": "Geh in die Große Halle – Sternwald hat alle vier Häuser zusammengerufen."
    },
    {
     "flags": [
@@ -598,7 +598,11 @@
      "q14_flamme_sternbaer",
      "q14_flamme_bernfuchs"
     ],
-    "text": "Bestehe die Prüfung jedes Hauses, damit seine Flamme in der Großen Halle wieder brennt ({n}/4)."
+    "text": "Bestehe die Prüfung jedes Hauses – die Geheimgänge liegen in der Porträtgalerie, im Eulenturm und im Uhrenturm, Bernfuchs prüft dich im eigenen Gemeinschaftsraum ({n}/4)."
+   },
+   {
+    "flag": "q14_feier",
+    "text": "Alle vier Flammen brennen! Feiere mit allen Häusern in der Großen Halle."
    }
   ],
   "haken": "haken_14"

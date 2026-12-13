@@ -14,8 +14,8 @@
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
-  "TMMMMMMMMMMRRMMMMMMMMMMO",
-  "TMMMMMMMMMMRRMMMMMMMMMMO",
+  "TMMMMMMMMMMRRMMMMMMMMMMT",
+  "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
@@ -527,16 +527,6 @@
    "talk": [
     {
      "dialog": "statue_fuchs"
-    }
-   ]
-  },
-  {
-   "type": "wegweiser",
-   "x": 21,
-   "y": 6,
-   "talk": [
-    {
-     "dialog": "wegweiser_haeuser"
     }
    ]
   },
@@ -1267,6 +1257,86 @@
    "if": [
     "flag:q14_blau"
    ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 2,
+   "y": 6,
+   "v": "bernfuchs",
+   "seed": 8,
+   "if": [
+    "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 15,
+   "y": 6,
+   "v": "eisvogel",
+   "seed": 21,
+   "if": [
+    "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 2,
+   "y": 10,
+   "v": "tannenhirsch",
+   "seed": 12,
+   "if": [
+    "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 15,
+   "y": 10,
+   "v": "sternbaer",
+   "seed": 25,
+   "if": [
+    "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 2,
+   "y": 8,
+   "v": "bernfuchs:2,3",
+   "seed": 14,
+   "if": [
+    "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 15,
+   "y": 8,
+   "v": "eisvogel",
+   "seed": 53,
+   "if": [
+    "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 2,
+   "y": 12,
+   "v": "tannenhirsch",
+   "seed": 18,
+   "if": [
+    "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 15,
+   "y": 12,
+   "v": "sternbaer",
+   "seed": 57,
+   "if": [
+    "flag:q14_fest"
+   ]
   }
  ],
  "npcs": [
@@ -1320,7 +1390,8 @@
    ],
    "turn": true,
    "if": [
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:q14_fest"
    ]
   },
   {
@@ -1368,12 +1439,9 @@
     {
      "if": [
       "quest:Q14",
-      "!flag:q14_angekuendigt"
+      "flag:q14_angekuendigt"
      ],
-     "dialog": "q14_sternwald_ankuendigung",
-     "set": [
-      "q14_angekuendigt"
-     ]
+     "dialog": "q14_sternwald_wege"
     },
     {
      "if": [
@@ -1387,7 +1455,8 @@
    ],
    "turn": true,
    "if": [
-    "!quest:Q12"
+    "!quest:Q12",
+    "!flag:q14_fest"
    ]
   },
   {
@@ -1396,7 +1465,8 @@
    "y": 10,
    "dir": "up",
    "if": [
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:q14_fest"
    ],
    "talk": [
     {
@@ -1421,7 +1491,8 @@
    "dir": "down",
    "turn": true,
    "if": [
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:q14_fest"
    ],
    "talk": [
     {
@@ -1444,7 +1515,8 @@
     }
    ],
    "if": [
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:q14_fest"
    ]
   },
   {
@@ -1454,7 +1526,8 @@
    "dir": "right",
    "wander": 2,
    "if": [
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:q14_fest"
    ]
   },
   {
@@ -1464,7 +1537,8 @@
    "dir": "up",
    "turn": true,
    "if": [
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:q14_fest"
    ]
   },
   {
@@ -1484,6 +1558,20 @@
    "if": [
     "!flag:prolog_joern"
    ]
+  },
+  {
+   "char": "sternwald",
+   "x": 12,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:q14_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q14_sternwald_wege"
+    }
+   ]
   }
  ],
  "doors": [
@@ -1502,22 +1590,6 @@
    "tx": 7,
    "ty": 3,
    "dir": "down"
-  },
-  {
-   "x": 23,
-   "y": 7,
-   "to": "haeuserflur",
-   "tx": 6,
-   "ty": 10,
-   "dir": "right"
-  },
-  {
-   "x": 23,
-   "y": 8,
-   "to": "haeuserflur",
-   "tx": 7,
-   "ty": 10,
-   "dir": "right"
   }
  ],
  "secrets": [

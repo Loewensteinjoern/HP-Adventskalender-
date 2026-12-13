@@ -1,0 +1,85 @@
+{
+ "name": "Sternenschacht",
+ "music": "turm",
+ "ambient": {
+  "dark": 0.6,
+  "tint": "30,20,44",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTT",
+  "TXXXXXXXXT",
+  "TQQQQQQQQT",
+  "<QQQQQQQQT",
+  "TQQQQQQQQT",
+  "TQQQQQQQQT",
+  "TQQQQQQQQT",
+  "TTTTTTTdTT"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "wandkerze",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "zahnrad",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "zahnrad",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "windglocke",
+   "x": 4,
+   "y": 6
+  }
+ ],
+ "npcs": [],
+ "doors": [
+  {
+   "x": 0,
+   "y": 3,
+   "to": "sternbaer",
+   "tx": 16,
+   "ty": 6,
+   "dir": "left"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "to": "uhrenturm",
+   "tx": 7,
+   "ty": 3,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_sternenschacht",
+   "x": 5,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_sternenschacht",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "geheim_sternenschacht2",
+   "x": 2,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_sternenschacht2",
+    "sound": "fund"
+   }
+  }
+ ]
+}

@@ -145,6 +145,24 @@
     "flag:q12_schutz",
     "!flag:q12_nordwind"
    ]
+  },
+  {
+   "szene": "q14_auftakt",
+   "if": [
+    "map:grosse_halle",
+    "quest:Q14",
+    "!flag:q14_angekuendigt"
+   ]
+  },
+  {
+   "szene": "q14_feier",
+   "if": [
+    "flag:q14_flamme_tannenhirsch",
+    "flag:q14_flamme_eisvogel",
+    "flag:q14_flamme_sternbaer",
+    "flag:q14_flamme_bernfuchs",
+    "!flag:q14_feier"
+   ]
   }
  ],
  "haken0": "haken_0",
