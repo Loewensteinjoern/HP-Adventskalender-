@@ -358,23 +358,26 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.licht) && D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.an === true), 'Haken 12: zoomt ins Fernrohr und zeigt das blaue Licht in der Ruine');
 }
 
-// --- Kugel-Labyrinth (Astrolabium, Q14 Sternbär) ---
+// --- Kugelbahn (Astrolabium, Q14 Sternbär) ---
 {
   const kleineKiste = ['####', '#SZ#', '####']; // S neben Z: ein Schritt genügt
   const lvl = C.labParse(kleineKiste);
-  ok(C.labLoesbar(lvl), 'Labyrinth: einfachstes Gitter (Start neben Ziel) ist lösbar');
-  const mauerDazwischen = ['#####', '#S#Z#', '#####']; // Mauer trennt Start und Ziel vollständig
-  ok(!C.labLoesbar(C.labParse(mauerDazwischen)), 'Labyrinth: durch eine Mauer getrenntes Ziel ist unlösbar');
-  const toteFalle = ['######', '#S..Z#', '###F##', '######']; // Falle liegt in einer Nische, die nie angerollt wird
-  ok(C.labFallenOhneWirkung(C.labParse(toteFalle)).length === 1, 'Labyrinth: eine Falle, die nie angerollt werden kann, wird erkannt');
-  const erreichbareFalle = ['#####', '#SF.#', '#.#.#', '#..Z#', '#####'];
-  ok(C.labFallenOhneWirkung(C.labParse(erreichbareFalle)).length === 0, 'Labyrinth: eine Falle am Wegrand gilt als erreichbar, wenn man dorthin rollen kann');
-  ok(C.labRoll(lvl, lvl.start, 'right').result === 'goal', 'Labyrinth: Rollen Richtung Ziel endet mit "goal"');
-  ok(C.labRoll(lvl, lvl.start, 'up').result === 'blocked', 'Labyrinth: Rollen gegen eine direkt angrenzende Wand bewegt die Kugel nicht');
+  ok(C.labLoesbar(lvl), 'Kugelbahn: einfachstes Gitter (Start neben Ziel) ist lösbar');
+  ok(!C.labLoesbar(C.labParse(['#####', '#S#Z#', '#####'])), 'Kugelbahn: durch Abgrund getrenntes Ziel ist unlösbar');
+  ok(!C.labLoesbar(C.labParse(['#####', '#SOZ#', '#####'])), 'Kugelbahn: ein Loch mitten auf einer schmalen Bahn sperrt den Weg');
+  ok(C.labLoesbar(C.labParse(['#####', '#SOZ#', '#...#', '#####'])), 'Kugelbahn: auf breiter Bahn lässt sich ein Loch umfahren');
+  ok(C.labSchritt(lvl, lvl.start, 'right').result === 'ziel', 'Kugelbahn: Schritt aufs Ziel endet mit "ziel"');
+  ok(C.labSchritt(lvl, lvl.start, 'up').result === 'ab', 'Kugelbahn: Schritt neben die Bahn heißt herunterfallen');
+  ok(C.labFeld(C.labParse(['#SOZ#']), 2, 0) === 'loch', 'Kugelbahn: ein O ist ein Loch');
+  ok(C.labLoecherOhneWirkung(C.labParse(['######', '#S..Z#', '######', '##O###'])).length === 1, 'Kugelbahn: ein Loch fern der Bahn wird erkannt');
+  const weg = C.labWeg(C.labParse(['#####', '#SOZ#', '#...#', '#####']));
+  ok(C.labRichtungen(weg).join() === 'down,right,right,up', 'Kugelbahn: der kürzeste Weg umfährt das Loch');
   const P = D.puzzles.q14_sternbaer;
-  ok(P.type === 'labyrinth' && P.ebenen.length >= 4, 'Q14 Sternbär: Kugel-Labyrinth mit mindestens vier Ebenen');
-  ok(P.ebenen.every(rows => C.labLoesbar(C.labParse(rows))), 'Q14 Sternbär: jede Ebene ist ohne Falle lösbar');
-  ok(P.ebenen.slice(1).every(rows => rows.join('').includes('F')), 'Q14 Sternbär: ab der zweiten Ebene gibt es versteckte Fallen');
+  ok(P.type === 'labyrinth' && P.ebenen.length >= 4, 'Q14 Sternbär: Kugelbahn mit mindestens vier Ebenen');
+  ok(P.ebenen.every(rows => C.labLoesbar(C.labParse(rows))), 'Q14 Sternbär: jede Ebene ist lösbar');
+  ok(P.ebenen.every(rows => rows.join('').includes('O')), 'Q14 Sternbär: jede Ebene hat Löcher zum Umfahren');
+  ok(P.ebenen.map(rows => C.labRichtungen(C.labWeg(C.labParse(rows))).length).reduce((a, b) => a + b) >= 100, 'Q14 Sternbär: zusammen mindestens 100 Felder Bahn');
+  ok(P.tempo && P.tempo.length === P.ebenen.length && P.tempo.every(t => t <= 2.5), 'Q14 Sternbär: die Kugel rollt gemächlich (höchstens 2,5 Felder je Sekunde)');
 }
 
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));

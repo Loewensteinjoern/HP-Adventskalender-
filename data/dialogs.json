@@ -5739,11 +5739,11 @@
   ],
   [
    "juna",
-   "Im alten Astrolabium rollt eine Sternenkugel durch ein Schwenklabyrinth. Steuerkreuz gibt die Richtung – sie rollt von selbst weiter, bis sie irgendwo anstößt."
+   "Im alten Astrolabium rollt eine Sternenkugel über eine schmale Messingbahn. Sobald sie losrollt, hält sie nicht mehr an – mit dem Steuerkreuz lenkst du sie ab dem nächsten Feld."
   ],
   [
    "juna",
-   "Manche Wege sehen gleich aus, aber nicht alle sind sicher. Fällt sie in eine Mulde, beginnt nur diese Ebene von vorn – keine Eile, nur Geduld."
+   "Neben der Bahn ist nur Sternenhimmel, und in der Bahn sind Löcher. Fällt sie hinein oder hinunter, beginnt nur diese Ebene von vorn. Nicht hetzen – rechtzeitig abbiegen."
   ]
  ],
  "q14_juna_sieg": [
@@ -5846,14 +5846,6 @@
   [
    "",
    "Die vierte Flamme lodert auf – für einen Atemzug flammt sie eisblau."
-  ],
-  [
-   "",
-   "Ein kalter Atem zieht durch die Große Halle. Eine Kerze nach der anderen erlischt."
-  ],
-  [
-   "raureif",
-   "„Was warm ist, nehme ich.“"
   ]
  ],
  "n09_auftrag": [
@@ -6152,6 +6144,18 @@
   [
    "",
    "Auf einem Stein ist das Sternbild des Bären eingekratzt, sehr geduldig, Punkt für Punkt."
+  ]
+ ],
+ "haken_14_b": [
+  [
+   "",
+   "Ein kalter Atem zieht durch die Große Halle. Eine Kerze nach der anderen erlischt."
+  ]
+ ],
+ "haken_14_c": [
+  [
+   "raureif",
+   "„Was warm ist, nehme ich.“"
   ]
  ]
 }

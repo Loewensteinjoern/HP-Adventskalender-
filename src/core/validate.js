@@ -223,21 +223,22 @@ function validateData() {
       return;
     }
     if (P.type === 'labyrinth') {
-      // Kugel-Labyrinth: mehrere Ebenen, je ein rechteckiges Gitter mit genau einem Start (S) und Ziel (Z),
-      // nur Zeichen # . S Z F, und per Rollen (ohne Falle) tatsächlich lösbar; jede Falle muss erreichbar sein.
+      // Kugelbahn: mehrere Ebenen, je ein rechteckiges Gitter mit genau einem Start (S) und Ziel (Z),
+      // nur Zeichen # . S Z O, über Bahnfelder lösbar; jedes Loch liegt an der Bahn (sonst ist es nur Deko).
       if (!Array.isArray(P.ebenen) || P.ebenen.length < 2) return E('Rätsel ' + id + ': zu wenige Labyrinth-Ebenen');
+      if (P.tempo && (!Array.isArray(P.tempo) || P.tempo.some(t => !(t > 0.5 && t < 6)))) E('Rätsel ' + id + ': Tempo ungültig (Felder je Sekunde, 0,5–6)');
       P.ebenen.forEach((rows, i) => {
         const where = 'Rätsel ' + id + ' Ebene ' + (i + 1);
         if (!Array.isArray(rows) || !rows.length || rows.some(r => typeof r !== 'string' || r.length !== rows[0].length)) return E(where + ': Gitter ungültig (Zeilen fehlen oder unterschiedlich breit)');
-        if (rows.some(r => /[^#.SZF]/.test(r))) E(where + ': unbekanntes Zeichen im Gitter (erlaubt: # . S Z F)');
+        if (rows.some(r => /[^#.SZO]/.test(r))) E(where + ': unbekanntes Zeichen im Gitter (erlaubt: # . S Z O)');
         const lvl = labParse(rows);
         if (!lvl.start) return E(where + ': kein Start (S)');
         if (!lvl.goal) return E(where + ': kein Ziel (Z)');
         if (rows.join('').split('S').length - 1 !== 1) E(where + ': mehr als ein Start (S)');
         if (rows.join('').split('Z').length - 1 !== 1) E(where + ': mehr als ein Ziel (Z)');
-        if (!labLoesbar(lvl)) E(where + ': ohne Falle nicht lösbar');
-        const tote = labFallenOhneWirkung(lvl);
-        if (tote.length) E(where + ': Falle bei (' + tote.map(t => t.x + ',' + t.y).join('), (') + ') kann nie angerollt werden');
+        if (!labLoesbar(lvl)) E(where + ': nicht lösbar');
+        const tote = labLoecherOhneWirkung(lvl);
+        if (tote.length) E(where + ': Loch bei (' + tote.map(t => t.x + ',' + t.y).join('), (') + ') liegt nicht an der Bahn');
       });
       return;
     }

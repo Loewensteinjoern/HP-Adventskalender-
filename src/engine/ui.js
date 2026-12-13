@@ -394,44 +394,70 @@ const UI = {
     R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'falsch' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
     R.text('B: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
   },
-  // Kugel-Labyrinth (Astrolabium): Steuerkreuz gibt die Richtung, die Kugel rollt von selbst weiter
+  // Kugelbahn (Astrolabium): Messingbahn über dem Sternenabgrund, Löcher zum Umfahren
   labyrinth(G, M, time) {
     const c = R.ctx, p = Pen(c), cx = VIEW_W / 2, P = M.raetsel, lvl = M.lvl;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(40, 16, 432, 352);
     R.text(P.titel || 'Das Astrolabium', cx, 42, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
     R.text('Ebene ' + (M.level + 1) + ' von ' + P.ebenen.length, cx, 60, { size: 11, align: 'center', color: '#c8b898' });
-    const areaX = 56, areaY = 76, areaW = 400, areaH = 222;
-    const cell = Math.min(areaW / lvl.w, areaH / lvl.h), gw = cell * lvl.w, gh = cell * lvl.h;
-    const ox = areaX + (areaW - gw) / 2, oy = areaY + (areaH - gh) / 2;
+    const areaX = 56, areaY = 72, areaW = 400, areaH = 232;
+    const cell = Math.floor(Math.min(areaW / lvl.w, areaH / lvl.h)), gw = cell * lvl.w, gh = cell * lvl.h;
+    const ox = Math.round(areaX + (areaW - gw) / 2), oy = Math.round(areaY + (areaH - gh) / 2);
+    // Abgrund: tiefer Nachthimmel mit langsam funkelnden Sternen
+    p.r(ox, oy, gw, gh, '#06040e');
+    for (let i = 0; i < 46; i++) { const sx = ox + (i * 97 + 13) % gw, sy = oy + (i * 57 + 29) % gh; if ((Math.floor(time * 1.5 + i * 0.37) % 7)) p.px(sx, sy, i % 4 ? '#5a5a88' : '#c8d0ff'); }
+    const bahn = (x, y) => { const ch = labCellAt(lvl, x, y); return ch !== '#'; };
     for (let y = 0; y < lvl.h; y++) for (let x = 0; x < lvl.w; x++) {
+      if (!bahn(x, y)) continue;
+      const fx = ox + x * cell, fy = oy + y * cell;
+      // Schatten unter der Bahn, dann Messingplatte mit Kanten zum Abgrund
+      p.r(fx + 2, fy + 3, cell, cell, 'rgba(0,0,0,0.45)');
+    }
+    for (let y = 0; y < lvl.h; y++) for (let x = 0; x < lvl.w; x++) {
+      if (!bahn(x, y)) continue;
       const ch = lvl.rows[y][x], fx = ox + x * cell, fy = oy + y * cell;
-      if (ch === '#') { p.r(fx, fy, cell, cell, '#241a10'); p.r(fx + 1, fy + 1, cell - 2, cell - 2, '#3a2c1c'); }
-      else {
-        p.r(fx, fy, cell, cell, '#1c2a3c'); p.r(fx + 1, fy + 1, cell - 2, cell - 2, (x + y) % 2 ? '#24344a' : '#2a3c54');
-        if (ch === 'Z') {
-          // Ziel als funkelnder Eisstern (vier Zacken), deutlich von der goldenen Kugel zu unterscheiden
-          const mx = fx + cell / 2, my = fy + cell / 2, r1 = cell * 0.3 * (0.85 + 0.15 * Math.sin(time * 3)), r2 = r1 * 0.32;
-          c.fillStyle = '#9ad0ff';
-          c.beginPath();
-          for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 - 1.5708, rr = k % 2 ? r2 : r1; const px = mx + Math.cos(a) * rr, py = my + Math.sin(a) * rr; k ? c.lineTo(px, py) : c.moveTo(px, py); }
-          c.closePath(); c.fill();
-          p.circ(mx, my, r2 * 0.9, '#eaf6ff');
-        }
+      p.r(fx, fy, cell, cell, (x + y) % 2 ? '#a07a34' : '#b08a3e');
+      p.r(fx + 2, fy + 2, cell - 4, cell - 4, (x + y) % 2 ? '#8a6a2c' : '#967432');
+      if (!bahn(x, y - 1)) p.r(fx, fy, cell, 2, '#e8c878');
+      if (!bahn(x, y + 1)) p.r(fx, fy + cell - 2, cell, 2, '#5a4018');
+      if (!bahn(x - 1, y)) p.r(fx, fy, 2, cell, '#d8b868');
+      if (!bahn(x + 1, y)) p.r(fx + cell - 2, fy, 2, cell, '#5a4018');
+      const mx = fx + cell / 2, my = fy + cell / 2;
+      if (ch === 'O') {
+        p.circ(mx, my, cell * 0.4, '#3a2a10'); p.circ(mx, my + 1, cell * 0.34, '#05030a');
+        p.r(mx - cell * 0.2, my - cell * 0.3, cell * 0.4, 1, 'rgba(255,230,160,0.35)');
+      } else if (ch === 'S') {
+        c.strokeStyle = '#e8d8a0'; c.lineWidth = 1; c.strokeRect(fx + 4.5, fy + 4.5, cell - 9, cell - 9);
+      } else if (ch === 'Z') {
+        // Ziel als funkelnder Eisstern (vier Zacken), deutlich von der goldenen Kugel zu unterscheiden
+        const r1 = cell * 0.36 * (0.85 + 0.15 * Math.sin(time * 3)), r2 = r1 * 0.32;
+        c.fillStyle = '#9ad0ff'; c.beginPath();
+        for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 - 1.5708, rr = k % 2 ? r2 : r1; const px = mx + Math.cos(a) * rr, py = my + Math.sin(a) * rr; k ? c.lineTo(px, py) : c.moveTo(px, py); }
+        c.closePath(); c.fill(); p.circ(mx, my, r2 * 0.9, '#eaf6ff');
       }
     }
-    if (M.phase === 'fail' && M.target) {
-      const fx = ox + M.target.x * cell, fy = oy + M.target.y * cell;
-      c.globalAlpha = 0.5 + 0.5 * Math.sin(time * 14); p.r(fx + 1, fy + 1, cell - 2, cell - 2, '#b8322a'); c.globalAlpha = 1;
+    // Kugel: rollt, fällt (schrumpft ins Dunkel) oder steht am Start
+    const fall = M.phase === 'fail' ? Math.min(1, M.t / 0.9) : 0;
+    const bx = ox + (M.pos.x + 0.5) * cell, by = oy + (M.pos.y + 0.5) * cell + fall * cell * 0.4, br = cell * 0.32 * (1 - fall * 0.85);
+    if (!fall) p.circ(bx + 1, by + 2, br, 'rgba(0,0,0,0.35)');
+    c.globalAlpha = 1 - fall * 0.8;
+    p.circ(bx, by, br, '#d8b048'); p.circ(bx - br * 0.3, by - br * 0.3, br * 0.42, '#fff2b0');
+    c.globalAlpha = 1;
+    // Vorgemerkte Richtung als kleiner Pfeil an der Kugel
+    const vor = M.queue && M.queue[0];
+    if (vor && M.phase === 'spiel') {
+      const d = LAB.DIRS[vor], ax = bx + d.dx * cell * 0.62, ay = by + d.dy * cell * 0.62, s2 = Math.max(3, cell * 0.16);
+      c.fillStyle = '#9ad0ff'; c.beginPath();
+      c.moveTo(ax + d.dx * s2, ay + d.dy * s2); c.lineTo(ax - d.dx * s2 + d.dy * s2, ay - d.dy * s2 + d.dx * s2); c.lineTo(ax - d.dx * s2 - d.dy * s2, ay - d.dy * s2 - d.dx * s2);
+      c.closePath(); c.fill();
     }
-    const bx = ox + (M.pos.x + 0.5) * cell, by = oy + (M.pos.y + 0.5) * cell;
-    p.circ(bx + 1, by + 2, cell * 0.32, 'rgba(0,0,0,0.3)');
-    p.circ(bx, by, cell * 0.32, '#c8a040'); p.circ(bx - cell * 0.08, by - cell * 0.08, cell * 0.14, '#fff2b0');
     const msg = M.phase === 'ok' ? (M.level + 1 >= P.ebenen.length ? 'Die Sternenkugel findet ihren Platz. Geschafft!' : 'Ebene geschafft! Weiter zur nächsten.')
-      : M.phase === 'fail' ? 'Da war eine Mulde – die Kugel rollt zurück an den Anfang der Ebene.'
-      : '◀ ▲ ▶ ▼ Steuerkreuz: Richtung. Die Kugel rollt von selbst weiter, bis sie anstößt.';
-    R.text(msg, cx, 318, { size: 13, align: 'center', weight: 700, color: M.phase === 'fail' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
-    R.text('B: aufgeben (später nochmal versuchen)', cx, 342, { size: 10, align: 'center', color: '#8a8070' });
+      : M.phase === 'fail' ? (M.result === 'loch' ? 'Plopp – ins Loch gefallen. Die Ebene beginnt von vorn.' : 'Huiii – über den Rand gerollt. Die Ebene beginnt von vorn.')
+      : !M.dir ? 'Steuerkreuz: losrollen. Danach rollt die Kugel immer weiter!'
+      : 'Rechtzeitig abbiegen, Löcher umfahren, nicht vom Rand fallen.';
+    R.text(msg, cx, 322, { size: 13, align: 'center', weight: 700, color: M.phase === 'fail' ? '#ff9a7a' : M.phase === 'ok' ? '#9ae07a' : '#f4ead8' });
+    R.text('B: aufgeben (später nochmal versuchen)', cx, 344, { size: 10, align: 'center', color: '#8a8070' });
   },
   // Zahlenschloss-Rätsel: zwei Zahlenräder drehen, Code aus der Rechenaufgabe einstellen
   zahlenschloss(G, M, time) {

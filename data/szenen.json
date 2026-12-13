@@ -2838,32 +2838,97 @@
     "map": "grosse_halle",
     "kamera": [
      11.5,
-     7
+     9
     ],
     "nacht": true,
     "musik": "halle"
    }
   },
   {
-   "warte": 1
+   "warte": 1.2
   },
   {
-   "note": "A4"
+   "kamera": [
+    11.5,
+    6
+   ],
+   "zeit": 1.6
   },
   {
-   "warte": 1.4
+   "note": "E5"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "kamera": [
+    11.5,
+    10
+   ],
+   "zeit": 1.4
+  },
+  {
+   "note": "B4"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "kamera": [
+    11.5,
+    12
+   ],
+   "zeit": 1.2
   },
   {
    "ton": "eiswind"
   },
   {
    "fx": {
+    "art": "hauch",
+    "x": 11.5,
+    "y": 15,
+    "x2": 12,
+    "y2": 10,
+    "zeit": 3.2
+   }
+  },
+  {
+   "fx": {
     "art": "eiswind",
+    "zeit": 3
+   }
+  },
+  {
+   "kamera": [
+    12,
+    10
+   ],
+   "zeit": 3
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 12,
+    "y": 9,
+    "w": 1,
     "zeit": 2.5
    }
   },
   {
-   "warte": 1.2
+   "ton": "kalt"
   },
   {
    "aktion": {
@@ -2873,10 +2938,303 @@
    }
   },
   {
+   "warte": 1.2
+  },
+  {
    "sag": "haken_14"
   },
   {
+   "kamera": [
+    11,
+    9
+   ],
+   "zeit": 1
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_kerze4"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 4.5,
+    "y": 12,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_kerze5"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 17.5,
+    "y": 12,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_kerze6"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 10.5,
+    "y": 9,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_kerze2"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 10.5,
+    "y": 5,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_kerze1"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 4.5,
+    "y": 4,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_kerze3"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 17.5,
+    "y": 4,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_sk1"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 5,
+    "y": 8,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.45
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_sk2"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 9,
+    "y": 8,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.45
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_sk3"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 14,
+    "y": 8,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.45
+  },
+  {
+   "aktion": {
+    "set": [
+     "h14_sk4"
+    ]
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 18,
+    "y": 8,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.45
+  },
+  {
+   "sag": "haken_14_b"
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 2,
+    "x2": 21,
+    "y": 4,
+    "y2": 4,
+    "zeit": 4.5,
+    "gesicht": true
+   }
+  },
+  {
+   "warte": 2.6
+  },
+  {
+   "kamera": [
+    11.5,
+    4
+   ],
+   "zeit": 1.2
+  },
+  {
+   "fx": {
+    "art": "auge",
+    "x": 11.5,
+    "y": 4,
+    "zeit": 2.4
+   }
+  },
+  {
+   "ton": "knurren"
+  },
+  {
+   "warte": 2.4
+  },
+  {
+   "sag": "haken_14_c"
+  },
+  {
    "warte": 0.8
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_kerze1",
+     "h14_kerze2",
+     "h14_kerze3",
+     "h14_kerze4",
+     "h14_kerze5",
+     "h14_kerze6",
+     "h14_sk1",
+     "h14_sk2",
+     "h14_sk3",
+     "h14_sk4"
+    ]
+   }
   },
   {
    "ort": null

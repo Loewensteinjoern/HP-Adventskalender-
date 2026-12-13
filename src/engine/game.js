@@ -777,18 +777,19 @@ const G = {
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
     }
   },
-  // Kugel-Labyrinth (Astrolabium): Steuerkreuz gibt die Richtung, die Kugel rollt von selbst weiter, bis
-  // sie an eine Wand stößt, in eine versteckte Falle rollt (Ebene beginnt von vorn) oder das Ziel erreicht.
-  // Eingabe wirkt nur, solange die Kugel steht. Physik/Lösbarkeit: src/core/labyrinth.js
+  // Kugelbahn (Astrolabium): Nach dem ersten Tastendruck rollt die Kugel ständig weiter. Das Steuerkreuz
+  // lenkt ab dem nächsten Feld (vorgemerkt), die Gegenrichtung kehrt sofort um. Neben der Bahn fällt sie
+  // hinunter, in ein Loch fällt sie hinein: Ebene von vorn. Regeln/Lösbarkeit: src/core/labyrinth.js
   labyrinthNeu() {
     const M = this.mini, lvl = labParse(M.raetsel.ebenen[M.level]);
-    M.lvl = lvl; M.pos = { x: lvl.start.x, y: lvl.start.y }; M.from = { x: lvl.start.x, y: lvl.start.y };
-    M.target = null; M.result = null; M.rolling = false; M.rollT = 0; M.rollDur = 0; M.phase = 'spiel'; M.t = 0;
+    M.lvl = lvl; M.cell = { x: lvl.start.x, y: lvl.start.y }; M.next = null; M.dir = null; M.queue = [];
+    M.prog = 0; M.pos = { x: lvl.start.x, y: lvl.start.y }; M.result = null; M.rolling = false; M.phase = 'spiel'; M.t = 0;
+    M.speed = (M.raetsel.tempo || [])[M.level] || 1.8;
   },
   updateLabyrinth(dt) {
     const M = this.mini; M.t += dt;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('labyrinth_abbruch'); return; }
-    if (M.phase === 'fail') { IN.clear(); if (M.t > 1.3) this.labyrinthNeu(); return; }
+    if (M.phase === 'fail') { IN.clear(); if (M.t > 1.6) this.labyrinthNeu(); return; }
     if (M.phase === 'ok') {
       IN.clear();
       if (M.t > 1.1) {
@@ -798,24 +799,32 @@ const G = {
       }
       return;
     }
-    if (M.rolling) {
-      M.rollT += dt;
-      const tau = Math.min(1, M.rollT / M.rollDur);
-      M.pos = { x: M.from.x + (M.target.x - M.from.x) * tau, y: M.from.y + (M.target.y - M.from.y) * tau };
-      if (tau >= 1) {
-        M.rolling = false; M.pos = { x: M.target.x, y: M.target.y };
-        if (M.result === 'trap') { M.phase = 'fail'; M.t = 0; AU.sfx('stoss'); }
-        else if (M.result === 'goal') { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
+    const schritt = d => { const r = labSchritt(M.lvl, M.cell, d); M.next = { x: r.x, y: r.y }; };
+    for (const d of ['up', 'right', 'down', 'left']) {
+      if (!IN.take(d)) continue;
+      if (!M.dir) { M.dir = d; schritt(d); M.prog = 0; M.rolling = true; AU.sfx('hupf'); }
+      else if (d === LAB.GEGEN[M.dir] && !M.queue.length) {
+        // sofort umkehren: zurück zum Feld, von dem die Kugel kam
+        const c = M.cell; M.cell = M.next; M.next = c; M.prog = 1 - M.prog; M.dir = d;
+      } else {
+        const last = M.queue.length ? M.queue[M.queue.length - 1] : M.dir;
+        if (d !== last && M.queue.length < 2) M.queue.push(d);
       }
-      return;
     }
-    const dirs = ['up', 'right', 'down', 'left'], d = dirs.find(k => IN.take(k));
-    if (!d) return;
-    const start = { x: Math.round(M.pos.x), y: Math.round(M.pos.y) }, r = labRoll(M.lvl, start, d);
-    if (r.result === 'blocked') { AU.sfx('stoss'); return; }
-    M.from = { x: start.x, y: start.y }; M.target = { x: r.x, y: r.y }; M.result = r.result;
-    M.rolling = true; M.rollT = 0; M.rollDur = Math.max(0.12, Math.hypot(r.x - start.x, r.y - start.y) * 0.09);
-    AU.sfx('hupf');
+    if (!M.rolling) return;
+    M.prog += dt * M.speed;
+    while (M.prog >= 1 && M.rolling) {
+      M.prog -= 1; M.cell = M.next;
+      const f = labFeld(M.lvl, M.cell.x, M.cell.y);
+      if (f !== 'bahn') {
+        M.rolling = false; M.prog = 0; M.result = f; M.t = 0;
+        if (f === 'ziel') { M.phase = 'ok'; AU.sfx('fund'); } else { M.phase = 'fail'; AU.sfx(f === 'loch' ? 'puff' : 'wusch'); }
+        break;
+      }
+      if (M.queue.length) { M.dir = M.queue.shift(); AU.sfx('blip'); }
+      schritt(M.dir);
+    }
+    M.pos = M.rolling ? { x: M.cell.x + (M.next.x - M.cell.x) * M.prog, y: M.cell.y + (M.next.y - M.cell.y) * M.prog } : { x: M.cell.x, y: M.cell.y };
   },
   // Blüten-Lauf (wie der Dino-Lauf): Charly trägt die Blüten durch den Schnee, springt (A) über Eishügel
   // und duckt sich (B halten) unter dem Windhauch. Jede Berührung: der Durchgang beginnt von vorn. Physik: src/core/lauf.js

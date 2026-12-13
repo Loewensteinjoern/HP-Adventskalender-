@@ -13,7 +13,7 @@ const CORE_EXPORTS = ['SAVE_VERSION', 'SAVE_KEY', 'TEST_KEY', 'berlinDate', 'unl
   'SCHOLLEN', 'schollenLanes', 'schollenIstScholle', 'schollenStufe', 'schollenStufeAnzeige', 'schollenTempo', 'schollenBaseSpeed', 'schollenReihe', 'schollenSpeedAt', 'schollenOffsetAt',
   'schollenOffRaw', 'schollenZustandVon', 'schollenSegmentAt', 'schollenDeckt', 'schollenBatInfo', 'schollenBatBlockiert', 'schollenHopBlockiert', 'schollenSimuliere', 'schollenBot',
   'SCHNEEBALL', 'schneeballNeu', 'schneeballSchritt', 'schneeballBot', 'schneeballSimuliere', 'schneeballHilfe', 'HIMMEL', 'himmelSchwenk', 'himmelSterne', 'himmelImKreuz', 'himmelRichtung',
-  'LAB', 'labParse', 'labCellAt', 'labRoll', 'labLoesbar', 'labFallenOhneWirkung',
+  'LAB', 'labParse', 'labCellAt', 'labFeld', 'labSchritt', 'labWeg', 'labLoesbar', 'labRichtungen', 'labLoecherOhneWirkung',
   'kampfNeu', 'kampfZug', 'kampfLebend', 'kampfAktionen', 'kampfGruppeWaehlen', 'waermeMax', 'epFuerStufe', 'epGeben', 'stufeWaehlen', 'updateQuests', 'questComplete', 'allSecretIds', 'validateData'];
 
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');

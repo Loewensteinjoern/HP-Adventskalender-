@@ -212,32 +212,50 @@
   {
    "type": "kerzen_schwebend",
    "x": 4,
-   "y": 5
+   "y": 5,
+   "if": [
+    "!flag:h14_kerze1"
+   ]
   },
   {
    "type": "kerzen_schwebend",
    "x": 10,
-   "y": 6
+   "y": 6,
+   "if": [
+    "!flag:h14_kerze2"
+   ]
   },
   {
    "type": "kerzen_schwebend",
    "x": 17,
-   "y": 5
+   "y": 5,
+   "if": [
+    "!flag:h14_kerze3"
+   ]
   },
   {
    "type": "kerzen_schwebend",
    "x": 4,
-   "y": 13
+   "y": 13,
+   "if": [
+    "!flag:h14_kerze4"
+   ]
   },
   {
    "type": "kerzen_schwebend",
    "x": 17,
-   "y": 13
+   "y": 13,
+   "if": [
+    "!flag:h14_kerze5"
+   ]
   },
   {
    "type": "kerzen_schwebend",
    "x": 10,
-   "y": 10
+   "y": 10,
+   "if": [
+    "!flag:h14_kerze6"
+   ]
   },
   {
    "type": "singkerze",
@@ -283,7 +301,8 @@
    "seqVal": 1,
    "if": [
     "flag:q02_kerzen",
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:h14_sk1"
    ],
    "talk": [
     {
@@ -336,7 +355,8 @@
    "seqVal": 2,
    "if": [
     "flag:q02_kerzen",
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:h14_sk2"
    ],
    "talk": [
     {
@@ -389,7 +409,8 @@
    "seqVal": 3,
    "if": [
     "flag:q02_kerzen",
-    "flag:prolog_tour"
+    "flag:prolog_tour",
+    "!flag:h14_sk3"
    ],
    "talk": [
     {
@@ -443,7 +464,8 @@
    "if": [
     "flag:q02_kerzen",
     "flag:prolog_tour",
-    "!flag:kerze4_aus"
+    "!flag:kerze4_aus",
+    "!flag:h14_sk4"
    ],
    "talk": [
     {
@@ -1336,6 +1358,42 @@
    "seed": 57,
    "if": [
     "flag:q14_fest"
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 5,
+   "y": 9,
+   "if": [
+    "flag:h14_sk1"
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 9,
+   "y": 9,
+   "if": [
+    "flag:h14_sk2"
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 14,
+   "y": 9,
+   "if": [
+    "flag:h14_sk3"
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 18,
+   "y": 9,
+   "if": [
+    "flag:h14_sk4"
    ]
   }
  ],

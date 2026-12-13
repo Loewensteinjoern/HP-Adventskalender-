@@ -182,30 +182,45 @@ const SHOTS = process.argv[2] || null;
   await reise('sternbaer');
   await npc('juna');
   let lab = ((await mini()) || {}).labyrinth;
-  if (!lab) errors.push('Q14: Junas Kugel-Labyrinth startet nicht');
+  if (!lab) errors.push('Q14: Junas Kugelbahn startet nicht');
   else {
     const ARROW = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
-    const rollen = async dir => { await key(ARROW[dir], 1, 120); for (let i = 0; i < 40 && (await mini()).labyrinth && (await mini()).labyrinth.rolling; i++) await wait(60); };
-    // Lösungswege je Ebene (vorab mit Python nachgerechnet, siehe STATUS.md)
-    const pfade = [
-      ['right', 'down', 'right', 'down'],
-      ['right', 'down', 'right', 'up'],
-      ['right', 'down', 'right', 'down', 'left'],
-      ['right', 'down', 'right', 'down', 'left', 'down', 'right'],
-    ];
-    for (let level = 0; level < pfade.length; level++) {
-      lab = (await mini()).labyrinth;
-      if (!lab || lab.level !== level) { errors.push('Q14: Labyrinth-Ebene ' + (level + 1) + ' fehlt'); break; }
-      if (level === 1) {
-        // Absichtlich die falsche Richtung an der ersten Abzweigung: rollt in eine versteckte Falle
-        await rollen('right'); await rollen('up');
-        let sawFail = false;
-        for (let i = 0; i < 30 && !sawFail; i++) { const m = (await mini()).labyrinth; if (m && m.phase === 'fail') sawFail = true; else await wait(60); }
-        if (!sawFail) errors.push('Q14: Falsche Richtung im Labyrinth führt nicht in die Falle');
-        for (let i = 0; i < 30; i++) { const m = (await mini()).labyrinth; if (m && m.phase === 'spiel' && m.level === 1) break; await wait(100); }
+    // Kürzester sicherer Weg über die Bahn (wie src/core/labyrinth.js), daraus die Richtung je Feld
+    const wegDurch = rows => {
+      const S = {}, Z = {}; rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'S') Object.assign(S, { x, y }); if (ch === 'Z') Object.assign(Z, { x, y }); }));
+      const k = p => p.x + ',' + p.y, prev = new Map([[k(S), null]]), q = [S];
+      while (q.length) { const p = q.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = { x: p.x + dx, y: p.y + dy }, ch = (rows[n.y] || '')[n.x]; if ((ch === '.' || ch === 'Z') && !prev.has(k(n))) { prev.set(k(n), p); q.push(n); } } }
+      const weg = []; for (let p = Z; p; p = prev.get(k(p))) weg.unshift(p); return weg;
+    };
+    const richtung = (a, b) => b.x > a.x ? 'right' : b.x < a.x ? 'left' : b.y > a.y ? 'down' : 'up';
+    const absturz = async (dir, erwartet, text) => {
+      await key(ARROW[dir], 1, 60); let m = null;
+      for (let i = 0; i < 80; i++) { m = (await mini()).labyrinth; if (m && m.phase === 'fail') break; await wait(60); }
+      if (!m || m.phase !== 'fail' || m.result !== erwartet) errors.push('Q14: ' + text);
+      await wait(300); await shot('q14d_fall_' + erwartet);
+      for (let i = 0; i < 60; i++) { m = (await mini()).labyrinth; if (m && m.phase === 'spiel' && !m.dir) break; await wait(80); }
+    };
+    for (let level = 0; level < 4; level++) {
+      lab = ((await mini()) || {}).labyrinth;
+      if (!lab || lab.level !== level) { errors.push('Q14: Kugelbahn-Ebene ' + (level + 1) + ' fehlt'); break; }
+      if (level === 0) await absturz('up', 'ab', 'Kugel fällt nicht vom Rand der Bahn');
+      if (level === 1) await absturz('right', 'loch', 'Kugel fällt nicht ins Loch');
+      const weg = wegDurch(lab.ebene), idx = new Map(weg.map((p, i) => [p.x + ',' + p.y, i]));
+      await key(ARROW[richtung(weg[0], weg[1])], 1, 30);
+      for (let t = 0; t < 1500; t++) {
+        if (t === 60) await shot('q14d_bahn' + level);
+        const m = ((await mini()) || {}).labyrinth;
+        if (!m || m.level !== level || m.phase !== 'spiel') break;
+        const i = m.next ? idx.get(m.next.x + ',' + m.next.y) : undefined;
+        if (i !== undefined && i + 1 < weg.length && !m.queue.length) {
+          const soll = richtung(weg[i], weg[i + 1]);
+          if (soll !== m.dir) await key(ARROW[soll], 1, 10);
+        }
+        await wait(25);
       }
-      for (const dir of pfade[level]) await rollen(dir);
-      for (let i = 0; i < 30; i++) { const m = await mini(); if (!m || !m.labyrinth || m.labyrinth.level > level) break; await wait(100); }
+      let m = ((await mini()) || {}).labyrinth;
+      if (m && m.phase === 'fail') { errors.push('Q14: Kugelbahn Ebene ' + (level + 1) + ': auf dem richtigen Weg heruntergefallen'); break; }
+      for (let i = 0; i < 40; i++) { m = ((await mini()) || {}).labyrinth; if (!m || m.level > level) break; await wait(80); }
     }
   }
   await drain(); await drain();
@@ -253,5 +268,5 @@ const SHOTS = process.argv[2] || null;
 
   await browser.close();
   if (errors.length) { console.error('Q14-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q14-Test ok: Startfilm, Geheimgänge vorher zu, alle vier Häuser zu Fuß durch die Geheimgänge, Abschlussfeier, Uhr-Rätsel und Kugel-Labyrinth (mit Fehlversuch), Wächterkampf, Ordnen-Rätsel (mit Fehlversuch), vier Flammen, Haken 14, keine Konsolenfehler.');
+  console.log('Q14-Test ok: Startfilm, Geheimgänge vorher zu, alle vier Häuser zu Fuß durch die Geheimgänge, Abschlussfeier, Uhr-Rätsel und Kugelbahn (Absturz am Rand und ins Loch, dann zu Ende gesteuert), Wächterkampf, Ordnen-Rätsel (mit Fehlversuch), vier Flammen, Haken 14, keine Konsolenfehler.');
 })().catch(e => { console.error(e); process.exit(1); });
