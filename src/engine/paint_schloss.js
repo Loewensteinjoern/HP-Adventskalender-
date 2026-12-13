@@ -180,6 +180,23 @@ function wappen(p, v, cx, cy) {
 }
 
 Object.assign(PAINT_OBJ, {
+  // Hausflamme (Q14): Schale auf Sockel, Wappen vorn. v = "<haus>" oder "<haus>:an" oder "<haus>:blau"
+  hausflamme(p, f, R, W, H, v) {
+    const [h, status] = String(v || 'bernfuchs').split(':'), c = HAUS[h] || HAUS.bernfuchs;
+    p.r(10, 30, 12, 10, '#6a5a4a'); p.r(10, 30, 12, 2, '#8a7a6a'); p.r(10, 38, 12, 2, '#4a3e32');
+    p.r(6, 22, 20, 6, '#5a4a3a'); p.r(6, 22, 20, 2, '#7a6a5a');
+    wappen(p, h, 16, 44);
+    const sway = [0, 1, 0, -1][f % 4];
+    if (status === 'blau') {
+      p.r(10, 16, 12, 8, 'rgba(120,200,255,0.3)');
+      p.r(14, 10, 4, 13, '#2a8fd8'); p.r(14 + sway, 8, 3, 4, '#6ad0ff'); p.r(15, 15, 2, 7, '#eaffff');
+    } else if (status === 'an') {
+      p.r(10, 18, 12, 6, 'rgba(255,220,150,0.25)');
+      p.r(14, 12, 4, 11, c.a); p.r(14 + sway, 10, 3, 4, c.b); p.r(15, 16, 2, 6, '#fff2b0');
+    } else {
+      p.r(13, 20, 6, 3, '#4a4038'); p.px(14, 19, '#6a5a4a');
+    }
+  },
   banner_haus(p, f, R, W, H, v) {
     const c = HAUS[v] || HAUS.bernfuchs;
     p.r(3, 5, 26, 2, '#5a3a20'); p.r(2, 4, 2, 4, '#e8c050'); p.r(28, 4, 2, 4, '#e8c050');

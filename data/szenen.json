@@ -2828,5 +2828,61 @@
   {
    "balken": false
   }
+ ],
+ "haken_14": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "grosse_halle",
+    "kamera": [
+     11.5,
+     7
+    ],
+    "nacht": true,
+    "musik": "halle"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "note": "A4"
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 2.5
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "aktion": {
+    "set": [
+     "q14_blau"
+    ]
+   }
+  },
+  {
+   "sag": "haken_14"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

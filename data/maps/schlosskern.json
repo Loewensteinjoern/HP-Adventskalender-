@@ -523,6 +523,16 @@
    "talk": [
     {
      "if": [
+      "quest:Q14",
+      "!flag:q14_knarz_schraubendreher"
+     ],
+     "dialog": "q14_knarz_schraubendreher",
+     "set": [
+      "q14_knarz_schraubendreher"
+     ]
+    },
+    {
+     "if": [
       "quest:Q09",
       "!flag:q09_knarz"
      ],

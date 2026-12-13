@@ -1223,5 +1223,105 @@
     ]
    }
   }
+ },
+ "q14_eisvogel": {
+  "titel": "Lottes Wissens-Prüfung",
+  "fragen": [
+   {
+    "text": "In der Eisvogel-Bibliothek verdoppelt sich die Leseliste jeden Tag, beginnend bei 1 Buch an Tag 1. Am 9. Tag hat Lotte 2 hoch 9 Bücher durch. Welche Zahl bleibt, teilt man durch 12?",
+    "stunde": 8,
+    "tipp": "Rechne 2 hoch 9 = 512. Zieh dann so oft 12 ab, wie es geht."
+   },
+   {
+    "text": "Die große Bibliotheksuhr zeigt eine volle Stunde, kleiner als 6. Stunden- und Minutenzeiger bilden exakt einen Winkel von 150°. Welche Stunde zeigt sie?",
+    "stunde": 5,
+    "tipp": "Zu einer vollen Stunde steht der Minutenzeiger auf der 12, der Stundenzeiger bei 30 mal der Stunde Grad."
+   },
+   {
+    "text": "Lotte sammelt Sterne: Tag 1 einen, jeden Tag einen mehr, bis Tag 13. Addiere alle zusammen und schau, was auf einer Zwölferuhr übrigbleibt.",
+    "stunde": 7,
+    "tipp": "Gauß-Summe: 1 + 2 + ... + 13 = 13 mal 14 durch 2. Dann die vollen Zwölfer abziehen."
+   },
+   {
+    "text": "Eine Folge beginnt mit 1, 1, 2, 3, 5, 8, 13, 21, ... Welche Zahl steht an der 9. Stelle, abgelesen auf der Zwölferuhr (Rest bei Division durch 12)?",
+    "stunde": 10,
+    "tipp": "Rechne die Folge bis zur neunten Stelle weiter: ..., 21, 34. Dann 34 durch 12 teilen, Rest nehmen."
+   },
+   {
+    "text": "Lotte hat 6 verschiedenfarbige Lesezeichen und wählt 2 für ihr Lieblingsbuch aus, die Reihenfolge zählt (eins vorne, eins hinten). Wie viele Möglichkeiten gibt es, geteilt durch 5?",
+    "stunde": 6,
+    "tipp": "Für das erste Lesezeichen zählen alle 6, für das zweite nur noch 5 – multiplizieren, dann durch 5 teilen."
+   },
+   {
+    "text": "Lotte ordnet 63 Bücher in gleich große Stapel von je 20 Büchern. Wie viele Bücher bleiben im letzten, nicht vollen Stapel übrig?",
+    "stunde": 3,
+    "tipp": "63 durch 20 teilen und den Rest nehmen."
+   }
+  ]
+ },
+ "q14_sternbaer": {
+  "type": "zahlenschloss",
+  "titel": "Das geduldige Astrolabium",
+  "schloesser": [
+   {
+    "text": "Drei zur vierten Potenz, davon neun mal sieben abgezogen – wie lautet das Ergebnis?",
+    "code": 18,
+    "tipp": "Rechne zuerst die Potenz aus (3 hoch 4 = 81), dann das Produkt (9 mal 7 = 63), und zieh ab."
+   },
+   {
+    "text": "Ein gleichschenkliges Dreieck hat an der Spitze einen Winkel von 52°. Wie groß ist einer der beiden gleich großen Basiswinkel?",
+    "code": 64,
+    "tipp": "Die Innenwinkelsumme im Dreieck beträgt 180°, die beiden Basiswinkel sind gleich groß: (180 − 52) durch 2."
+   },
+   {
+    "text": "Wie groß ist die Summe aller ganzen Zahlen von 1 bis 12?",
+    "code": 78,
+    "tipp": "Für die Summe von 1 bis n gilt: n·(n+1) durch 2."
+   },
+   {
+    "text": "Eine Sternfolge beginnt mit 2 und 3, jede weitere Zahl ist die Summe der beiden davor. Welche Zahl steht an der 9. Stelle?",
+    "code": 89,
+    "tipp": "Schreib dir die Folge auf: 2, 3, 5, 8, 13, 21, 34, 55, … und zähl bis zur neunten Zahl."
+   }
+  ]
+ },
+ "q14_bernfuchs": {
+  "teile": [
+   {
+    "id": "ein_freund",
+    "label": "„Ein Freund ist"
+   },
+   {
+    "id": "nicht_der",
+    "label": "nicht, wer nie fällt,"
+   },
+   {
+    "id": "sondern_der",
+    "label": "sondern,"
+   },
+   {
+    "id": "aufsteht",
+    "label": "wer mit dir wieder aufsteht.“"
+   }
+  ],
+  "order": [
+   "ein_freund",
+   "nicht_der",
+   "sondern_der",
+   "aufsteht"
+  ],
+  "fertig": "q14_flamme_bernfuchs",
+  "frage": "Welcher Zettel kommt zuerst?",
+  "win": {
+   "dialog": "q14_bernfuchs_geloest",
+   "set": [
+    "q14_flamme_bernfuchs"
+   ],
+   "sound": "fund"
+  },
+  "fail": {
+   "dialog": "q14_bernfuchs_falsch"
+  },
+  "failSound": "jaul"
  }
 }

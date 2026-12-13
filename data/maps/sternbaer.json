@@ -1,0 +1,164 @@
+{
+ "name": "Sternbär-Gemeinschaftsraum",
+ "music": "turm",
+ "ambient": {
+  "dark": 0.5,
+  "tint": "34,20,44",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWT",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............>",
+  "T............T",
+  "T............T",
+  "TTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "fenster_hoch",
+   "x": 6,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "fenster_halle"
+    }
+   ]
+  },
+  {
+   "type": "banner_haus",
+   "x": 2,
+   "y": 1,
+   "v": "sternbaer",
+   "talk": [
+    {
+     "dialog": "banner_sternbaer"
+    }
+   ]
+  },
+  {
+   "type": "langtisch",
+   "x": 4,
+   "y": 2,
+   "v": "sternbaer",
+   "talk": [
+    {
+     "dialog": "tisch_sternbaer"
+    }
+   ]
+  },
+  {
+   "type": "teppich",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "beistelltisch",
+   "x": 2,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "buecher"
+    }
+   ]
+  },
+  {
+   "type": "sessel",
+   "x": 3,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "sessel"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 1,
+   "y": 7,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "juna",
+   "x": 7,
+   "y": 4,
+   "dir": "down",
+   "turn": true,
+   "talk": [
+    {
+     "if": [
+      "flag:q14_flamme_sternbaer"
+     ],
+     "dialog": "q14_juna_danach"
+    },
+    {
+     "if": [
+      "quest:Q14"
+     ],
+     "dialog": "q14_juna_pruefung",
+     "minigame": {
+      "type": "zahlenschloss",
+      "raetsel": "q14_sternbaer"
+     },
+     "win": {
+      "dialog": "q14_juna_sieg",
+      "set": [
+       "q14_flamme_sternbaer"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": [
+      "juna_1",
+      "juna_2"
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 13,
+   "y": 6,
+   "to": "haeuserflur",
+   "tx": 1,
+   "ty": 6,
+   "dir": "right"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_sternbaer",
+   "x": 12,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_sternbaer",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "glut_sternbaer",
+   "x": 1,
+   "y": 6,
+   "if": [
+    "flag:q14_flamme_sternbaer"
+   ],
+   "found": {
+    "dialog": "glut_sternbaer",
+    "sound": "fund",
+    "glut": "sternbaer"
+   }
+  }
+ ]
+}

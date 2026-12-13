@@ -1,0 +1,152 @@
+{
+ "name": "Häuserflur",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.4,
+  "tint": "30,20,46",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TKKKKKOOKKKKKT",
+  "TMMMMMRRMMMMMT",
+  "TMMMMMRRMMMMMT",
+  "TMMMMMRRMMMMMT",
+  "TMMMMMRRMMMMMT",
+  "<RRRRRRRRRRRR>",
+  "TMMMMMRRMMMMMT",
+  "TMMMMMRRMMMMMT",
+  "TMMMMMRRMMMMMT",
+  "TMMMMMRRMMMMMT",
+  "TTTTTTddTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "banner_haus",
+   "x": 3,
+   "y": 1,
+   "v": "tannenhirsch",
+   "talk": [
+    {
+     "dialog": "banner_tannenhirsch"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 2,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 11,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  },
+  {
+   "type": "teppich",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "pflanze",
+   "x": 1,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 12,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  }
+ ],
+ "npcs": [],
+ "doors": [
+  {
+   "x": 6,
+   "y": 1,
+   "to": "tannenhirsch",
+   "tx": 6,
+   "ty": 3,
+   "dir": "up"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "to": "tannenhirsch",
+   "tx": 7,
+   "ty": 3,
+   "dir": "up"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "to": "sternbaer",
+   "tx": 12,
+   "ty": 6,
+   "dir": "left"
+  },
+  {
+   "x": 13,
+   "y": 6,
+   "to": "eisvogel",
+   "tx": 1,
+   "ty": 6,
+   "dir": "right"
+  },
+  {
+   "x": 6,
+   "y": 11,
+   "to": "grosse_halle",
+   "tx": 22,
+   "ty": 7,
+   "dir": "down"
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "grosse_halle",
+   "tx": 22,
+   "ty": 8,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_haeuserflur",
+   "x": 2,
+   "y": 6,
+   "found": {
+    "dialog": "geheim_haeuserflur",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "geheim_haeuserflur2",
+   "x": 11,
+   "y": 6,
+   "found": {
+    "dialog": "geheim_haeuserflur2",
+    "sound": "fund"
+   }
+  }
+ ]
+}

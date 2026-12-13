@@ -424,6 +424,29 @@
    ]
   },
   {
+   "type": "kommode",
+   "x": 10,
+   "y": 9,
+   "talk": [
+    {
+     "if": [
+      "flag:q14_flamme_bernfuchs"
+     ],
+     "dialog": "q14_bernfuchs_danach"
+    },
+    {
+     "if": [
+      "quest:Q14"
+     ],
+     "dialog": "q14_bernfuchs_kiste",
+     "ordnen": "q14_bernfuchs"
+    },
+    {
+     "dialog": "kommode"
+    }
+   ]
+  },
+  {
    "type": "farn",
    "x": 1,
    "y": 11,
@@ -589,6 +612,16 @@
    "dir": "right",
    "wander": 2,
    "talk": [
+    {
+     "if": [
+      "quest:Q14",
+      "!flag:q14_finn_hinweis"
+     ],
+     "dialog": "q14_finn_hinweis",
+     "set": [
+      "q14_finn_hinweis"
+     ]
+    },
     {
      "if": [
       "quest:N07",

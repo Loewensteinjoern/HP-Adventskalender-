@@ -1,0 +1,188 @@
+{
+ "name": "Eisvogel-Gemeinschaftsraum",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.4,
+  "tint": "20,34,46",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWT",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "<............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "TTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "fenster_hoch",
+   "x": 6,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "fenster_halle"
+    }
+   ]
+  },
+  {
+   "type": "banner_haus",
+   "x": 2,
+   "y": 1,
+   "v": "eisvogel",
+   "talk": [
+    {
+     "dialog": "banner_eisvogel"
+    }
+   ]
+  },
+  {
+   "type": "langtisch",
+   "x": 4,
+   "y": 2,
+   "v": "eisvogel",
+   "talk": [
+    {
+     "dialog": "tisch_eisvogel"
+    }
+   ]
+  },
+  {
+   "type": "regal_hoch",
+   "x": 1,
+   "y": 2,
+   "seed": 13,
+   "talk": [
+    {
+     "dialog": "regal_1"
+    }
+   ]
+  },
+  {
+   "type": "regal_hoch",
+   "x": 3,
+   "y": 2,
+   "seed": 27,
+   "talk": [
+    {
+     "dialog": "regal_2"
+    }
+   ]
+  },
+  {
+   "type": "beistelltisch",
+   "x": 8,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "buecher"
+    }
+   ]
+  },
+  {
+   "type": "stehlampe",
+   "x": 9,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "lampe"
+    }
+   ]
+  },
+  {
+   "type": "teppich",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "pflanze",
+   "x": 1,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "lotte",
+   "x": 6,
+   "y": 5,
+   "dir": "down",
+   "turn": true,
+   "talk": [
+    {
+     "if": [
+      "flag:q14_flamme_eisvogel"
+     ],
+     "dialog": "q14_lotte_danach"
+    },
+    {
+     "if": [
+      "quest:Q14"
+     ],
+     "dialog": "q14_lotte_pruefung",
+     "minigame": {
+      "type": "uhr",
+      "raetsel": "q14_eisvogel"
+     },
+     "win": {
+      "dialog": "q14_lotte_sieg",
+      "set": [
+       "q14_flamme_eisvogel"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": [
+      "lotte_1",
+      "lotte_2"
+     ]
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 6,
+   "to": "haeuserflur",
+   "tx": 12,
+   "ty": 6,
+   "dir": "left"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_eisvogel",
+   "x": 12,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_eisvogel",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "glut_eisvogel",
+   "x": 1,
+   "y": 8,
+   "if": [
+    "flag:q14_flamme_eisvogel"
+   ],
+   "found": {
+    "dialog": "glut_eisvogel",
+    "sound": "fund",
+    "glut": "eisvogel"
+   }
+  }
+ ]
+}

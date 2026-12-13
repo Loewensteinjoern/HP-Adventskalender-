@@ -1,5 +1,19 @@
 # STATUS
 
+## Stand (13.12.2026) – Q14 gebaut
+- **Q14 „Die Prüfung der vier Häuser“ (Tag 14) fertig, Version 0.17.** Gebaut ohne Hilfs-Agenten.
+  - **Ablauf:** Sternwald kündigt in der Großen Halle die Hausprüfung an (vier erloschene Hausflammen) → Knarz vermisst nebenbei seinen Schraubendreher (Spur für später) → neuer Übergangsraum **Häuserflur** (von der Großen Halle aus) verbindet drei neue Gemeinschaftsräume:
+    - **Tannenhirsch (Mut):** Mats schickt zum Hüterstein, ein junger Frostwicht als Verfolger-Wächter (Schwäche Flammula, Stufe 1 ≈ 96 %, Kampfgruppe `q14_mutprobe`).
+    - **Eisvogel (Wissen):** Lotte stellt sechs Oberstufen-Denkaufgaben als Uhr-Minispiel (Potenzen, Winkel, Gauß-Summe, Fibonacci, Kombinatorik, Teilen mit Rest – alle Lösungen vorab per Skript nachgerechnet).
+    - **Sternbär (Geduld):** Juna stellt vier Zahlenschloss-Aufgaben (Potenz, Dreieckswinkel, Gauß-Summe, Fibonacci-Folge).
+    - **Bernfuchs (Freundschaft):** Finn gibt einen Hinweis, die „Erinnerungstruhe“ im Gemeinschaftsraum verlangt ein Ordnen-Rätsel (vier Satzteile zu einem Freundschaftsspruch).
+  - Jede bestandene Prüfung entzündet eine Hausflamme in der Großen Halle (neues Objekt `hausflamme`, drei Zustände: aus/an/blau). Nach der vierten Flamme: Haken 14 – die vierte Flamme wird blau, alle Kerzen der Großen Halle erlöschen, Raureif: „Was warm ist, nehme ich.“
+  - **Neu im Code:** `data/maps/haeuserflur.json`, `tannenhirsch.json`, `eisvogel.json`, `sternbaer.json`; neue Paint-Funktion `hausflamme` in `paint_schloss.js`.
+  - **Stolperstellen beim Bauen (für künftige Räume relevant):** Die Datenprüfung erkennt nicht, wenn eine Tür-Landekachel selbst von einem festen Objekt (Tisch, Kamin) verdeckt ist oder wenn zwei feste Objekte sich überlappen (z. B. Sofa und Kommode) – das fällt nur beim echten Durchspielen auf (Spielfigur steht im Tisch, Verfolger erreicht sie nie; falsches Objekt „gewinnt“ die Gesprächspriorität). Alle hier gefundenen Fälle wurden verschoben, nicht am Rätsel selbst etwas geändert.
+  - **Tests:** Datenprüfung unverändert ausreichend (keine neuen Regeln nötig). Neuer Rauchtest `tests/smoke_woche3.js`: läuft zu Fuß durch alle vier Häuser, löst Uhr- und Zahlenschloss-Rätsel (je mit einem absichtlich falschen Versuch zuerst), besteht den Wächterkampf über das echte Kampfmenü, löst das Ordnen-Rätsel (mit absichtlich falscher Reihenfolge zuerst), prüft alle vier Flammen-Flags, Quest-Abschluss und Haken 14. `npm run build` und `npm test` (196 Kern-Tests) grün; alle Rauchtests einzeln grün (im Sammellauf `npm run check` war `smoke_woche2b` einmal durch Ressourcen-Last im Hintergrundlauf flockig – allein erneut ausgeführt bestanden, keine inhaltliche Änderung an Q11 vorgenommen).
+  - Noch nicht von Jörn selbst gespielt.
+- **Nächster Schritt:** laut Fahrplan Q15/Q16 (U3 zu Ende bringen: Verzauberte Rüstung, Boss Frostpoltergeist).
+
 ## Stand (12.12.2026) – Q13 und N09 gebaut
 - **Jörns Wunsch: Q13 „Die Bibliothek unter der Bibliothek“ und N09 „Junas Sternkarte“ zusammen gebaut, N09-Questlog-Hinweis um den Hinweis auf mehrere Nächte erweitert.** Gebaut ohne Hilfs-Agenten.
   - **Q13-Ablauf (Tag 13):** Bibliothek – ein neues Regal in der Wand fiept verdächtig (Diego) → **Ordnen-Rätsel** (vier Kratzgeräusche in einer Reihenfolge, Jörn fragt nur, verrät nie) → Regal weicht zurück, neuer Übergang in das **Geheime Archiv** (eigene neue Karte) → zwei **beißende Bücher** bewachen den vorderen Teil (Verfolger-Kampf, Schwäche Clavis) → dahinter zwei **fliegende Tintenfässer** (Verfolger-Kampf, Schwäche Advoco, vereist gelegentlich mit Tinte statt Frost) → **Gandalf**, der alte Bibliothekshamster, erzählt aus seinem Nest die Legende: der Winterphönix muss gerufen werden, nicht nur geweckt – Raureif konnte das nie und hat Charly all die Zeit nur beobachtet, ob sie es kann → Lesepult mit dem Fund (Glutsplitter `archiv`, Tagesschmuck 13) → Haken 13 („Er schläft nicht mehr, Kind. Er wartet auf dich.“).

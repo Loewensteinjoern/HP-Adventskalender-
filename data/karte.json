@@ -160,6 +160,26 @@
       "y": 1,
       "kurz": "Sternwarte",
       "draussen": true
+    },
+    "haeuserflur": {
+      "x": 14,
+      "y": 0,
+      "kurz": "Häuserflur"
+    },
+    "tannenhirsch": {
+      "x": 28,
+      "y": 0,
+      "kurz": "Tannenhirsch-Raum"
+    },
+    "eisvogel": {
+      "x": 42,
+      "y": 0,
+      "kurz": "Eisvogel-Raum"
+    },
+    "sternbaer": {
+      "x": 14,
+      "y": 12,
+      "kurz": "Sternbär-Raum"
     }
   }
 }

@@ -581,5 +581,26 @@
    }
   ],
   "haken": "haken_13"
+ },
+ "Q14": {
+  "day": 14,
+  "title": "Die Prüfung der vier Häuser",
+  "start": "q14_start",
+  "steps": [
+   {
+    "flag": "q14_angekuendigt",
+    "text": "Sprich in der Großen Halle mit Direktorin Sternwald – irgendwas Besonderes steht an."
+   },
+   {
+    "flags": [
+     "q14_flamme_eisvogel",
+     "q14_flamme_tannenhirsch",
+     "q14_flamme_sternbaer",
+     "q14_flamme_bernfuchs"
+    ],
+    "text": "Bestehe die Prüfung jedes Hauses, damit seine Flamme in der Großen Halle wieder brennt ({n}/4)."
+   }
+  ],
+  "haken": "haken_14"
  }
 }

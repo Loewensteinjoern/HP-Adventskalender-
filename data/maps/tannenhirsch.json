@@ -1,0 +1,223 @@
+{
+ "name": "Tannenhirsch-Gemeinschaftsraum",
+ "music": "kamin",
+ "ambient": {
+  "dark": 0.45,
+  "tint": "26,38,30",
+  "particles": "funken"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWT",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "TTTTTTddTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "kamin",
+   "x": 10,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "kamin_halle"
+    }
+   ]
+  },
+  {
+   "type": "banner_haus",
+   "x": 2,
+   "y": 1,
+   "v": "tannenhirsch",
+   "talk": [
+    {
+     "dialog": "banner_tannenhirsch"
+    }
+   ]
+  },
+  {
+   "type": "langtisch",
+   "x": 4,
+   "y": 2,
+   "v": "tannenhirsch",
+   "talk": [
+    {
+     "dialog": "tisch_tannenhirsch"
+    }
+   ]
+  },
+  {
+   "type": "regal_hoch",
+   "x": 1,
+   "y": 2,
+   "seed": 5,
+   "talk": [
+    {
+     "dialog": "regal_1"
+    }
+   ]
+  },
+  {
+   "type": "statue",
+   "x": 11,
+   "y": 8,
+   "v": "ritter",
+   "talk": [
+    {
+     "if": [
+      "quest:Q14"
+     ],
+     "dialog": "q14_mutstein"
+    },
+    {
+     "dialog": "statue_ritter"
+    }
+   ]
+  },
+  {
+   "type": "teppich",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "sessel",
+   "x": 3,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "sessel"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 1,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 12,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "pflanze"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "mats",
+   "x": 5,
+   "y": 4,
+   "dir": "down",
+   "turn": true,
+   "talk": [
+    {
+     "if": [
+      "flag:q14_flamme_tannenhirsch"
+     ],
+     "dialog": "q14_mats_danach"
+    },
+    {
+     "if": [
+      "quest:Q14",
+      "flag:q14_mut_start"
+     ],
+     "dialog": "q14_mats_warten"
+    },
+    {
+     "if": [
+      "quest:Q14"
+     ],
+     "dialog": "q14_mats_start",
+     "set": [
+      "q14_mut_start"
+     ]
+    },
+    {
+     "dialog": [
+      "mats_1",
+      "mats_2"
+     ]
+    }
+   ]
+  },
+  {
+   "char": "frostwicht_wache",
+   "x": 10,
+   "y": 7,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q14_mutprobe",
+    "win": {
+     "dialog": "q14_mut_sieg",
+     "set": [
+      "q14_flamme_tannenhirsch"
+     ],
+     "sound": "fund"
+    }
+   },
+   "if": [
+    "quest:Q14",
+    "flag:q14_mut_start",
+    "!flag:q14_flamme_tannenhirsch"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 11,
+   "to": "haeuserflur",
+   "tx": 6,
+   "ty": 2,
+   "dir": "down"
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "to": "haeuserflur",
+   "tx": 7,
+   "ty": 2,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_tannenhirsch",
+   "x": 12,
+   "y": 4,
+   "found": {
+    "dialog": "geheim_tannenhirsch",
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "glut_tannenhirsch",
+   "x": 1,
+   "y": 8,
+   "if": [
+    "flag:q14_flamme_tannenhirsch"
+   ],
+   "found": {
+    "dialog": "glut_tannenhirsch",
+    "sound": "fund",
+    "glut": "tannenhirsch"
+   }
+  }
+ ]
+}

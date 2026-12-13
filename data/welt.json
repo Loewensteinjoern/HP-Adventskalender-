@@ -1,5 +1,5 @@
 {
- "version": "0.16 · Woche 2 (Tag 8–12, N07, N08)",
+ "version": "0.17 · Woche 3 Beginn (Tag 13–14)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -163,7 +163,8 @@
   "haken_10": "Türchen 10 · Die Eulenbotschaft",
   "haken_11": "Türchen 11 · Der Schatten am Waldrand",
   "haken_12": "Türchen 12 · Das blaue Licht im Norden",
-  "haken_13": "Türchen 13 · Gandalfs Flüstern"
+  "haken_13": "Türchen 13 · Gandalfs Flüstern",
+  "haken_14": "Türchen 14 · Was warm ist"
  },
  "lotsen": [
   {

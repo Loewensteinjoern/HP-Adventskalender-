@@ -622,6 +622,13 @@
   "up": 40,
   "solid": true
  },
+ "hausflamme": {
+  "paint": "hausflamme",
+  "w": 1,
+  "h": 1,
+  "up": 30,
+  "solid": true
+ },
  "buffet": {
   "paint": "buffet",
   "w": 4,

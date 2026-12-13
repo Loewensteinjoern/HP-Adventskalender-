@@ -14,8 +14,8 @@
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
-  "TMMMMMMMMMMRRMMMMMMMMMMT",
-  "TMMMMMMMMMMRRMMMMMMMMMMT",
+  "TMMMMMMMMMMRRMMMMMMMMMMO",
+  "TMMMMMMMMMMRRMMMMMMMMMMO",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
@@ -1145,6 +1145,118 @@
    "if": [
     "flag:kerze4_aus"
    ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 6,
+   "v": "bernfuchs",
+   "if": [
+    "!flag:q14_flamme_bernfuchs"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 6,
+   "v": "bernfuchs:an",
+   "if": [
+    "flag:q14_flamme_bernfuchs",
+    "!flag:q14_blau"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 6,
+   "v": "bernfuchs:blau",
+   "if": [
+    "flag:q14_blau"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 6,
+   "v": "eisvogel",
+   "if": [
+    "!flag:q14_flamme_eisvogel"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 6,
+   "v": "eisvogel:an",
+   "if": [
+    "flag:q14_flamme_eisvogel",
+    "!flag:q14_blau"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 6,
+   "v": "eisvogel:blau",
+   "if": [
+    "flag:q14_blau"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 10,
+   "v": "tannenhirsch",
+   "if": [
+    "!flag:q14_flamme_tannenhirsch"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 10,
+   "v": "tannenhirsch:an",
+   "if": [
+    "flag:q14_flamme_tannenhirsch",
+    "!flag:q14_blau"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 10,
+   "v": "tannenhirsch:blau",
+   "if": [
+    "flag:q14_blau"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 10,
+   "v": "sternbaer",
+   "if": [
+    "!flag:q14_flamme_sternbaer"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 10,
+   "v": "sternbaer:an",
+   "if": [
+    "flag:q14_flamme_sternbaer",
+    "!flag:q14_blau"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 10,
+   "v": "sternbaer:blau",
+   "if": [
+    "flag:q14_blau"
+   ]
   }
  ],
  "npcs": [
@@ -1243,6 +1355,16 @@
    "y": 3,
    "dir": "down",
    "talk": [
+    {
+     "if": [
+      "quest:Q14",
+      "!flag:q14_angekuendigt"
+     ],
+     "dialog": "q14_sternwald_ankuendigung",
+     "set": [
+      "q14_angekuendigt"
+     ]
+    },
     {
      "if": [
       "done:Q04"
@@ -1370,6 +1492,22 @@
    "tx": 7,
    "ty": 3,
    "dir": "down"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "to": "haeuserflur",
+   "tx": 6,
+   "ty": 10,
+   "dir": "right"
+  },
+  {
+   "x": 23,
+   "y": 8,
+   "to": "haeuserflur",
+   "tx": 7,
+   "ty": 10,
+   "dir": "right"
   }
  ],
  "secrets": [
