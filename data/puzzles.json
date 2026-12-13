@@ -1228,34 +1228,34 @@
   "titel": "Lottes Wissens-Prüfung",
   "fragen": [
    {
-    "text": "In der Eisvogel-Bibliothek verdoppelt sich die Leseliste jeden Tag, beginnend bei 1 Buch an Tag 1. Am 9. Tag hat Lotte 2 hoch 9 Bücher durch. Welche Zahl bleibt, teilt man durch 12?",
-    "stunde": 8,
-    "tipp": "Rechne 2 hoch 9 = 512. Zieh dann so oft 12 ab, wie es geht."
+    "text": "Lotte zieht nacheinander zwei verschieden nummerierte Karten (1 bis 5) ohne Zurücklegen, Reihenfolge zählt. Bei wie vielen der möglichen Ziehungen ergibt die Summe der beiden Zahlen genau 6?",
+    "stunde": 4,
+    "tipp": "Zähle alle Paare (a,b) mit a ungleich b aus 1 bis 5, deren Summe 6 ist – vorwärts und rückwärts getrennt zählen."
    },
    {
-    "text": "Die große Bibliotheksuhr zeigt eine volle Stunde, kleiner als 6. Stunden- und Minutenzeiger bilden exakt einen Winkel von 150°. Welche Stunde zeigt sie?",
-    "stunde": 5,
-    "tipp": "Zu einer vollen Stunde steht der Minutenzeiger auf der 12, der Stundenzeiger bei 30 mal der Stunde Grad."
-   },
-   {
-    "text": "Lotte sammelt Sterne: Tag 1 einen, jeden Tag einen mehr, bis Tag 13. Addiere alle zusammen und schau, was auf einer Zwölferuhr übrigbleibt.",
-    "stunde": 7,
-    "tipp": "Gauß-Summe: 1 + 2 + ... + 13 = 13 mal 14 durch 2. Dann die vollen Zwölfer abziehen."
-   },
-   {
-    "text": "Eine Folge beginnt mit 1, 1, 2, 3, 5, 8, 13, 21, ... Welche Zahl steht an der 9. Stelle, abgelesen auf der Zwölferuhr (Rest bei Division durch 12)?",
+    "text": "Lotte wirft eine faire Münze fünfmal. Bei wie vielen der 32 möglichen Ergebnisse fällt genau dreimal Kopf?",
     "stunde": 10,
-    "tipp": "Rechne die Folge bis zur neunten Stelle weiter: ..., 21, 34. Dann 34 durch 12 teilen, Rest nehmen."
+    "tipp": "Das ist der Binomialkoeffizient 5 über 3: wähle 3 von 5 Würfen für Kopf aus."
    },
    {
-    "text": "Lotte hat 6 verschiedenfarbige Lesezeichen und wählt 2 für ihr Lieblingsbuch aus, die Reihenfolge zählt (eins vorne, eins hinten). Wie viele Möglichkeiten gibt es, geteilt durch 5?",
+    "text": "In einer Truhe liegen 4 rote und 2 blaue Glutsteine. Lotte zieht zwei davon ohne Zurücklegen. Wie viele der möglichen ungeordneten Zweier-Ziehungen bestehen aus zwei roten Steinen?",
     "stunde": 6,
-    "tipp": "Für das erste Lesezeichen zählen alle 6, für das zweite nur noch 5 – multiplizieren, dann durch 5 teilen."
+    "tipp": "Das ist der Binomialkoeffizient 4 über 2: wähle 2 der 4 roten Steine aus, die Reihenfolge spielt keine Rolle."
    },
    {
-    "text": "Lotte ordnet 63 Bücher in gleich große Stapel von je 20 Büchern. Wie viele Bücher bleiben im letzten, nicht vollen Stapel übrig?",
-    "stunde": 3,
-    "tipp": "63 durch 20 teilen und den Rest nehmen."
+    "text": "Lotte würfelt zweimal mit einem fairen Würfel. Bei wie vielen der 36 möglichen Ergebnisse ist die Augensumme durch 4 teilbar?",
+    "stunde": 9,
+    "tipp": "Zähle die Würfe mit Summe 4, Summe 8 und Summe 12 getrennt und addiere."
+   },
+   {
+    "text": "Die Kurve y gleich Wurzel aus x wird von x = 0 bis x = 4 um die x-Achse gedreht. Das entstehende Rotationsvolumen ist k mal Pi. Wie groß ist k?",
+    "stunde": 8,
+    "tipp": "Rotationsvolumen: V = Pi mal Integral von f(x) zum Quadrat dx. Hier ist f(x) zum Quadrat gleich x, integriere x von 0 bis 4."
+   },
+   {
+    "text": "Die Gleichung x² minus 8x plus c = 0 hat zwei Lösungen x1 und x2 mit x1 mal x2 = 12. Wie groß ist c?",
+    "stunde": 12,
+    "tipp": "Satz von Vieta: Bei x² + px + q = 0 ist das Produkt der beiden Lösungen gleich q."
    }
   ]
  },

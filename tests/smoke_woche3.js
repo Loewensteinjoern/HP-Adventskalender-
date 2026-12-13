@@ -144,7 +144,7 @@ const SHOTS = process.argv[2] || null;
   let m = await mini();
   if (!m || m.type !== 'uhr') errors.push('Q14: Lottes Uhr-Rätsel startet nicht');
   else {
-    const ziele = [8, 5, 7, 10, 6, 3];
+    const ziele = [4, 10, 6, 9, 8, 12];
     for (let r = 0; r < 6; r++) {
       for (let i = 0; i < 30 && (!(m = await mini()) || m.round !== r || m.phase !== 'frage'); i++) await wait(150);
       if (!m || m.round !== r) { errors.push('Q14: Uhr-Rätsel Runde ' + (r + 1) + ' fehlt'); break; }
