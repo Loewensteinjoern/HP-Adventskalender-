@@ -674,6 +674,10 @@ const G = {
       this.mini = { cfg, onWin, type: 'zahlenschloss', raetsel: DATA.puzzles[cfg.raetsel], round: 0, digits: [0, 0], active: 0, phase: 'frage', t: 0, fehler: {} };
       this.mode = 'mini'; AU.sfx('zahnrad'); return;
     }
+    if (cfg.type === 'labyrinth') {
+      this.mini = { cfg, onWin, type: 'labyrinth', raetsel: DATA.puzzles[cfg.raetsel], level: 0 };
+      this.labyrinthNeu(); this.mode = 'mini'; AU.sfx('zahnrad'); return;
+    }
     const dirs = ['up', 'right', 'down', 'left'], seq = [];
     for (let i = 0; i < cfg.rounds[0]; i++) seq.push(pickOne(dirs));
     this.mini = { cfg, onWin, round: 0, seq, phase: 'show', t: -0.6, idx: -1, pos: 0, lit: null, litT: 0 };
@@ -687,6 +691,7 @@ const G = {
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
     if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);
     if (this.mini.type === 'zahlenschloss') return this.updateZahlenschloss(dt);
+    if (this.mini.type === 'labyrinth') return this.updateLabyrinth(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -771,6 +776,46 @@ const G = {
       if (code === P.schloesser[M.round].code) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
     }
+  },
+  // Kugel-Labyrinth (Astrolabium): Steuerkreuz gibt die Richtung, die Kugel rollt von selbst weiter, bis
+  // sie an eine Wand stößt, in eine versteckte Falle rollt (Ebene beginnt von vorn) oder das Ziel erreicht.
+  // Eingabe wirkt nur, solange die Kugel steht. Physik/Lösbarkeit: src/core/labyrinth.js
+  labyrinthNeu() {
+    const M = this.mini, lvl = labParse(M.raetsel.ebenen[M.level]);
+    M.lvl = lvl; M.pos = { x: lvl.start.x, y: lvl.start.y }; M.from = { x: lvl.start.x, y: lvl.start.y };
+    M.target = null; M.result = null; M.rolling = false; M.rollT = 0; M.rollDur = 0; M.phase = 'spiel'; M.t = 0;
+  },
+  updateLabyrinth(dt) {
+    const M = this.mini; M.t += dt;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('labyrinth_abbruch'); return; }
+    if (M.phase === 'fail') { IN.clear(); if (M.t > 1.3) this.labyrinthNeu(); return; }
+    if (M.phase === 'ok') {
+      IN.clear();
+      if (M.t > 1.1) {
+        M.level++;
+        if (M.level >= M.raetsel.ebenen.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
+        this.labyrinthNeu();
+      }
+      return;
+    }
+    if (M.rolling) {
+      M.rollT += dt;
+      const tau = Math.min(1, M.rollT / M.rollDur);
+      M.pos = { x: M.from.x + (M.target.x - M.from.x) * tau, y: M.from.y + (M.target.y - M.from.y) * tau };
+      if (tau >= 1) {
+        M.rolling = false; M.pos = { x: M.target.x, y: M.target.y };
+        if (M.result === 'trap') { M.phase = 'fail'; M.t = 0; AU.sfx('stoss'); }
+        else if (M.result === 'goal') { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
+      }
+      return;
+    }
+    const dirs = ['up', 'right', 'down', 'left'], d = dirs.find(k => IN.take(k));
+    if (!d) return;
+    const start = { x: Math.round(M.pos.x), y: Math.round(M.pos.y) }, r = labRoll(M.lvl, start, d);
+    if (r.result === 'blocked') { AU.sfx('stoss'); return; }
+    M.from = { x: start.x, y: start.y }; M.target = { x: r.x, y: r.y }; M.result = r.result;
+    M.rolling = true; M.rollT = 0; M.rollDur = Math.max(0.12, Math.hypot(r.x - start.x, r.y - start.y) * 0.09);
+    AU.sfx('hupf');
   },
   // Blüten-Lauf (wie der Dino-Lauf): Charly trägt die Blüten durch den Schnee, springt (A) über Eishügel
   // und duckt sich (B halten) unter dem Windhauch. Jede Berührung: der Durchgang beginnt von vorn. Physik: src/core/lauf.js

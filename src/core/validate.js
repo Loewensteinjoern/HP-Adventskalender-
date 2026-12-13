@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -220,6 +220,25 @@ function validateData() {
       const codes = P.schloesser.map(s => s.code);
       if (new Set(codes).size !== codes.length) E('Rätsel ' + id + ': Codes doppelt');
       P.schloesser.forEach((s, i) => { if (!s.text || !s.tipp || !(s.code >= 0 && s.code <= 99) || s.code !== Math.round(s.code)) E('Rätsel ' + id + ' Schloss ' + (i + 1) + ': Aufgabe, Tipp oder Code ungültig (0–99)'); });
+      return;
+    }
+    if (P.type === 'labyrinth') {
+      // Kugel-Labyrinth: mehrere Ebenen, je ein rechteckiges Gitter mit genau einem Start (S) und Ziel (Z),
+      // nur Zeichen # . S Z F, und per Rollen (ohne Falle) tatsächlich lösbar; jede Falle muss erreichbar sein.
+      if (!Array.isArray(P.ebenen) || P.ebenen.length < 2) return E('Rätsel ' + id + ': zu wenige Labyrinth-Ebenen');
+      P.ebenen.forEach((rows, i) => {
+        const where = 'Rätsel ' + id + ' Ebene ' + (i + 1);
+        if (!Array.isArray(rows) || !rows.length || rows.some(r => typeof r !== 'string' || r.length !== rows[0].length)) return E(where + ': Gitter ungültig (Zeilen fehlen oder unterschiedlich breit)');
+        if (rows.some(r => /[^#.SZF]/.test(r))) E(where + ': unbekanntes Zeichen im Gitter (erlaubt: # . S Z F)');
+        const lvl = labParse(rows);
+        if (!lvl.start) return E(where + ': kein Start (S)');
+        if (!lvl.goal) return E(where + ': kein Ziel (Z)');
+        if (rows.join('').split('S').length - 1 !== 1) E(where + ': mehr als ein Start (S)');
+        if (rows.join('').split('Z').length - 1 !== 1) E(where + ': mehr als ein Ziel (Z)');
+        if (!labLoesbar(lvl)) E(where + ': ohne Falle nicht lösbar');
+        const tote = labFallenOhneWirkung(lvl);
+        if (tote.length) E(where + ': Falle bei (' + tote.map(t => t.x + ',' + t.y).join('), (') + ') kann nie angerollt werden');
+      });
       return;
     }
     if (P.type === 'schneeball') {

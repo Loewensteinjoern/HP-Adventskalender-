@@ -1,5 +1,5 @@
 // Rauchtest Woche 3, Teil 1: Q14 Die Prüfung der vier Häuser – komplett zu Fuß (echte Türen),
-// vier Haus-Prüfungen (Uhr-Rätsel, Zahlenschloss, Wächterkampf, Reihenfolge), vier Flammen, Haken 14.
+// vier Haus-Prüfungen (Uhr-Rätsel, Kugel-Labyrinth, Wächterkampf, Reihenfolge), vier Flammen, Haken 14.
 // Aufruf: node tests/smoke_woche3.js [ordner-für-bilder]
 'use strict';
 const fs = require('fs');
@@ -164,23 +164,34 @@ const SHOTS = process.argv[2] || null;
   await shot('q14c_eisvogel');
   await secret('geheim_eisvogel'); await secret('glut_eisvogel');
 
-  // Sternbär: Geduld – Junas Zahlenschloss, erst ein absichtlicher Fehlversuch (00)
+  // Sternbär: Geduld – Junas Kugel-Labyrinth, bei der ersten Falle ein absichtlicher Fehlversuch
   await reise('sternbaer');
   await npc('juna');
-  let zs = (await mini()).zahlenschloss;
-  if (!zs) errors.push('Q14: Junas Zahlenschloss startet nicht');
+  let lab = (await mini()).labyrinth;
+  if (!lab) errors.push('Q14: Junas Kugel-Labyrinth startet nicht');
   else {
-    await key('Enter', 1, 250); await drain();
-    if ((await st()).flags.q14_flamme_sternbaer) errors.push('Q14: Falscher Code löst das Zahlenschloss trotzdem');
-    await wait(1800);
-    for (let round = 0; round < 4; round++) {
-      zs = (await mini()).zahlenschloss;
-      if (!zs || zs.round !== round) { errors.push('Q14: Zahlenschloss-Runde ' + (round + 1) + ' fehlt'); break; }
-      const zehner = Math.floor(zs.code / 10), einer = zs.code % 10;
-      for (let i = 0; i < 10 && zs.digits[0] !== zehner; i++) { await key('ArrowUp', 1, 70); zs = (await mini()).zahlenschloss; }
-      await key('ArrowRight', 1, 100);
-      for (let i = 0; i < 10 && zs.digits[1] !== einer; i++) { await key('ArrowUp', 1, 70); zs = (await mini()).zahlenschloss; }
-      await key('Enter', 1, 250); await wait(1800); await drain();
+    const ARROW = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
+    const rollen = async dir => { await key(ARROW[dir], 1, 120); for (let i = 0; i < 40 && (await mini()).labyrinth && (await mini()).labyrinth.rolling; i++) await wait(60); };
+    // Lösungswege je Ebene (vorab mit Python nachgerechnet, siehe STATUS.md)
+    const pfade = [
+      ['right', 'down', 'right', 'down'],
+      ['right', 'down', 'right', 'up'],
+      ['right', 'down', 'right', 'down', 'left'],
+      ['right', 'down', 'right', 'down', 'left', 'down', 'right'],
+    ];
+    for (let level = 0; level < pfade.length; level++) {
+      lab = (await mini()).labyrinth;
+      if (!lab || lab.level !== level) { errors.push('Q14: Labyrinth-Ebene ' + (level + 1) + ' fehlt'); break; }
+      if (level === 1) {
+        // Absichtlich die falsche Richtung an der ersten Abzweigung: rollt in eine versteckte Falle
+        await rollen('right'); await rollen('up');
+        let sawFail = false;
+        for (let i = 0; i < 30 && !sawFail; i++) { const m = (await mini()).labyrinth; if (m && m.phase === 'fail') sawFail = true; else await wait(60); }
+        if (!sawFail) errors.push('Q14: Falsche Richtung im Labyrinth führt nicht in die Falle');
+        for (let i = 0; i < 30; i++) { const m = (await mini()).labyrinth; if (m && m.phase === 'spiel' && m.level === 1) break; await wait(100); }
+      }
+      for (const dir of pfade[level]) await rollen(dir);
+      for (let i = 0; i < 30; i++) { const m = await mini(); if (!m || !m.labyrinth || m.labyrinth.level > level) break; await wait(100); }
     }
   }
   await drain(); await drain();
@@ -222,5 +233,5 @@ const SHOTS = process.argv[2] || null;
 
   await browser.close();
   if (errors.length) { console.error('Q14-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q14-Test ok: alle vier Häuser zu Fuß, Uhr- und Zahlenschloss-Rätsel (mit Fehlversuch), Wächterkampf, Ordnen-Rätsel (mit Fehlversuch), vier Flammen, Haken 14, keine Konsolenfehler.');
+  console.log('Q14-Test ok: alle vier Häuser zu Fuß, Uhr-Rätsel und Kugel-Labyrinth (mit Fehlversuch), Wächterkampf, Ordnen-Rätsel (mit Fehlversuch), vier Flammen, Haken 14, keine Konsolenfehler.');
 })().catch(e => { console.error(e); process.exit(1); });

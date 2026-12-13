@@ -1260,29 +1260,55 @@
   ]
  },
  "q14_sternbaer": {
-  "type": "zahlenschloss",
+  "type": "labyrinth",
   "titel": "Das geduldige Astrolabium",
-  "schloesser": [
-   {
-    "text": "Drei zur vierten Potenz, davon neun mal sieben abgezogen – wie lautet das Ergebnis?",
-    "code": 18,
-    "tipp": "Rechne zuerst die Potenz aus (3 hoch 4 = 81), dann das Produkt (9 mal 7 = 63), und zieh ab."
-   },
-   {
-    "text": "Ein gleichschenkliges Dreieck hat an der Spitze einen Winkel von 52°. Wie groß ist einer der beiden gleich großen Basiswinkel?",
-    "code": 64,
-    "tipp": "Die Innenwinkelsumme im Dreieck beträgt 180°, die beiden Basiswinkel sind gleich groß: (180 − 52) durch 2."
-   },
-   {
-    "text": "Wie groß ist die Summe aller ganzen Zahlen von 1 bis 12?",
-    "code": 78,
-    "tipp": "Für die Summe von 1 bis n gilt: n·(n+1) durch 2."
-   },
-   {
-    "text": "Eine Sternfolge beginnt mit 2 und 3, jede weitere Zahl ist die Summe der beiden davor. Welche Zahl steht an der 9. Stelle?",
-    "code": 89,
-    "tipp": "Schreib dir die Folge auf: 2, 3, 5, 8, 13, 21, 34, 55, … und zähl bis zur neunten Zahl."
-   }
+  "ebenen": [
+   [
+    "##########",
+    "#S.....###",
+    "######.###",
+    "######...#",
+    "########Z#",
+    "##########"
+   ],
+   [
+    "##########",
+    "####F#####",
+    "####.#####",
+    "#S...#####",
+    "####.#####",
+    "####.###Z#",
+    "####.###.#",
+    "####.....#",
+    "##########"
+   ],
+   [
+    "##########",
+    "#####F####",
+    "#####.####",
+    "#S....####",
+    "#####.##F#",
+    "#####.##.#",
+    "#####....#",
+    "########.#",
+    "########.#",
+    "####Z....#",
+    "##########"
+   ],
+   [
+    "###########",
+    "####F######",
+    "####.######",
+    "#S...######",
+    "####.###F##",
+    "##F......##",
+    "########.##",
+    "########.##",
+    "#####....##",
+    "#####.#####",
+    "#####....Z#",
+    "###########"
+   ]
   ]
  },
  "q14_bernfuchs": {

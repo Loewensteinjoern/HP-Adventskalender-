@@ -107,7 +107,7 @@
      ],
      "dialog": "q14_juna_pruefung",
      "minigame": {
-      "type": "zahlenschloss",
+      "type": "labyrinth",
       "raetsel": "q14_sternbaer"
      },
      "win": {

@@ -5554,6 +5554,12 @@
    "Na, dann wollen wir mal sehen, was Knarz uns die ganzen Jahre verschwiegen hat."
   ]
  ],
+ "labyrinth_abbruch": [
+  [
+   "",
+   "Charly lässt die Sternenkugel liegen. Sprich das Astrolabium noch einmal an, wenn du weitermachen willst – die Kugel beginnt dann wieder bei der ersten Ebene."
+  ]
+ ],
  "zahlenschloss_abbruch": [
   [
    "",
@@ -5757,7 +5763,11 @@
   ],
   [
    "juna",
-   "Das alte Astrolabium hat vier Zahlenschlösser. Dreh sie langsam – wer sich beeilt, verstellt sich nur."
+   "Im alten Astrolabium rollt eine Sternenkugel durch ein Schwenklabyrinth. Steuerkreuz gibt die Richtung – sie rollt von selbst weiter, bis sie irgendwo anstößt."
+  ],
+  [
+   "juna",
+   "Manche Wege sehen gleich aus, aber nicht alle sind sicher. Fällt sie in eine Mulde, beginnt nur diese Ebene von vorn – keine Eile, nur Geduld."
   ]
  ],
  "q14_juna_sieg": [

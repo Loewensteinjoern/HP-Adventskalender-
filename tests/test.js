@@ -358,6 +358,25 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.licht) && D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.an === true), 'Haken 12: zoomt ins Fernrohr und zeigt das blaue Licht in der Ruine');
 }
 
+// --- Kugel-Labyrinth (Astrolabium, Q14 Sternbär) ---
+{
+  const kleineKiste = ['####', '#SZ#', '####']; // S neben Z: ein Schritt genügt
+  const lvl = C.labParse(kleineKiste);
+  ok(C.labLoesbar(lvl), 'Labyrinth: einfachstes Gitter (Start neben Ziel) ist lösbar');
+  const mauerDazwischen = ['#####', '#S#Z#', '#####']; // Mauer trennt Start und Ziel vollständig
+  ok(!C.labLoesbar(C.labParse(mauerDazwischen)), 'Labyrinth: durch eine Mauer getrenntes Ziel ist unlösbar');
+  const toteFalle = ['######', '#S..Z#', '###F##', '######']; // Falle liegt in einer Nische, die nie angerollt wird
+  ok(C.labFallenOhneWirkung(C.labParse(toteFalle)).length === 1, 'Labyrinth: eine Falle, die nie angerollt werden kann, wird erkannt');
+  const erreichbareFalle = ['#####', '#SF.#', '#.#.#', '#..Z#', '#####'];
+  ok(C.labFallenOhneWirkung(C.labParse(erreichbareFalle)).length === 0, 'Labyrinth: eine Falle am Wegrand gilt als erreichbar, wenn man dorthin rollen kann');
+  ok(C.labRoll(lvl, lvl.start, 'right').result === 'goal', 'Labyrinth: Rollen Richtung Ziel endet mit "goal"');
+  ok(C.labRoll(lvl, lvl.start, 'up').result === 'blocked', 'Labyrinth: Rollen gegen eine direkt angrenzende Wand bewegt die Kugel nicht');
+  const P = D.puzzles.q14_sternbaer;
+  ok(P.type === 'labyrinth' && P.ebenen.length >= 4, 'Q14 Sternbär: Kugel-Labyrinth mit mindestens vier Ebenen');
+  ok(P.ebenen.every(rows => C.labLoesbar(C.labParse(rows))), 'Q14 Sternbär: jede Ebene ist ohne Falle lösbar');
+  ok(P.ebenen.slice(1).every(rows => rows.join('').includes('F')), 'Q14 Sternbär: ab der zweiten Ebene gibt es versteckte Fallen');
+}
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);

@@ -92,7 +92,8 @@ function boot() {
       schollen: G.mini.type === 'schollen' ? { row: G.mini.row, x: G.mini.x, lanes: G.mini.lanes, raetsel: G.mini.cfg.raetsel, fehl: G.mini.fehl, tWasser: G.mini.tWasser, tempoFaktor: G.mini.tempoFaktor,
         istScholle: schollenIstScholle(G.mini.row),
         frei: schollenIstScholle(G.mini.row) ? Array.from({ length: SCHOLLEN.COLS }, (_, c) => schollenDeckt(G.mini.raetsel, G.mini.row, c, G.mini.tWasser, G.mini.tempoFaktor)) : null } : null,
-      zahlenschloss: G.mini.type === 'zahlenschloss' ? { round: G.mini.round, von: G.mini.raetsel.schloesser.length, digits: G.mini.digits.slice(), active: G.mini.active, phase: G.mini.phase, code: G.mini.raetsel.schloesser[G.mini.round] ? G.mini.raetsel.schloesser[G.mini.round].code : null } : null } : null);
+      zahlenschloss: G.mini.type === 'zahlenschloss' ? { round: G.mini.round, von: G.mini.raetsel.schloesser.length, digits: G.mini.digits.slice(), active: G.mini.active, phase: G.mini.phase, code: G.mini.raetsel.schloesser[G.mini.round] ? G.mini.raetsel.schloesser[G.mini.round].code : null } : null,
+      labyrinth: G.mini.type === 'labyrinth' ? { level: G.mini.level, von: G.mini.raetsel.ebenen.length, pos: Object.assign({}, G.mini.pos), rolling: G.mini.rolling, phase: G.mini.phase, result: G.mini.result } : null } : null);
     window.__miniBot = an => { G.miniBot = !!an; };
     window.__fernrohrBlick = (az, alt) => { if (G.mini && G.mini.type === 'fernrohr') G.mini.v = { az, alt }; };
     window.__pickSpell = z => { UI.sel = G.spells().indexOf(z); return G.mode; };
