@@ -1362,6 +1362,12 @@
    "Durch den schmalen Schlitz pfeift kalter Wind. Draußen tanzt der Schnee."
   ]
  ],
+ "wegweiser_haeuser": [
+  [
+   "",
+   "→ Zu den Häusern. Der Durchgang liegt dort hinten zwischen den beiden Standbildern."
+  ]
+ ],
  "wegweiser_turm": [
   [
    "",
@@ -5674,6 +5680,10 @@
   [
    "sternwald",
    "Geh zu jedem der vier Häuser. Dort wartet schon jemand auf dich."
+  ],
+  [
+   "sternwald",
+   "Der Durchgang liegt dort hinten an der Ostwand, zwischen den beiden Standbildern."
   ]
  ],
  "q14_knarz_schraubendreher": [

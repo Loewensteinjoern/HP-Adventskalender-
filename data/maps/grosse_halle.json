@@ -531,6 +531,16 @@
    ]
   },
   {
+   "type": "wegweiser",
+   "x": 21,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "wegweiser_haeuser"
+    }
+   ]
+  },
+  {
    "type": "statue",
    "x": 1,
    "y": 10,
