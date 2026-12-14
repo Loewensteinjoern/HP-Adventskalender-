@@ -235,13 +235,20 @@ const R = {
       if (SZ.flackern()) { const n = Math.sin(time * 13 + o.x * 7) * Math.sin(time * 5.3 + o.y * 3); fl *= n > 0.75 ? 0.15 : 0.6 + 0.4 * Math.abs(Math.sin(time * 17 + o.x)); }
       srcs.push({ x: o.x * TILE + t.light.x - this.cam.x, y: o.y * TILE - t.up + t.light.y - this.cam.y + t.up, r: t.light.r * fl, col: t.light.col });
     });
-    if (!G.hidePlayer) srcs.push({ x: pp.x + 16 - this.cam.x, y: pp.y + 12 - this.cam.y, r: 70, col: '255,220,180', soft: true });
+    const fin = G.finsternis();
+    if (fin) {
+      // Klirrs Finsternis: nur Charlys Lichtkegel (mit Luxa größer, leicht in Blickrichtung) und blaue Kaminglut
+      const blau = srcs.filter((q, i) => /kamin/.test(objs.filter(o => objType(o).light)[i].type)).map(q => Object.assign(q, { r: q.r * 0.5 }));
+      srcs.length = 0; blau.forEach(q => srcs.push(q));
+      const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[(G.player && G.player.dir) || 'down'] || [0, 0], luxa = !!G.save.flags[fin.licht];
+      if (!G.hidePlayer) srcs.push({ x: pp.x + 16 + d[0] * 10 - this.cam.x, y: pp.y + 12 + d[1] * 10 - this.cam.y, r: (luxa ? 74 : 24) * (1 + Math.sin(time * 7) * 0.03), col: luxa ? '255,240,200' : '160,170,200' });
+    } else if (!G.hidePlayer) srcs.push({ x: pp.x + 16 - this.cam.x, y: pp.y + 12 - this.cam.y, r: 70, col: '255,220,180', soft: true });
     L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, VIEW_W, VIEW_H);
     if (G.nacht) srcs.forEach(q => { q.r *= 0.62; });
-    const frost = !G.nacht && G.frostnacht();
+    const frost = !fin && !G.nacht && G.frostnacht();
     // Frostnacht: alle Lichter schrumpfen, Kälte frisst die Wärme
     if (frost) srcs.forEach(q => { if (!q.soft) q.r *= 0.6; });
-    L.fillStyle = G.nacht ? 'rgba(4,6,24,0.9)' : frost ? 'rgba(8,16,44,' + Math.max(0.74, amb.dark || 0.4) + ')' : 'rgba(' + (amb.tint || '20,10,30') + ',' + (amb.dark || 0.4) + ')'; L.fillRect(0, 0, VIEW_W, VIEW_H);
+    L.fillStyle = fin ? 'rgba(1,2,8,0.97)' : G.nacht ? 'rgba(4,6,24,0.9)' : frost ? 'rgba(8,16,44,' + Math.max(0.74, amb.dark || 0.4) + ')' : 'rgba(' + (amb.tint || '20,10,30') + ',' + (amb.dark || 0.4) + ')'; L.fillRect(0, 0, VIEW_W, VIEW_H);
     L.globalCompositeOperation = 'destination-out';
     srcs.forEach(s => {
       const g = L.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);

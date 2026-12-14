@@ -4466,16 +4466,6 @@
    "balken": true
   },
   {
-   "aktion": {
-    "set": [
-     "h15_k1",
-     "h15_k2",
-     "h15_k3",
-     "h15_k4"
-    ]
-   }
-  },
-  {
    "kamera": [
     9,
     5
@@ -4483,7 +4473,7 @@
    "zeit": 1
   },
   {
-   "warte": 0.6
+   "sag": "q15_sternbaer_da_1"
   },
   {
    "ton": "kichern"
@@ -4491,153 +4481,103 @@
   {
    "fx": {
     "art": "klirr",
-    "x": 1,
-    "y": 4,
-    "x2": 7,
-    "y2": 4,
-    "hoch": 1,
-    "zeit": 0.8,
-    "warten": true
-   }
-  },
-  {
-   "ton": "puff"
-  },
-  {
-   "fx": {
-    "art": "frost",
-    "x": 7,
-    "y": 5,
-    "w": 1,
-    "zeit": 0.9
-   }
-  },
-  {
-   "aktion": {
-    "unset": [
-     "h15_k2"
-    ]
-   }
-  },
-  {
-   "fx": {
-    "art": "klirr",
-    "x": 7,
-    "y": 4,
-    "x2": 13,
-    "y2": 4,
-    "hoch": 1,
-    "zeit": 0.8,
-    "warten": true
-   }
-  },
-  {
-   "ton": "puff"
-  },
-  {
-   "fx": {
-    "art": "frost",
-    "x": 13,
-    "y": 5,
-    "w": 1,
-    "zeit": 0.9
-   }
-  },
-  {
-   "aktion": {
-    "unset": [
-     "h15_k4"
-    ]
-   }
-  },
-  {
-   "fx": {
-    "art": "klirr",
-    "x": 13,
-    "y": 4,
-    "x2": 4,
-    "y2": 4,
-    "hoch": 1,
-    "zeit": 0.8,
-    "warten": true
-   }
-  },
-  {
-   "ton": "puff"
-  },
-  {
-   "fx": {
-    "art": "frost",
-    "x": 4,
-    "y": 5,
-    "w": 1,
-    "zeit": 0.9
-   }
-  },
-  {
-   "aktion": {
-    "unset": [
-     "h15_k1"
-    ]
-   }
-  },
-  {
-   "fx": {
-    "art": "klirr",
-    "x": 4,
-    "y": 4,
-    "x2": 10,
-    "y2": 4,
-    "hoch": 1,
-    "zeit": 0.8,
-    "warten": true
-   }
-  },
-  {
-   "ton": "puff"
-  },
-  {
-   "fx": {
-    "art": "frost",
-    "x": 10,
-    "y": 5,
-    "w": 1,
-    "zeit": 0.9
-   }
-  },
-  {
-   "aktion": {
-    "unset": [
-     "h15_k3"
-    ]
-   }
-  },
-  {
-   "fx": {
-    "art": "klirr",
-    "x": 10,
-    "y": 4,
-    "x2": 14,
-    "y2": 2,
-    "hoch": 1,
-    "zeit": 1,
-    "warten": true
-   }
-  },
-  {
-   "fx": {
-    "art": "frost",
     "x": 14,
     "y": 2,
-    "w": 3,
-    "zeit": 2
+    "x2": 3,
+    "y2": 5,
+    "hoch": 1,
+    "zeit": 1.1,
+    "warten": true
    }
   },
   {
-   "ton": "kalt"
+   "ton": "stoss"
   },
   {
-   "sag": "q15_sternbaer_da"
+   "fx": {
+    "art": "frost",
+    "x": 4,
+    "y": 6,
+    "w": 2,
+    "zeit": 1
+   }
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 3,
+    "y": 5,
+    "x2": 13,
+    "y2": 8,
+    "hoch": 2,
+    "zeit": 1.1,
+    "warten": true
+   }
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 13,
+    "y": 8,
+    "w": 2,
+    "zeit": 1
+   }
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 13,
+    "y": 8,
+    "x2": 7,
+    "y2": 3,
+    "hoch": 1,
+    "zeit": 0.9,
+    "warten": true
+   }
+  },
+  {
+   "ton": "stoss"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 7,
+    "y": 3,
+    "x2": 9,
+    "y2": 5,
+    "hoch": 1,
+    "zeit": 0.7,
+    "warten": true
+   }
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "sag": "q15_sternbaer_da_2"
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q15_chaos"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q15_sternbaer_da_3"
   },
   {
    "aktion": {
@@ -4645,85 +4585,6 @@
      "q15_sternbaer_da"
     ]
    }
-  },
-  {
-   "kamera": null,
-   "zeit": 0.6
-  },
-  {
-   "balken": false
-  }
- ],
- "q15_kerzen_geschafft": [
-  {
-   "balken": true
-  },
-  {
-   "kamera": [
-    9,
-    5
-   ],
-   "zeit": 0.8
-  },
-  {
-   "ton": "akkord"
-  },
-  {
-   "fx": {
-    "art": "funken",
-    "x": 4,
-    "y": 5,
-    "w": 1,
-    "zeit": 1.2
-   }
-  },
-  {
-   "fx": {
-    "art": "funken",
-    "x": 7,
-    "y": 5,
-    "w": 1,
-    "zeit": 1.2
-   }
-  },
-  {
-   "fx": {
-    "art": "funken",
-    "x": 10,
-    "y": 5,
-    "w": 1,
-    "zeit": 1.2
-   }
-  },
-  {
-   "fx": {
-    "art": "funken",
-    "x": 13,
-    "y": 5,
-    "w": 1,
-    "zeit": 1.2
-   }
-  },
-  {
-   "warte": 0.8
-  },
-  {
-   "fx": {
-    "art": "hauch",
-    "x": 9,
-    "y": 5,
-    "x2": 14,
-    "y2": 2,
-    "zeit": 1.6,
-    "warten": true
-   }
-  },
-  {
-   "sag": "q15_kerzen_geschafft"
-  },
-  {
-   "kamera": null,
-   "zeit": 0.6
   },
   {
    "balken": false
@@ -5232,7 +5093,8 @@
   {
    "aktion": {
     "unset": [
-     "q15_dunkel"
+     "q15_dunkel",
+     "q15_chaos"
     ]
    }
   },
@@ -5489,10 +5351,14 @@
   },
   {
    "aktion": {
+    "set": [
+     "diego_bei_joern"
+    ],
     "unset": [
      "h15_diego",
      "h15_nacht"
-    ]
+    ],
+    "leave": "diego"
    }
   },
   {
@@ -5505,6 +5371,48 @@
  "q15_niederlage": [
   {
    "sag": "q15_niederlage"
+  }
+ ],
+ "q15_luxa": [
+  {
+   "balken": true
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 15.5,
+    "y": 5.5,
+    "zeit": 1.2,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_luxa"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 15,
+    "y": 5.5,
+    "w": 2,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q15_luxa"
+  },
+  {
+   "balken": false
   }
  ]
 }

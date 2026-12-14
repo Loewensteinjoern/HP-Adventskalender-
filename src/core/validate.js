@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -220,6 +220,13 @@ function validateData() {
       const codes = P.schloesser.map(s => s.code);
       if (new Set(codes).size !== codes.length) E('Rätsel ' + id + ': Codes doppelt');
       P.schloesser.forEach((s, i) => { if (!s.text || !s.tipp || !(s.code >= 0 && s.code <= 99) || s.code !== Math.round(s.code)) E('Rätsel ' + id + ' Schloss ' + (i + 1) + ': Aufgabe, Tipp oder Code ungültig (0–99)'); });
+      return;
+    }
+    if (P.type === 'schlange') {
+      // Schlüsselschlange: Feld groß genug, Ziel mindestens 20, Tempo gemächlich (Felder je Sekunde)
+      if (!(P.w >= 8 && P.h >= 6 && P.w <= 24 && P.h <= 16)) E('Rätsel ' + id + ': Feldgröße ungültig');
+      if (!(P.ziel >= 1 && P.ziel + 3 < P.w * P.h / 2)) E('Rätsel ' + id + ': Ziel ungültig');
+      if (P.tempo && (!Array.isArray(P.tempo) || P.tempo.length !== 2 || P.tempo.some(t => !(t >= 1 && t <= 9)))) E('Rätsel ' + id + ': Tempo ungültig');
       return;
     }
     if (P.type === 'lichtfalle') {

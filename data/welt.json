@@ -309,5 +309,15 @@
    "gang_eisvogel",
    "gang_sternbaer"
   ]
+ },
+ "finsternis": {
+  "if": [
+   "flag:q15_chaos",
+   "!flag:q15_kamin_sternbaer"
+  ],
+  "maps": [
+   "sternbaer"
+  ],
+  "licht": "q15_luxa"
  }
 }

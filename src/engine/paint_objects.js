@@ -25,6 +25,52 @@ function bookRow(p, R, x0, x1, yBase, hMax) {
 }
 
 const PAINT_OBJ = {
+  // Klirrs Chaos im Sternbär-Raum (Q15): umgeworfene Möbel als Labyrinth-Wände (Leinwand 32×44, Boden unten)
+  truemmer(p, f, R, W, H, v) {
+    const holz = '#6e4226', holzH = '#8a5a34', holzD = '#4a2c18', stoff = '#5a3a7a', stoffH = '#7a5aa0';
+    const typ = v || ['stuhl', 'buecher', 'sessel', 'tisch', 'kiste', 'globus'][Math.floor(R() * 6)];
+    p.ell(16, 40, 15, 3, 'rgba(0,0,0,0.35)');
+    if (typ === 'stuhl') {
+      // auf der Seite: Lehne liegt flach, Beine ragen schräg nach oben
+      p.r(3, 30, 22, 7, holz); p.r(3, 30, 22, 2, holzH); p.r(20, 18, 7, 19, holz); p.r(20, 18, 2, 19, holzH);
+      [[6, 22], [12, 20]].forEach(([x, y]) => { p.r(x, y, 3, 10, holzD); p.r(x, y, 1, 10, holz); });
+      p.r(22, 22, 3, 2, stoff);
+    } else if (typ === 'buecher') {
+      [[2, 34, 14, '#8a2a2a'], [14, 33, 15, '#2a4a8a'], [5, 29, 13, '#3a6a3a'], [17, 27, 11, '#d0b080'], [8, 23, 12, '#5a2a6a'], [4, 37, 10, '#a86d40']].forEach(([x, y, w, c]) => {
+        p.r(x, y, w, 4, c); p.r(x, y, w, 1, shade(c, 0.25)); p.r(x + w - 2, y + 1, 2, 2, '#f4ead8');
+      });
+      p.r(21, 20, 6, 8, '#e8dcc0'); p.r(21, 20, 6, 1, '#c8b898'); p.r(22, 22, 4, 1, '#8a7a60');
+    } else if (typ === 'sessel') {
+      // umgekippter Sessel, Polster nach vorn
+      p.r(2, 20, 28, 18, stoff); p.r(2, 20, 28, 3, stoffH); p.r(4, 25, 24, 10, shade(stoff, -0.15));
+      p.r(2, 36, 28, 3, holzD); [[4, 14], [24, 14]].forEach(([x, y]) => p.r(x, y, 4, 7, holz));
+      for (let x = 6; x < 28; x += 6) p.px(x, 30, stoffH);
+    } else if (typ === 'tisch') {
+      // Tisch auf der Kante: Platte steht hochkant, Beine zeigen zur Seite
+      p.r(4, 12, 8, 27, holz); p.r(4, 12, 2, 27, holzH); p.r(11, 12, 1, 27, holzD);
+      [[12, 16], [12, 32]].forEach(([x, y]) => { p.r(x, y, 16, 4, holz); p.r(x, y, 16, 1, holzH); });
+    } else if (typ === 'kiste') {
+      p.r(3, 18, 26, 20, '#7a4a2a'); p.r(3, 18, 26, 2, '#9a623a'); p.r(3, 36, 26, 2, holzD);
+      p.r(3, 18, 2, 20, '#5e3820'); p.r(27, 18, 2, 20, '#5e3820'); p.r(3, 27, 26, 2, '#5e3820');
+      p.r(8, 13, 9, 6, '#b8322a'); p.r(12, 13, 2, 6, '#ffd36a'); p.r(18, 15, 7, 4, '#33508a');
+    } else {
+      // umgefallener Globus mit Ständer, Sterntisch-Splitter
+      p.r(3, 34, 18, 3, holz); p.r(18, 22, 3, 14, holzD);
+      p.circ(13, 26, 9, '#2a4a8a'); p.ell(11, 24, 4, 3, '#3a7a4a'); p.ell(16, 29, 3, 2, '#3a7a4a'); p.px(9, 21, '#8ab0e8');
+      [[24, 35], [27, 32], [22, 38]].forEach(([x, y]) => p.r(x, y, 3, 2, '#c8b898'));
+    }
+    // Reif von Klirr
+    for (let x = 2; x < 30; x += 5) p.px(x + (x % 3), 17 + (x % 7), '#cfeaff');
+  },
+  // Dunkelheit, so dicht wie eine Wand – erst Luxa vertreibt sie
+  finsternis(p, f) {
+    for (let i = 0; i < 70; i++) {
+      const a = i * 2.39 + f * 0.6, r = 3 + (i % 13);
+      p.r(16 + Math.cos(a) * r - 2, 26 + Math.sin(a) * r * 1.2 - 2, 5, 5, i % 3 ? '#04060c' : '#0a0e1c');
+    }
+    p.r(4, 10, 24, 32, 'rgba(2,3,8,0.85)');
+    if (f % 4 === 1) { p.px(12, 22, '#3a5a9a'); p.px(19, 22, '#3a5a9a'); }
+  },
   // Frostnacht: Das Feuer ist fast aus, nur blaue Glut glimmt, Reif kriecht über die Steine
   kamin_frost(p, f, R) {
     PAINT_OBJ.kamin(p, 0, R);

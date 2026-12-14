@@ -1112,5 +1112,21 @@
    "col": "150,200,255",
    "flicker": false
   }
+ },
+ "truemmer": {
+  "paint": "truemmer",
+  "w": 1,
+  "h": 1,
+  "up": 12,
+  "solid": true
+ },
+ "finsternis": {
+  "paint": "finsternis",
+  "w": 1,
+  "h": 1,
+  "up": 12,
+  "solid": true,
+  "frames": 4,
+  "fps": 4
  }
 }

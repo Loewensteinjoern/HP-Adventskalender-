@@ -174,54 +174,65 @@ const SHOTS = process.argv[2] || null;
   await kamin(3, 4, 'custodia');
   await expect('q15_kamin_tannenhirsch', 'Q15: Kuppel Tannenhirsch');
 
-  // Eisvogel: Eisschloss mit sechs Aufgaben (erst ein falscher Code), dann Custodia
+  // Eisvogel: Schlüsselschlange – erst mit echten Tasten drei Schlösser, dann absichtlich in sich selbst beißen,
+  // danach übernimmt der Testpilot bis zu den 20 Schlössern
   await reise('eisvogel'); await drain();
   await expect('q15_eisvogel_da', 'Q15: Eisvogel-Film läuft nicht');
   await kamin(13, 4, null); await drain();
-  let zs = ((await mini()) || {}).zahlenschloss;
-  if (!zs) errors.push('Q15: Eisschloss startet nicht');
+  const sl = async () => ((await mini()) || {}).schlange;
+  let sn = await sl();
+  if (!sn) errors.push('Q15: Schlüsselschlange startet nicht');
   else {
-    if (zs.von !== 6) errors.push('Q15: Eisschloss hat nicht sechs Schlösser');
-    await key('Enter', 1, 250); await drain();
-    if ((await st()).flags.q15_eis_offen) errors.push('Q15: Falscher Code öffnet das Eis trotzdem');
-    await wait(1800);
-    for (let round = 0; round < 6; round++) {
-      zs = ((await mini()) || {}).zahlenschloss;
-      if (!zs || zs.round !== round) { errors.push('Q15: Eisschloss ' + (round + 1) + ' fehlt'); break; }
-      if (round === 2) await shot('q15e_eisschloss');
-      const zehner = Math.floor(zs.code / 10), einer = zs.code % 10;
-      for (let i = 0; i < 10 && zs.digits[0] !== zehner; i++) { await key('ArrowUp', 1, 70); zs = (await mini()).zahlenschloss; }
-      await key('ArrowRight', 1, 100);
-      for (let i = 0; i < 10 && zs.digits[1] !== einer; i++) { await key('ArrowUp', 1, 70); zs = (await mini()).zahlenschloss; }
-      await key('Enter', 1, 250); await wait(1800); await drain();
+    if (sn.ziel < 20 || sn.phase !== 'warten') errors.push('Q15: Schlüsselschlange: Ziel unter 20 oder läuft ohne Start los');
+    const GEGEN = { up: 'down', down: 'up', left: 'right', right: 'left' }, D = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+    const ARROW = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
+    const weiter = (S, p, d) => ({ x: (p.x + D[d][0] + S.w) % S.w, y: (p.y + D[d][1] + S.h) % S.h });
+    const botDir = S => {
+      const k = p => p.x + ',' + p.y, block = new Set(S.koerper.slice(0, -1).map(k)), st = S.koerper[0], prev = new Map([[k(st), null]]), q = [st];
+      while (q.length) { const p = q.shift(); if (p.x === S.schloss.x && p.y === S.schloss.y) break; for (const d of Object.keys(D)) { if (p === st && d === GEGEN[S.dir]) continue; const n = weiter(S, p, d); if (block.has(k(n)) || prev.has(k(n))) continue; prev.set(k(n), { p, d }); q.push(n); } }
+      let c = prev.get(k(S.schloss)); if (!c) return S.dir; while (c.p !== st) c = prev.get(k(c.p)); return c.d;
+    };
+    await key('ArrowDown', 1, 60);
+    for (let i = 0; i < 1500; i++) {
+      sn = await sl(); if (!sn || sn.n >= 3 || sn.phase !== 'lauf') break;
+      if (!sn.queue.length) { const d = botDir(sn); if (d !== sn.dir) await key(ARROW[d], 1, 10); }
+      await wait(20);
     }
+    sn = await sl();
+    if (!sn || sn.n < 3) errors.push('Q15: Schlüsselschlange: mit den Pfeiltasten keine drei Schlösser geschafft (' + (sn && sn.n) + ', ' + (sn && sn.phase) + ')');
+    else {
+      await shot('q15e_schlange');
+      const quer = sn.dir === 'left' || sn.dir === 'right' ? 'down' : 'right';
+      await key(ARROW[quer], 1, 15); await key(ARROW[GEGEN[sn.dir]], 1, 15); await key(ARROW[GEGEN[quer]], 1, 15);
+      for (let i = 0; i < 60 && (sn = await sl()) && sn.phase !== 'biss'; i++) await wait(50);
+      if (!sn || sn.phase !== 'biss') errors.push('Q15: Schlüssel beißt sich nicht selbst (Kringel nach hinten)');
+      if ((await st()).flags.q15_eis_offen) errors.push('Q15: Biss öffnet das Eis trotzdem');
+      for (let i = 0; i < 80 && (sn = await sl()) && sn.phase !== 'warten'; i++) await wait(50);
+      if (!sn || sn.n !== 0 || sn.koerper.length !== 3) errors.push('Q15: Nach dem Biss beginnt die Schlange nicht von vorn');
+    }
+    await page.evaluate(() => window.__miniBot(true));
+    for (let i = 0; i < 1200 && (await sl()); i++) await wait(100);
+    await page.evaluate(() => window.__miniBot(false));
   }
   await drain(); await drain();
   await expect('q15_eis_offen', 'Q15: Eis am Eisvogel-Kamin bricht nicht');
   await key('Enter', 1, 200); await zaubern('custodia');
   await expect('q15_kamin_eisvogel', 'Q15: Kuppel Eisvogel');
 
-  // Sternbär: Klirr pustet die Wachkerzen aus – Folge in vier Durchgängen (4, 5, 6, 8), erst ein Fehler
+  // Sternbär: Klirr wirft alles um und löscht das Licht – mit Luxa durchs dunkle Möbel-Labyrinth zum Kamin
   await reise('sternbaer'); await drain();
   await expect('q15_sternbaer_da', 'Q15: Sternbär-Film läuft nicht');
-  const kx = { 1: 4, 2: 7, 3: 10, 4: 13 }, folgen = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'puzzles.json'), 'utf8')).q15_kerzen.runden;
-  const tippe = async n => { await go('sternbaer', kx[n], 7, 'up'); await key('Enter', 1, 160); };
-  await walk(kx[1], 7); await key('ArrowUp', 1, 300); await drain(); await key('Enter', 1, 200); await zaubern('luxa');
-  await expect('q15_kerzen_bereit', 'Q15: Luxa weckt die Wachkerzen nicht');
-  await wait(4000); await shot('q15f_kerzen_demo');
-  await tippe(folgen[0][0] === 1 ? 2 : 1); await drain();
-  if ((await st()).flags.q15_kerzen_runde) errors.push('Q15: falsche Wachkerze zählt');
-  await wait(4000);
-  for (let r = 0; r < 4; r++) {
-    for (const n of folgen[r]) await tippe(n);
-    await drain();
-    if (r < 3 && (await st()).flags.q15_kerzen_runde !== r + 1) errors.push('Q15: Kerzen-Durchgang ' + (r + 1) + ' nicht geschafft');
-    await wait(folgen[Math.min(r + 1, 3)].length * 750 + 800);
-  }
-  await drain();
-  await expect('q15_kerzen', 'Q15: Wachkerzen nicht alle entzündet');
+  await expect('q15_chaos', 'Q15: Klirrs Chaos (Labyrinth) im Sternbär-Raum fehlt');
+  let p0 = (await st()).pos;
+  await key('ArrowLeft', 1, 700); await drain();
+  if ((await st()).pos.x !== p0.x) errors.push('Q15: Man kommt ohne Licht in die Finsternis hinein');
+  await key('Enter', 1, 200); await zaubern('flammula');
+  if ((await st()).flags.q15_luxa) errors.push('Q15: falscher Zauber vertreibt die Finsternis');
+  await key('Enter', 1, 200); await zaubern('luxa');
+  await expect('q15_luxa', 'Q15: Luxa vertreibt die Finsternis nicht');
+  await walk(11, 7); await shot('q15f_labyrinth');
   await kamin(14, 4, 'custodia');
-  await expect('q15_kamin_sternbaer', 'Q15: Kuppel Sternbär');
+  await expect('q15_kamin_sternbaer', 'Q15: Kuppel Sternbär (Weg durchs Labyrinth)');
   for (let i = 0; i < 40 && !(await st()).flags.q15_klirr_flieht; i++) { if (busy(await st())) await drain(); else await wait(150); }
   await drain();
   await expect('q15_klirr_flieht', 'Q15: Klirrs Flucht in die Halle wird nicht gezeigt');
@@ -270,9 +281,14 @@ const SHOTS = process.argv[2] || null;
   await expect('gesehen_haken_15', 'Haken 15 nicht als gesehen gemerkt');
   await expect('joern_eis', 'Haken 15: Jörn erstarrt nicht zu Eis');
   if ((await st()).flags.h15_nacht || (await st()).flags.h15_joern) errors.push('Haken 15: Hilfsflags bleiben stehen');
+  if ((await st()).flags.q15_chaos) errors.push('Q15: Möbel-Labyrinth bleibt nach dem Sieg stehen');
+  await expect('diego_bei_joern', 'Haken 15: Diego bleibt nicht bei Jörn');
+  if ((await st()).followers.some(f => f.char === 'diego')) errors.push('Haken 15: Diego läuft danach weiter mit Charly');
+  if ((await page.evaluate(() => window.__npcs())).indexOf('diego') >= 0) errors.push('Haken 15: Diego liegt noch im Gemeinschaftsraum');
   await go('arkadengang', 10, 5, 'up'); await wait(600); await shot('q15k_arkadengang');
+  if ((await page.evaluate(() => window.__npcs())).indexOf('diego') < 0) errors.push('Haken 15: Diego liegt nicht neben Jörn im Arkadengang');
 
   await browser.close();
   if (errors.length) { console.error('Q15-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q15-Test ok: Frostnacht-Auftakt mit Lotte statt Jörn, Startfilm in der Halle, vier Kamine zu Fuß (falscher Zauber, Frostschatten-Kampf, Eisschloss mit Fehlversuch, Wachkerzen in 4 Durchgängen mit Fehler), Klirrs Flucht, Lichtfalle in drei Phasen, Haken 15, keine Konsolenfehler.');
+  console.log('Q15-Test ok: Frostnacht-Auftakt mit Lotte statt Jörn, Startfilm in der Halle, vier Kamine zu Fuß (falscher Zauber, Frostschatten-Kampf, Schlüsselschlange mit Pfeiltasten und Biss, dunkles Möbel-Labyrinth mit Luxa), Klirrs Flucht, Lichtfalle in drei Phasen, Haken 15 (Diego bleibt bei Jörn), keine Konsolenfehler.');
 })().catch(e => { console.error(e); process.exit(1); });

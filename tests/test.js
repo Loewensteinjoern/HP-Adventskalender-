@@ -389,12 +389,26 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(P.phasen.length >= 3 && mins.every(z => z >= 2), 'Lichtfalle: mindestens drei Phasen, keine in einem Zug lösbar (' + mins.join(', ') + ')');
   ok(P.phasen.every(ph => { let an = C.lfStart(ph); C.lfLoesung(ph, an).forEach(i => { an = C.lfDruecke(ph, an, i); }); return C.lfFertig(an); }), 'Lichtfalle: die vorgeschlagene Lösung zündet wirklich alle Kerzen');
   ok(P.phasen.every(ph => { const an = C.lfStart(ph), k = C.lfKlirrPlatz(ph, an, 0); return k >= 0 && !an[k]; }), 'Lichtfalle: Klirr sitzt immer auf einer dunklen Kerze');
-  const Z = D.puzzles.q15_eisschloss, pw = (b, e, m) => { let r = 1; for (let i = 0; i < e; i++) r = r * b % m; return r; };
-  let a = 2; for (let i = 1; i < 9; i++) a = 2 * a + 1;
-  const soll = [pw(7, 2026, 100), 360 / (180 - 156), Math.sqrt(121), 10 * 7 / 2, a % 100, 12 - 2];
-  ok(Z.schloesser.length >= 6 && Z.schloesser.every((s, i) => s.code === soll[i]), 'Eisschloss: alle sechs Codes nachgerechnet (' + soll.join(', ') + ')');
-  const K = D.puzzles.q15_kerzen;
-  ok(K.runden.map(r => r.length).join() === '4,5,6,8', 'Q15 Wachkerzen: vier Durchgänge mit 4, 5, 6, 8 Tönen');
+  const Z = D.puzzles.q15_eisschloss;
+  ok(Z.type === 'schlange' && Z.ziel >= 20, 'Q15 Eisschloss: Schlüsselschlange mit mindestens 20 Schlössern');
+  let S = C.schlNeu({ w: 8, h: 6, ziel: 5 }, 3);
+  ok(S.koerper.length === 3 && S.schloss && !S.koerper.some(k => k.x === S.schloss.x && k.y === S.schloss.y), 'Schlange: startet mit Reide, Schaft und Bart, Schloss liegt frei');
+  ok(!C.schlLenke(S, 'left') && C.schlLenke(S, 'down') && !C.schlLenke(S, 'down'), 'Schlange: nie direkt rückwärts, keine doppelte Richtung');
+  S = C.schlNeu({ w: 8, h: 6, ziel: 5 }, 3); S.koerper = [{ x: 7, y: 2 }, { x: 6, y: 2 }, { x: 5, y: 2 }]; S.schloss = { x: 0, y: 0 };
+  ok(C.schlSchritt(S) === 'ok' && S.koerper[0].x === 0 && S.koerper.length === 3, 'Schlange: am Rand geht es auf der anderen Seite weiter');
+  S.schloss = { x: 1, y: 2 }; ok(C.schlSchritt(S) === 'schloss' && S.koerper.length === 4 && S.n === 1, 'Schlange: Schloss eingesammelt, Schlüssel wächst');
+  S = C.schlNeu({ w: 8, h: 6, ziel: 5 }, 3); S.koerper = [{ x: 4, y: 2 }, { x: 3, y: 2 }, { x: 2, y: 2 }, { x: 1, y: 2 }, { x: 0, y: 2 }, { x: 7, y: 2 }]; S.schloss = { x: 6, y: 5 };
+  ['down', 'left', 'up'].forEach(d => C.schlLenke(S, d));
+  ok(C.schlSchritt(S) === 'ok' && C.schlSchritt(S) === 'ok' && C.schlSchritt(S) === 'biss', 'Schlange: Biss in den eigenen Schaft beendet die Runde');
+  S = C.schlNeu({ w: 8, h: 6, ziel: 5 }, 3); S.schloss = { x: 6, y: 5 }; S.koerper = [{ x: 3, y: 3 }, { x: 3, y: 2 }, { x: 2, y: 2 }, { x: 2, y: 3 }]; S.dir = 'down'; C.schlLenke(S, 'left');
+  ok(C.schlSchritt(S) === 'ok', 'Schlange: das Feld, das der Bart gerade verlässt, ist frei');
+  let geschafft = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const T = C.schlNeu(Z, seed); let r = 'ok';
+    for (let i = 0; i < 4000 && r !== 'biss' && r !== 'fertig'; i++) { const d = C.schlBotRichtung(T); T.queue = d !== T.dir ? [d] : []; r = C.schlSchritt(T); }
+    if (r === 'fertig') geschafft++;
+  }
+  ok(geschafft >= 38, 'Schlüsselschlange: 20 Schlösser sind gut schaffbar (Bot ' + geschafft + '/40)');
   const F = C.kampfNeu('q15_schatten', { helfer: 'lotte', kakao: 0 });
   ok(F.helfer === 'lotte' && C.kampfAktionen(F).find(x => x.art === 'kochen').label.indexOf('Tee') >= 0, 'Frostnacht: Lotte hilft im Kampf und kocht Tee statt Kakao');
   ok(D.kampf.gegner.frostschatten.schwaeche === 'luxa', 'Frostschatten: Schwäche ist Luxa (hat Charly schon seit Tag 2)');

@@ -29,6 +29,9 @@
     {
      "dialog": "q14_sternenuhr"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
@@ -104,12 +107,18 @@
     {
      "dialog": "q14_globus"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
    "type": "kronleuchter",
    "x": 7,
-   "y": 3
+   "y": 3,
+   "if": [
+    "!flag:q15_chaos"
+   ]
   },
   {
    "type": "teppich",
@@ -129,6 +138,9 @@
     {
      "dialog": "q14_fernrohr_sternbaer"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
@@ -139,6 +151,9 @@
     {
      "dialog": "tisch_sternbaer"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
@@ -149,6 +164,9 @@
     {
      "dialog": "sessel"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
@@ -159,12 +177,18 @@
     {
      "dialog": "sessel"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
    "type": "tannenbaum",
    "x": 16,
-   "y": 10
+   "y": 10,
+   "if": [
+    "!flag:q15_chaos"
+   ]
   },
   {
    "type": "beistelltisch",
@@ -174,6 +198,9 @@
     {
      "dialog": "buecher"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
@@ -184,12 +211,18 @@
     {
      "dialog": "pflanze"
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   },
   {
    "type": "farn",
    "x": 10,
-   "y": 10
+   "y": 10,
+   "if": [
+    "!flag:q15_chaos"
+   ]
   },
   {
    "type": "zuschauer",
@@ -198,7 +231,8 @@
    "v": "sternbaer",
    "seed": 1,
    "if": [
-    "quest:Q14"
+    "quest:Q14",
+    "!flag:q15_chaos"
    ],
    "talk": [
     {
@@ -216,7 +250,8 @@
    "v": "sternbaer",
    "seed": 2,
    "if": [
-    "quest:Q14"
+    "quest:Q14",
+    "!flag:q15_chaos"
    ],
    "talk": [
     {
@@ -234,7 +269,8 @@
    "v": "sternbaer",
    "seed": 3,
    "if": [
-    "quest:Q14"
+    "quest:Q14",
+    "!flag:q15_chaos"
    ],
    "talk": [
     {
@@ -252,7 +288,8 @@
    "v": "sternbaer",
    "seed": 4,
    "if": [
-    "quest:Q14"
+    "quest:Q14",
+    "!flag:q15_chaos"
    ],
    "talk": [
     {
@@ -270,7 +307,8 @@
    "v": "sternbaer",
    "seed": 5,
    "if": [
-    "quest:Q14"
+    "quest:Q14",
+    "!flag:q15_chaos"
    ],
    "talk": [
     {
@@ -288,7 +326,8 @@
    "v": "sternbaer",
    "seed": 6,
    "if": [
-    "quest:Q14"
+    "quest:Q14",
+    "!flag:q15_chaos"
    ],
    "talk": [
     {
@@ -306,7 +345,8 @@
    "v": "sternbaer",
    "seed": 7,
    "if": [
-    "quest:Q14"
+    "quest:Q14",
+    "!flag:q15_chaos"
    ],
    "talk": [
     {
@@ -323,8 +363,7 @@
    "y": 1,
    "if": [
     "flag:q15_dunkel",
-    "!flag:q15_kamin_sternbaer",
-    "flag:q15_kerzen"
+    "!flag:q15_kamin_sternbaer"
    ],
    "talk": [
     {
@@ -352,241 +391,887 @@
    ]
   },
   {
-   "type": "kamin_frost",
-   "x": 13,
-   "y": 1,
-   "if": [
-    "flag:q15_dunkel",
-    "!flag:q15_kerzen"
-   ],
-   "talk": [
-    {
-     "dialog": "q15_kamin_kerzen"
-    }
-   ]
-  },
-  {
-   "type": "singkerze",
-   "v": "aus",
-   "x": 4,
+   "type": "finsternis",
+   "x": 15,
    "y": 6,
-   "seq": "q15_kerzen",
-   "seqVal": 1,
    "if": [
-    "quest:Q15",
-    "flag:q15_dunkel",
-    "!flag:q15_kerzen",
-    "!flag:h15_k1"
+    "flag:q15_chaos",
+    "!flag:q15_luxa"
    ],
    "talk": [
     {
-     "if": [
-      "!flag:q15_kerzen_bereit"
-     ],
      "zauber": "luxa",
-     "hinweis": "q15_kerzen_hinweis",
-     "dialog": "q15_kerzen_bereit",
-     "set": [
-      "q15_kerzen_bereit"
-     ],
-     "demo": "q15_kerzen"
-    },
-    {
-     "if": [
-      "flag:q15_kerzen_bereit"
-     ],
-     "seq": "q15_kerzen",
-     "val": 1
-    },
-    {
-     "dialog": "q15_kerze_kalt"
+     "hinweis": "q15_finsternis",
+     "szene": "q15_luxa"
     }
    ]
   },
   {
-   "type": "singkerze_an",
-   "v": "an",
-   "x": 4,
-   "y": 6,
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 1,
+   "y": 3,
    "if": [
-    "flag:h15_k1"
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
    ]
   },
   {
-   "type": "singkerze_an",
-   "v": "an",
-   "x": 4,
-   "y": 6,
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 2,
+   "y": 3,
    "if": [
-    "flag:q15_kerzen"
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
    ]
   },
   {
-   "type": "singkerze",
-   "v": "aus",
+   "type": "truemmer",
+   "v": "kiste",
+   "x": 3,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 4,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 5,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 6,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 7,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 8,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 9,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 10,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 11,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 12,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 16,
+   "y": 3,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 1,
+   "y": 4,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 7,
+   "y": 4,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 1,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 3,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 4,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 5,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 9,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 10,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 11,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 12,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 13,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 14,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 15,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 16,
+   "y": 5,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 1,
+   "y": 6,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 3,
+   "y": 6,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "kiste",
    "x": 7,
    "y": 6,
-   "seq": "q15_kerzen",
-   "seqVal": 2,
    "if": [
-    "quest:Q15",
-    "flag:q15_dunkel",
-    "!flag:q15_kerzen",
-    "!flag:h15_k2"
+    "flag:q15_chaos"
    ],
    "talk": [
     {
-     "if": [
-      "!flag:q15_kerzen_bereit"
-     ],
-     "zauber": "luxa",
-     "hinweis": "q15_kerzen_hinweis",
-     "dialog": "q15_kerzen_bereit",
-     "set": [
-      "q15_kerzen_bereit"
-     ],
-     "demo": "q15_kerzen"
-    },
-    {
-     "if": [
-      "flag:q15_kerzen_bereit"
-     ],
-     "seq": "q15_kerzen",
-     "val": 2
-    },
-    {
-     "dialog": "q15_kerze_kalt"
+     "dialog": "q15_truemmer"
     }
    ]
   },
   {
-   "type": "singkerze_an",
-   "v": "an",
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 9,
+   "y": 6,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 1,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "kiste",
+   "x": 3,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 5,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
    "x": 7,
-   "y": 6,
+   "y": 7,
    "if": [
-    "flag:h15_k2"
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
    ]
   },
   {
-   "type": "singkerze_an",
-   "v": "an",
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 9,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 11,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "kiste",
+   "x": 12,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 13,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 14,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "kiste",
+   "x": 15,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 16,
+   "y": 7,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 1,
+   "y": 8,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 3,
+   "y": 8,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 9,
+   "y": 8,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 1,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 3,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 4,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 5,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 6,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "buecher",
    "x": 7,
-   "y": 6,
+   "y": 9,
    "if": [
-    "flag:q15_kerzen"
-   ]
-  },
-  {
-   "type": "singkerze",
-   "v": "aus",
-   "x": 10,
-   "y": 6,
-   "seq": "q15_kerzen",
-   "seqVal": 3,
-   "if": [
-    "quest:Q15",
-    "flag:q15_dunkel",
-    "!flag:q15_kerzen",
-    "!flag:h15_k3"
+    "flag:q15_chaos"
    ],
    "talk": [
     {
-     "if": [
-      "!flag:q15_kerzen_bereit"
-     ],
-     "zauber": "luxa",
-     "hinweis": "q15_kerzen_hinweis",
-     "dialog": "q15_kerzen_bereit",
-     "set": [
-      "q15_kerzen_bereit"
-     ],
-     "demo": "q15_kerzen"
-    },
-    {
-     "if": [
-      "flag:q15_kerzen_bereit"
-     ],
-     "seq": "q15_kerzen",
-     "val": 3
-    },
-    {
-     "dialog": "q15_kerze_kalt"
+     "dialog": "q15_truemmer"
     }
    ]
   },
   {
-   "type": "singkerze_an",
-   "v": "an",
-   "x": 10,
-   "y": 6,
+   "type": "truemmer",
+   "v": "kiste",
+   "x": 8,
+   "y": 9,
    "if": [
-    "flag:h15_k3"
-   ]
-  },
-  {
-   "type": "singkerze_an",
-   "v": "an",
-   "x": 10,
-   "y": 6,
-   "if": [
-    "flag:q15_kerzen"
-   ]
-  },
-  {
-   "type": "singkerze",
-   "v": "aus",
-   "x": 13,
-   "y": 6,
-   "seq": "q15_kerzen",
-   "seqVal": 4,
-   "if": [
-    "quest:Q15",
-    "flag:q15_dunkel",
-    "!flag:q15_kerzen",
-    "!flag:h15_k4"
+    "flag:q15_chaos"
    ],
    "talk": [
     {
-     "if": [
-      "!flag:q15_kerzen_bereit"
-     ],
-     "zauber": "luxa",
-     "hinweis": "q15_kerzen_hinweis",
-     "dialog": "q15_kerzen_bereit",
-     "set": [
-      "q15_kerzen_bereit"
-     ],
-     "demo": "q15_kerzen"
-    },
-    {
-     "if": [
-      "flag:q15_kerzen_bereit"
-     ],
-     "seq": "q15_kerzen",
-     "val": 4
-    },
-    {
-     "dialog": "q15_kerze_kalt"
+     "dialog": "q15_truemmer"
     }
    ]
   },
   {
-   "type": "singkerze_an",
-   "v": "an",
-   "x": 13,
-   "y": 6,
+   "type": "truemmer",
+   "v": "buecher",
+   "x": 9,
+   "y": 9,
    "if": [
-    "flag:h15_k4"
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
    ]
   },
   {
-   "type": "singkerze_an",
-   "v": "an",
-   "x": 13,
-   "y": 6,
+   "type": "truemmer",
+   "v": "kiste",
+   "x": 10,
+   "y": 9,
    "if": [
-    "flag:q15_kerzen"
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 11,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "globus",
+   "x": 12,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "stuhl",
+   "x": 13,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "sessel",
+   "x": 14,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "kiste",
+   "x": 15,
+   "y": 9,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "v": "tisch",
+   "x": 1,
+   "y": 10,
+   "if": [
+    "flag:q15_chaos"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_truemmer"
+    }
    ]
   }
  ],
@@ -627,6 +1312,9 @@
       "juna_2"
      ]
     }
+   ],
+   "if": [
+    "!flag:q15_chaos"
    ]
   }
  ],

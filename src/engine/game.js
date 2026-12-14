@@ -450,6 +450,8 @@ const G = {
   // Dialog-Variante, wenn Lotte statt Jörn dabei ist (z. B. kamin_noch_lotte)
   helferDialog(id) { const h = this.helfer(); return h && h !== 'joern' && DATA.dialogs[id + '_' + h] ? id + '_' + h : id; },
   // Frostnacht: in diesen Räumen ist es dunkel und kalt (welt.json "frostnacht")
+  // Klirrs Finsternis (welt.json "finsternis"): stockdunkel, nur ein kleiner Lichtkegel um Charly
+  finsternis() { const F = DATA.welt.finsternis; return F && this.save && F.maps.indexOf(this.mapId) >= 0 && condsOk(F.if, this.ctx()) ? F : null; },
   frostnacht() { const F = DATA.welt.frostnacht; return !!F && !!this.save && F.maps.indexOf(this.mapId) >= 0 && condsOk(F.if, this.ctx()); },
   endFight(ende, F, talk) {
     const s = this.save, m = DATA.maps[this.mapId];
@@ -685,6 +687,10 @@ const G = {
       this.mini = { cfg, onWin, type: 'lichtfalle', raetsel: DATA.puzzles[cfg.raetsel] };
       this.lichtfalleNeu(); this.mode = 'mini'; AU.sfx('wusch'); return;
     }
+    if (cfg.type === 'schlange') {
+      this.mini = { cfg, onWin, type: 'schlange', raetsel: DATA.puzzles[cfg.raetsel], versuch: 0 };
+      this.schlangeNeu(); this.mode = 'mini'; AU.sfx('zauber'); return;
+    }
     if (cfg.type === 'labyrinth') {
       this.mini = { cfg, onWin, type: 'labyrinth', raetsel: DATA.puzzles[cfg.raetsel], level: 0 };
       this.labyrinthNeu(); this.mode = 'mini'; AU.sfx('zahnrad'); return;
@@ -704,6 +710,7 @@ const G = {
     if (this.mini.type === 'zahlenschloss') return this.updateZahlenschloss(dt);
     if (this.mini.type === 'labyrinth') return this.updateLabyrinth(dt);
     if (this.mini.type === 'lichtfalle') return this.updateLichtfalle(dt);
+    if (this.mini.type === 'schlange') return this.updateSchlange(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -836,6 +843,35 @@ const G = {
     M.lvl = lvl; M.cell = { x: lvl.start.x, y: lvl.start.y }; M.next = null; M.dir = null; M.queue = [];
     M.prog = 0; M.pos = { x: lvl.start.x, y: lvl.start.y }; M.result = null; M.rolling = false; M.phase = 'spiel'; M.t = 0;
     M.speed = (M.raetsel.tempo || [])[M.level] || 1.8;
+  },
+  // Schlüsselschlange: der Zauberschlüssel wächst mit jedem Schloss; Biss in sich selbst = Runde von vorn
+  schlangeNeu() {
+    const M = this.mini;
+    M.S = schlNeu(M.raetsel, (Date.now() + M.versuch * 7919) >>> 0);
+    M.phase = 'warten'; M.t = 0; M.prog = 0; M.blitz = null; IN.clear();
+  },
+  updateSchlange(dt) {
+    const M = this.mini, S = M.S, P = M.raetsel; M.t += dt;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('schlange_abbruch'); return; }
+    if (M.phase === 'biss') { IN.clear(); if (M.t > 1.8) { M.versuch++; this.schlangeNeu(); } return; }
+    if (M.phase === 'fertig') { IN.clear(); if (M.t > 2) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); } return; }
+    for (const d of ['up', 'right', 'down', 'left']) {
+      if (!IN.take(d)) continue;
+      if (M.phase === 'warten') { if (d !== SCHL.GEGEN[S.dir]) { S.dir = d; M.phase = 'lauf'; M.t = 0; AU.sfx('blip'); } }
+      else if (schlLenke(S, d)) AU.sfx('menue');
+    }
+    if (M.phase === 'warten' && this.miniBot) M.phase = 'lauf';
+    if (M.phase !== 'lauf') return;
+    const tempo = P.tempo || [4, 6.5];
+    M.prog += dt * (tempo[0] + (tempo[1] - tempo[0]) * S.n / S.ziel);
+    while (M.prog >= 1) {
+      M.prog -= 1;
+      if (this.miniBot) { const d = schlBotRichtung(S); S.queue = d !== S.dir ? [d] : []; }
+      const vorher = S.schloss, r = schlSchritt(S);
+      if (r === 'schloss') { AU.note(['C5', 'D5', 'E5', 'G5', 'A5', 'C6'][S.n % 6]); M.blitz = { x: vorher.x, y: vorher.y, t0: this.time }; }
+      if (r === 'biss') { M.phase = 'biss'; M.t = 0; M.prog = 0; AU.sfx('jaul'); return; }
+      if (r === 'fertig') { M.phase = 'fertig'; M.t = 0; M.prog = 0; M.blitz = { x: vorher.x, y: vorher.y, t0: this.time }; AU.sfx('fund'); return; }
+    }
   },
   updateLabyrinth(dt) {
     const M = this.mini; M.t += dt;

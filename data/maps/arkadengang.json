@@ -150,7 +150,8 @@
    "x": 10,
    "y": 4,
    "if": [
-    "flag:joern_eis"
+    "flag:joern_eis",
+    "!flag:h15_joern"
    ],
    "talk": [
     {
@@ -247,6 +248,22 @@
    "dir": "left",
    "if": [
     "flag:h15_diego"
+   ]
+  },
+  {
+   "char": "diego",
+   "x": 9,
+   "y": 4,
+   "dir": "right",
+   "pose": "schlaf",
+   "if": [
+    "flag:diego_bei_joern",
+    "!flag:h15_diego"
+   ],
+   "talk": [
+    {
+     "dialog": "diego_bei_joern"
+    }
    ]
   }
  ],

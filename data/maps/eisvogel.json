@@ -396,7 +396,7 @@
      ],
      "dialog": "q15_eisschloss",
      "minigame": {
-      "type": "zahlenschloss",
+      "type": "schlange",
       "raetsel": "q15_eisschloss"
      },
      "win": {

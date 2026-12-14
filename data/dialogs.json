@@ -6291,7 +6291,7 @@
  "q15_halle_6": [
   [
    "sternwald",
-   "Bei Sternbär sind alle Wachkerzen am Kamin ausgeblasen. Und jemand hat dabei gekichert."
+   "Bei Sternbär wirbelt etwas durch den Raum und wirft alles um. Und dabei kichert es."
   ]
  ],
  "q15_halle_7": [
@@ -6425,23 +6425,27 @@
  "q15_eisvogel_da_1": [
   [
    "klirr",
-   "Sechs Schlösser, sechs Zahlen! Rechnen macht kalt, hihi!"
+   "Zwanzig Schlösser im Eis! Und nur ein einziger Schlüssel, hihi! Viel Spaß!"
   ]
  ],
  "q15_eisvogel_da_2": [
   [
    "lotte",
-   "Er hat unseren Kamin unter Eis gesetzt! In den Schlössern stecken Zahlenräder – nur die richtige Zahl taut ein Schloss auf."
+   "Er hat unseren Kamin unter Eis gesetzt – zwanzig Schlösser hält es zusammen."
   ],
   [
    "lotte",
-   "Ich darf dir nichts verraten, das ist Eisvogel-Ehre. Aber ich glaube an dich."
+   "Aber schau: der goldene Schlüssel da. Das ist ein Zauberschlüssel, er wächst mit jedem Schloss, das er öffnet."
+  ],
+  [
+   "lotte",
+   "Lenk ihn zu allen zwanzig. Nur pass auf, dass er sich nicht in sich selbst verhakt!"
   ]
  ],
  "q15_eisschloss": [
   [
    "",
-   "Sechs eisige Schlösser, in jedes ist eine Aufgabe geritzt."
+   "Der goldene Schlüssel zittert, als wüsste er, was zu tun ist."
   ]
  ],
  "q15_eis_bricht": [
@@ -6478,72 +6482,14 @@
    "Ich mach's dir sogar vor! Aber jedes Mal ein bisschen länger, hihi!"
   ]
  ],
- "q15_kerze_kalt": [
-  [
-   "",
-   "Eine kalte Wachkerze. Der Docht ist von Reif überzogen."
-  ]
- ],
- "q15_kerzen_hinweis": [
-  [
-   "",
-   "Der Docht ist vereist und dunkel. Er braucht Licht."
-  ]
- ],
- "q15_kerzen_bereit": [
-  [
-   "",
-   "Die Kerze flackert auf – und erlischt sofort wieder. Aus dem Kamin kichert es."
-  ],
-  [
-   "klirr",
-   "Falsche Reihenfolge! Pass auf, ich zeig's dir!"
-  ]
- ],
- "q15_kerzen_falsch": [
-  [
-   "",
-   "Die Kerzen zischen und gehen wieder aus."
-  ],
-  [
-   "klirr",
-   "Hihi, daneben! Noch mal von vorn – schau genau hin!"
-  ]
- ],
- "q15_kerzen_weiter": [
-  [
-   "",
-   "Die Kerzen brennen einen Atemzug lang – dann pustet Klirr wieder."
-  ],
-  [
-   "juna",
-   "Nicht ärgern, Charly. Jetzt kommt eine längere Folge. Geduld!"
-  ]
- ],
- "q15_kerzen_geschafft": [
-  [
-   "",
-   "Alle vier Wachkerzen brennen gleichzeitig. Ihre Wärme zieht in einem goldenen Hauch hinüber zum Kamin."
-  ],
-  [
-   "juna",
-   "Geschafft! Jetzt die Kuppel, damit er nicht wieder pustet."
-  ]
- ],
- "q15_kamin_kerzen": [
-  [
-   "",
-   "Der Kamin bleibt kalt, solange die Wachkerzen davor dunkel sind."
-  ]
- ],
  "q15_kuppel_sternbaer": [
   [
    "",
-   "Die Kuppel legt sich über den Kamin, und das Sternbär-Feuer funkelt silbern."
+   "Die Kuppel legt sich über den Kamin, und das Sternbär-Feuer funkelt silbern. Endlich wieder Licht im Raum."
   ],
   [
-   "juna",
-   "Danke. Das war wirklich Geduld."
+   "lotte",
+   "Geschafft – und das im Dunkeln! Juna wird staunen."
   ]
  ],
  "q15_flucht_1": [
@@ -6738,6 +6684,10 @@
   [
    "",
    "Leise Pfoten im Schnee. Diego hat ihn gefunden. Er legt sich neben Jörn und rührt sich nicht mehr."
+  ],
+  [
+   "",
+   "Diego bleibt bei ihm. Die ganze Nacht."
   ]
  ],
  "joern_eis": [
@@ -6754,6 +6704,70 @@
   [
    "sternwald",
    "Vier Kamine, vier Kuppeln, Charly. Ich halte hier die Kälte auf. Du schaffst das."
+  ]
+ ],
+ "schlange_abbruch": [
+  [
+   "lotte",
+   "Kurz verschnaufen? Der Schlüssel wartet. Sprich das Eis wieder an, wenn du bereit bist."
+  ]
+ ],
+ "q15_sternbaer_da_1": [
+  [
+   "juna",
+   "Charly! Er ist hier drin – und er wirft alles durcheinander!"
+  ]
+ ],
+ "q15_sternbaer_da_2": [
+  [
+   "klirr",
+   "Sessel um! Tisch um! Bücher um! Und jetzt … LICHT AUS!"
+  ]
+ ],
+ "q15_sternbaer_da_3": [
+  [
+   "",
+   "Stockdunkel. Irgendwo poltert es noch, dann klappt eine Tür – Juna ist hinaus, Hilfe holen."
+  ],
+  [
+   "lotte",
+   "Charly? Ich seh nicht mal meine Hand … Hinten muss der Kamin sein, ich hab ihn eben noch blau glimmen sehen."
+  ],
+  [
+   "klirr",
+   "Findet ihn doch, hihi! Im Dunkeln!"
+  ]
+ ],
+ "q15_finsternis": [
+  [
+   "",
+   "Vor Charly steht die Dunkelheit wie eine Wand. Hier kommt sie keinen Schritt weiter – nicht ohne Licht."
+  ]
+ ],
+ "q15_luxa": [
+  [
+   "",
+   "Ein warmer Lichtkegel legt sich um Charly. Die Dunkelheit weicht zurück – dahinter: umgestürzte Möbel, kreuz und quer, wie ein Labyrinth."
+  ],
+  [
+   "lotte",
+   "Weit sehen wir nicht. Aber Schritt für Schritt finden wir den Weg zum Kamin."
+  ]
+ ],
+ "q15_truemmer": [
+  [
+   "",
+   "Umgeworfene Möbel, mit Reif überzogen. Hier geht es nicht weiter."
+  ]
+ ],
+ "diego_bei_joern": [
+  [
+   "",
+   "Diego hebt kurz den Kopf, wedelt einmal mit dem Schwanz und legt ihn wieder auf die Pfoten. Er weicht nicht von Jörns Seite."
+  ],
+  [
+   "charly",
+   "Pass gut auf ihn auf, Diego. Ich hol Hilfe."
   ]
  ]
 }

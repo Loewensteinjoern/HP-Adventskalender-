@@ -1534,98 +1534,15 @@
   },
   "failSound": "jaul"
  },
- "q15_kerzen": {
-  "notes": [
-   "D5",
-   "F5",
-   "A5",
-   "D6"
-  ],
-  "demoPuff": true,
-  "win": {
-   "set": [
-    "q15_kerzen"
-   ],
-   "szene": "q15_kerzen_geschafft"
-  },
-  "fail": {
-   "dialog": "q15_kerzen_falsch",
-   "demo": "q15_kerzen"
-  },
-  "failSound": "jaul",
-  "runden": [
-   [
-    3,
-    1,
-    4,
-    2
-   ],
-   [
-    2,
-    4,
-    1,
-    1,
-    3
-   ],
-   [
-    4,
-    3,
-    1,
-    3,
-    2,
-    4
-   ],
-   [
-    1,
-    4,
-    2,
-    2,
-    3,
-    1,
-    4,
-    3
-   ]
-  ],
-  "fertig": "q15_kerzen",
-  "weiter": {
-   "dialog": "q15_kerzen_weiter"
-  }
- },
  "q15_eisschloss": {
-  "type": "zahlenschloss",
-  "titel": "Klirrs Eisschloss",
-  "einheit": "Schloss",
-  "schloesser": [
-   {
-    "text": "Welche zweistellige Zahl bilden die letzten beiden Ziffern von 7 hoch 2026?",
-    "code": 49,
-    "tipp": "Rechne die Potenzen von 7 nur modulo 100: 7, 49, 43, 1 … Nach wie vielen Schritten wiederholt es sich?"
-   },
-   {
-    "text": "Ein regelmäßiges Vieleck hat lauter Innenwinkel von 156°. Wie viele Ecken hat es?",
-    "code": 15,
-    "tipp": "Schau auf den Außenwinkel: 180° minus Innenwinkel. Alle Außenwinkel zusammen ergeben immer 360°."
-   },
-   {
-    "text": "Klirr baut eine Eistreppe: oben 1 Block, jede Stufe darunter 2 Blöcke mehr als die darüber. Insgesamt sind es 121 Blöcke. Wie viele Stufen hat die Treppe?",
-    "code": 11,
-    "tipp": "1, 1+3, 1+3+5, … – welche besonderen Zahlen kommen da heraus?"
-   },
-   {
-    "text": "Wie viele Diagonalen hat ein Zehneck?",
-    "code": 35,
-    "tipp": "Von jeder Ecke gehen Diagonalen zu allen Ecken außer sich selbst und den beiden Nachbarn. Aber jede Diagonale hat zwei Enden."
-   },
-   {
-    "text": "Die Folge 2, 5, 11, 23, 47, … entsteht so: jedes Glied ist das Doppelte des vorigen plus 1. Welche zweistellige Zahl bilden die letzten beiden Ziffern des neunten Glieds?",
-    "code": 67,
-    "tipp": "Addiere zu jedem Glied 1: 3, 6, 12, 24, 48 … Was fällt dir auf?"
-   },
-   {
-    "text": "Eine Eisblume am Fenster verdoppelt jede Stunde ihre Fläche. Nach 12 Stunden bedeckt sie das ganze Fenster. Nach wie vielen Stunden bedeckte sie genau ein Viertel davon?",
-    "code": 10,
-    "tipp": "Denk rückwärts: Eine Stunde vor dem ganzen Fenster war es die Hälfte …"
-   }
+  "type": "schlange",
+  "titel": "Klirrs Schlüsselschlange",
+  "ziel": 20,
+  "w": 16,
+  "h": 11,
+  "tempo": [
+   4,
+   6.5
   ]
  },
  "q15_lichtfalle": {

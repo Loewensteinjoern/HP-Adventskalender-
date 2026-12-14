@@ -348,6 +348,7 @@ const UI = {
     if (M.type === 'zahlenschloss') return this.zahlenschloss(G, M, time);
     if (M.type === 'labyrinth') return this.labyrinth(G, M, time);
     if (M.type === 'lichtfalle') return this.lichtfalle(G, M, time);
+    if (M.type === 'schlange') return this.schlange(G, M, time);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -517,6 +518,57 @@ const UI = {
     if (M.tipp && M.step === 'spiel' && ph.tipp) R.wrap('Lotte: ' + ph.tipp, VIEW_W - 60, 10, 600).slice(0, 2).forEach((l, i) => R.text(l, cx, 337 + i * 12, { size: 10, align: 'center', color: '#9ad0ff', weight: 600 }));
     else R.text((ph.form === 'gitter' ? '◀ ▶ ▲ ▼ Kerze wählen' : '◀ ▶ Kerze wählen') + ' · A: Luxa · Zauber bisher: ' + M.zuege, cx, 340, { size: 11, align: 'center', color: '#c8b898' });
     R.text('B: aufhören (Klirr pustet dann alles wieder aus)', cx, 366, { size: 10, align: 'center', color: '#8a8070' });
+  },
+  // Schlüsselschlange: Feld aus Eis, der goldene Zauberschlüssel (Reide vorn, Bart hinten) sammelt Schlösser
+  schlange(G, M, time) {
+    const c = R.ctx, p = Pen(c), S = M.S, P = M.raetsel, cx = VIEW_W / 2, Z = 22, W = S.w * Z, H = S.h * Z, ox = Math.round(cx - W / 2), oy = 72;
+    c.fillStyle = 'rgba(6,10,20,0.78)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    R.panel(40, 14, 432, 356);
+    R.text(P.titel || 'Die Schlüsselschlange', cx, 38, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
+    R.text('Schlösser: ' + S.n + ' von ' + S.ziel, cx, 57, { size: 12, align: 'center', weight: 700, color: S.n ? '#9ae07a' : '#c8b898' });
+    // Eisfläche mit feinem Raster und Reif am Rand
+    p.r(ox - 3, oy - 3, W + 6, H + 6, '#9ad0ff'); p.r(ox - 1, oy - 1, W + 2, H + 2, '#2a4a6a');
+    p.r(ox, oy, W, H, '#0e2238');
+    for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) if ((x + y) % 2) p.r(ox + x * Z, oy + y * Z, Z, Z, '#11283f');
+    for (let i = 0; i < 14; i++) { const fx = ox + (i * 97 + 13) % W, fy = oy + (i * 53 + 7) % H; if (Math.floor(time * 1.5 + i) % 5) p.px(fx, fy, '#5a7fa8'); }
+    const mx = q => ox + q.x * Z + Z / 2, my = q => oy + q.y * Z + Z / 2;
+    // Schloss (Ziel): schwebt leicht, goldener Schimmer
+    if (S.schloss) {
+      const x = mx(S.schloss), y = my(S.schloss) + Math.sin(time * 4) * 1.5;
+      const gl = c.createRadialGradient(x, y, 1, x, y, 16); gl.addColorStop(0, 'rgba(255,220,120,0.45)'); gl.addColorStop(1, 'rgba(255,220,120,0)'); c.fillStyle = gl; c.fillRect(x - 16, y - 16, 32, 32);
+      c.strokeStyle = '#d8e2f0'; c.lineWidth = 2; c.beginPath(); c.arc(x, y - 3, 4, Math.PI, 0); c.stroke(); c.lineWidth = 1;
+      p.r(x - 6, y - 3, 12, 9, '#c89030'); p.r(x - 6, y - 3, 12, 2, '#ffd36a'); p.r(x - 6, y + 5, 12, 1, '#7a5418');
+      p.r(x - 1, y, 2, 2, '#2a1a08'); p.r(x - 0.5, y + 2, 1, 2, '#2a1a08');
+    }
+    // Der Schlüssel: Schaft zwischen den Feldern, vorn die runde Reide, hinten der Bart mit Zähnen
+    const k = S.koerper, gold = '#e0b040', hell = '#ffe08a', dunkel = '#8a6018';
+    for (let i = 0; i + 1 < k.length; i++) {
+      const a = k[i], b = k[i + 1]; if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) !== 1) continue;
+      const x0 = Math.min(mx(a), mx(b)), y0 = Math.min(my(a), my(b));
+      if (a.y === b.y) { p.r(x0, y0 - 3, Z + 1, 7, dunkel); p.r(x0, y0 - 3, Z + 1, 5, gold); p.r(x0, y0 - 3, Z + 1, 1, hell); }
+      else { p.r(x0 - 3, y0, 7, Z + 1, dunkel); p.r(x0 - 3, y0, 5, Z + 1, gold); p.r(x0 - 3, y0, 1, Z + 1, hell); }
+    }
+    for (let i = 1; i < k.length - 1; i++) { p.circ(mx(k[i]), my(k[i]), 4, gold); p.px(mx(k[i]) - 2, my(k[i]) - 2, hell); }
+    if (k.length > 1) {
+      // Bart: Block quer zum Schaft mit zwei Zähnen
+      const t = k[k.length - 1], v = k[k.length - 2], x = mx(t), y = my(t), quer = t.x === v.x;
+      if (quer) { p.r(x - 3, y - 4, 13, 9, dunkel); p.r(x - 3, y - 4, 12, 8, gold); p.r(x + 2, y + 4, 3, 4, gold); p.r(x + 7, y + 4, 3, 3, gold); p.r(x - 3, y - 4, 12, 1, hell); }
+      else { p.r(x - 4, y - 3, 9, 13, dunkel); p.r(x - 4, y - 3, 8, 12, gold); p.r(x + 4, y + 2, 4, 3, gold); p.r(x + 4, y + 7, 3, 3, gold); p.r(x - 4, y - 3, 1, 12, hell); }
+    }
+    {
+      // Reide (Griff): goldener Ring mit Loch und kleinem Funkeln
+      const h = k[0], x = mx(h), y = my(h), biss = M.phase === 'biss' && Math.floor(M.t * 8) % 2 === 0;
+      p.circ(x, y, 10, biss ? '#ff6a5a' : dunkel); p.circ(x, y, 9, biss ? '#ff8a7a' : gold); p.circ(x, y, 4, '#0e2238');
+      p.px(x - 5, y - 5, hell); p.px(x - 4, y - 6, hell); p.px(x - 6, y - 4, hell);
+      if (Math.floor(time * 3) % 4 === 0) p.px(x + 6, y - 6, '#ffffff');
+    }
+    if (M.blitz && G.time - M.blitz.t0 < 0.6) {
+      const f = (G.time - M.blitz.t0) / 0.6; c.strokeStyle = 'rgba(255,230,140,' + (1 - f).toFixed(2) + ')'; c.lineWidth = 2;
+      c.beginPath(); c.arc(mx(M.blitz), my(M.blitz), 6 + f * 22, 0, Math.PI * 2); c.stroke(); c.lineWidth = 1;
+    }
+    const msg = M.phase === 'warten' ? 'Drück eine Richtung – dann gleitet der Schlüssel los.' : M.phase === 'biss' ? 'Der Schlüssel hat sich in sich selbst verhakt! Noch einmal von vorn.' : M.phase === 'fertig' ? 'Alle ' + S.ziel + ' Schlösser offen – das Eis bricht!' : 'Sammle die Schlösser ein. Nicht in den eigenen Schaft beißen!';
+    R.text(msg, cx, oy + H + 20, { size: 12, align: 'center', weight: 700, color: M.phase === 'biss' ? '#ff9a7a' : M.phase === 'fertig' ? '#9ae07a' : '#f4ead8' });
+    R.text('◀ ▶ ▲ ▼ lenken · Am Rand geht es auf der anderen Seite weiter · B: aufhören', cx, oy + H + 38, { size: 10, align: 'center', color: '#8a8070' });
   },
   zahlenschloss(G, M, time) {
     const c = R.ctx, p = Pen(c), cx = VIEW_W / 2, cy = 210, P = M.raetsel, idx = Math.min(M.round, P.schloesser.length - 1), S = P.schloesser[idx];
