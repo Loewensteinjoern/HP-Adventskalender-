@@ -42,9 +42,11 @@ function kampfNeu(gruppeId, opt) {
     energie: clamp(isNum(opt.energie) ? opt.energie : emax, 0, emax), emax,
     kakao: clamp(isNum(opt.kakao) ? opt.kakao : KAKAO_START, 0, KAKAO_MAX),
     kochen: 0, eingefroren: false, mut: 0, runde: 1, ende: null, kraft: opt.kraft || 0,
-    zauber: opt.zauber || [], diego: opt.diego !== false, joern: opt.joern !== false,
+    zauber: opt.zauber || [], diego: opt.diego !== false, joern: opt.joern !== false, helfer: opt.helfer || 'joern',
   };
 }
+// Wer Charly im Kampf hilft (sonst Jörn): in der Frostnacht Lotte mit Kräutertee statt Kakao
+function kampfText(F, key) { const T = DATA.kampf.texte; return (F && F.helfer && F.helfer !== 'joern' && T[key + '_' + F.helfer]) || T[key]; }
 function kampfLebend(F) { return F.gegner.filter(e => e.kraft > 0); }
 const gName = e => DATA.kampf.gegner[e.id].name;
 const fill = (s, e) => s.replace(/\{name\}/g, e ? gName(e) : '');
@@ -58,9 +60,10 @@ function kampfAktionen(F) {
     charly('schneeball', 'Schneeball', true, ''),
   ];
   if (F.joern) {
-    a.push({ art: 'kakao', label: 'Kakao (' + F.kakao + ')', wer: 'joern', ok: F.kakao > 0 && !F.kochen, warum: F.kochen ? T.warum_kocht : T.warum_kakao });
-    a.push({ art: 'kochen', label: 'Kakao kochen', wer: 'joern', ok: !F.kochen && F.kakao < KAKAO_MAX, warum: F.kochen ? T.warum_kocht : T.warum_voll });
-    a.push({ art: 'mut', label: 'Mut zusprechen', wer: 'joern', ok: !F.kochen && F.energie > 0, warum: F.kochen ? T.warum_kocht : T.warum_mut });
+    const h = F.helfer || 'joern', tx = k => kampfText(F, k), tee = h === 'lotte';
+    a.push({ art: 'kakao', label: (tee ? 'Kräutertee (' : 'Kakao (') + F.kakao + ')', wer: h, ok: F.kakao > 0 && !F.kochen, warum: F.kochen ? tx('warum_kocht') : tx('warum_kakao') });
+    a.push({ art: 'kochen', label: tee ? 'Tee kochen' : 'Kakao kochen', wer: h, ok: !F.kochen && F.kakao < KAKAO_MAX, warum: F.kochen ? tx('warum_kocht') : tx('warum_voll') });
+    a.push({ art: 'mut', label: 'Mut zusprechen', wer: h, ok: !F.kochen && F.energie > 0, warum: F.kochen ? tx('warum_kocht') : tx('warum_mut') });
   }
   if (F.diego) a.push({ art: 'bellen', label: 'Bellen', wer: 'diego', ok: true }, { art: 'schnueffeln', label: 'Schnüffeln', wer: 'diego', ok: true });
   a.push({ art: 'flucht', label: 'Zurückziehen', wer: 'charly', ok: F.flucht, warum: T.keine_flucht });
@@ -110,11 +113,11 @@ function kampfZug(F, akt, rnd) {
       F.kakao--;
       const w = Math.min(R.kakaoWaerme, F.max - F.waerme), e = Math.min(R.kakaoEnergie, F.emax - F.energie);
       F.waerme += w; F.energie += e;
-      ev.push({ wer: 'joern', text: K.texte.kakao.replace('{w}', String(w)).replace('{e}', String(e)), fx: 'kakao', heil: w, energie: e });
+      ev.push({ wer: F.helfer, text: kampfText(F, 'kakao').replace('{w}', String(w)).replace('{e}', String(e)), fx: 'kakao', heil: w, energie: e });
       break;
     }
-    case 'kochen': F.kochen = R.kochRunden; ev.push({ wer: 'joern', text: K.texte.kochen, fx: 'kochen' }); break;
-    case 'mut': F.mut = R.mutRunden; ev.push({ wer: 'joern', text: K.texte.mut, fx: 'mut' }); break;
+    case 'kochen': F.kochen = R.kochRunden; ev.push({ wer: F.helfer, text: kampfText(F, 'kochen'), fx: 'kochen' }); break;
+    case 'mut': F.mut = R.mutRunden; ev.push({ wer: F.helfer, text: kampfText(F, 'mut'), fx: 'mut' }); break;
     case 'bellen':
       if (ziel.immun) { ev.push({ wer: 'diego', text: fill(K.texte.bellen_immun, ziel), fx: 'bellen', ziel: ziel.nr }); break; }
       ziel.aus = Math.max(ziel.aus, 1); ev.push({ wer: 'diego', text: fill(K.texte.bellen, ziel), fx: 'bellen', ziel: ziel.nr }); break;
@@ -127,7 +130,7 @@ function kampfZug(F, akt, rnd) {
       });
       break;
     }
-    case 'flucht': F.ende = 'flucht'; ev.push({ wer: '', text: K.texte.flucht, fx: 'flucht' }); return ev;
+    case 'flucht': F.ende = 'flucht'; ev.push({ wer: '', text: kampfText(F, 'flucht'), fx: 'flucht' }); return ev;
     default: return ev;
   }
   F.eingefroren = false;
@@ -147,7 +150,10 @@ function kampfZug(F, akt, rnd) {
       const geschuetzt = F.mut > 0 && dmg > 0;
       if (geschuetzt) dmg = Math.max(0, dmg - R.mutSchutz);
       F.waerme = Math.max(0, F.waerme - dmg);
-      ev.push({ wer: '', text: fill(pickOne(T.angriffe, rnd), e) + (geschuetzt ? ' ' + K.texte.geschuetzt : '') + (dmg ? ' ' + K.texte.kalt.replace('{n}', String(dmg)) : ''), fx: 'angriff', von: e.nr, schaden: dmg });
+      // Frostschatten stehlen Wärme: was Charly verliert, macht sie selbst stärker
+      const heil = T.stehlen && dmg > 0 ? Math.min(T.stehlen, e.max - e.kraft) : 0;
+      e.kraft += heil;
+      ev.push({ wer: '', text: fill(pickOne(T.angriffe, rnd), e) + (geschuetzt ? ' ' + kampfText(F, 'geschuetzt') : '') + (dmg ? ' ' + K.texte.kalt.replace('{n}', String(dmg)) : '') + (heil ? ' ' + fill(T.stiehlt || '', e) : ''), fx: 'angriff', von: e.nr, schaden: dmg });
     }
     if (F.waerme <= 0) { F.ende = 'kalt'; ev.push({ wer: '', text: K.texte.erfroren, fx: 'kalt' }); }
   });
@@ -162,7 +168,7 @@ function kochFertig(F, ev, sofort) {
   F.kochen = sofort ? 0 : F.kochen - 1;
   if (F.kochen) return;
   const plus = Math.min(DATA.kampf.regeln.kochMenge, KAKAO_MAX - F.kakao); F.kakao += plus;
-  ev.push({ wer: 'joern', text: DATA.kampf.texte.kakao_fertig.replace('{n}', String(plus)), fx: 'kakao_fertig', kakaoPlus: plus });
+  ev.push({ wer: F.helfer || 'joern', text: kampfText(F, 'kakao_fertig').replace('{n}', String(plus)), fx: 'kakao_fertig', kakaoPlus: plus });
 }
 
 // Zufällige Begegnung für eine Karte und einen Tag (gewichtete Auswahl)

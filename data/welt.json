@@ -1,5 +1,5 @@
 {
- "version": "0.17 · Woche 3 Beginn (Tag 13–14)",
+ "version": "0.18 · Woche 3 (Tag 13–15)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -163,6 +163,79 @@
     "flag:q14_flamme_bernfuchs",
     "!flag:q14_feier"
    ]
+  },
+  {
+   "szene": "q15_auftakt",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q15",
+    "!flag:q15_auftakt"
+   ]
+  },
+  {
+   "szene": "q15_halle",
+   "if": [
+    "map:grosse_halle",
+    "quest:Q15",
+    "flag:q15_auftakt",
+    "!flag:q15_auftrag"
+   ]
+  },
+  {
+   "szene": "q15_bernfuchs_da",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q15",
+    "flag:q15_auftrag",
+    "!flag:q15_bernfuchs_da"
+   ]
+  },
+  {
+   "szene": "q15_tannenhirsch_da",
+   "if": [
+    "map:tannenhirsch",
+    "quest:Q15",
+    "flag:q15_auftrag",
+    "!flag:q15_tannenhirsch_da"
+   ]
+  },
+  {
+   "szene": "q15_eisvogel_da",
+   "if": [
+    "map:eisvogel",
+    "quest:Q15",
+    "flag:q15_auftrag",
+    "!flag:q15_eisvogel_da"
+   ]
+  },
+  {
+   "szene": "q15_sternbaer_da",
+   "if": [
+    "map:sternbaer",
+    "quest:Q15",
+    "flag:q15_auftrag",
+    "!flag:q15_sternbaer_da"
+   ]
+  },
+  {
+   "szene": "q15_flucht",
+   "if": [
+    "quest:Q15",
+    "flag:q15_kamin_bernfuchs",
+    "flag:q15_kamin_tannenhirsch",
+    "flag:q15_kamin_eisvogel",
+    "flag:q15_kamin_sternbaer",
+    "!flag:q15_klirr_flieht"
+   ]
+  },
+  {
+   "szene": "q15_boss",
+   "if": [
+    "map:grosse_halle",
+    "quest:Q15",
+    "flag:q15_klirr_flieht",
+    "!flag:q15_boss_da"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -182,7 +255,8 @@
   "haken_11": "Türchen 11 · Der Schatten am Waldrand",
   "haken_12": "Türchen 12 · Das blaue Licht im Norden",
   "haken_13": "Türchen 13 · Gandalfs Flüstern",
-  "haken_14": "Türchen 14 · Was warm ist"
+  "haken_14": "Türchen 14 · Was warm ist",
+  "haken_15": "Türchen 15 · Das Päckchen im Eis"
  },
  "lotsen": [
   {
@@ -206,11 +280,34 @@
  ],
  "naechte": [
   {
+   "szene": "nacht_q15",
+   "if": [
+    "map:gemeinschaftsraum",
+    "follower:lotte",
+    "flag:q15_klirr"
+   ]
+  },
+  {
    "szene": "nacht_q08",
    "if": [
     "map:gemeinschaftsraum",
     "follower:mailo"
    ]
   }
- ]
+ ],
+ "frostnacht": {
+  "if": [
+   "flag:q15_dunkel"
+  ],
+  "maps": [
+   "gemeinschaftsraum",
+   "grosse_halle",
+   "tannenhirsch",
+   "eisvogel",
+   "sternbaer",
+   "gang_tannenhirsch",
+   "gang_eisvogel",
+   "gang_sternbaer"
+  ]
+ }
 }

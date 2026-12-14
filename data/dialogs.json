@@ -465,13 +465,13 @@
  "lotte_1": [
   [
    "lotte",
-   "Ich hab drei Bücher über Phönixe gefunden. In allen fehlt genau das Kapitel über den Winter. Merkwürdig, oder?"
+   "Weißt du, was das Schönste an Rätseln ist? Der Moment kurz bevor man's versteht."
   ]
  ],
  "lotte_2": [
   [
    "lotte",
-   "Diego hat mir vorhin ein Lesezeichen geklaut. Ich glaube, er wollte nur helfen."
+   "Diego hat mir vorhin die Pfote gegeben. Ich glaube, er mag mich."
   ]
  ],
  "q02_start": [
@@ -6156,6 +6156,604 @@
   [
    "raureif",
    "„Was warm ist, nehme ich.“"
+  ]
+ ],
+ "morgen_15_a": [
+  [
+   "",
+   "15. Dezember. Draußen heult der Wind ums Schloss. Diego gähnt – und hebt dann witternd die Nase."
+  ],
+  [
+   "charly",
+   "Jörn? … Jörn?"
+  ]
+ ],
+ "morgen_15_b": [
+  [
+   "",
+   "Auf dem Tisch liegt ein Zettel in Jörns Schrift:"
+  ],
+  [
+   "",
+   "„Guten Morgen! Ich muss heute etwas Wichtiges erledigen – frag nicht, ist eine Überraschung. Heute Abend bin ich zurück. J.“"
+  ],
+  [
+   "charly",
+   "Eine Überraschung? Was hat er denn bloß vor …"
+  ]
+ ],
+ "q15_start": [
+  [
+   "",
+   "Wie still es ohne Jörn ist. Und wie kalt es plötzlich wird …"
+  ]
+ ],
+ "q15_auftakt_1": [
+  [
+   "",
+   "Ein eisiger Hauch fährt durch den Gemeinschaftsraum. Das Kaminfeuer sinkt in sich zusammen, bis nur noch blaue Glut glimmt."
+  ],
+  [
+   "",
+   "An den Fenstern wachsen Eisblumen – so schnell, dass man zusehen kann."
+  ],
+  [
+   "charly",
+   "Die Flamme gestern … sie ist blau geworden. Hat das hiermit zu tun?"
+  ]
+ ],
+ "q15_auftakt_2": [
+  [
+   "lotte",
+   "Charly! Gut, dass du wach bist! Bei uns in Eisvogel ist es genauso – alle Feuer gehen aus."
+  ],
+  [
+   "lotte",
+   "Sternwald ruft alle in die Große Halle. Wo ist denn Jörn?"
+  ],
+  [
+   "charly",
+   "Weg. Er hat nur einen Zettel dagelassen."
+  ],
+  [
+   "lotte",
+   "Dann komme ich mit dir. Allein geht heute keiner durchs Schloss."
+  ]
+ ],
+ "q15_auftakt_3": [
+  [
+   "",
+   "Lotte geht jetzt mit Charly – und hilft im Kampf mit Kräutertee statt Kakao."
+  ],
+  [
+   "lotte",
+   "Komm, in die Große Halle!"
+  ]
+ ],
+ "q15_lotte_halle": [
+  [
+   "lotte",
+   "In die Große Halle, schnell – Sternwald wartet."
+  ]
+ ],
+ "q15_lotte_kamine": [
+  [
+   "lotte",
+   "Vier Kamine, vier Kuppeln. Bernfuchs ist bei euch im Gemeinschaftsraum, die anderen erreichen wir über die Geheimgänge von gestern: Porträtgalerie, Eulenturm, Uhrenturm."
+  ],
+  [
+   "lotte",
+   "Und wo Klirr seine Finger im Spiel hat, müssen wir erst seinen Streich rückgängig machen."
+  ]
+ ],
+ "q15_lotte_boss": [
+  [
+   "lotte",
+   "Klirr sitzt in der dunklen Großen Halle. Licht ist das Einzige, was ihm schadet …"
+  ]
+ ],
+ "lotte_nacht": [
+  [
+   "lotte",
+   "Ich bleibe heute bei dir, Charly. Nur zur Sicherheit."
+  ]
+ ],
+ "q15_halle_1": [
+  [
+   "",
+   "Die Große Halle liegt im Dunkeln. Keine Kerze brennt, und die vier Hausflammen flackern blau. Nur Sternwalds Zauberstab gibt ein kleines Licht."
+  ]
+ ],
+ "q15_halle_2": [
+  [
+   "sternwald",
+   "Ihr spürt es alle: Das ist die Frostnacht. Die blaue Flamme hat Raureif ein Tor geöffnet – und jetzt kriecht seine Kälte durch die Mauern."
+  ]
+ ],
+ "q15_halle_3": [
+  [
+   "sternwald",
+   "Løvestein wird von vier alten Herdfeuern gewärmt – den Kaminen der vier Häuser. Solange sie brennen, hält das Schloss. Aber sie werden schwächer. Seht selbst."
+  ]
+ ],
+ "q15_halle_4": [
+  [
+   "sternwald",
+   "Bei Tannenhirsch streichen Frostschatten um das Feuer. Sie trinken seine Wärme."
+  ]
+ ],
+ "q15_halle_5": [
+  [
+   "sternwald",
+   "Bei Eisvogel liegt der Kamin unter Eis, mit Schlössern versiegelt."
+  ]
+ ],
+ "q15_halle_6": [
+  [
+   "sternwald",
+   "Bei Sternbär sind alle Wachkerzen am Kamin ausgeblasen. Und jemand hat dabei gekichert."
+  ]
+ ],
+ "q15_halle_7": [
+  [
+   "sternwald",
+   "Und euer eigenes Feuer, Charly, glimmt nur noch."
+  ]
+ ],
+ "q15_halle_8": [
+  [
+   "klirr",
+   "Hihi! Kalt, kälter, am kältesten! Ich puste sie alle aus, eins nach dem andern!"
+  ]
+ ],
+ "q15_halle_9": [
+  [
+   "lotte",
+   "Was war DAS?"
+  ],
+  [
+   "sternwald",
+   "Klirr. Ein Frostpoltergeist. Er lebt von Kälte und Dunkelheit – und Licht kann er nicht ausstehen. Ich fürchte, Raureif hat ihn uns geschickt."
+  ]
+ ],
+ "q15_halle_10": [
+  [
+   "sternwald",
+   "Charly, du kennst Custodia. Leg um jeden der vier Kamine eine Schutzkuppel. Dann kann Klirr sie nicht mehr ausblasen."
+  ],
+  [
+   "sternwald",
+   "Lotte, du gehst mit ihr. Ich halte am Haupttor die Kälte auf, solange ich kann."
+  ]
+ ],
+ "q15_halle_11": [
+  [
+   "lotte",
+   "Fangen wir mit eurem Kamin bei Bernfuchs an. Dann die anderen – durch die Geheimgänge von gestern."
+  ]
+ ],
+ "q15_bernfuchs_da": [
+  [
+   "lotte",
+   "Da! Er hat im Kamin gesessen und in die Glut gepustet!"
+  ],
+  [
+   "klirr",
+   "Hihi! Ihr findet mich nie!"
+  ],
+  [
+   "charly",
+   "Jetzt aber schnell – bevor die Glut ganz ausgeht."
+  ]
+ ],
+ "q15_kamin_kalt": [
+  [
+   "",
+   "Nur noch blaue Glut. Das Feuer friert."
+  ]
+ ],
+ "q15_k_hinweis": [
+  [
+   "",
+   "Die Glut glimmt schwach und blau. Sie braucht keinen neuen Funken – nur etwas, das die Kälte von ihr fernhält."
+  ]
+ ],
+ "q15_kamin_geschuetzt": [
+  [
+   "",
+   "Hinter einer goldenen Kuppel brennt das Feuer ruhig und warm. Da kommt kein Poltergeist mehr durch."
+  ]
+ ],
+ "q15_kuppel_bernfuchs": [
+  [
+   "",
+   "Eine goldene Kuppel wölbt sich über den Kamin. Dahinter fasst die Glut Mut – erst eine Flamme, dann zwei, dann prasselt das Feuer wieder."
+  ],
+  [
+   "lotte",
+   "Eins von vier! Weiter zu den anderen Häusern."
+  ]
+ ],
+ "q15_tannenhirsch_da": [
+  [
+   "mats",
+   "Charly! Bleib weg vom Kamin – da sind zwei Frostschatten! Jedes Mal, wenn ich hingehe, wird mir eiskalt."
+  ],
+  [
+   "lotte",
+   "Frostschatten stehlen Wärme. Sie sind aus Dunkelheit gemacht … Also müsste gegen sie das Gegenteil helfen."
+  ]
+ ],
+ "q15_mats": [
+  [
+   "mats",
+   "Diese Schatten lassen niemanden an unser Feuer. Mut allein reicht da nicht, glaub mir."
+  ]
+ ],
+ "q15_schatten_warnung": [
+  [
+   "",
+   "Zwei Schatten lösen sich vom Kamin und gleiten lautlos auf Charly zu!"
+  ]
+ ],
+ "q15_schatten_weg": [
+  [
+   "",
+   "Die Frostschatten zerfasern im Licht. Wo sie waren, ist es auf einmal ein bisschen wärmer."
+  ],
+  [
+   "mats",
+   "Wow. Das war mutiger als jeder Mutstein!"
+  ]
+ ],
+ "q15_kamin_schatten": [
+  [
+   "",
+   "Die Frostschatten kreisen um das Feuer. Solange sie da sind, kommt Charly nicht heran."
+  ]
+ ],
+ "q15_kuppel_tannenhirsch": [
+  [
+   "",
+   "Die Kuppel schließt sich, und das Tannenhirsch-Feuer lodert kupferrot auf."
+  ],
+  [
+   "mats",
+   "Danke, Charly! Das vergessen wir dir nicht."
+  ]
+ ],
+ "q15_eisvogel_da_1": [
+  [
+   "klirr",
+   "Sechs Schlösser, sechs Zahlen! Rechnen macht kalt, hihi!"
+  ]
+ ],
+ "q15_eisvogel_da_2": [
+  [
+   "lotte",
+   "Er hat unseren Kamin unter Eis gesetzt! In den Schlössern stecken Zahlenräder – nur die richtige Zahl taut ein Schloss auf."
+  ],
+  [
+   "lotte",
+   "Ich darf dir nichts verraten, das ist Eisvogel-Ehre. Aber ich glaube an dich."
+  ]
+ ],
+ "q15_eisschloss": [
+  [
+   "",
+   "Sechs eisige Schlösser, in jedes ist eine Aufgabe geritzt."
+  ]
+ ],
+ "q15_eis_bricht": [
+  [
+   "",
+   "Das letzte Schloss springt auf. Mit einem Knacken reißt das Eis und rutscht in Brocken vom Kamin."
+  ],
+  [
+   "lotte",
+   "Großartig! Jetzt schnell die Kuppel, bevor er wiederkommt."
+  ]
+ ],
+ "q15_kuppel_eisvogel": [
+  [
+   "",
+   "Hinter der Kuppel flackert ein Feuer in Türkis und Gold auf."
+  ],
+  [
+   "lotte",
+   "Unser Kamin! Danke, Charly."
+  ]
+ ],
+ "q15_sternbaer_da": [
+  [
+   "juna",
+   "Charly! Er hat die vier Wachkerzen ausgeblasen – und der Kamin wird immer kälter."
+  ],
+  [
+   "juna",
+   "Die Wachkerzen wollen genau in der Reihenfolge entzündet werden, in der sie gelöscht wurden. Mit Geduld, eine nach der anderen."
+  ],
+  [
+   "klirr",
+   "Ich mach's dir sogar vor! Aber jedes Mal ein bisschen länger, hihi!"
+  ]
+ ],
+ "q15_kerze_kalt": [
+  [
+   "",
+   "Eine kalte Wachkerze. Der Docht ist von Reif überzogen."
+  ]
+ ],
+ "q15_kerzen_hinweis": [
+  [
+   "",
+   "Der Docht ist vereist und dunkel. Er braucht Licht."
+  ]
+ ],
+ "q15_kerzen_bereit": [
+  [
+   "",
+   "Die Kerze flackert auf – und erlischt sofort wieder. Aus dem Kamin kichert es."
+  ],
+  [
+   "klirr",
+   "Falsche Reihenfolge! Pass auf, ich zeig's dir!"
+  ]
+ ],
+ "q15_kerzen_falsch": [
+  [
+   "",
+   "Die Kerzen zischen und gehen wieder aus."
+  ],
+  [
+   "klirr",
+   "Hihi, daneben! Noch mal von vorn – schau genau hin!"
+  ]
+ ],
+ "q15_kerzen_weiter": [
+  [
+   "",
+   "Die Kerzen brennen einen Atemzug lang – dann pustet Klirr wieder."
+  ],
+  [
+   "juna",
+   "Nicht ärgern, Charly. Jetzt kommt eine längere Folge. Geduld!"
+  ]
+ ],
+ "q15_kerzen_geschafft": [
+  [
+   "",
+   "Alle vier Wachkerzen brennen gleichzeitig. Ihre Wärme zieht in einem goldenen Hauch hinüber zum Kamin."
+  ],
+  [
+   "juna",
+   "Geschafft! Jetzt die Kuppel, damit er nicht wieder pustet."
+  ]
+ ],
+ "q15_kamin_kerzen": [
+  [
+   "",
+   "Der Kamin bleibt kalt, solange die Wachkerzen davor dunkel sind."
+  ]
+ ],
+ "q15_kuppel_sternbaer": [
+  [
+   "",
+   "Die Kuppel legt sich über den Kamin, und das Sternbär-Feuer funkelt silbern."
+  ],
+  [
+   "juna",
+   "Danke. Das war wirklich Geduld."
+  ]
+ ],
+ "q15_flucht_1": [
+  [
+   "",
+   "Aus dem Kamin schießt ein eisblauer Wirbel – Klirr! Er prallt an der goldenen Kuppel ab und kreischt."
+  ]
+ ],
+ "q15_flucht_2": [
+  [
+   "klirr",
+   "Nein, nein, NEIN! Alles warm! Pfui! Dann eben in die Halle – da ist es noch schön dunkel!"
+  ]
+ ],
+ "q15_flucht_3": [
+  [
+   "",
+   "Ein Wirbel aus Reif fegt in die Große Halle. Dann ist es still. Nur zwei Augen leuchten in der Dunkelheit."
+  ]
+ ],
+ "q15_flucht_4": [
+  [
+   "lotte",
+   "Er ist in der Großen Halle! Dort ist es ganz dunkel – das ist sein letztes Versteck."
+  ],
+  [
+   "charly",
+   "Dann holen wir ihn da raus."
+  ]
+ ],
+ "q15_boss_1": [
+  [
+   "klirr",
+   "Ihr schon wieder! Fangt mich doch! Jede Kerze, die ihr anzündet, kipp ich um – und ihre Nachbarn gleich mit, hihi!"
+  ]
+ ],
+ "q15_boss_2": [
+  [
+   "lotte",
+   "Charly, wenn alle Kerzen um ihn herum gleichzeitig hell sind, sitzt er in der Falle. Licht ist das Einzige, was ihm wehtut."
+  ],
+  [
+   "lotte",
+   "Sprich ihn an, wenn du bereit bist."
+  ]
+ ],
+ "q15_klirr_falle": [
+  [
+   "klirr",
+   "Na gut, spielen wir! Ich puste, du zündest – mal sehen, wer zuerst friert!"
+  ],
+  [
+   "",
+   "Luxa auf eine Kerze lässt sie und ihre beiden Nachbarn umkippen: was brennt, geht aus, was aus ist, geht an."
+  ]
+ ],
+ "lichtfalle_abbruch": [
+  [
+   "klirr",
+   "Hihi, aufgegeben? Ich puste alles wieder aus!"
+  ],
+  [
+   "",
+   "Sprich Klirr wieder an, wenn du weitermachen willst. Geschaffte Treffer bleiben."
+  ]
+ ],
+ "q15_sieg_1": [
+  [
+   "",
+   "Ein Ring aus Licht schließt sich um Klirr. Er schrumpft, bis er nicht größer ist als eine Schneeflocke, und zappelt in einer leuchtenden Kugel."
+  ],
+  [
+   "klirr",
+   "Lasst mich raus! Ich hab doch nur … gepustet!"
+  ]
+ ],
+ "q15_sieg_2": [
+  [
+   "charly",
+   "Warum machst du das alles?"
+  ],
+  [
+   "klirr",
+   "Weil's lustig ist! Und weil ich alle Nähte in euren Schutzzaubern kenne – da schlüpf ich schon ewig durch, hihi!"
+  ],
+  [
+   "",
+   "Charly und Lotte sehen sich an."
+  ]
+ ],
+ "q15_sieg_3": [
+  [
+   "sternwald",
+   "Gut gemacht, ihr beiden. Ein Poltergeist in einer Lichtkugel – den nehme ich mit in mein Arbeitszimmer. Da ist es hell und warm. Er wird ganz schnell ganz zahm."
+  ],
+  [
+   "sternwald",
+   "Und jetzt: Licht!"
+  ]
+ ],
+ "q15_sieg_4": [
+  [
+   "sternwald",
+   "Die vier Kamine halten. Die Frostnacht ist gebrochen – für heute. Aber Raureif wird es wieder versuchen."
+  ],
+  [
+   "sternwald",
+   "Hier, Charly. Diese Glut hat die ganze Nacht in meiner Hand gebrannt. Und das gehört an den großen Baum."
+  ]
+ ],
+ "q15_sieg_5": [
+  [
+   "charly",
+   "Das muss ich unbedingt Jörn erzählen … Wo steckt er nur?"
+  ],
+  [
+   "lotte",
+   "Er hat doch gesagt: heute Abend. Bestimmt ist er bald zurück."
+  ]
+ ],
+ "kamin_noch_lotte": [
+  [
+   "lotte",
+   "Schon schlafen gehen? Erst mal schauen, was heute noch zu tun ist. Im Questlog steht es."
+  ]
+ ],
+ "kampf_aufwachen_lotte": [
+  [
+   "",
+   "Alles wird still und kalt …"
+  ],
+  [
+   "",
+   "Als Charly die Augen öffnet, ist es wieder warm. Lotte hat ihr eine Decke umgelegt und reicht ihr einen Becher Kräutertee."
+  ],
+  [
+   "lotte",
+   "Da bist du ja wieder. Wir versuchen es gleich nochmal – ganz in Ruhe."
+  ]
+ ],
+ "q15_niederlage": [
+  [
+   "",
+   "Alles wird still und kalt …"
+  ],
+  [
+   "",
+   "Als Charly die Augen öffnet, sitzt sie vor dem Tannenhirsch-Kamin. Lotte reibt ihr die Hände warm, Mats hält einen Becher Tee."
+  ],
+  [
+   "lotte",
+   "Die Schatten sind noch da. Diesmal mit mehr Licht, ja?"
+  ]
+ ],
+ "nacht_q15": [
+  [
+   "",
+   "Das Feuer im Kamin brennt wieder ruhig. Aber Jörns Sessel bleibt leer."
+  ],
+  [
+   "charly",
+   "Er wollte doch heute Abend zurück sein …"
+  ],
+  [
+   "lotte",
+   "Ich bleibe heute Nacht hier, falls Klirr – oder sonst jemand – wiederkommt. Schlaf ruhig, Charly."
+  ]
+ ],
+ "haken_15_a": [
+  [
+   "",
+   "Spät in der Nacht. Durch den dunklen Arkadengang huscht jemand, ein Päckchen fest unter dem Arm. Jörn – auf dem Weg zur Hütte."
+  ]
+ ],
+ "haken_15_b": [
+  [
+   "joern",
+   "Nein. Das ist nicht für dich."
+  ],
+  [
+   "raureif",
+   "„Du hast etwas Warmes bei dir. Ich nehme es.“"
+  ]
+ ],
+ "haken_15_c": [
+  [
+   "",
+   "Wo eben noch Jörn stand, glitzert eine Gestalt aus Eis. Das Päckchen hält er noch immer fest in den Händen."
+  ]
+ ],
+ "haken_15_d": [
+  [
+   "",
+   "Leise Pfoten im Schnee. Diego hat ihn gefunden. Er legt sich neben Jörn und rührt sich nicht mehr."
+  ]
+ ],
+ "joern_eis": [
+  [
+   "",
+   "Jörn ist zu Eis erstarrt. In den Händen hält er ein Päckchen mit einer goldenen Schleife."
+  ],
+  [
+   "charly",
+   "Jörn … halt durch. Ich hol dich da raus. Versprochen."
+  ]
+ ],
+ "q15_sternwald": [
+  [
+   "sternwald",
+   "Vier Kamine, vier Kuppeln, Charly. Ich halte hier die Kälte auf. Du schaffst das."
   ]
  ]
 }

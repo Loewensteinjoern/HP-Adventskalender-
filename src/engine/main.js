@@ -93,6 +93,7 @@ function boot() {
         istScholle: schollenIstScholle(G.mini.row),
         frei: schollenIstScholle(G.mini.row) ? Array.from({ length: SCHOLLEN.COLS }, (_, c) => schollenDeckt(G.mini.raetsel, G.mini.row, c, G.mini.tWasser, G.mini.tempoFaktor)) : null } : null,
       zahlenschloss: G.mini.type === 'zahlenschloss' ? { round: G.mini.round, von: G.mini.raetsel.schloesser.length, digits: G.mini.digits.slice(), active: G.mini.active, phase: G.mini.phase, code: G.mini.raetsel.schloesser[G.mini.round] ? G.mini.raetsel.schloesser[G.mini.round].code : null } : null,
+      lichtfalle: G.mini.type === 'lichtfalle' ? { phase: G.mini.phase, step: G.mini.step, an: G.mini.an.slice(), sel: G.mini.sel, klirr: G.mini.klirr, zuege: G.mini.zuege, tipp: G.mini.tipp, loesung: G.mini.step === 'spiel' ? lfLoesung(G.mini.ph, G.mini.an) : null, form: G.mini.ph.form, w: G.mini.ph.w || 0, n: lfAnzahl(G.mini.ph) } : null,
       labyrinth: G.mini.type === 'labyrinth' ? { level: G.mini.level, von: G.mini.raetsel.ebenen.length, pos: Object.assign({}, G.mini.pos), cell: Object.assign({}, G.mini.cell), next: G.mini.next && Object.assign({}, G.mini.next), dir: G.mini.dir, queue: G.mini.queue.slice(), prog: G.mini.prog, rolling: G.mini.rolling, phase: G.mini.phase, result: G.mini.result, ebene: G.mini.raetsel.ebenen[G.mini.level] } : null } : null);
     window.__miniBot = an => { G.miniBot = !!an; };
     window.__fernrohrBlick = (az, alt) => { if (G.mini && G.mini.type === 'fernrohr') G.mini.v = { az, alt }; };

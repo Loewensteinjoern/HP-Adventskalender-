@@ -318,7 +318,41 @@ function drawWichtWache(dir, fr) {
   outline(c, '#0a1626');
   return c;
 }
-const ANIMALS = { diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
+// Klirr, der Frostpoltergeist: ein frecher, halb durchsichtiger Spukgeist mit Eiszapfen-Zipfelmütze und
+// klirrenden Eiszapfen am Saum. Schwebt (wippt auf und ab), grinst breit.
+function drawKlirr(dir, fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0, dx = dir === 'left' ? -2 : dir === 'right' ? 2 : 0;
+  // Saum mit Zipfeln und Eiszapfen
+  const zipfel = b ? [[6, 31], [12, 33], [18, 31], [24, 33]] : [[7, 33], [13, 31], [19, 33], [25, 31]];
+  zipfel.forEach(([x, y]) => { p.r(x, y - 6, 4, 6, 'rgba(214,236,255,0.82)'); p.r(x + 1, y, 2, 2, 'rgba(214,236,255,0.6)'); p.r(x + 1, y + 2, 1, 3, '#eaf8ff'); });
+  // Körper (Laken)
+  for (let y = 12; y < 30; y++) { const w = Math.round(8 + (y - 12) * 0.35); p.r(16 - w, y, w * 2, 1, 'rgba(214,236,255,0.86)'); }
+  p.ell(16, 13, 9, 8, 'rgba(226,242,255,0.92)');
+  p.r(9, 16, 2, 10, 'rgba(255,255,255,0.5)');
+  // Ärmchen, eins winkt frech
+  p.r(4, 18 + b, 5, 3, 'rgba(214,236,255,0.85)'); p.r(23, 14 - b, 5, 3, 'rgba(214,236,255,0.85)'); p.r(26, 11 - b, 2, 3, 'rgba(214,236,255,0.85)');
+  if (dir !== 'up') {
+    // große Augen, schräg und listig
+    p.ell(12 + dx, 13, 3, 3, '#0e1a34'); p.ell(20 + dx, 13, 3, 3, '#0e1a34');
+    p.px(13 + dx, 12, '#bfe6ff'); p.px(21 + dx, 12, '#bfe6ff');
+    p.r(9 + dx, 9, 5, 1, '#5a7aa8'); p.r(18 + dx, 9, 5, 1, '#5a7aa8');
+    // breites Grinsen mit einem Zahn
+    p.r(11 + dx, 18, 10, 2, '#0e1a34'); p.px(10 + dx, 17, '#0e1a34'); p.px(21 + dx, 17, '#0e1a34'); p.r(14 + dx, 18, 2, 1, '#ffffff');
+  }
+  // Zipfelmütze aus Eis, schief
+  p.r(11, 5, 10, 2, '#9cc8ec'); p.r(13, 3, 7, 2, '#cfeaff'); p.r(16, 1, 4, 2, '#eaf8ff'); p.r(19, 0, 3, 1, '#ffffff'); p.px(22, 1, '#ffffff');
+  outline(c, 'rgba(70,110,170,0.9)');
+  return c;
+}
+// Frostschatten in der Welt: wie im Kampf, aber zur Seite gedreht
+function drawFrostschattenWelt(dir, fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0;
+  for (let y = 10; y < 38; y++) { const w = Math.round(5 + (y - 10) * 0.35 + Math.sin(y * 0.8 + b * 2) * 1.2); p.r(16 - w, y, w * 2, 1, y < 22 ? 'rgba(14,16,34,0.95)' : 'rgba(20,22,44,' + (0.9 - (y - 22) * 0.04).toFixed(2) + ')'); }
+  p.ell(16, 10 + b, 6, 6, '#0e1024');
+  if (dir !== 'up') { const ex = dir === 'left' ? -2 : dir === 'right' ? 2 : 0; p.r(12 + ex, 10 + b, 2, 2, '#bfe6ff'); p.r(18 + ex, 10 + b, 2, 2, '#bfe6ff'); }
+  return c;
+}
+const ANIMALS = { klirr: drawKlirr, frostschatten: drawFrostschattenWelt, diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
 
 // Charly von der Seite für den Blüten-Lauf (läuft nach rechts, Blüte in der Hand), 44×48, Fußsohle auf Zeile 47
 // pose: 'lauf' (fr 0–3), 'sprung', 'duck' (fr 0–1). Trefferbox: stehend ab x 14 (16 breit), geduckt ab x 12 (22 breit)

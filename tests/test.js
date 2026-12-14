@@ -380,6 +380,26 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(P.tempo && P.tempo.length === P.ebenen.length && P.tempo.every(t => t <= 2.5), 'Q14 Sternbär: die Kugel rollt gemächlich (höchstens 2,5 Felder je Sekunde)');
 }
 
+// Q15 Die Frostnacht: Lichtfalle (Kerzen kippen mit Nachbarn), Eisschloss, Frostschatten mit Lotte als Helferin
+{
+  const P = D.puzzles.q15_lichtfalle;
+  ok(C.lfNachbarn({ form: 'ring', n: 5 }, 0).sort().join() === '0,1,4', 'Lichtfalle: im Ring kippt eine Kerze sich und ihre beiden Nachbarn');
+  ok(C.lfNachbarn({ form: 'gitter', w: 3, h: 3 }, 4).sort().join() === '1,3,4,5,7', 'Lichtfalle: im Kronleuchter kippt die Mitte ein Kreuz');
+  const mins = P.phasen.map(ph => C.lfMinZuege(ph, C.lfStart(ph)));
+  ok(P.phasen.length >= 3 && mins.every(z => z >= 2), 'Lichtfalle: mindestens drei Phasen, keine in einem Zug lösbar (' + mins.join(', ') + ')');
+  ok(P.phasen.every(ph => { let an = C.lfStart(ph); C.lfLoesung(ph, an).forEach(i => { an = C.lfDruecke(ph, an, i); }); return C.lfFertig(an); }), 'Lichtfalle: die vorgeschlagene Lösung zündet wirklich alle Kerzen');
+  ok(P.phasen.every(ph => { const an = C.lfStart(ph), k = C.lfKlirrPlatz(ph, an, 0); return k >= 0 && !an[k]; }), 'Lichtfalle: Klirr sitzt immer auf einer dunklen Kerze');
+  const Z = D.puzzles.q15_eisschloss, pw = (b, e, m) => { let r = 1; for (let i = 0; i < e; i++) r = r * b % m; return r; };
+  let a = 2; for (let i = 1; i < 9; i++) a = 2 * a + 1;
+  const soll = [pw(7, 2026, 100), 360 / (180 - 156), Math.sqrt(121), 10 * 7 / 2, a % 100, 12 - 2];
+  ok(Z.schloesser.length >= 6 && Z.schloesser.every((s, i) => s.code === soll[i]), 'Eisschloss: alle sechs Codes nachgerechnet (' + soll.join(', ') + ')');
+  const K = D.puzzles.q15_kerzen;
+  ok(K.runden.map(r => r.length).join() === '4,5,6,8', 'Q15 Wachkerzen: vier Durchgänge mit 4, 5, 6, 8 Tönen');
+  const F = C.kampfNeu('q15_schatten', { helfer: 'lotte', kakao: 0 });
+  ok(F.helfer === 'lotte' && C.kampfAktionen(F).find(x => x.art === 'kochen').label.indexOf('Tee') >= 0, 'Frostnacht: Lotte hilft im Kampf und kocht Tee statt Kakao');
+  ok(D.kampf.gegner.frostschatten.schwaeche === 'luxa', 'Frostschatten: Schwäche ist Luxa (hat Charly schon seit Tag 2)');
+}
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);

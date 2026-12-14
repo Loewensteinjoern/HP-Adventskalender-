@@ -1486,7 +1486,10 @@
      "dialog": "federleicht_1"
     }
    ],
-   "turn": true
+   "turn": true,
+   "if": [
+    "!flag:q15_dunkel"
+   ]
   },
   {
    "char": "sternwald",
@@ -1623,11 +1626,43 @@
    "y": 3,
    "dir": "down",
    "if": [
-    "flag:q14_fest"
+    "flag:q14_fest",
+    "!flag:q15_sternwald_weg"
    ],
    "talk": [
     {
+     "if": [
+      "quest:Q15",
+      "flag:q15_auftrag",
+      "!flag:q15_klirr"
+     ],
+     "dialog": "q15_sternwald"
+    },
+    {
      "dialog": "q14_sternwald_wege"
+    }
+   ]
+  },
+  {
+   "char": "klirr",
+   "x": 12,
+   "y": 8,
+   "dir": "down",
+   "if": [
+    "quest:Q15",
+    "flag:q15_boss_da",
+    "!flag:q15_klirr"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_klirr_falle",
+     "minigame": {
+      "type": "lichtfalle",
+      "raetsel": "q15_lichtfalle"
+     },
+     "win": {
+      "szene": "q15_sieg"
+     }
     }
    ]
   }

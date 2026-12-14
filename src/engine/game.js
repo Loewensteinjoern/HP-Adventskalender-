@@ -103,8 +103,8 @@ const G = {
   },
   tagEndeFrage() {
     const s = this.save;
-    if (s.tagEnde) return DLG.show([['joern', 'Für heute ist Schluss. ' + this.naechstesTuerchen()]], () => this.next());
-    if (!this.tagesAufgabeFertig()) return this.say(s.tag === 0 ? 'kamin_prolog_noch' : 'kamin_noch');
+    if (s.tagEnde) return DLG.show([[this.helfer() || '', 'Für heute ist Schluss. ' + this.naechstesTuerchen()]], () => this.next());
+    if (!this.tagesAufgabeFertig()) return this.say(s.tag === 0 ? 'kamin_prolog_noch' : this.helferDialog('kamin_noch'));
     this.frageStellen(s.tag === 0 ? 'Den ersten Tag beenden?' : 'Türchen ' + s.tag + ' beenden?', ['Ja, gute Nacht', 'Noch nicht'], r => { if (r === 0) this.tagBeenden(); else this.next(); });
   },
   tagBeenden() {
@@ -140,7 +140,7 @@ const G = {
     // Tag 1 beginnt mit der Szene am Tor (Raureifs Schrift, Legende der Splitter).
     // Beim ersten Morgen erklärt Jörn danach den Baumschmuck, später nur ein kurzer Hinweis.
     const erklaeren = !s.flags.erklaert_schmuck; s.flags.erklaert_schmuck = true;
-    SZ.start(s.tag === 1 ? 'tor_1' : 'morgen', () => {
+    SZ.start(s.tag === 1 ? 'tor_1' : DATA.szenen['morgen_' + s.tag] ? 'morgen_' + s.tag : 'morgen', () => {
       const q = this.questFuerTag(s.tag);
       const los = () => { this.banner('Türchen ' + s.tag + ' ist offen' + (q ? ': ' + q.title : '!')); AU.sfx('tuerchen'); this.questStarts(); this.next(); };
       if (erklaeren) DLG.show(this.lines('schmuck_erklaerung'), los); else los();
@@ -441,9 +441,16 @@ const G = {
     const s = this.save; this.kampfTalk = talk;
     this.mode = 'kampf'; this.bubble = null; this.trail = null;
     AU.sfx('kampf'); AU.playMusic('kampf');
-    KB.start(gruppe, { kulisse: (DATA.kampf.gruppen[gruppe] || {}).kulisse || DATA.maps[this.mapId].kulisse || null, max: waermeMax(s), waerme: s.waerme, energie: s.energie, kakao: s.kakao, kraft: s.kraft, zauber: this.spells(), diego: s.followers.indexOf('diego') >= 0, joern: s.followers.indexOf('joern') >= 0 },
+    const helfer = this.helfer();
+    KB.start(gruppe, { kulisse: (DATA.kampf.gruppen[gruppe] || {}).kulisse || DATA.maps[this.mapId].kulisse || null, max: waermeMax(s), waerme: s.waerme, energie: s.energie, kakao: s.kakao, kraft: s.kraft, zauber: this.spells(), diego: s.followers.indexOf('diego') >= 0, joern: !!helfer, helfer: helfer || 'joern' },
       (ende, F) => this.endFight(ende, F, talk));
   },
+  // Wer Charly begleitet und im Kampf hilft: Jörn, in der Frostnacht Lotte (Kräutertee statt Kakao)
+  helfer() { const f = this.save.followers; return f.indexOf('joern') >= 0 ? 'joern' : f.indexOf('lotte') >= 0 ? 'lotte' : null; },
+  // Dialog-Variante, wenn Lotte statt Jörn dabei ist (z. B. kamin_noch_lotte)
+  helferDialog(id) { const h = this.helfer(); return h && h !== 'joern' && DATA.dialogs[id + '_' + h] ? id + '_' + h : id; },
+  // Frostnacht: in diesen Räumen ist es dunkel und kalt (welt.json "frostnacht")
+  frostnacht() { const F = DATA.welt.frostnacht; return !!F && !!this.save && F.maps.indexOf(this.mapId) >= 0 && condsOk(F.if, this.ctx()); },
   endFight(ende, F, talk) {
     const s = this.save, m = DATA.maps[this.mapId];
     this.mode = 'play'; this.kampfSchritte = 0;
@@ -461,7 +468,7 @@ const G = {
         const sid = schon ? (resc.szeneKurz || resc.szene) : resc.szene;
         this.queue.push(() => this.szene(sid));
       } else {
-        this.queue.push(() => this.say('kampf_aufwachen'));
+        this.queue.push(() => this.say(this.helferDialog('kampf_aufwachen')));
       }
       setTimeout(() => { if (!DLG.open) this.next(); }, 700);
       this.persist(); return;
@@ -674,6 +681,10 @@ const G = {
       this.mini = { cfg, onWin, type: 'zahlenschloss', raetsel: DATA.puzzles[cfg.raetsel], round: 0, digits: [0, 0], active: 0, phase: 'frage', t: 0, fehler: {} };
       this.mode = 'mini'; AU.sfx('zahnrad'); return;
     }
+    if (cfg.type === 'lichtfalle') {
+      this.mini = { cfg, onWin, type: 'lichtfalle', raetsel: DATA.puzzles[cfg.raetsel] };
+      this.lichtfalleNeu(); this.mode = 'mini'; AU.sfx('wusch'); return;
+    }
     if (cfg.type === 'labyrinth') {
       this.mini = { cfg, onWin, type: 'labyrinth', raetsel: DATA.puzzles[cfg.raetsel], level: 0 };
       this.labyrinthNeu(); this.mode = 'mini'; AU.sfx('zahnrad'); return;
@@ -692,6 +703,7 @@ const G = {
     if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);
     if (this.mini.type === 'zahlenschloss') return this.updateZahlenschloss(dt);
     if (this.mini.type === 'labyrinth') return this.updateLabyrinth(dt);
+    if (this.mini.type === 'lichtfalle') return this.updateLichtfalle(dt);
     const M = this.mini, dirs = ['up', 'right', 'down', 'left'];
     M.t += dt; M.litT -= dt; if (M.litT <= 0) M.lit = null;
     if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('takt_abbruch'); return; }
@@ -775,6 +787,45 @@ const G = {
       const code = M.digits[0] * 10 + M.digits[1];
       if (code === P.schloesser[M.round].code) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
+    }
+  },
+  // Lichtfalle (Boss Klirr): Klirr pustet die Kerzen aus, Luxa kippt eine Kerze und ihre Nachbarn um.
+  // Sind alle hell, schnappt die Falle zu (ein Treffer). Erreichte Phasen bleiben gespeichert; wer abbricht,
+  // beginnt die laufende Phase beim nächsten Mal wieder mit Klirrs Ausgangsmuster. Regeln: src/core/lichtfalle.js
+  lichtfalleNeu() {
+    const M = this.mini, P = M.raetsel, f = this.save.flags;
+    M.phase = Math.min(P.phasen.length - 1, f[P.fortschritt] || 0); M.ph = P.phasen[M.phase];
+    M.an = new Array(lfAnzahl(M.ph)).fill(true); M.ziel = lfStart(M.ph); M.puste = M.ph.aus.slice();
+    M.sel = 0; M.zuege = 0; M.min = lfMinZuege(M.ph, M.ziel); M.tipp = false; M.step = 'pusten'; M.t = -0.6; M.blitz = null;
+    M.klirr = M.puste[0];
+  },
+  updateLichtfalle(dt) {
+    const M = this.mini, P = M.raetsel; M.t += dt;
+    if (IN.take('b') || IN.take('menu')) { this.mini = null; this.mode = 'play'; this.say('lichtfalle_abbruch'); return; }
+    if (M.step === 'pusten') {
+      // Klirr fliegt reihum und pustet die Kerzen seines Musters aus
+      IN.clear();
+      if (M.t >= 0.45 && M.puste.length) { const i = M.puste.shift(); M.klirr = i; M.an[i] = false; M.t = 0; AU.sfx('puff'); M.blitz = { i: [i], t0: this.time, aus: true }; }
+      else if (!M.puste.length && M.t > 0.7) { M.step = 'spiel'; M.t = 0; M.klirr = lfKlirrPlatz(M.ph, M.an, M.sel); }
+      return;
+    }
+    if (M.step === 'treffer') {
+      IN.clear();
+      if (M.t > 2.6) {
+        const f = this.save.flags; f[P.fortschritt] = M.phase + 1; this.persist();
+        if (M.phase + 1 >= P.phasen.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
+        this.lichtfalleNeu();
+      }
+      return;
+    }
+    for (const d of ['up', 'down', 'left', 'right']) if (IN.take(d)) { M.sel = lfBewege(M.ph, M.sel, d); AU.sfx('zahnrad'); }
+    if (IN.take('a')) {
+      M.an = lfDruecke(M.ph, M.an, M.sel); M.zuege++;
+      AU.sfx('zauber'); M.blitz = { i: lfNachbarn(M.ph, M.sel), t0: this.time };
+      if (lfFertig(M.an)) { M.step = 'treffer'; M.t = 0; M.klirr = M.sel; AU.sfx('fund'); setTimeout(() => AU.sfx('wusch'), 500); return; }
+      // Klirr hält das Licht nicht aus: Wird seine Kerze hell, huscht er zur dunklen Kerze, die am weitesten weg ist
+      if (M.an[M.klirr]) M.klirr = lfKlirrPlatz(M.ph, M.an, M.sel);
+      if (M.zuege > 2 * M.min + 1) M.tipp = true;
     }
   },
   // Kugelbahn (Astrolabium): Nach dem ersten Tastendruck rollt die Kugel ständig weiter. Das Steuerkreuz
@@ -1109,7 +1160,14 @@ const G = {
   // Vorführung eines Rätsels: Töne nacheinander, passende Objekte leuchten
   updateDemo() {
     const D = this.demo, P = DATA.puzzles[D.id], folge = this.seqFolge(D.id), i = Math.floor((this.time - D.t0) / 0.75);
-    if (i !== D.played && i >= 0 && i < folge.length) { D.played = i; AU.note(P.notes[folge[i] - 1]); }
+    if (i !== D.played && i >= 0 && i < folge.length) {
+      D.played = i; AU.note(P.notes[folge[i] - 1]);
+      // Vorführung als Klirrs Streich: er huscht zur Kerze und pustet sie aus (Reifwölkchen)
+      if (P.demoPuff) {
+        const o = (DATA.maps[this.mapId].objects || []).find(x => x.seq === D.id && x.seqVal === folge[i]);
+        if (o) { AU.sfx('puff'); SZ.fxList.push({ art: 'frost', x: o.x, y: o.y - 1, w: 1, t0: this.time, bis: this.time + 0.7, mid: this.mapId }); SZ.fxList.push({ art: 'klirr', x: o.x, y: o.y - 2, x2: o.x, y2: o.y - 2, t0: this.time, bis: this.time + 0.6, mid: this.mapId }); }
+      }
+    }
     if (i >= folge.length + 1) this.demo = null;
   },
   demoVal(o) {

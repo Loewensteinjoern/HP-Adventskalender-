@@ -253,6 +253,10 @@ const AU = {
       case 'akkord': [523, 659, 784, 1046].forEach(f => this.tone('glocke', f, t, 2.4, 0.11, B)); [262, 392].forEach(f => this.tone('spieluhr', f, t, 2.4, 0.14, B)); break;
       case 'sieg': [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this.tone('glocke', f, t + i * 0.11, 1, 0.18, B)); break;
       case 'platsch': this.noiseBurst(t, 0.22, 0.45, 900, 1.4); this.tone('sine', 160, t, 0.2, 0.18, B); this.tone('sine', 110, t + 0.06, 0.18, 0.14, B); break;
+      // Klirr kichert: hohe, hüpfende Spieluhr-Töne und das Klirren seiner Eiszapfen
+      case 'kichern': [1760, 2093, 1760, 2349, 1976].forEach((f, i) => this.tone('spieluhr', f, t + i * 0.07, 0.16, 0.1, B)); [3136, 3520].forEach((f, i) => this.tone('glocke', f, t + 0.38 + i * 0.06, 0.5, 0.05, B)); break;
+      // Custodia: eine Kuppel aus Licht schließt sich mit einem warmen Akkord
+      case 'kuppel': [392, 523, 659, 784, 1046].forEach((f, i) => this.tone('glocke', f, t + i * 0.07, 1.6, 0.1, B)); this.noiseBurst(t, 0.6, 0.08, 3000, 0.5); break;
       case 'fledermaus': this.noiseBurst(t, 0.09, 0.3, 5200, 2.2); this.tone('square', 1800, t, 0.05, 0.08, B); this.tone('square', 1200, t + 0.05, 0.05, 0.07, B); break;
     }
   },

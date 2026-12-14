@@ -144,6 +144,19 @@
      "sound": "fund"
     }
    ]
+  },
+  {
+   "type": "joern_eis",
+   "x": 10,
+   "y": 4,
+   "if": [
+    "flag:joern_eis"
+   ],
+   "talk": [
+    {
+     "dialog": "joern_eis"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -152,7 +165,10 @@
    "x": 12,
    "y": 4,
    "dir": "left",
-   "wander": 3
+   "wander": 3,
+   "if": [
+    "!flag:h15_nacht"
+   ]
   },
   {
    "char": "rotkehlchen",
@@ -164,6 +180,9 @@
     {
      "dialog": "rotkehlchen"
     }
+   ],
+   "if": [
+    "!flag:h15_nacht"
    ]
   },
   {
@@ -185,7 +204,8 @@
    },
    "if": [
     "day>=6",
-    "!flag:arkadengang_ruestung_sieg"
+    "!flag:arkadengang_ruestung_sieg",
+    "!flag:h15_nacht"
    ]
   },
   {
@@ -207,7 +227,26 @@
    },
    "if": [
     "day>=6",
-    "!flag:arkadengang_ruestung_sieg"
+    "!flag:arkadengang_ruestung_sieg",
+    "!flag:h15_nacht"
+   ]
+  },
+  {
+   "char": "joern",
+   "x": 3,
+   "y": 3,
+   "dir": "right",
+   "if": [
+    "flag:h15_joern"
+   ]
+  },
+  {
+   "char": "diego",
+   "x": 17,
+   "y": 4,
+   "dir": "left",
+   "if": [
+    "flag:h15_diego"
    ]
   }
  ],

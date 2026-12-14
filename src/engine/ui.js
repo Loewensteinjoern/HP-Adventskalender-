@@ -347,6 +347,7 @@ const UI = {
     if (M.type === 'fernrohr') return this.fernrohr(G, M, time);
     if (M.type === 'zahlenschloss') return this.zahlenschloss(G, M, time);
     if (M.type === 'labyrinth') return this.labyrinth(G, M, time);
+    if (M.type === 'lichtfalle') return this.lichtfalle(G, M, time);
     const c = R.ctx, cx = VIEW_W / 2, cy = 190;
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(96, 24, 320, 336);
@@ -460,12 +461,69 @@ const UI = {
     R.text('B: aufgeben (später nochmal versuchen)', cx, 344, { size: 10, align: 'center', color: '#8a8070' });
   },
   // Zahlenschloss-Rätsel: zwei Zahlenräder drehen, Code aus der Rechenaufgabe einstellen
+  // Lichtfalle (Boss Klirr): Kerzen im Kreis (Ring) oder als Kronleuchter (Gitter). Helle Kerzen leuchten warm,
+  // dunkle haben nur einen kalten Docht. Klirr hockt grinsend auf einer dunklen Kerze.
+  lichtfalle(G, M, time) {
+    const c = R.ctx, p = Pen(c), P = M.raetsel, ph = M.ph, n = lfAnzahl(ph), cx = VIEW_W / 2, cy = 196;
+    const hell = M.an.filter(Boolean).length / n;
+    p.vgrad(0, 0, VIEW_W, VIEW_H, '#05070f', '#141a30', 6);
+    const gl = c.createRadialGradient(cx, cy, 10, cx, cy, 260); gl.addColorStop(0, 'rgba(255,200,110,' + (0.06 + 0.3 * hell).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,200,110,0)');
+    c.fillStyle = gl; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    R.text(P.titel || 'Die Lichtfalle', cx, 30, { size: 17, weight: 700, align: 'center', color: '#ffd36a', serif: true });
+    R.text('Phase ' + (M.phase + 1) + ' von ' + P.phasen.length + ' · ' + (ph.name || ''), cx, 48, { size: 11, align: 'center', color: '#c8b898' });
+    // Klirrs Kraft: Eissplitter, je Treffer zerspringt einer
+    for (let i = 0; i < P.phasen.length; i++) {
+      const weg = i < M.phase + (M.step === 'treffer' && M.t > 0.6 ? 1 : 0), x = VIEW_W - 34 - i * 16, y = 22;
+      p.r(x, y, 8, 14, weg ? '#2a3448' : '#9ad0ff'); p.r(x + 2, y - 4, 4, 4, weg ? '#2a3448' : '#cfeaff'); if (!weg) p.px(x + 2, y + 3, '#ffffff');
+    }
+    R.text('Klirr', VIEW_W - 34 - (P.phasen.length - 1) * 16 - 26, 34, { size: 10, weight: 700, color: '#9ad0ff', align: 'right' });
+    // Kerzenpositionen
+    const pos = i => {
+      if (ph.form === 'gitter') { const x = i % ph.w, y = Math.floor(i / ph.w); return { x: cx + (x - (ph.w - 1) / 2) * 66, y: cy - 30 + (y - (ph.h - 1) / 2) * 58 }; }
+      const w = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: cx + Math.cos(w) * 128, y: cy + 6 + Math.sin(w) * 80 };
+    };
+    if (ph.form === 'gitter') {
+      // Kronleuchter: Ketten und Messingring
+      c.strokeStyle = '#8a6a3a'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, 58); c.lineTo(cx, cy - 92); c.stroke();
+      c.strokeRect(cx - 104, cy - 92, 208, 154); c.lineWidth = 1;
+    } else {
+      c.strokeStyle = 'rgba(160,130,80,0.5)'; c.lineWidth = 2; c.beginPath(); c.ellipse(cx, cy - 6, 128, 92, 0, 0, 6.283); c.stroke(); c.lineWidth = 1;
+    }
+    const B = M.blitz && time - M.blitz.t0 < 0.5 ? M.blitz : null;
+    for (let i = 0; i < n; i++) {
+      const q = pos(i), on = M.an[i], sel = M.step === 'spiel' && i === M.sel, x = Math.round(q.x), y = Math.round(q.y);
+      if (on) { const g = c.createRadialGradient(x, y - 18, 0, x, y - 18, 38); g.addColorStop(0, 'rgba(255,220,130,0.55)'); g.addColorStop(1, 'rgba(255,220,130,0)'); c.fillStyle = g; c.fillRect(x - 40, y - 58, 80, 80); }
+      p.ell(x, y + 14, 12, 3, 'rgba(0,0,0,0.4)');
+      p.r(x - 11, y + 8, 22, 5, '#8a6a3a'); p.r(x - 11, y + 8, 22, 1, '#c8a060');
+      p.r(x - 5, y - 14, 10, 22, on ? '#f4ead8' : '#b8c0d0'); p.r(x - 5, y - 14, 3, 22, on ? '#ffffff' : '#d0d8e8'); p.r(x - 1, y - 18, 2, 4, '#2a1a10');
+      if (on) { const fl = Math.sin(time * 14 + i) * 1.5; p.ell(x, y - 24 + fl * 0.3, 4, 7, '#ff8a2a'); p.ell(x, y - 23, 2, 4, '#ffe38a'); }
+      else { p.px(x, y - 20, '#9ad0ff'); p.px(x + 1, y - 22, 'rgba(200,230,255,0.6)'); }
+      if (B && B.i.indexOf(i) >= 0) { const k = 1 - (time - B.t0) / 0.5; c.globalAlpha = k; const g = c.createRadialGradient(x, y - 18, 0, x, y - 18, 30); g.addColorStop(0, B.aus ? 'rgba(170,215,255,0.9)' : 'rgba(255,250,210,0.95)'); g.addColorStop(1, 'rgba(255,250,210,0)'); c.fillStyle = g; c.fillRect(x - 32, y - 50, 64, 64); c.globalAlpha = 1; }
+      if (sel) { c.strokeStyle = '#ffd36a'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y - 6, 20, 28, 0, 0, 6.283); c.stroke(); c.lineWidth = 1; }
+    }
+    // Klirr
+    if (M.klirr >= 0 && !(M.step === 'treffer' && M.t > 1.4)) {
+      const q = pos(M.klirr), k = M.step === 'treffer' ? clamp(1 - M.t / 1.4, 0.2, 1) : 1;
+      const img = SPR.get('klirr', 'down', Math.floor(time * 5) % 2), w = 32 * 1.5 * k, h = 40 * 1.5 * k;
+      c.globalAlpha = M.step === 'treffer' ? k : 0.95; c.drawImage(img, Math.round(q.x - w / 2), Math.round(q.y - 52 - h / 2 + Math.sin(time * 4) * 3), Math.round(w), Math.round(h)); c.globalAlpha = 1;
+    }
+    if (M.step === 'treffer') {
+      const k = clamp(M.t / 0.4, 0, 1) * clamp((2.2 - M.t) / 0.8, 0, 1), g = c.createRadialGradient(cx, cy, 0, cx, cy, 300);
+      g.addColorStop(0, 'rgba(255,255,235,' + (0.95 * k).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,230,160,0)'); c.fillStyle = g; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    }
+    R.panel(16, 300, VIEW_W - 32, 78, 0.92);
+    const msg = M.step === 'pusten' ? 'Klirr flitzt herum und pustet die Kerzen aus …' : M.step === 'treffer' ? (M.phase + 1 >= P.phasen.length ? 'Die Lichtfalle schnappt zu – Klirr ist gefangen!' : 'Alles hell! Die Lichtfalle trifft Klirr!') : 'Luxa kippt die Kerze und ihre Nachbarn um (an ↔ aus). Mach alle Kerzen hell!';
+    R.text(msg, cx, 320, { size: 12, align: 'center', weight: 700, color: M.step === 'treffer' ? '#ffd36a' : '#f4ead8' });
+    if (M.tipp && M.step === 'spiel' && ph.tipp) R.wrap('Lotte: ' + ph.tipp, VIEW_W - 60, 10, 600).slice(0, 2).forEach((l, i) => R.text(l, cx, 337 + i * 12, { size: 10, align: 'center', color: '#9ad0ff', weight: 600 }));
+    else R.text((ph.form === 'gitter' ? '◀ ▶ ▲ ▼ Kerze wählen' : '◀ ▶ Kerze wählen') + ' · A: Luxa · Zauber bisher: ' + M.zuege, cx, 340, { size: 11, align: 'center', color: '#c8b898' });
+    R.text('B: aufhören (Klirr pustet dann alles wieder aus)', cx, 366, { size: 10, align: 'center', color: '#8a8070' });
+  },
   zahlenschloss(G, M, time) {
     const c = R.ctx, p = Pen(c), cx = VIEW_W / 2, cy = 210, P = M.raetsel, idx = Math.min(M.round, P.schloesser.length - 1), S = P.schloesser[idx];
     c.fillStyle = 'rgba(8,4,12,0.72)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(40, 16, 432, 352);
     R.text(P.titel || 'Ein Zahlenschloss', cx, 42, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
-    R.text('Buch ' + (idx + 1) + ' von ' + P.schloesser.length, cx, 60, { size: 11, align: 'center', color: '#c8b898' });
+    R.text((P.einheit || 'Buch') + ' ' + (idx + 1) + ' von ' + P.schloesser.length, cx, 60, { size: 11, align: 'center', color: '#c8b898' });
     R.wrap(S.text, 390, 13, 600).forEach((l, i) => R.text(l, cx, 82 + i * 17, { size: 13, align: 'center', color: '#f4ead8', weight: 600 }));
     [cx - 32, cx + 32].forEach((x, i) => {
       const active = M.active === i && M.phase === 'frage';

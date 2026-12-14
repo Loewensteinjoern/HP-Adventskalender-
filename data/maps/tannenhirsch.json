@@ -30,6 +30,9 @@
     {
      "dialog": "kamin_halle"
     }
+   ],
+   "if": [
+    "!flag:q15_dunkel"
    ]
   },
   {
@@ -361,6 +364,54 @@
      ]
     }
    ]
+  },
+  {
+   "type": "kamin_frost",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_kamin_tannenhirsch",
+    "flag:q15_schatten_sieg"
+   ],
+   "talk": [
+    {
+     "zauber": "custodia",
+     "hinweis": "q15_k_hinweis",
+     "szene": "q15_kuppel_tannenhirsch"
+    },
+    {
+     "dialog": "q15_kamin_kalt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_schutz",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "flag:q15_kamin_tannenhirsch"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_kamin_geschuetzt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_frost",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_schatten_sieg"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_kamin_schatten"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -421,6 +472,70 @@
     "quest:Q14",
     "flag:q14_mut_start",
     "!flag:q14_flamme_tannenhirsch"
+   ]
+  },
+  {
+   "char": "frostschatten",
+   "x": 3,
+   "y": 4,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q15_schatten",
+    "win": {
+     "set": [
+      "q15_schatten_sieg"
+     ],
+     "szene": "q15_schatten_weg"
+    },
+    "warnung": "q15_schatten_warnung",
+    "warnFlag": "q15_schatten_gesehen",
+    "niederlage": {
+     "ort": {
+      "map": "tannenhirsch",
+      "x": 8,
+      "y": 10,
+      "dir": "up"
+     },
+     "szene": "q15_niederlage"
+    }
+   },
+   "if": [
+    "quest:Q15",
+    "flag:q15_tannenhirsch_da",
+    "!flag:q15_schatten_sieg"
+   ]
+  },
+  {
+   "char": "frostschatten",
+   "x": 5,
+   "y": 3,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q15_schatten",
+    "win": {
+     "set": [
+      "q15_schatten_sieg"
+     ],
+     "szene": "q15_schatten_weg"
+    },
+    "warnung": "q15_schatten_warnung",
+    "warnFlag": "q15_schatten_gesehen",
+    "niederlage": {
+     "ort": {
+      "map": "tannenhirsch",
+      "x": 8,
+      "y": 10,
+      "dir": "up"
+     },
+     "szene": "q15_niederlage"
+    }
+   },
+   "if": [
+    "quest:Q15",
+    "flag:q15_tannenhirsch_da",
+    "!flag:q15_schatten_sieg"
    ]
   }
  ],

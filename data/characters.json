@@ -134,8 +134,45 @@
   "name": "Lotte Silberfeder",
   "sprite": "lotte",
   "blasen": [
-   "Hmm, interessant …",
-   "Wo war ich stehen geblieben?"
+   "Brrr …",
+   "Ich bin direkt hinter dir.",
+   "Hmm, interessant …"
+  ],
+  "talk": [
+   {
+    "if": [
+     "quest:Q15",
+     "!flag:q15_auftrag"
+    ],
+    "dialog": "q15_lotte_halle"
+   },
+   {
+    "if": [
+     "quest:Q15",
+     "flag:q15_klirr_flieht",
+     "!flag:q15_klirr"
+    ],
+    "dialog": "q15_lotte_boss"
+   },
+   {
+    "if": [
+     "quest:Q15",
+     "flag:q15_auftrag"
+    ],
+    "dialog": "q15_lotte_kamine"
+   },
+   {
+    "if": [
+     "flag:joern_eis"
+    ],
+    "dialog": "lotte_nacht"
+   },
+   {
+    "dialog": [
+     "lotte_1",
+     "lotte_2"
+    ]
+   }
   ]
  },
  "federleicht": {
@@ -199,6 +236,13 @@
    "Hast du Diego gesehen?"
   ],
   "talk": [
+   {
+    "if": [
+     "quest:Q15",
+     "!flag:q15_kamin_tannenhirsch"
+    ],
+    "dialog": "q15_mats"
+   },
    {
     "if": [
      "flag:q02_kerzen",
@@ -408,5 +452,18 @@
  "pixie_wache": {
   "name": "Schneepixie",
   "sprite": "pixie_wache"
+ },
+ "klirr": {
+  "name": "Klirr",
+  "sprite": "klirr",
+  "blasen": [
+   "Hihi!",
+   "Kalt, kälter, am kältesten!",
+   "Puuuh!"
+  ]
+ },
+ "frostschatten": {
+  "name": "Frostschatten",
+  "sprite": "frostschatten"
  }
 }

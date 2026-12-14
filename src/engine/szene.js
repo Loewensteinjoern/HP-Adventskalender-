@@ -19,6 +19,8 @@
 //                             schrift (text im Raureif), auge (blinzelndes Frostauge an x,y, öffnet und schließt sich einmal),
 //                             gesicht (Raureifs Gesicht/Augen blitzen kurz an fester Stelle x,y auf und verblassen
 //                             wieder – z. B. unter einer gemalten Krone, die selbst nicht huscht wie bei schatten)
+//   fx klirr: Klirr fliegt von x,y nach x2,y2 (Bogen hoch:Kacheln), funkelnde Reifspur; kuppel: Custodia-Schutzkuppel
+//             wächst über x,y (w Kacheln breit); licht: greller Lichtblitz an x,y (Lichtfalle)
 //   gehe: {map, x, y, dir, nurWennWoanders}   Charly wechselt die Karte (mit Abblende)
 //   schwarz: {set, unset}     kurz abblenden, dabei Flags ändern
 //   tour: 'start'             Führung beginnt
@@ -144,6 +146,8 @@ const SZ = {
       if (f.art === 'eiswind') for (let i = 0; i < 4; i++) R.parts.push({ x: R.cam.x - 10, y: R.cam.y + Math.random() * VIEW_H, vx: 200 + Math.random() * 160, vy: (Math.random() - 0.3) * 30, life: 3, t: 0, col: pickOne(['#cfe8ff', '#eef8ff', '#9ad0ff']), mid: G.mapId, streak: true });
       if (f.art === 'hauch') { const k = clamp((G.time - f.t0) / (f.bis - f.t0), 0, 1), hx = (f.x + (f.x2 - f.x) * k) * TILE + 16, hy = (f.y + (f.y2 - f.y) * k) * TILE + 16;
         for (let i = 0; i < 3; i++) R.parts.push({ x: hx + (Math.random() - 0.5) * 18, y: hy + (Math.random() - 0.5) * 18, vx: (Math.random() - 0.5) * 12, vy: -6 - Math.random() * 8, life: 1.4, t: 0, col: pickOne(['#cfe8ff', '#eef8ff', '#9ad0ff']), mid: G.mapId, soft: 1 }); }
+      if (f.art === 'klirr') { const q = this.klirrPos(f, G.time); if (Math.random() < 0.8) R.parts.push({ x: q.x + (Math.random() - 0.5) * 10, y: q.y + 8 + Math.random() * 8, vx: (Math.random() - 0.5) * 14, vy: 6 + Math.random() * 10, life: 0.9, t: 0, col: pickOne(['#eaf8ff', '#9ad0ff', '#ffffff']), mid: G.mapId }); }
+      if (f.art === 'kuppel' && Math.random() < 0.6) R.parts.push({ x: X + (Math.random() - 0.5) * W, y: Y + 10 - Math.random() * 40, vx: (Math.random() - 0.5) * 8, vy: -10 - Math.random() * 14, life: 1.1, t: 0, col: pickOne(['#ffe38a', '#fff6c8', '#ffd36a']), mid: G.mapId, big: true });
       if (f.art === 'frost' && Math.random() < 0.5) R.parts.push({ x: X + (Math.random() - 0.5) * W, y: Y + (Math.random() - 0.5) * 30, vx: (Math.random() - 0.5) * 6, vy: -4, life: 1.6, t: 0, col: '#cfe8ff', mid: G.mapId, soft: 1 });
     });
   },
@@ -221,6 +225,32 @@ const SZ = {
       const x = f.x * TILE + 16 - R.cam.x, y = f.y * TILE + 16 - R.cam.y;
       c.globalAlpha = a; this.gesichtAugen(c, x, y - 3, 'down'); c.globalAlpha = 1;
     });
+    // Klirr fliegt (wippend, mit Bogen) – wird über der Dunkelheit gezeichnet, damit man ihn immer sieht
+    this.fxList.forEach(f => {
+      if (f.art !== 'klirr' || f.mid !== G.mapId) return;
+      const q = this.klirrPos(f, time), dir = f.x2 === undefined || f.x2 === f.x ? 'down' : f.x2 > f.x ? 'right' : 'left';
+      c.globalAlpha = 0.95; c.drawImage(SPR.get('klirr', dir, Math.floor(time * 6) % 2), Math.round(q.x - 16 - R.cam.x), Math.round(q.y - 24 - R.cam.y)); c.globalAlpha = 1;
+    });
+    // Custodia-Kuppel: wächst aus dem Boden, schimmert golden, Runen wandern über den Rand
+    this.fxList.forEach(f => {
+      if (f.art !== 'kuppel' || f.mid !== G.mapId) return;
+      const k = clamp((time - f.t0) / Math.min(1.2, (f.bis - f.t0) * 0.5), 0, 1), aus = clamp((f.bis - time) / 0.6, 0, 1);
+      const x = f.x * TILE + 16 - R.cam.x, y = f.y * TILE + 28 - R.cam.y, rx = (f.w || 3) * TILE * 0.55, ry = rx * 1.05 * (k * (2 - k));
+      c.save(); c.globalAlpha = 0.9 * aus;
+      const g = c.createRadialGradient(x, y, 0, x, y, rx); g.addColorStop(0, 'rgba(255,230,140,0.05)'); g.addColorStop(0.8, 'rgba(255,220,120,0.22)'); g.addColorStop(1, 'rgba(255,240,180,0.55)');
+      c.fillStyle = g; c.beginPath(); c.ellipse(x, y, rx, Math.max(1, ry), 0, Math.PI, 0); c.fill();
+      c.strokeStyle = 'rgba(255,240,170,0.95)'; c.lineWidth = 2; c.shadowColor = '#ffe38a'; c.shadowBlur = 10; c.stroke(); c.shadowBlur = 0;
+      for (let i = 0; i < 6; i++) { const w = Math.PI + ((time * 0.8 + i / 6) % 1) * Math.PI; c.fillStyle = '#fff6c8'; c.fillRect(Math.round(x + Math.cos(w) * rx) - 1, Math.round(y + Math.sin(w) * Math.max(1, ry)) - 1, 3, 3); }
+      c.restore();
+    });
+    // Lichtfalle: greller, goldweißer Blitz, der den ganzen Raum überstrahlt
+    this.fxList.forEach(f => {
+      if (f.art !== 'licht' || f.mid !== G.mapId) return;
+      const k = clamp((time - f.t0) / (f.bis - f.t0), 0, 1), a = k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8;
+      const x = f.x * TILE + 16 - R.cam.x, y = f.y * TILE + 16 - R.cam.y, r = 40 + 420 * Math.min(1, k * 2.5);
+      const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,255,240,' + (0.95 * a).toFixed(3) + ')'); g.addColorStop(0.4, 'rgba(255,236,170,' + (0.6 * a).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,220,140,0)');
+      c.fillStyle = g; c.fillRect(0, 0, VIEW_W, VIEW_H);
+    });
     this.fernZeichnen(c, time);
     const h = Math.round(this.balken * 34);
     if (h > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, VIEW_W, h); c.fillRect(0, VIEW_H - h, VIEW_W, h); }
@@ -253,6 +283,11 @@ const SZ = {
     c.save(); c.shadowColor = '#eafcff'; c.shadowBlur = 5; c.fillStyle = '#eafcff';
     pts.forEach(ex => { c.beginPath(); c.ellipse(ex, ey, 1.3, 1.3, 0, 0, 6.283); c.fill(); });
     c.restore();
+  },
+  // Klirrs Flugbahn: gerade von x,y nach x2,y2, dazu ein Bogen nach oben (hoch) und ein Wippen
+  klirrPos(f, time) {
+    const k = clamp((time - f.t0) / (f.bis - f.t0), 0, 1), e = k * k * (3 - 2 * k), x2 = f.x2 !== undefined ? f.x2 : f.x, y2 = f.y2 !== undefined ? f.y2 : f.y;
+    return { x: (f.x + (x2 - f.x) * e) * TILE + 16, y: (f.y + (y2 - f.y) * e) * TILE + 10 - Math.sin(e * Math.PI) * (f.hoch || 0) * TILE + Math.sin(time * 7) * 3 };
   },
   flackern() { return this.fxList.some(f => f.art === 'flackern' && f.mid === G.mapId); },
   // Haken: andere Karte zeigen, ohne dass Charly dorthin geht

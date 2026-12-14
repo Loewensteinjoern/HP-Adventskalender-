@@ -23,6 +23,20 @@
  ],
  "objects": [
   {
+   "type": "kamin",
+   "x": 12,
+   "y": 1,
+   "if": [
+    "!flag:q15_dunkel",
+    "!flag:q15_dunkel"
+   ],
+   "talk": [
+    {
+     "dialog": "kamin_halle"
+    }
+   ]
+  },
+  {
    "type": "regal_hoch",
    "x": 1,
    "y": 2,
@@ -94,28 +108,6 @@
    "talk": [
     {
      "dialog": "fenster_halle"
-    }
-   ]
-  },
-  {
-   "type": "regal_hoch",
-   "x": 12,
-   "y": 2,
-   "seed": 41,
-   "talk": [
-    {
-     "dialog": "regal_1"
-    }
-   ]
-  },
-  {
-   "type": "regal_hoch",
-   "x": 14,
-   "y": 2,
-   "seed": 58,
-   "talk": [
-    {
-     "dialog": "regal_2"
     }
    ]
   },
@@ -354,6 +346,67 @@
      ]
     }
    ]
+  },
+  {
+   "type": "kamin_frost",
+   "x": 12,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_kamin_eisvogel",
+    "flag:q15_eis_offen"
+   ],
+   "talk": [
+    {
+     "zauber": "custodia",
+     "hinweis": "q15_k_hinweis",
+     "szene": "q15_kuppel_eisvogel"
+    },
+    {
+     "dialog": "q15_kamin_kalt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_schutz",
+   "x": 12,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "flag:q15_kamin_eisvogel"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_kamin_geschuetzt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_eis",
+   "x": 12,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_eis_offen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:q15_eisvogel_da"
+     ],
+     "dialog": "q15_eisschloss",
+     "minigame": {
+      "type": "zahlenschloss",
+      "raetsel": "q15_eisschloss"
+     },
+     "win": {
+      "szene": "q15_eis_bricht"
+     }
+    },
+    {
+     "dialog": "q15_kamin_kalt"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -393,6 +446,9 @@
       "lotte_2"
      ]
     }
+   ],
+   "if": [
+    "!follower:lotte"
    ]
   }
  ],

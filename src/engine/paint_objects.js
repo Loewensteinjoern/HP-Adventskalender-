@@ -25,6 +25,52 @@ function bookRow(p, R, x0, x1, yBase, hMax) {
 }
 
 const PAINT_OBJ = {
+  // Frostnacht: Das Feuer ist fast aus, nur blaue Glut glimmt, Reif kriecht über die Steine
+  kamin_frost(p, f, R) {
+    PAINT_OBJ.kamin(p, 0, R);
+    p.r(27, 46, 42, 30, '#14182a'); p.ell(48, 46, 21, 8, '#14182a');
+    p.r(32, 66, 30, 4, '#2a2a3a'); p.r(36, 62, 22, 4, '#222232');
+    for (let x = 33; x < 61; x += 4) p.px(x + (f % 2), 69, f % 2 ? '#4a8ad8' : '#7ab8ff');
+    [[42, 64], [50, 63]].forEach(([x, y], i) => { p.r(x, y - 3 - ((f + i) % 2), 3, 3, '#5a9ae8'); p.px(x + 1, y - 4 - ((f + i) % 2), '#bfe6ff'); });
+    // Reif auf Sims und Umrandung
+    for (let x = 0; x < 96; x += 3) { p.px(x, 18 + (x % 2), '#eaf8ff'); if (x % 9 === 0) p.r(x, 26, 1, 2 + (x % 4), '#cfeaff'); }
+    for (let y = 30; y < 76; y += 4) { p.px(5 + (y % 3), y, '#cfeaff'); p.px(89 - (y % 3), y, '#cfeaff'); }
+    [[30, 0], [48, 1], [66, 2]].forEach(([x]) => p.r(x - 2, 4, 4, 2, '#3a3a48'));
+  },
+  // Klirrs Eisschloss: Eis versiegelt den Kamin, sechs Schlösser mit Zahlenrädern frieren darin
+  kamin_eis(p, f, R) {
+    PAINT_OBJ.kamin_frost(p, f, R);
+    p.r(22, 34, 52, 44, 'rgba(170,215,255,0.72)'); p.r(22, 34, 52, 3, 'rgba(235,248,255,0.9)');
+    p.r(24, 38, 2, 36, 'rgba(255,255,255,0.45)'); p.r(60, 40, 1, 30, 'rgba(255,255,255,0.35)');
+    for (let i = 0; i < 6; i++) {
+      const x = 28 + (i % 3) * 16, y = 44 + Math.floor(i / 3) * 16;
+      p.r(x + 2, y - 4, 6, 2, '#6a7a92'); p.r(x + 1, y - 3, 2, 4, '#6a7a92'); p.r(x + 7, y - 3, 2, 4, '#6a7a92');
+      p.r(x, y, 10, 9, '#8a9ab2'); p.r(x, y, 10, 2, '#b0c0d8'); p.r(x + 3, y + 3, 4, 4, '#2a3448'); p.px(x + 4 + ((f + i) % 2), y + 4, '#9ad0ff');
+    }
+    [[30, 78], [44, 78], [58, 78], [70, 76]].forEach(([x, y], i) => p.r(x, y, 2, 3 + (i % 2) * 2, '#eaf8ff'));
+  },
+  // Jörn, zu Eis erstarrt, ein Päckchen fest in den Händen
+  joern_eis(p, f, R) {
+    const g = p.g, img = SPR.get('joern', 'right', 0), c = mkCanvas(32, 40), h = c.getContext('2d');
+    h.drawImage(img, 0, 0); h.globalCompositeOperation = 'source-atop'; h.fillStyle = 'rgba(150,200,255,0.62)'; h.fillRect(0, 0, 32, 40); h.globalCompositeOperation = 'source-over';
+    g.drawImage(c, 0, 0);
+    // Päckchen mit Schleife vor der Brust
+    p.r(15, 21, 10, 8, '#7a3a4a'); p.r(15, 21, 10, 1, '#9a5a6a'); p.r(19, 21, 2, 8, '#e8c050'); p.r(15, 24, 10, 1, '#e8c050'); p.r(17, 19, 2, 2, '#e8c050'); p.r(21, 19, 2, 2, '#e8c050');
+    p.r(15, 21, 10, 8, 'rgba(170,215,255,0.35)');
+    // Eiskruste
+    p.r(5, 4, 22, 2, 'rgba(235,248,255,0.8)'); p.r(4, 10, 2, 26, 'rgba(235,248,255,0.6)'); p.r(27, 12, 2, 22, 'rgba(200,230,255,0.6)');
+    [[8, 38], [12, 39], [20, 38], [25, 39]].forEach(([x, y]) => p.r(x, y - 3, 2, 3, '#eaf8ff'));
+    [[9, 8], [22, 14], [11, 30], [24, 26], [16, 6]].forEach(([x, y]) => { p.px(x, y, '#ffffff'); p.px(x - 1, y, 'rgba(255,255,255,0.6)'); p.px(x + 1, y, 'rgba(255,255,255,0.6)'); });
+  },
+  // Custodia hält: das Feuer brennt, davor schimmert eine goldene Schutzkuppel mit wandernden Runen
+  kamin_schutz(p, f, R) {
+    PAINT_OBJ.kamin(p, f, R);
+    for (let a = 0; a <= 32; a++) {
+      const w = Math.PI * a / 32, x = Math.round(48 - Math.cos(w) * 30), y = Math.round(76 - Math.sin(w) * 36);
+      p.px(x, y, (a + f) % 4 === 0 ? '#fff6c8' : 'rgba(255,220,120,0.85)'); p.px(x, y + 1, 'rgba(255,220,120,0.35)');
+    }
+    for (let i = 0; i < 4; i++) { const w = Math.PI * ((i * 8 + f * 2) % 32) / 32, x = Math.round(48 - Math.cos(w) * 26), y = Math.round(74 - Math.sin(w) * 31); p.r(x - 1, y - 1, 3, 3, '#ffe38a'); p.px(x, y, '#ffffff'); }
+  },
   kamin(p, f, R) {
     // Steinumrandung
     p.r(4, 0, 88, 76, '#a88a6a');

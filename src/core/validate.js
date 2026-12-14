@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -220,6 +220,21 @@ function validateData() {
       const codes = P.schloesser.map(s => s.code);
       if (new Set(codes).size !== codes.length) E('Rätsel ' + id + ': Codes doppelt');
       P.schloesser.forEach((s, i) => { if (!s.text || !s.tipp || !(s.code >= 0 && s.code <= 99) || s.code !== Math.round(s.code)) E('Rätsel ' + id + ' Schloss ' + (i + 1) + ': Aufgabe, Tipp oder Code ungültig (0–99)'); });
+      return;
+    }
+    if (P.type === 'lichtfalle') {
+      // Lichtfalle (Klirr): je Phase ein Ring oder Gitter aus Kerzen; ausgepustete Kerzen müssen mit Luxa lösbar sein
+      if (!Array.isArray(P.phasen) || !P.phasen.length) return E('Rätsel ' + id + ': keine Phasen');
+      if (!P.fortschritt) E('Rätsel ' + id + ': Fortschritts-Flag fehlt');
+      P.phasen.forEach((ph, i) => {
+        const where = 'Rätsel ' + id + ' Phase ' + (i + 1);
+        if (!(ph.form === 'ring' && ph.n >= 3) && !(ph.form === 'gitter' && ph.w >= 2 && ph.h >= 2)) return E(where + ': Form ungültig (ring mit n oder gitter mit w, h)');
+        const n = lfAnzahl(ph);
+        if (!Array.isArray(ph.aus) || !ph.aus.length || ph.aus.some(k => !(k >= 0 && k < n))) return E(where + ': ausgepustete Kerzen ungültig');
+        if (!ph.tipp || !ph.name) E(where + ': Name oder Tipp fehlt');
+        const z = lfMinZuege(ph, lfStart(ph));
+        if (z < 0) E(where + ': nicht lösbar'); else if (z === 0) E(where + ': schon gelöst');
+      });
       return;
     }
     if (P.type === 'labyrinth') {

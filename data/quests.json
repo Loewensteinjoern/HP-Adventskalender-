@@ -606,5 +606,30 @@
    }
   ],
   "haken": "haken_14"
+ },
+ "Q15": {
+  "day": 15,
+  "title": "Die Frostnacht",
+  "start": "q15_start",
+  "steps": [
+   {
+    "flag": "q15_auftrag",
+    "text": "Es ist eiskalt im Schloss. Geh mit Lotte in die Große Halle – Sternwald ruft alle zusammen."
+   },
+   {
+    "flags": [
+     "q15_kamin_bernfuchs",
+     "q15_kamin_tannenhirsch",
+     "q15_kamin_eisvogel",
+     "q15_kamin_sternbaer"
+    ],
+    "text": "Lege mit Custodia eine Schutzkuppel um die vier Hauskamine ({n}/4). Bernfuchs ist euer Gemeinschaftsraum, die anderen Häuser erreichst du durch die Geheimgänge von gestern."
+   },
+   {
+    "flag": "q15_klirr",
+    "text": "Klirr ist in die dunkle Große Halle geflohen. Stell ihm eine Lichtfalle!"
+   }
+  ],
+  "haken": "haken_15"
  }
 }

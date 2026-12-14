@@ -64,6 +64,9 @@
     {
      "tagende": true
     }
+   ],
+   "if": [
+    "!flag:q15_dunkel"
    ]
   },
   {
@@ -536,6 +539,54 @@
     "flag:q01_daune",
     "!flag:q01_feder"
    ]
+  },
+  {
+   "type": "kamin_frost",
+   "x": 13,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_kamin_bernfuchs",
+    "flag:q15_bernfuchs_da"
+   ],
+   "talk": [
+    {
+     "zauber": "custodia",
+     "hinweis": "q15_k_hinweis",
+     "szene": "q15_kuppel_bernfuchs"
+    },
+    {
+     "dialog": "q15_kamin_kalt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_schutz",
+   "x": 13,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "flag:q15_kamin_bernfuchs"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_kamin_geschuetzt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_frost",
+   "x": 13,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_bernfuchs_da"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_kamin_kalt"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -780,6 +831,15 @@
       "mailo_korb_2"
      ]
     }
+   ]
+  },
+  {
+   "char": "lotte",
+   "x": 17,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:h15_lotte"
    ]
   }
  ],

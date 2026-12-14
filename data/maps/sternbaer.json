@@ -81,6 +81,9 @@
     {
      "dialog": "kamin_halle"
     }
+   ],
+   "if": [
+    "!flag:q15_dunkel"
    ]
   },
   {
@@ -312,6 +315,278 @@
       "q14_zuschauer_sternbaer_2"
      ]
     }
+   ]
+  },
+  {
+   "type": "kamin_frost",
+   "x": 13,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_kamin_sternbaer",
+    "flag:q15_kerzen"
+   ],
+   "talk": [
+    {
+     "zauber": "custodia",
+     "hinweis": "q15_k_hinweis",
+     "szene": "q15_kuppel_sternbaer"
+    },
+    {
+     "dialog": "q15_kamin_kalt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_schutz",
+   "x": 13,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "flag:q15_kamin_sternbaer"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_kamin_geschuetzt"
+    }
+   ]
+  },
+  {
+   "type": "kamin_frost",
+   "x": 13,
+   "y": 1,
+   "if": [
+    "flag:q15_dunkel",
+    "!flag:q15_kerzen"
+   ],
+   "talk": [
+    {
+     "dialog": "q15_kamin_kerzen"
+    }
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 4,
+   "y": 6,
+   "seq": "q15_kerzen",
+   "seqVal": 1,
+   "if": [
+    "quest:Q15",
+    "flag:q15_dunkel",
+    "!flag:q15_kerzen",
+    "!flag:h15_k1"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q15_kerzen_bereit"
+     ],
+     "zauber": "luxa",
+     "hinweis": "q15_kerzen_hinweis",
+     "dialog": "q15_kerzen_bereit",
+     "set": [
+      "q15_kerzen_bereit"
+     ],
+     "demo": "q15_kerzen"
+    },
+    {
+     "if": [
+      "flag:q15_kerzen_bereit"
+     ],
+     "seq": "q15_kerzen",
+     "val": 1
+    },
+    {
+     "dialog": "q15_kerze_kalt"
+    }
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 4,
+   "y": 6,
+   "if": [
+    "flag:h15_k1"
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 4,
+   "y": 6,
+   "if": [
+    "flag:q15_kerzen"
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 7,
+   "y": 6,
+   "seq": "q15_kerzen",
+   "seqVal": 2,
+   "if": [
+    "quest:Q15",
+    "flag:q15_dunkel",
+    "!flag:q15_kerzen",
+    "!flag:h15_k2"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q15_kerzen_bereit"
+     ],
+     "zauber": "luxa",
+     "hinweis": "q15_kerzen_hinweis",
+     "dialog": "q15_kerzen_bereit",
+     "set": [
+      "q15_kerzen_bereit"
+     ],
+     "demo": "q15_kerzen"
+    },
+    {
+     "if": [
+      "flag:q15_kerzen_bereit"
+     ],
+     "seq": "q15_kerzen",
+     "val": 2
+    },
+    {
+     "dialog": "q15_kerze_kalt"
+    }
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 7,
+   "y": 6,
+   "if": [
+    "flag:h15_k2"
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 7,
+   "y": 6,
+   "if": [
+    "flag:q15_kerzen"
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 10,
+   "y": 6,
+   "seq": "q15_kerzen",
+   "seqVal": 3,
+   "if": [
+    "quest:Q15",
+    "flag:q15_dunkel",
+    "!flag:q15_kerzen",
+    "!flag:h15_k3"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q15_kerzen_bereit"
+     ],
+     "zauber": "luxa",
+     "hinweis": "q15_kerzen_hinweis",
+     "dialog": "q15_kerzen_bereit",
+     "set": [
+      "q15_kerzen_bereit"
+     ],
+     "demo": "q15_kerzen"
+    },
+    {
+     "if": [
+      "flag:q15_kerzen_bereit"
+     ],
+     "seq": "q15_kerzen",
+     "val": 3
+    },
+    {
+     "dialog": "q15_kerze_kalt"
+    }
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 10,
+   "y": 6,
+   "if": [
+    "flag:h15_k3"
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 10,
+   "y": 6,
+   "if": [
+    "flag:q15_kerzen"
+   ]
+  },
+  {
+   "type": "singkerze",
+   "v": "aus",
+   "x": 13,
+   "y": 6,
+   "seq": "q15_kerzen",
+   "seqVal": 4,
+   "if": [
+    "quest:Q15",
+    "flag:q15_dunkel",
+    "!flag:q15_kerzen",
+    "!flag:h15_k4"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q15_kerzen_bereit"
+     ],
+     "zauber": "luxa",
+     "hinweis": "q15_kerzen_hinweis",
+     "dialog": "q15_kerzen_bereit",
+     "set": [
+      "q15_kerzen_bereit"
+     ],
+     "demo": "q15_kerzen"
+    },
+    {
+     "if": [
+      "flag:q15_kerzen_bereit"
+     ],
+     "seq": "q15_kerzen",
+     "val": 4
+    },
+    {
+     "dialog": "q15_kerze_kalt"
+    }
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 13,
+   "y": 6,
+   "if": [
+    "flag:h15_k4"
+   ]
+  },
+  {
+   "type": "singkerze_an",
+   "v": "an",
+   "x": 13,
+   "y": 6,
+   "if": [
+    "flag:q15_kerzen"
    ]
   }
  ],

@@ -180,7 +180,27 @@ function drawTintenfass(fr) {
   outline(c, '#120e1a');
   return c;
 }
-const FOES = { schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
+// Frostschatten: ein Fetzen lebendiger Dunkelheit, unten zerfasert, oben zwei blasse, kalte Augen
+function drawFrostschatten(fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0;
+  // zerfaserter Saum, flackert zwischen zwei Stellungen
+  const saum = b ? [[6, 34, 3], [11, 36, 4], [17, 35, 3], [22, 37, 4]] : [[7, 36, 4], [12, 34, 3], [18, 37, 4], [23, 34, 3]];
+  saum.forEach(([x, y, h]) => p.r(x, y - 4, 3, h + 4, 'rgba(14,16,34,0.75)'));
+  // Körper: nach unten breiter, durchscheinend
+  for (let y = 8; y < 34; y++) { const w = Math.round(6 + (y - 8) * 0.42 + Math.sin(y * 0.7 + b) * 1.2); p.r(16 - w, y, w * 2, 1, y < 20 ? '#14162a' : 'rgba(20,22,44,0.88)'); }
+  // Kapuzenkopf
+  p.ell(16, 9 + b, 7, 7, '#0e1024'); p.ell(16, 10 + b, 5, 5, '#05060f');
+  // Augen
+  p.r(12, 10 + b, 3, 2, '#bfe6ff'); p.r(18, 10 + b, 3, 2, '#bfe6ff'); p.px(13, 10 + b, '#ffffff'); p.px(19, 10 + b, '#ffffff');
+  // Arme wie Rauchfahnen
+  p.r(3, 18 - b, 6, 3, 'rgba(20,22,44,0.8)'); p.r(1, 15 - b, 3, 3, 'rgba(20,22,44,0.6)');
+  p.r(23, 18 + b, 6, 3, 'rgba(20,22,44,0.8)'); p.r(28, 15 + b, 3, 3, 'rgba(20,22,44,0.6)');
+  // Reif-Glitzer am Rand
+  [[9, 16], [23, 22], [12, 28], [20, 13]].forEach(([x, y]) => p.px(x, y + b, '#9ad0ff'));
+  outline(c, 'rgba(120,170,255,0.55)');
+  return c;
+}
+const FOES = { frostschatten: drawFrostschatten, schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
 const FOE_SCALE = { frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
@@ -376,7 +396,7 @@ const KB = {
   // Positionen (Füße) der Gruppe und der Gegner
   partyPos() {
     const F = this.F, L = [{ k: 'charly', x: 96, y: 250 }];
-    if (F.joern) L.unshift({ k: 'joern', x: 34, y: 236 });
+    if (F.joern) L.unshift({ k: F.helfer || 'joern', x: 34, y: 236 });
     if (F.diego) L.push({ k: 'diego', x: 150, y: 260 });
     return L;
   },
@@ -398,7 +418,7 @@ const KB = {
       const dog = q.k === 'diego', w = 64, h = dog ? 64 : 80;
       let x = q.x - flucht, y = q.y - h + (dog ? 4 : 2);
       const aktiv = e && e.wer === q.k && this.evT < 0.5;
-      if (q.k === 'joern' && this.visKochen) { y += 10; this.feuer(q.x + 2, q.y + 6, time); }
+      if (q.k === (F.helfer || 'joern') && this.visKochen) { y += 10; this.feuer(q.x + 2, q.y + 6, time); }
       if (aktiv) y -= Math.round(Math.sin(this.evT / 0.5 * Math.PI) * 6);
       c.fillStyle = 'rgba(40,50,90,0.25)'; c.beginPath(); c.ellipse(q.x - flucht + 32, q.y, dog ? 22 : 18, 5, 0, 0, 6.283); c.fill();
       const pose = dog && e && e.fx === 'schnueffeln' ? 'schnueffeln' : null;
@@ -554,7 +574,7 @@ const KB = {
       for (let i = 0; i < 3; i++) { c.globalAlpha = 0.6; c.fillStyle = '#ffffff'; c.fillRect(x + 2 + i * 3, y - 4 - ((this.evT * 14 + i * 4) % 10), 1, 3); c.globalAlpha = 1; }
       if (e.heil) R.text('+' + e.heil, x + 26, y + 2 - this.evT * 14, { size: 14, weight: 700, color: '#ffb060' });
     }
-    if (e.fx === 'kakao_fertig') { const j = this.partyPos().find(q => q.k === 'joern'); if (j) R.text('+' + e.kakaoPlus + ' ☕', j.x + 32, j.y - 90 - this.evT * 14, { size: 14, weight: 700, color: '#ffb060', align: 'center' }); }
+    if (e.fx === 'kakao_fertig') { const j = this.partyPos().find(q => q.k === (this.F.helfer || 'joern')); if (j) R.text('+' + e.kakaoPlus + (this.F.helfer === 'lotte' ? ' 🍵' : ' ☕'), j.x + 32, j.y - 90 - this.evT * 14, { size: 14, weight: 700, color: '#ffb060', align: 'center' }); }
     if (e.fx === 'kakao' && e.energie) R.text('+' + e.energie + ' ✦', ch.x + 66, ch.y - 80 - this.evT * 14, { size: 13, weight: 700, color: '#9cd8ff' });
     if (e.fx === 'bellen') {
       const d = this.partyPos().find(q => q.k === 'diego');
@@ -569,7 +589,7 @@ const KB = {
     R.panel(x0, y0, VIEW_W - 12, VIEW_H - y0 - 6, 0.95);
     // Wärme und Energie
     R.text('Charly · Stufe ' + G.save.stufe, 20, y0 + 18, { size: 13, weight: 700, color: '#ffd36a' });
-    if (F.joern) R.text('☕ Kakao: ' + this.visK, 178, y0 + 18, { size: 11, weight: 700, color: this.visK ? '#e8c8a0' : '#8a7070', align: 'right' });
+    if (F.joern) R.text((F.helfer === 'lotte' ? '🍵 Tee: ' : '☕ Kakao: ') + this.visK, 178, y0 + 18, { size: 11, weight: 700, color: this.visK ? '#e8c8a0' : '#8a7070', align: 'right' });
     const bar = (y, v, max, col, leer, label) => {
       const w = 158, fx = 20; v = clamp(v, 0, max);
       c.fillStyle = '#2a2440'; c.fillRect(fx, y, w, 9);
@@ -581,7 +601,7 @@ const KB = {
     bar(y0 + 26, this.visW, F.max, gr, '#9cc0f0', '🔥 Wärme');
     const gb = c.createLinearGradient(20, 0, 178, 0); gb.addColorStop(0, '#4a5ad8'); gb.addColorStop(1, '#9cd8ff');
     bar(y0 + 60, this.visE, F.emax, gb, '#b090e0', '✦ Energie');
-    const st = this.visFrost ? ['❄ Charly ist eingefroren!', '#9cd8ff'] : this.visKochen ? ['🔥 Jörn kocht Kakao …', '#ffb060'] : this.visMut > 0 ? ['♥ Jörns Mut schützt', '#ffd36a'] : null;
+    const lo = F.helfer === 'lotte', st = this.visFrost ? ['❄ Charly ist eingefroren!', '#9cd8ff'] : this.visKochen ? [lo ? '🔥 Lotte kocht Kräutertee …' : '🔥 Jörn kocht Kakao …', '#ffb060'] : this.visMut > 0 ? [lo ? '♥ Lottes Mut schützt' : '♥ Jörns Mut schützt', '#ffd36a'] : null;
     if (st) R.text(st[0], 20, y0 + 100, { size: 11, weight: 700, color: st[1] });
     c.fillStyle = 'rgba(224,154,44,0.4)'; c.fillRect(190, y0 + 10, 1, VIEW_H - y0 - 26);
     const rx = 202, rw = VIEW_W - rx - 16;
@@ -590,10 +610,10 @@ const KB = {
       A.forEach((a, i) => {
         const col = i % 2, row = i >> 1, bx = rx + col * (rw / 2), by = y0 + 8 + row * 18, on = i === this.sel;
         if (on) { c.fillStyle = 'rgba(224,154,44,0.2)'; c.fillRect(bx - 4, by, rw / 2 - 4, 17); }
-        const wc = { charly: '#ffd36a', joern: '#9ae07a', diego: '#e8b878' }[a.wer];
+        const wc = { charly: '#ffd36a', joern: '#9ae07a', lotte: '#9ad8e0', diego: '#e8b878' }[a.wer];
         R.text(AKT_ICON[a.art] + ' ' + a.label, bx + 2, by + 13, { size: 12, weight: on ? 700 : 600, color: !a.ok ? '#6a6070' : on ? wc : '#f4ead8' });
       });
-      const info = this.hint && this.t - this.hint.t0 < 2.5 ? this.hint.text : ({ charly: 'Charly: ', joern: 'Jörn: ', diego: 'Diego: ' }[sel.wer] + AKT_INFO[sel.art]);
+      const info = this.hint && this.t - this.hint.t0 < 2.5 ? this.hint.text : ({ charly: 'Charly: ', joern: 'Jörn: ', lotte: 'Lotte: ', diego: 'Diego: ' }[sel.wer] + (sel.wer === 'lotte' ? AKT_INFO[sel.art].replace(/Jörn/g, 'Lotte').replace(/heißen Kakao/g, 'heißen Kräutertee').replace(/Kakao/g, 'Kräutertee') : AKT_INFO[sel.art]));
       R.wrap(info, rw, 9, 600).slice(0, 2).forEach((l, i) => R.text(l, rx, y0 + 88 + i * 11, { size: 9, weight: 600, color: '#c8b898' }));
     } else if (this.phase === 'zauber') {
       R.text('Welchen Zauber wirkt Charly?', rx, y0 + 18, { size: 12, weight: 700, color: '#ffd36a' });

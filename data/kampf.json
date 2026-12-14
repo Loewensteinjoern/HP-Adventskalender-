@@ -33,7 +33,17 @@
   "warum_voll": "Jörn hat schon genug Kakao dabei.",
   "warum_mut": "Charly hat keine Energie mehr – Mut geht erst wieder nach einem Kakao.",
   "bellen_immun": "WUFF! Aber {name} hat sich gerade erst erholt und lässt sich nicht noch einmal erschrecken.",
-  "ep": "+{n} Erfahrung"
+  "ep": "+{n} Erfahrung",
+  "kakao_lotte": "Lotte reicht Charly einen Becher dampfenden Kräutertee. Riecht nach Minze und Honig. (+{w} Wärme, +{e} Energie)",
+  "kochen_lotte": "Lotte zaubert ein Flämmchen in ihre Hand und hält den Teekessel darüber. Das dauert drei Runden.",
+  "kakao_fertig_lotte": "Der Tee ist fertig! Lotte füllt zwei Becher ab. (+{n} Tee)",
+  "mut_lotte": "Lotte stellt sich neben Charly: „Gemeinsam. Wie in der Bibliothek, wenn's schwierig wird.“ Ein warmer Schimmer schützt sie.",
+  "geschuetzt_lotte": "Lottes Mut fängt das Schlimmste ab.",
+  "flucht_lotte": "Charly, Lotte und Diego ziehen sich schnell zurück.",
+  "warum_kakao_lotte": "Der Tee ist alle. Lotte kann neuen kochen.",
+  "warum_kocht_lotte": "Lotte kocht gerade Kräutertee.",
+  "warum_voll_lotte": "Lotte hat schon genug Tee dabei.",
+  "warum_mut_lotte": "Charly hat keine Energie mehr – Mut geht erst wieder nach einem Tee."
  },
  "gegner": {
   "schneepixie": {
@@ -335,6 +345,33 @@
    "frost": "{name} wirbelt einen Glitzerschauer um Charly – ihre Hände frieren fest! Sie muss eine Runde aussetzen.",
    "betaeubt": "Sie ist geblendet!",
    "ep": 5
+  },
+  "frostschatten": {
+   "name": "Frostschatten",
+   "kraft": 3,
+   "angriff": [
+    1,
+    1,
+    2
+   ],
+   "ausweichen": 0.1,
+   "schwaeche": "luxa",
+   "stehlen": 1,
+   "angriffe": [
+    "{name} greift mit kalten Fingern nach Charly!",
+    "{name} legt sich wie ein eisiger Mantel um sie!",
+    "{name} haucht ihr Dunkelheit ins Gesicht!"
+   ],
+   "stiehlt": "{name} saugt die Wärme auf und wird dichter.",
+   "ausgewichen": "{name} zerfließt und sammelt sich woanders.",
+   "treffer": "Licht flutet {name} – er reißt in Fetzen!",
+   "aussetzen": "{name} muss sich erst wieder zusammensetzen.",
+   "hinweis": "Diego knurrt: {name} ist aus lauter Dunkelheit gemacht.",
+   "besiegt": "{name} zerfasert im Licht und ist fort.",
+   "frieren": 0.05,
+   "frost": "{name} streift Charly – ihre Hände werden starr!",
+   "betaeubt": "Er flackert und weiß nicht mehr, wo er ist.",
+   "ep": 5
   }
  },
  "gruppen": {
@@ -454,6 +491,13 @@
   "q14_mutprobe": {
    "gegner": [
     "frostwicht_jung"
+   ],
+   "flucht": false
+  },
+  "q15_schatten": {
+   "gegner": [
+    "frostschatten",
+    "frostschatten"
    ],
    "flucht": false
   }

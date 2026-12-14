@@ -3542,5 +3542,1969 @@
   {
    "balken": false
   }
+ ],
+ "morgen_15": [
+  {
+   "aktion": {
+    "leave": "joern"
+   }
+  },
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "*gääähn*"
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "morgen_15_a"
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     12,
+     6
+    ],
+    "dir": "right"
+   }
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": "schnueffeln"
+   }
+  },
+  {
+   "ton": "schnueffeln"
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "*schnüffel* Wuff!"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "spieler": [
+    14,
+    5
+   ],
+   "dir": "down"
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": null
+   }
+  },
+  {
+   "sag": "morgen_15_b"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_auftakt": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    14,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 3
+   }
+  },
+  {
+   "fx": {
+    "art": "flackern",
+    "zeit": 2.4
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 14,
+    "y": 2,
+    "w": 3,
+    "zeit": 2.4
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_dunkel",
+     "h14_kerze1",
+     "h14_kerze2",
+     "h14_kerze3",
+     "h14_kerze4",
+     "h14_kerze5",
+     "h14_kerze6",
+     "h14_sk1",
+     "h14_sk2",
+     "h14_sk3",
+     "h14_sk4"
+    ]
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 7,
+    "y": 2,
+    "w": 3,
+    "zeit": 2.4
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q15_auftakt_1"
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "Grrr …"
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "aktion": {
+    "set": [
+     "h15_lotte"
+    ]
+   }
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "kamera": [
+    16,
+    4
+   ],
+   "zeit": 0.6
+  },
+  {
+   "figur": {
+    "char": "lotte",
+    "nach": [
+     15,
+     5
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "sag": "q15_auftakt_2"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_auftakt"
+    ],
+    "unset": [
+     "h15_lotte"
+    ],
+    "join": "lotte"
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "sag": "q15_auftakt_3"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_halle": [
+  {
+   "balken": true
+  },
+  {
+   "spieler": [
+    11,
+    9
+   ],
+   "dir": "up"
+  },
+  {
+   "kamera": [
+    11.5,
+    6
+   ],
+   "zeit": 1.4
+  },
+  {
+   "sag": "q15_halle_1"
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 2.6
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 11.5,
+    "y": 7,
+    "w": 2,
+    "zeit": 2.4
+   }
+  },
+  {
+   "sag": "q15_halle_2"
+  },
+  {
+   "sag": "q15_halle_3"
+  },
+  {
+   "ort": {
+    "map": "tannenhirsch",
+    "kamera": [
+     4,
+     4
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 3,
+    "y": 2,
+    "w": 3,
+    "zeit": 3
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q15_halle_4"
+  },
+  {
+   "ort": {
+    "map": "eisvogel",
+    "kamera": [
+     12,
+     4
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 13,
+    "y": 2,
+    "w": 3,
+    "zeit": 3
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q15_halle_5"
+  },
+  {
+   "ort": {
+    "map": "sternbaer",
+    "kamera": [
+     9,
+     5
+    ]
+   }
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 3,
+    "y": 4,
+    "x2": 14,
+    "y2": 4,
+    "hoch": 1,
+    "zeit": 2.2
+   }
+  },
+  {
+   "warte": 1.1
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "warte": 1.1
+  },
+  {
+   "sag": "q15_halle_6"
+  },
+  {
+   "ort": {
+    "map": "gemeinschaftsraum",
+    "kamera": [
+     14,
+     3
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 14,
+    "y": 2,
+    "w": 3,
+    "zeit": 3
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q15_halle_7"
+  },
+  {
+   "ort": null
+  },
+  {
+   "kamera": [
+    11.5,
+    6
+   ],
+   "zeit": 0.6
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 1,
+    "y": 4,
+    "x2": 22,
+    "y2": 6,
+    "hoch": 2,
+    "zeit": 2.6,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q15_halle_8"
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 22,
+    "y": 8,
+    "x2": 1,
+    "y2": 3,
+    "hoch": 1,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "sag": "q15_halle_9"
+  },
+  {
+   "sag": "q15_halle_10"
+  },
+  {
+   "figur": {
+    "char": "sternwald",
+    "nach": [
+     12,
+     13
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_auftrag",
+     "q15_sternwald_weg"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "sag": "q15_halle_11"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_bernfuchs_da": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    14,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 14,
+    "y": 3,
+    "x2": 6,
+    "y2": 3,
+    "hoch": 2,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 14,
+    "y": 2,
+    "w": 3,
+    "zeit": 2
+   }
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "WUFF! WUFF!"
+   }
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 6,
+    "y": 3,
+    "x2": 17,
+    "y2": 1,
+    "hoch": 1,
+    "zeit": 1.4,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q15_bernfuchs_da"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_bernfuchs_da"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_kuppel_bernfuchs": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    14,
+    4
+   ],
+   "zeit": 0.9
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "kuppel",
+    "x": 14,
+    "y": 3,
+    "w": 3,
+    "zeit": 3.2
+   }
+  },
+  {
+   "ton": "kuppel"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_kamin_bernfuchs"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 14,
+    "y": 2.5,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "sag": "q15_kuppel_bernfuchs"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_tannenhirsch_da": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    4,
+    4
+   ],
+   "zeit": 1.2
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 3,
+    "y": 2,
+    "w": 3,
+    "zeit": 2.4
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "figur": {
+    "char": "frostschatten",
+    "nach": [
+     5,
+     4
+    ],
+    "dir": "left",
+    "warten": false
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "q15_tannenhirsch_da"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_tannenhirsch_da"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_schatten_weg": [
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 6,
+    "y": 5,
+    "w": 3,
+    "zeit": 1.6
+   }
+  },
+  {
+   "ton": "fund"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q15_schatten_weg"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_kuppel_tannenhirsch": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    4,
+    4
+   ],
+   "zeit": 0.9
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "kuppel",
+    "x": 3,
+    "y": 3,
+    "w": 3,
+    "zeit": 3.2
+   }
+  },
+  {
+   "ton": "kuppel"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_kamin_tannenhirsch"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 3,
+    "y": 2.5,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "sag": "q15_kuppel_tannenhirsch"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_eisvogel_da": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    4
+   ],
+   "zeit": 1.2
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 10,
+    "y": 3,
+    "x2": 16,
+    "y2": 3,
+    "hoch": 2,
+    "zeit": 1.8,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 13,
+    "y": 2.5,
+    "w": 3,
+    "zeit": 2.4
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "sag": "q15_eisvogel_da_1"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 16,
+    "y": 3,
+    "x2": 2,
+    "y2": 2,
+    "hoch": 1,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q15_eisvogel_da_2"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_eisvogel_da"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_eis_bricht": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    4
+   ],
+   "zeit": 0.8
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 13,
+    "y": 2.5,
+    "w": 3,
+    "zeit": 1.6
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 13,
+    "y": 3,
+    "w": 3,
+    "zeit": 1.6
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_eis_offen"
+    ]
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q15_eis_bricht"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_kuppel_eisvogel": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    4
+   ],
+   "zeit": 0.9
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "kuppel",
+    "x": 13,
+    "y": 3,
+    "w": 3,
+    "zeit": 3.2
+   }
+  },
+  {
+   "ton": "kuppel"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_kamin_eisvogel"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 13,
+    "y": 2.5,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "sag": "q15_kuppel_eisvogel"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_sternbaer_da": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "h15_k1",
+     "h15_k2",
+     "h15_k3",
+     "h15_k4"
+    ]
+   }
+  },
+  {
+   "kamera": [
+    9,
+    5
+   ],
+   "zeit": 1
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 1,
+    "y": 4,
+    "x2": 7,
+    "y2": 4,
+    "hoch": 1,
+    "zeit": 0.8,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 7,
+    "y": 5,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h15_k2"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 7,
+    "y": 4,
+    "x2": 13,
+    "y2": 4,
+    "hoch": 1,
+    "zeit": 0.8,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 13,
+    "y": 5,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h15_k4"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 13,
+    "y": 4,
+    "x2": 4,
+    "y2": 4,
+    "hoch": 1,
+    "zeit": 0.8,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 4,
+    "y": 5,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h15_k1"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 4,
+    "y": 4,
+    "x2": 10,
+    "y2": 4,
+    "hoch": 1,
+    "zeit": 0.8,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 10,
+    "y": 5,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h15_k3"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 10,
+    "y": 4,
+    "x2": 14,
+    "y2": 2,
+    "hoch": 1,
+    "zeit": 1,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 14,
+    "y": 2,
+    "w": 3,
+    "zeit": 2
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "sag": "q15_sternbaer_da"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_sternbaer_da"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_kerzen_geschafft": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    9,
+    5
+   ],
+   "zeit": 0.8
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 4,
+    "y": 5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 13,
+    "y": 5,
+    "w": 1,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "fx": {
+    "art": "hauch",
+    "x": 9,
+    "y": 5,
+    "x2": 14,
+    "y2": 2,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q15_kerzen_geschafft"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_kuppel_sternbaer": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    14,
+    4
+   ],
+   "zeit": 0.9
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "kuppel",
+    "x": 14,
+    "y": 3,
+    "w": 3,
+    "zeit": 3.2
+   }
+  },
+  {
+   "ton": "kuppel"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_kamin_sternbaer"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 14,
+    "y": 2.5,
+    "w": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "sag": "q15_kuppel_sternbaer"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_flucht": [
+  {
+   "balken": true
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "sag": "q15_flucht_1"
+  },
+  {
+   "ton": "stoss"
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "sag": "q15_flucht_2"
+  },
+  {
+   "ort": {
+    "map": "grosse_halle",
+    "kamera": [
+     11.5,
+     8
+    ]
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 11,
+    "y": 15,
+    "x2": 12,
+    "y2": 7,
+    "hoch": 3,
+    "zeit": 2,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "gesicht",
+    "x": 12,
+    "y": 7,
+    "zeit": 2.4
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "q15_flucht_3"
+  },
+  {
+   "ort": null
+  },
+  {
+   "sag": "q15_flucht_4"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_klirr_flieht"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_boss": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    12,
+    8
+   ],
+   "zeit": 1.2
+  },
+  {
+   "ton": "kichern"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 12,
+    "y": 7,
+    "x2": 3,
+    "y2": 4,
+    "hoch": 1,
+    "zeit": 1.2,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 3,
+    "y": 4,
+    "x2": 20,
+    "y2": 4,
+    "hoch": 2,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "ton": "puff"
+  },
+  {
+   "fx": {
+    "art": "klirr",
+    "x": 20,
+    "y": 4,
+    "x2": 12,
+    "y2": 7,
+    "hoch": 1,
+    "zeit": 1.2,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_boss_da"
+    ]
+   }
+  },
+  {
+   "sag": "q15_boss_1"
+  },
+  {
+   "sag": "q15_boss_2"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_sieg": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    12,
+    8
+   ],
+   "zeit": 0.6
+  },
+  {
+   "ton": "fund"
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 12,
+    "y": 7.5,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q15_klirr",
+     "h15_kugel"
+    ]
+   }
+  },
+  {
+   "sag": "q15_sieg_1"
+  },
+  {
+   "sag": "q15_sieg_2"
+  },
+  {
+   "aktion": {
+    "unset": [
+     "q15_sternwald_weg"
+    ]
+   }
+  },
+  {
+   "figur": {
+    "char": "sternwald",
+    "nach": [
+     12,
+     6
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "sag": "q15_sieg_3"
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h15_kugel"
+    ]
+   }
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_sk1"
+    ]
+   }
+  },
+  {
+   "note": "C5"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 5,
+    "y": 9,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_sk2"
+    ]
+   }
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 9,
+    "y": 9,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_sk3"
+    ]
+   }
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 14,
+    "y": 9,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_sk4"
+    ]
+   }
+  },
+  {
+   "note": "C6"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 18,
+    "y": 9,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_kerze6"
+    ]
+   }
+  },
+  {
+   "note": "E6"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10.5,
+    "y": 10,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_kerze2"
+    ]
+   }
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10.5,
+    "y": 6,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_kerze1"
+    ]
+   }
+  },
+  {
+   "note": "C6"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 4.5,
+    "y": 5,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_kerze3"
+    ]
+   }
+  },
+  {
+   "note": "E6"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 17.5,
+    "y": 5,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_kerze4"
+    ]
+   }
+  },
+  {
+   "note": "G6"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 4.5,
+    "y": 13,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h14_kerze5"
+    ]
+   }
+  },
+  {
+   "note": "C7"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 17.5,
+    "y": 13,
+    "w": 1,
+    "zeit": 0.9
+   }
+  },
+  {
+   "warte": 0.3
+  },
+  {
+   "aktion": {
+    "unset": [
+     "q15_dunkel"
+    ]
+   }
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q15_sieg_4"
+  },
+  {
+   "aktion": {
+    "glut": "frostnacht"
+   }
+  },
+  {
+   "aktion": {
+    "schmuck": "15"
+   }
+  },
+  {
+   "sag": "q15_sieg_5"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "balken": false
+  }
+ ],
+ "nacht_q15": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    14,
+    2
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "nacht_q15"
+  },
+  {
+   "warte": 0.6
+  }
+ ],
+ "haken_15": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "h15_joern",
+     "h15_nacht"
+    ]
+   }
+  },
+  {
+   "ort": {
+    "map": "arkadengang",
+    "kamera": [
+     7,
+     3
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_15_a"
+  },
+  {
+   "figur": {
+    "char": "joern",
+    "nach": [
+     10,
+     4
+    ],
+    "dir": "right"
+   }
+  },
+  {
+   "blase": {
+    "char": "joern",
+    "text": "♪ Hm-hm-hmm …"
+   }
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "note": "A5"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 3
+   }
+  },
+  {
+   "fx": {
+    "art": "hauch",
+    "x": 18,
+    "y": 4,
+    "x2": 11,
+    "y2": 4,
+    "zeit": 2.6,
+    "warten": true
+   }
+  },
+  {
+   "blick": {
+    "char": "joern",
+    "dir": "right"
+   }
+  },
+  {
+   "blase": {
+    "char": "joern",
+    "text": "Wer ist da?"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 18,
+    "x2": 12,
+    "y": 4,
+    "y2": 4,
+    "zeit": 2.4,
+    "gesicht": true
+   }
+  },
+  {
+   "warte": 2
+  },
+  {
+   "fx": {
+    "art": "schrift",
+    "text": "Gib es mir.",
+    "x": 10,
+    "y": 1,
+    "size": 20,
+    "grund": true,
+    "zeit": 3.4
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_15_b"
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 10,
+    "y": 4,
+    "w": 1,
+    "zeit": 2.6
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "aktion": {
+    "set": [
+     "joern_eis"
+    ],
+    "unset": [
+     "h15_joern"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 4,
+    "w": 1,
+    "zeit": 0.8
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "sag": "haken_15_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "h15_diego"
+    ]
+   }
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     9,
+     4
+    ],
+    "dir": "right"
+   }
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "haken_15_d"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "aktion": {
+    "unset": [
+     "h15_diego",
+     "h15_nacht"
+    ]
+   }
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q15_niederlage": [
+  {
+   "sag": "q15_niederlage"
+  }
  ]
 }

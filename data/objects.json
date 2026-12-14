@@ -1047,5 +1047,70 @@
   "solid": true,
   "frames": 2,
   "fps": 2
+ },
+ "kamin_frost": {
+  "paint": "kamin_frost",
+  "w": 3,
+  "h": 3,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "frames": 2,
+  "fps": 2,
+  "light": {
+   "x": 48,
+   "y": 66,
+   "r": 72,
+   "col": "110,160,255",
+   "flicker": true
+  }
+ },
+ "kamin_schutz": {
+  "paint": "kamin_schutz",
+  "w": 3,
+  "h": 3,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "frames": 4,
+  "fps": 7,
+  "light": {
+   "x": 48,
+   "y": 66,
+   "r": 160,
+   "col": "255,190,90",
+   "flicker": true
+  }
+ },
+ "kamin_eis": {
+  "paint": "kamin_eis",
+  "w": 3,
+  "h": 3,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "frames": 2,
+  "fps": 2,
+  "light": {
+   "x": 48,
+   "y": 66,
+   "r": 64,
+   "col": "130,180,255",
+   "flicker": true
+  }
+ },
+ "joern_eis": {
+  "paint": "joern_eis",
+  "w": 1,
+  "h": 1,
+  "up": 8,
+  "solid": true,
+  "light": {
+   "x": 16,
+   "y": 10,
+   "r": 46,
+   "col": "150,200,255",
+   "flicker": false
+  }
  }
 }
