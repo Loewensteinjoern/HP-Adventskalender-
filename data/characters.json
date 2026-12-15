@@ -465,5 +465,13 @@
  "frostschatten": {
   "name": "Frostschatten",
   "sprite": "frostschatten"
+ },
+ "linde": {
+  "name": "Schwester Linde",
+  "sprite": "linde",
+  "blasen": [
+   "Pssst, hier wird geschlafen.",
+   "Wärme, Ruhe, Tee."
+  ]
  }
 }

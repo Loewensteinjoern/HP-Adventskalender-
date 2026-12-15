@@ -151,7 +151,8 @@
    "y": 4,
    "if": [
     "flag:joern_eis",
-    "!flag:h15_joern"
+    "!flag:h15_joern",
+    "day<16"
    ],
    "talk": [
     {
@@ -258,7 +259,8 @@
    "pose": "schlaf",
    "if": [
     "flag:diego_bei_joern",
-    "!flag:h15_diego"
+    "!flag:h15_diego",
+    "day<16"
    ],
    "talk": [
     {

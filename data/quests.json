@@ -631,5 +631,28 @@
    }
   ],
   "haken": "haken_15"
+ },
+ "Q16": {
+  "day": 16,
+  "title": "Die goldene Feder",
+  "steps": [
+   {
+    "flag": "q16_linde",
+    "text": "Schwester Linde pflegt Jörn im Krankenflügel. Geh zu ihr – über die Treppe und die Dachbodenstiege."
+   },
+   {
+    "flag": "q16_gandalf",
+    "text": "Nur etwas, das selbst nie kalt war, kann Jörn wärmen. Frag Gandalf in der Bibliothek, ob er so etwas kennt."
+   },
+   {
+    "flag": "q16_feder",
+    "text": "Die goldene Feder liegt im alten Eulennest auf dem Dachboden – bewacht von Rüstungen und Frostwichten. Sichere sie mit Advoco."
+   },
+   {
+    "flag": "q16_geheilt",
+    "text": "Bring die Feder zu Jörn im Krankenflügel."
+   }
+  ],
+  "haken": "haken_16"
  }
 }

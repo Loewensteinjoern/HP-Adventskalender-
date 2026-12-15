@@ -200,7 +200,7 @@ function drawFrostschatten(fr) {
   outline(c, 'rgba(120,170,255,0.55)');
   return c;
 }
-const FOES = { frostschatten: drawFrostschatten, schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
+const FOES = { frostschatten: drawFrostschatten, schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, frostwicht_klein: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
 const FOE_SCALE = { frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 

@@ -15,7 +15,7 @@
   "TFFFFbssssbFFFFT",
   "T....bssssb....T",
   "T....bssssb....T",
-  "T....bssssb....T",
+  "T....bssssb....>",
   "T....bssssb....T",
   "T....bssssb....T",
   "T..............T",
@@ -218,6 +218,22 @@
      "sound": "fund"
     }
    ]
+  },
+  {
+   "type": "truemmer",
+   "x": 15,
+   "y": 8,
+   "v": "kiste",
+   "bump": true,
+   "if": [
+    "!quest:Q16",
+    "!done:Q16"
+   ],
+   "talk": [
+    {
+     "dialog": "dachbodentuer_zu"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -285,6 +301,14 @@
    "tx": 12,
    "ty": 5,
    "dir": "left"
+  },
+  {
+   "x": 15,
+   "y": 8,
+   "to": "dachbodenstiege",
+   "tx": 1,
+   "ty": 3,
+   "dir": "right"
   }
  ],
  "secrets": [

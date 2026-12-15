@@ -1308,6 +1308,8 @@ const G = {
       // Was unterwegs ohne Quest-Schritt gemerkt wird (sonst stünden Figuren doppelt herum oder alte Szenen kämen wieder)
       if (this.testDay > 7) ['q07_tau_sternwald', 'q07_tau_wurzelgruen', 'q07_mailo_ankunft', 'q07_such_offen'].forEach(f => { s.flags[f] = true; });
       if (this.testDay > 8) s.flags.q08_auftakt = s.flags.q08_mailo_bleibt = true;
+      // Haken 15: Jörn erstarrt zu Eis, Diego bleibt bei ihm, Lotte bleibt Begleiterin statt Jörn/Diego
+      if (this.testDay > 15) { s.followers = ['lotte']; s.flags.joern_eis = true; s.flags.diego_bei_joern = true; }
     }
     return s;
   },

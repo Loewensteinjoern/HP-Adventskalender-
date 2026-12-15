@@ -6769,5 +6769,375 @@
    "charly",
    "Pass gut auf ihn auf, Diego. Ich hol Hilfe."
   ]
+ ],
+ "morgen_16": [
+  [
+   "",
+   "{tag}. Dezember. Es ist still im Gemeinschaftsraum. Kein Diego, der gähnend aus seinem Körbchen krabbelt. Nur Frieda dreht stur ihre Runden, als wäre nichts."
+  ],
+  [
+   "lotte",
+   "Ich war die halbe Nacht bei Schwester Linde. Sie hat mich schließlich weggeschickt – 'Schlaf, Lotte. Ich bleibe bei ihm.'"
+  ],
+  [
+   "lotte",
+   "Komm mit. Ich zeig dir, wo sie Jörn hingebracht haben."
+  ]
+ ],
+ "q16_auftakt_a": [
+  [
+   "",
+   "Durch den Türspalt sieht man Schwester Linde, die ein Tuch auswringt. Jörn liegt blass und still unter dicken Decken, das Päckchen fest in den Händen."
+  ],
+  [
+   "",
+   "Diego liegt dicht neben dem Bett und rührt sich kaum."
+  ],
+  [
+   "linde",
+   "Er wird nicht wach, solange es so kalt in ihm ist. Gewöhnliches Feuer hilft hier nicht mehr."
+  ]
+ ],
+ "q16_auftakt_b": [
+  [
+   "lotte",
+   "Schwester Linde sagt, gewöhnliche Wärme reicht nicht mehr. Lass uns zu ihr – vielleicht weiß sie, was wirklich hilft."
+  ],
+  [
+   "charly",
+   "Dann los."
+  ]
+ ],
+ "q16_linde_a": [
+  [
+   "linde",
+   "Du musst Charly sein. Er hat von dir erzählt, bevor das Fieber kam – immer nur von dir."
+  ],
+  [
+   "linde",
+   "Gewöhnliche Wärme reicht nicht mehr. Was auch immer ihn aufgetaut hat, hält ihn jetzt fest – wie Eis im Eis."
+  ]
+ ],
+ "q16_linde_b": [
+  [
+   "linde",
+   "Es muss etwas sein, das selbst nie kalt wurde. Hier im Schloss gibt es nicht viel, das so alt ist und noch warm."
+  ],
+  [
+   "linde",
+   "Frag den alten Hamster in der Bibliothek. Wenn es so etwas gibt, weiß er davon."
+  ],
+  [
+   "charly",
+   "Gandalf. Ja – ich geh zu ihm."
+  ]
+ ],
+ "linde_q16_warten": [
+  [
+   "linde",
+   "Beeil dich nicht zu sehr – aber beeil dich. Er schläft ruhig, aber er friert noch von innen."
+  ]
+ ],
+ "linde_q16_danke": [
+  [
+   "linde",
+   "Danke, Charly. Ohne dich läge er noch im Eis."
+  ],
+  [
+   "linde",
+   "Er braucht jetzt vor allem eins: Ruhe. Und dich, hin und wieder an der Tür."
+  ]
+ ],
+ "linde_1": [
+  [
+   "linde",
+   "Pssst. Hier wird geschlafen."
+  ]
+ ],
+ "linde_2": [
+  [
+   "linde",
+   "Wärme, Ruhe, Tee – mehr braucht es nicht, wenn man weiß, worauf man wartet."
+  ]
+ ],
+ "gandalf_feder_hinweis": [
+  [
+   "gandalf",
+   "Die goldene Feder? Pssst … ja. Die letzte des alten Nests."
+  ],
+  [
+   "gandalf",
+   "Als der Turm noch voller Eulen war, trug eine von ihnen eine Feder, die nie fror. Man hat sie oben verwahrt, ganz oben, unter dem Dach, als die letzten Eulen fortzogen."
+  ],
+  [
+   "gandalf",
+   "Rüstungen bewachen den Weg hinauf – alte Garde, die niemand mehr braucht. Und das Nest selbst … das will manch einer auch noch."
+  ],
+  [
+   "",
+   "Gandalf verschwindet tief in sein Nest. Seine Stimme hallt noch kurz nach."
+  ],
+  [
+   "gandalf",
+   "Geh, Kind. Er hat nicht mehr ewig Zeit."
+  ]
+ ],
+ "dachbodentuer_zu": [
+  [
+   "",
+   "Die Tür zur Dachbodenstiege ist mit Brettern vernagelt – seit Jahren, sieht es aus. Hier kommt niemand so einfach hinauf."
+  ]
+ ],
+ "q16_waechter_warnung": [
+  [
+   "",
+   "Diego knurrt. Zwei Garde-Rüstungen stehen reglos im Weg – eine davon wirkt deutlich massiver gebaut."
+  ],
+  [
+   "charly",
+   "Restauro hat sie schon einmal beruhigt. Das sollte wieder gehen."
+  ]
+ ],
+ "q16_waechter_sieg": [
+  [
+   "",
+   "Die beiden Rüstungen kippen krachend um. Nur die leeren, erkalteten Harnische bleiben zurück."
+  ]
+ ],
+ "q16_frostwichte_warnung": [
+  [
+   "",
+   "Am Nest huscht ein Frostwicht hin und her, als hätte er es längst auf die Feder abgesehen."
+  ],
+  [
+   "charly",
+   "Nicht mit mir. Flammula!"
+  ]
+ ],
+ "q16_frostwichte_sieg": [
+  [
+   "",
+   "Der Frostwicht stiebt als Schneestaub auseinander. Der Weg zum Nest ist frei."
+  ]
+ ],
+ "q16_balken_geloest": [
+  [
+   "",
+   "Charly betrachtet den Trümmerhaufen genau: wie die Balken aufeinander liegen, welcher welchen trägt."
+  ],
+  [
+   "charly",
+   "Zuerst der oberste – dann kippt nichts anderes nach."
+  ]
+ ],
+ "q16_balken_falsch": [
+  [
+   "",
+   "Levitas hebt den falschen Balken zuerst – die anderen rutschen nach, der Haufen kracht wieder zusammen."
+  ]
+ ],
+ "q16_balken_frei": [
+  [
+   "",
+   "Ein Balken nach dem anderen schwebt beiseite, ruhig und ohne das kleinste Knarren. Der Weg zum alten Nest liegt frei."
+  ]
+ ],
+ "q16_balken_noch_bewacht": [
+  [
+   "",
+   "Der Trümmerhaufen liegt noch unberührt da. Erst sollte hier niemand mehr Wache stehen."
+  ]
+ ],
+ "q16_feder_hinweis": [
+  [
+   "",
+   "Im zerzausten Nest liegt sie: eine einzelne Feder, golden und mit sanftem Licht – als käme es von innen."
+  ],
+  [
+   "charly",
+   "Advoco wird sie sichern, ohne dass sie Schaden nimmt."
+  ]
+ ],
+ "q16_feder_fund": [
+  [
+   "",
+   "Die goldene Feder schwebt sanft in Charlys Hand. Sie ist warm – wirklich warm, mitten im kalten Dachboden."
+  ]
+ ],
+ "nest_leer": [
+  [
+   "",
+   "Das alte Eulennest ist leer. Die Feder ist sicher bei Charly."
+  ]
+ ],
+ "nest_bewacht": [
+  [
+   "",
+   "Im Nest schimmert etwas Goldenes – aber die Frostwichte lassen niemanden nah heran."
+  ]
+ ],
+ "regal_dachboden": [
+  [
+   "",
+   "Ein altes Regal voller Eulenkäfige, leer seit Jahren. Staub liegt fingerdick auf jedem Brett."
+  ]
+ ],
+ "truhe_dachboden": [
+  [
+   "",
+   "Eine verstaubte Truhe, verschlossen. Niemand war hier oben seit Ewigkeiten."
+  ]
+ ],
+ "glut_dachbodenstiege": [
+  [
+   "",
+   "Ein Glutsplitter liegt zwischen zwei losen Dielen. Charly hebt ihn vorsichtig auf."
+  ]
+ ],
+ "geheim_dachbodenstiege": [
+  [
+   "",
+   "An der Wand klebt ein vergilbter Zettel: 'Dachboden ab sofort gesperrt.' Jemand hat 'sofort' dreimal unterstrichen."
+  ]
+ ],
+ "glut_dachboden_fund": [
+  [
+   "",
+   "Zwischen altem Eulenfutter funkelt ein Glutsplitter."
+  ]
+ ],
+ "geheim_dachboden": [
+  [
+   "",
+   "In den Staub hat jemand vor langer Zeit ein Eulengesicht gemalt. Es grinst Charly freundlich an."
+  ]
+ ],
+ "schmuck_16": [
+  [
+   "",
+   "Eine kleine Feder-Figur aus Zinn, ganz golden angelaufen. Ein schöner Schmuck für den Baum."
+  ]
+ ],
+ "glut_krankenfluegelgang": [
+  [
+   "",
+   "Ein Glutsplitter liegt unter der Wandkerze."
+  ]
+ ],
+ "geheim_krankenfluegelgang": [
+  [
+   "",
+   "An der Wand hängt ein handgemaltes Schild: 'Ruhe bitte – hier wird geheilt.'"
+  ]
+ ],
+ "glut_krankenfluegel": [
+  [
+   "",
+   "Unter dem Teppich schimmert ein Glutsplitter."
+  ]
+ ],
+ "geheim_krankenfluegel": [
+  [
+   "",
+   "Auf der Fensterbank liegen getrocknete Kräuter, ordentlich gebündelt. Schwester Lindes Werk, offenbar."
+  ]
+ ],
+ "fenster_krankenfluegel": [
+  [
+   "",
+   "Durch das Fenster sieht man tief verschneite Türme. Irgendwo da draußen, ganz nah am Horizont, scheint etwas golden zu funkeln."
+  ]
+ ],
+ "beistelltisch_krankenfluegel": [
+  [
+   "",
+   "Auf dem Tisch steht eine Kanne mit Kräutertee, noch warm."
+  ]
+ ],
+ "kommode_krankenfluegel": [
+  [
+   "",
+   "In der Kommode liegen frisch gefaltete Decken, nach Lavendel duftend."
+  ]
+ ],
+ "diego_bei_joern_krankenfluegel": [
+  [
+   "",
+   "Diego hebt kurz den Kopf, wedelt einmal mit dem Schwanz und legt ihn wieder auf die Pfoten. Er weicht nicht von Jörns Seite."
+  ]
+ ],
+ "q16_heilung_a": [
+  [
+   "",
+   "Charly hält die goldene Feder über die Decke. Sie glänzt, als hätte sie die ganze Nacht Licht gesammelt."
+  ],
+  [
+   "linde",
+   "Leg sie ihm auf die Brust. Vorsichtig."
+  ]
+ ],
+ "q16_heilung_b": [
+  [
+   "",
+   "Die Feder leuchtet golden auf. Die Kälte im Zimmer weicht spürbar zurück. Jörns Finger zucken – und öffnen sich langsam um das kleine Päckchen."
+  ],
+  [
+   "",
+   "Diego fährt mit einem Satz hoch, die Ohren gespitzt."
+  ]
+ ],
+ "q16_heilung_c": [
+  [
+   "joern",
+   "… Charly?"
+  ],
+  [
+   "joern",
+   "Hast du … nicht reingeguckt?"
+  ],
+  [
+   "charly",
+   "Nein. Versprochen."
+  ],
+  [
+   "joern",
+   "Gut. Nicht aufmachen. Noch nicht."
+  ]
+ ],
+ "q16_heilung_d": [
+  [
+   "lotte",
+   "Er ist wach. Er ist wach! Ich – ich geh Sternwald Bescheid sagen."
+  ],
+  [
+   "linde",
+   "Und du bleibst jetzt liegen, hörst du? Ruhe. Keine Widerrede."
+  ],
+  [
+   "joern",
+   "… ja, Schwester."
+  ],
+  [
+   "",
+   "Diego rollt sich eng an Jörns Seite und seufzt zufrieden."
+  ]
+ ],
+ "haken_16_a": [
+  [
+   "",
+   "Jörn ist eingeschlafen, die Farbe fast zurück in seinem Gesicht. Schwester Linde zieht ihm die Decke bis ans Kinn."
+  ]
+ ],
+ "haken_16_b": [
+  [
+   "",
+   "Im Fenster, zwischen den Türmen, liegt die Krone heute näher als je zuvor – als wäre sie nur noch wenige Tage entfernt."
+  ]
+ ],
+ "nacht_q16": [
+  [
+   "",
+   "Charly sitzt mit Diego am Kamin. Lotte ist schon unterwegs zu Direktorin Sternwald. Oben im Krankenflügel schläft Jörn, zum ersten Mal seit Tagen ruhig."
+  ]
  ]
 }

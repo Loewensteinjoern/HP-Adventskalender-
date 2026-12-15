@@ -1,0 +1,69 @@
+{
+ "name": "Krankenflügelgang",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.45,
+  "tint": "26,30,40",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTT",
+  "TTTTTTTTT",
+  "TT.TTTTTT",
+  "<.......>",
+  "TTTTTTTTT",
+  "TTTTTTTTT",
+  "TTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 4,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 3,
+   "to": "dachbodenstiege",
+   "tx": 5,
+   "ty": 3,
+   "dir": "left"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "to": "krankenfluegel",
+   "tx": 1,
+   "ty": 4,
+   "dir": "right"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_krankenfluegelgang",
+   "x": 2,
+   "y": 3,
+   "found": {
+    "dialog": "glut_krankenfluegelgang",
+    "sound": "fund",
+    "glut": "krankenfluegelgang"
+   }
+  },
+  {
+   "id": "geheim_krankenfluegelgang",
+   "x": 6,
+   "y": 3,
+   "found": {
+    "dialog": "geheim_krankenfluegelgang",
+    "sound": "spur"
+   }
+  }
+ ]
+}

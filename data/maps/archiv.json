@@ -37,6 +37,17 @@
     },
     {
      "if": [
+      "quest:Q16",
+      "!flag:q16_gandalf"
+     ],
+     "dialog": "gandalf_feder_hinweis",
+     "set": [
+      "q16_gandalf"
+     ],
+     "sound": "piep"
+    },
+    {
+     "if": [
       "flag:q13_legende"
      ],
      "dialog": "gandalf_danach"

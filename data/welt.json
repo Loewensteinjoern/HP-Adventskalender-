@@ -1,5 +1,5 @@
 {
- "version": "0.18 · Woche 3 (Tag 13–15)",
+ "version": "0.19 · Woche 3 (Tag 16)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -236,6 +236,14 @@
     "flag:q15_klirr_flieht",
     "!flag:q15_boss_da"
    ]
+  },
+  {
+   "szene": "q16_auftakt",
+   "if": [
+    "map:gemeinschaftsraum",
+    "quest:Q16",
+    "!flag:q16_auftakt"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -256,7 +264,8 @@
   "haken_12": "Türchen 12 · Das blaue Licht im Norden",
   "haken_13": "Türchen 13 · Gandalfs Flüstern",
   "haken_14": "Türchen 14 · Was warm ist",
-  "haken_15": "Türchen 15 · Das Päckchen im Eis"
+  "haken_15": "Türchen 15 · Das Päckchen im Eis",
+  "haken_16": "Türchen 16 · Die goldene Feder"
  },
  "lotsen": [
   {
@@ -279,6 +288,13 @@
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q16",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q16_geheilt"
+   ]
+  },
   {
    "szene": "nacht_q15",
    "if": [

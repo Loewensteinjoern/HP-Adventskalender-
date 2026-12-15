@@ -467,4 +467,31 @@ const PAINT_OBJ = {
     p.ell(16, 20, 13, 6, '#dfeefc'); p.ell(16, 20, 8, 3, '#c3ddf2');
     p.r(4, 14, 7, 2, 'rgba(180,210,255,0.4)'); p.r(20, 24, 7, 2, 'rgba(180,210,255,0.4)');
   },
+  // Herabgestürzter Dachbalken, versperrt den Weg im Dachboden – wird mit Levitas in der richtigen
+  // Reihenfolge weggehoben (Q16). v wählt die Lage (0–3), damit der Haufen nicht gleichförmig wirkt.
+  balken_dach(p, f, R, W, H, v) {
+    const holz = '#6e4226', holzH = '#8a5a34', holzD = '#4a2c18';
+    p.ell(16, 46, 15, 3, 'rgba(0,0,0,0.3)');
+    const lage = v || 0;
+    if (lage === 0) { p.r(2, 32, 28, 8, holz); p.r(2, 32, 28, 2, holzH); p.r(2, 38, 28, 2, holzD); for (let x = 4; x < 28; x += 6) p.r(x, 33, 1, 6, holzD); }
+    else if (lage === 1) { p.r(0, 24, 20, 7, holz); p.r(0, 24, 20, 2, holzH); p.r(10, 34, 20, 7, holz); p.r(10, 34, 20, 2, holzH); }
+    else if (lage === 2) { for (let y = 20; y < 44; y++) { const x = 4 + Math.round((y - 20) * 0.42); p.r(x, y, 9, 1, holz); } p.r(4, 20, 9, 2, holzH); }
+    else { p.r(2, 28, 27, 7, holz); p.r(2, 28, 27, 2, holzH); p.r(2, 34, 27, 2, holzD); p.r(22, 16, 7, 14, holzD); p.r(22, 16, 2, 14, holz); }
+    for (let i = 0; i < 5; i++) p.px(3 + ((i * 11) % 27), 22 + ((i * 7) % 20), '#9a8a68');
+  },
+  // Jörn ruht im Krankenflügel, bleich und fröstelnd, das Päckchen fest in den Händen (Q16, bis die
+  // goldene Feder ihn wärmt). f wechselt leicht (Atem/Frösteln), zwei Decken-Töne.
+  joern_bett(p, f, R, W, H) {
+    const holz = '#6a4a2a', holzD = '#4a3018', decke = '#6a7a9a', deckeH = '#8a9cc0', deckeD = '#4e5c78', kissen = '#eee7d6';
+    p.r(2, 30, 60, 4, holzD); p.r(2, 16, 4, 18, holz); p.r(58, 16, 4, 18, holz); p.r(2, 14, 60, 4, holzD);
+    p.r(6, 8, 52, 22, decke); p.r(6, 8, 52, 3, deckeH);
+    for (let x = 8; x < 56; x += 10) p.r(x, 10, 1, 18, deckeD);
+    p.r(8, 2, 18, 9, kissen); p.r(8, 2, 18, 2, '#fffaf0');
+    const froest = f % 2;
+    p.ell(16, 6 + froest, 7, 6, '#e4d2bc'); p.r(10, 3 + froest, 12, 5, '#e4d2bc');
+    p.r(9, 2 + froest, 14, 3, '#9a4a2a'); p.px(13, 6 + froest, '#2a1a12'); p.px(18, 6 + froest, '#2a1a12');
+    // Päckchen, fest umklammert
+    p.r(22, 12, 9, 7, '#8a3a2a'); p.r(22, 12, 9, 2, '#b85a3a'); p.r(25, 12, 3, 7, '#e8c050');
+    for (let i = 0; i < 3; i++) p.px(6 + ((i * 17) % 50), 9 + ((i * 11) % 4), 'rgba(207,232,255,0.55)');
+  },
 };

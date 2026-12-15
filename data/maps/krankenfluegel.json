@@ -1,0 +1,170 @@
+{
+ "name": "Krankenflügel",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.35,
+  "tint": "28,26,36",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWT",
+  "T............T",
+  "T............T",
+  "<............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "TTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "fenster",
+   "x": 9,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "fenster_krankenfluegel"
+    }
+   ]
+  },
+  {
+   "type": "krone",
+   "id": "krone16",
+   "x": 9,
+   "y": 1,
+   "leuchtet": true,
+   "if": [
+    "flag:krone16_da",
+    "!flag:krone16_weg"
+   ]
+  },
+  {
+   "type": "beistelltisch",
+   "x": 5,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "beistelltisch_krankenfluegel"
+    }
+   ]
+  },
+  {
+   "type": "kommode",
+   "x": 2,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "kommode_krankenfluegel"
+    }
+   ]
+  },
+  {
+   "type": "teppich",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "joern_bett",
+   "x": 3,
+   "y": 2,
+   "if": [
+    "day>=16",
+    "day<17"
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "linde",
+   "x": 6,
+   "y": 3,
+   "dir": "down",
+   "turn": true,
+   "talk": [
+    {
+     "if": [
+      "quest:Q16",
+      "!flag:q16_linde"
+     ],
+     "szene": "q16_linde_vorstellung"
+    },
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_feder",
+      "!flag:q16_geheilt"
+     ],
+     "szene": "q16_heilung"
+    },
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_linde",
+      "!flag:q16_feder"
+     ],
+     "dialog": "linde_q16_warten"
+    },
+    {
+     "if": [
+      "flag:q16_geheilt"
+     ],
+     "dialog": "linde_q16_danke"
+    },
+    {
+     "dialog": [
+      "linde_1",
+      "linde_2"
+     ]
+    }
+   ]
+  },
+  {
+   "char": "diego",
+   "x": 4,
+   "y": 3,
+   "dir": "right",
+   "pose": "schlaf",
+   "if": [
+    "flag:diego_bei_joern",
+    "day>=16"
+   ],
+   "talk": [
+    {
+     "dialog": "diego_bei_joern_krankenfluegel"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 4,
+   "to": "krankenfluegelgang",
+   "tx": 7,
+   "ty": 3,
+   "dir": "left"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_krankenfluegel",
+   "x": 11,
+   "y": 6,
+   "found": {
+    "dialog": "glut_krankenfluegel",
+    "sound": "fund",
+    "glut": "krankenfluegel"
+   }
+  },
+  {
+   "id": "geheim_krankenfluegel",
+   "x": 10,
+   "y": 4,
+   "found": {
+    "dialog": "geheim_krankenfluegel",
+    "sound": "spur"
+   }
+  }
+ ]
+}

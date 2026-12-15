@@ -38,6 +38,9 @@ const LOOKS = {
     robe: '#1a2448', robeD: '#0e1430', robeL: '#2c3a6a', trim: '#9ad0ff', eye: '#5ab8ff', krone: true, krallen: true, kalt: true },
   lotte: { hair: '#3a2418', hairD: '#24140c', hairL: '#5a3a26', long: true, curls: true, skin: '#f2cdb0', skinD: '#dca888',
     robe: '#22747a', robeD: '#16545a', robeL: '#3a9aa0', trim: '#eef0f4', eye: '#3a2a1e' },
+  // Schwester Linde, die Krankenschwester im Krankenflügel: hellgraues Haar zum Knoten, helle Pflegerobe
+  linde: { hair: '#8a7a68', hairD: '#5a4e40', hairL: '#b0a088', long: false, bun: true, skin: '#f0cdae', skinD: '#dca888',
+    robe: '#e8eef2', robeD: '#c4ccd4', robeL: '#ffffff', trim: '#6a8a9a', eye: '#3a5a6a' },
 };
 
 function drawHuman(L, dir, fr) {

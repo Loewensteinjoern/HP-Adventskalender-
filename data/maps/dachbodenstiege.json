@@ -1,0 +1,91 @@
+{
+ "name": "Dachbodenstiege",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.6,
+  "tint": "26,20,30",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTsTTT",
+  "T.....T",
+  "T.....T",
+  "<.....>",
+  "T.....T",
+  "TTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 1,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "wandkerze"
+    }
+   ]
+  },
+  {
+   "type": "truemmer",
+   "x": 3,
+   "y": 0,
+   "v": "kiste",
+   "bump": true,
+   "if": [
+    "!flag:q16_gandalf"
+   ],
+   "talk": [
+    {
+     "dialog": "dachbodentuer_zu"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 3,
+   "to": "treppenhaus",
+   "tx": 14,
+   "ty": 8,
+   "dir": "left"
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "to": "krankenfluegelgang",
+   "tx": 1,
+   "ty": 3,
+   "dir": "right"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "to": "dachboden",
+   "tx": 7,
+   "ty": 8,
+   "dir": "up"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_dachbodenstiege",
+   "x": 2,
+   "y": 2,
+   "found": {
+    "dialog": "glut_dachbodenstiege",
+    "sound": "fund",
+    "glut": "dachbodenstiege"
+   }
+  },
+  {
+   "id": "geheim_dachbodenstiege",
+   "x": 4,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_dachbodenstiege",
+    "sound": "spur"
+   }
+  }
+ ]
+}

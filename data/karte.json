@@ -22,6 +22,26 @@
    "y": 40,
    "kurz": "Treppenhaus"
   },
+  "dachboden": {
+   "x": 14,
+   "y": 12,
+   "kurz": "Dachboden"
+  },
+  "dachbodenstiege": {
+   "x": 140,
+   "y": 0,
+   "kurz": "Dachbodenstiege"
+  },
+  "krankenfluegelgang": {
+   "x": 140,
+   "y": 10,
+   "kurz": "Krankenflügelgang"
+  },
+  "krankenfluegel": {
+   "x": 140,
+   "y": 20,
+   "kurz": "Krankenflügel"
+  },
   "bibliothek": {
    "x": 8,
    "y": 22,

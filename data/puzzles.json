@@ -1594,5 +1594,45 @@
     "tipp": "Klirr hat ein schönes, gleichmäßiges Muster gepustet. Vielleicht ist die Lösung genauso gleichmäßig – Ecken, Mitte, Kanten?"
    }
   ]
+ },
+ "q16_balken": {
+  "teile": [
+   {
+    "id": "zersplittert",
+    "label": "Der zersplitterte Balken liegt ganz oben, quer über den anderen drei."
+   },
+   {
+    "id": "rostig",
+    "label": "Der mit den rostigen Nägeln lehnt schräg darunter, auf den beiden untersten."
+   },
+   {
+    "id": "rund",
+    "label": "Der runde, abgesplitterte Balken liegt als dritter – unter den oberen beiden, aber über dem letzten."
+   },
+   {
+    "id": "bemoost",
+    "label": "Der dicke, bemooste Balken liegt ganz unten und trägt das ganze Gewicht."
+   }
+  ],
+  "order": [
+   "zersplittert",
+   "rostig",
+   "rund",
+   "bemoost"
+  ],
+  "fertig": "q16_balken",
+  "win": {
+   "dialog": "q16_balken_geloest",
+   "set": [
+    "q16_balken"
+   ],
+   "szene": "q16_balken_szene",
+   "sound": "zauber"
+  },
+  "fail": {
+   "dialog": "q16_balken_falsch"
+  },
+  "failSound": "stoss",
+  "frage": "Welcher Balken muss zuerst herunter, damit nichts einstürzt?"
  }
 }

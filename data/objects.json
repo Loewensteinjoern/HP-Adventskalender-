@@ -1128,5 +1128,21 @@
   "solid": true,
   "frames": 4,
   "fps": 4
+ },
+ "balken_dach": {
+  "paint": "balken_dach",
+  "w": 1,
+  "h": 1,
+  "up": 18,
+  "solid": true
+ },
+ "joern_bett": {
+  "paint": "joern_bett",
+  "w": 2,
+  "h": 1,
+  "up": 22,
+  "solid": true,
+  "frames": 2,
+  "fps": 1
  }
 }

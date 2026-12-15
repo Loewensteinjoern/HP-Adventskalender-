@@ -372,6 +372,31 @@
    "frost": "{name} streift Charly – ihre Hände werden starr!",
    "betaeubt": "Er flackert und weiß nicht mehr, wo er ist.",
    "ep": 5
+  },
+  "frostwicht_klein": {
+   "name": "Frostwicht",
+   "kraft": 8,
+   "angriff": [
+    1,
+    1,
+    2
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "angriffe": [
+    "{name} haucht eisigen Frost!",
+    "{name} schleudert spitze Eiskristalle!",
+    "{name} stampft – kalter Schnee stiebt hoch!"
+   ],
+   "ausgewichen": "{name} duckt sich weg.",
+   "treffer": "Ein Flämmchen tanzt los – {name} zischt und schmilzt ein Stück!",
+   "aussetzen": "{name} muss erst wieder zusammenfrieren.",
+   "hinweis": "Diego schnüffelt: {name} besteht aus hartem Eis – Feuer würde ihn schmelzen.",
+   "besiegt": "{name} zerrinnt zu einer kleinen Pfütze. Puh!",
+   "frieren": 0.15,
+   "frost": "{name} pustet einen eisigen Hauch – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
+   "betaeubt": "Er muss erst wieder zusammenfrieren.",
+   "ep": 9
   }
  },
  "gruppen": {
@@ -498,6 +523,19 @@
    "gegner": [
     "frostschatten",
     "frostschatten"
+   ],
+   "flucht": false
+  },
+  "q16_waechter": {
+   "gegner": [
+    "ruestung_stark",
+    "ruestung"
+   ],
+   "flucht": false
+  },
+  "q16_frostwichte": {
+   "gegner": [
+    "frostwicht_klein"
    ],
    "flucht": false
   }

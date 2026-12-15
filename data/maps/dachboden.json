@@ -1,0 +1,253 @@
+{
+ "name": "Dachboden",
+ "music": "schloss",
+ "ambient": {
+  "dark": 0.6,
+  "tint": "32,24,16",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWT",
+  "T............T",
+  "T............T",
+  "TXXXX....XXXXT",
+  "TXXXX....XXXXT",
+  "T............T",
+  "T............T",
+  "T............T",
+  "TTTTTTTsTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "regal_hoch",
+   "x": 2,
+   "y": 7,
+   "seed": 44,
+   "talk": [
+    {
+     "dialog": "regal_dachboden"
+    }
+   ]
+  },
+  {
+   "type": "kommode",
+   "x": 10,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "truhe_dachboden"
+    }
+   ]
+  },
+  {
+   "type": "balken_dach",
+   "id": "balken1",
+   "x": 5,
+   "y": 4,
+   "v": 0,
+   "if": [
+    "!flag:balken1_weg"
+   ]
+  },
+  {
+   "type": "balken_dach",
+   "id": "balken2",
+   "x": 6,
+   "y": 4,
+   "v": 1,
+   "if": [
+    "!flag:balken2_weg"
+   ]
+  },
+  {
+   "type": "balken_dach",
+   "id": "balken3",
+   "x": 7,
+   "y": 4,
+   "v": 2,
+   "if": [
+    "!flag:balken3_weg"
+   ]
+  },
+  {
+   "type": "balken_dach",
+   "id": "balken4",
+   "x": 8,
+   "y": 4,
+   "v": 3,
+   "if": [
+    "!flag:balken4_weg"
+   ]
+  },
+  {
+   "type": "korb2",
+   "x": 6,
+   "y": 2,
+   "talk": [
+    {
+     "if": [
+      "flag:q16_feder"
+     ],
+     "dialog": "nest_leer"
+    },
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_frostwichte_sieg"
+     ],
+     "hinweis": "q16_feder_hinweis",
+     "zauber": "advoco",
+     "dialog": "q16_feder_fund",
+     "set": [
+      "q16_feder"
+     ],
+     "sound": "fund",
+     "glut": "dachboden"
+    },
+    {
+     "dialog": "nest_bewacht"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "ruestung_stark",
+   "x": 5,
+   "y": 6,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q16_waechter",
+    "win": {
+     "dialog": "q16_waechter_sieg",
+     "set": [
+      "q16_wache_sieg"
+     ]
+    },
+    "warnung": "q16_waechter_warnung",
+    "warnFlag": "q16_waechter_gesehen"
+   },
+   "if": [
+    "quest:Q16",
+    "!flag:q16_wache_sieg"
+   ]
+  },
+  {
+   "char": "ruestung_stark",
+   "x": 9,
+   "y": 6,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q16_waechter",
+    "win": {
+     "dialog": "q16_waechter_sieg",
+     "set": [
+      "q16_wache_sieg"
+     ]
+    },
+    "warnung": "q16_waechter_warnung",
+    "warnFlag": "q16_waechter_gesehen"
+   },
+   "if": [
+    "quest:Q16",
+    "!flag:q16_wache_sieg"
+   ]
+  },
+  {
+   "char": "frostwicht_wache",
+   "x": 7,
+   "y": 3,
+   "dir": "down",
+   "verfolgt": true,
+   "kampf": {
+    "gruppe": "q16_frostwichte",
+    "win": {
+     "dialog": "q16_frostwichte_sieg",
+     "set": [
+      "q16_frostwichte_sieg"
+     ]
+    },
+    "warnung": "q16_frostwichte_warnung",
+    "warnFlag": "q16_frostwichte_gesehen"
+   },
+   "if": [
+    "quest:Q16",
+    "flag:q16_balken",
+    "!flag:q16_frostwichte_sieg"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 7,
+   "y": 9,
+   "to": "dachbodenstiege",
+   "tx": 3,
+   "ty": 1,
+   "dir": "down"
+  }
+ ],
+ "spots": [
+  {
+   "x": 7,
+   "y": 5,
+   "if": [
+    "quest:Q16",
+    "flag:q16_wache_sieg",
+    "!flag:q16_balken"
+   ],
+   "talk": [
+    {
+     "ordnen": "q16_balken"
+    }
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "if": [
+    "quest:Q16",
+    "!flag:q16_wache_sieg"
+   ],
+   "talk": [
+    {
+     "dialog": "q16_balken_noch_bewacht"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_dachboden_fund",
+   "x": 3,
+   "y": 7,
+   "found": {
+    "dialog": "glut_dachboden_fund",
+    "sound": "fund",
+    "glut": "dachbodenstaub"
+   }
+  },
+  {
+   "id": "geheim_dachboden",
+   "x": 11,
+   "y": 7,
+   "found": {
+    "dialog": "geheim_dachboden",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "schmuck_16",
+   "x": 11,
+   "y": 8,
+   "found": {
+    "dialog": "schmuck_16",
+    "sound": "fund",
+    "schmuck": "16"
+   }
+  }
+ ]
+}

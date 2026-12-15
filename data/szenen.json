@@ -5414,5 +5414,99 @@
   {
    "balken": false
   }
+ ],
+ "morgen_16": [
+  {
+   "gehe": { "map": "gemeinschaftsraum", "x": 13, "y": 4, "dir": "left" }
+  },
+  { "balken": true },
+  { "fx": { "art": "morgenlicht", "x": 0, "y": 0, "zeit": 7 } },
+  { "warte": 0.8 },
+  { "blase": { "char": "lotte", "text": "*reibt sich die Augen*" } },
+  { "warte": 1.2 },
+  { "sag": "morgen_16" },
+  { "balken": false }
+ ],
+ "q16_auftakt": [
+  { "balken": true },
+  { "ort": { "map": "krankenfluegel", "kamera": [6, 3] } },
+  { "warte": 1.2 },
+  { "blase": { "char": "diego", "text": "*wimmert leise*" } },
+  { "warte": 0.8 },
+  { "sag": "q16_auftakt_a" },
+  { "ort": null },
+  { "kamera": null, "zeit": 0.6 },
+  { "sag": "q16_auftakt_b" },
+  { "aktion": { "set": ["q16_auftakt"] } },
+  { "balken": false }
+ ],
+ "q16_linde_vorstellung": [
+  { "balken": true },
+  { "sag": "q16_linde_a" },
+  { "figur": { "char": "linde", "nach": [6, 4], "dir": "down" } },
+  { "blase": { "char": "diego", "text": "*hebt kurz den Kopf*" } },
+  { "warte": 0.8 },
+  { "sag": "q16_linde_b" },
+  { "aktion": { "set": ["q16_linde"] } },
+  { "balken": false }
+ ],
+ "q16_balken_szene": [
+  { "balken": true },
+  { "ton": "zauber" },
+  { "fx": { "art": "funken", "x": 8, "y": 4, "zeit": 1.4 } },
+  { "ausblenden": "balken1", "zeit": 1.2 },
+  { "warte": 1.4 },
+  { "ausblenden": "balken2", "zeit": 1.2 },
+  { "warte": 1.4 },
+  { "ausblenden": "balken3", "zeit": 1.2 },
+  { "warte": 1.4 },
+  { "ausblenden": "balken4", "zeit": 1.2 },
+  { "warte": 1.6 },
+  { "sag": "q16_balken_frei" },
+  { "balken": false }
+ ],
+ "q16_heilung": [
+  { "balken": true },
+  { "sag": "q16_heilung_a" },
+  { "figur": { "char": "linde", "nach": [4, 2], "dir": "left" } },
+  { "warte": 0.6 },
+  { "ton": "zauber" },
+  { "fx": { "art": "funken", "x": 3, "y": 2, "zeit": 2 } },
+  { "fx": { "art": "licht", "x": 3, "y": 2, "zeit": 2.4 } },
+  { "warte": 1.8 },
+  { "blase": { "char": "diego", "text": "*winselt – und wedelt plötzlich mit dem Schwanz*" } },
+  { "warte": 1 },
+  { "sag": "q16_heilung_b" },
+  { "warte": 0.6 },
+  { "sag": "q16_heilung_c" },
+  { "aktion": { "set": ["q16_geheilt"], "unset": ["diego_bei_joern"], "join": "diego", "leave": "lotte" } },
+  { "warte": 0.6 },
+  { "sag": "q16_heilung_d" },
+  { "balken": false }
+ ],
+ "haken_16": [
+  { "balken": true },
+  { "ort": { "map": "krankenfluegel", "kamera": [6, 2], "nacht": true } },
+  { "warte": 1 },
+  { "figur": { "char": "linde", "nach": [3, 1], "dir": "left" } },
+  { "warte": 0.6 },
+  { "blase": { "char": "linde", "text": "Schlaf gut, du Dickkopf." } },
+  { "warte": 1 },
+  { "sag": "haken_16_a" },
+  { "ton": "wusch" },
+  { "einblenden": "krone16", "zeit": 2 },
+  { "warte": 1.6 },
+  { "sag": "haken_16_b" },
+  { "warte": 1.2 },
+  { "ausblenden": "krone16", "zeit": 1.5 },
+  { "warte": 0.8 },
+  { "ort": null },
+  { "balken": false }
+ ],
+ "nacht_q16": [
+  { "balken": true },
+  { "kamera": [14, 2], "zeit": 1.2 },
+  { "sag": "nacht_q16" },
+  { "warte": 0.6 }
  ]
 }
