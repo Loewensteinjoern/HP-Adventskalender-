@@ -87,8 +87,9 @@ function migrateSave(raw) {
   out.fragments = strList(d.fragments);
   out.secrets = strList(d.secrets);
   out.followers = strList(d.followers).filter(f => DATA.characters[f]).filter((f, i, a) => a.indexOf(f) === i);
-  // Jörn begleitet Charly, sobald er sich im Prolog angeschlossen hat
-  if (out.flags.prolog_joern && out.followers.indexOf('joern') < 0) out.followers.unshift('joern');
+  // Jörn begleitet Charly, sobald er sich im Prolog angeschlossen hat – außer solange er erstarrt ist bzw. im Krankenflügel liegt (ab Q15)
+  if (out.flags.joern_eis) out.followers = out.followers.filter(f => f !== 'joern');
+  if (out.flags.prolog_joern && !out.flags.joern_eis && out.followers.indexOf('joern') < 0) out.followers.unshift('joern');
   out.tag = isNum(d.tag) ? clamp(Math.round(d.tag), 0, 24) : 0;
   out.tagEnde = d.tagEnde === true;
   out.seenDay = isNum(d.seenDay) ? clamp(d.seenDay, 0, 24) : 0;
