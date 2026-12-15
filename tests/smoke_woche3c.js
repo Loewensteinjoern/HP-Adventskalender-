@@ -135,8 +135,7 @@ const SHOTS = process.argv[2] || null;
 
   // Krankenflügel: Schwester Linde
   await reise('krankenfluegel'); await drain();
-  // Charly geht direkt zu Jörns Bett (dort liegt es nahe, die Feder zu benutzen)
-  await walk(3, 3); await key('ArrowUp', 1, 400); await drain(); await talk();
+  await npc('linde');
   await expect('q16_linde', 'Q16: Lindes Vorstellung (q16_linde_vorstellung) läuft nicht');
   await shot('q16b_linde');
 
