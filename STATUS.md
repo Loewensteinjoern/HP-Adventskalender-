@@ -1,5 +1,7 @@
 # STATUS
 
+- Q16 auf Jörns Wunsch auf `main` gebracht (15.12., Testlink `?testtag=16`). Vorher hatte Jörn den alten Stand 0.18 gespielt (Jörn lief mit, keine Story).
+
 ## Stand (15.12.2026) – Q16 „Die goldene Feder“ gebaut
 - **Q16 (Tag 16) fertig, Version 0.19.** Gebaut ohne Hilfs-Agenten, Grundlage Story-Bibel V2 (Jörns Rettung).
 - **Wunsch Jörn (22.11./14.12.):** Alles, was Dialoge erzählen, ist auch als Film/Szene sichtbar – nicht nur Erzählstreifen. Darum: Morgenfilm `morgen_16` zeigt die Stille im Gemeinschaftsraum (kein Diego, kein Jörn), direkt gefolgt vom Auftaktfilm `q16_auftakt`, der per `ort`-Szenenwechsel schon einen Blick in den Krankenflügel zeigt (Jörn im Bett, Diego daneben, Schwester Linde) – nicht nur erzählt. Die Balken-Lösung (`q16_balken_szene`) hebt die vier Balken sichtbar nacheinander per `ausblenden` weg. Jörns Erwachen (`q16_heilung`) zeigt die Feder-Heilung mit Funken/Licht-Effekten, bevor er die zwei Sätze aus der Bibel spricht. Haken 16 zeigt Linde, wie sie Jörn zudeckt, und die Krone nah im Fenster (`einblenden`/`ausblenden`).
