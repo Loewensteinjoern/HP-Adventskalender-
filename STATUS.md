@@ -2,6 +2,7 @@
 
 - Q16 auf Jörns Wunsch auf `main` gebracht (15.12., Testlink `?testtag=16`). Vorher hatte Jörn den alten Stand 0.18 gespielt (Jörn lief mit, keine Story).
 - Jörns Rückmeldung: „Nach den Rüstungen geht es nicht weiter.“ Ursache: Das Balkenrätsel lag auf einer unsichtbaren Stelle ohne Funkeln. Behoben: Die vier Balken selbst starten das Rätsel und funkeln, dazu ein Hinweissatz nach dem Kampf. Auf main.
+- Jörns Rückmeldung: „Mit der Feder kann ich Jörn nicht ansprechen.“ Behoben: Jörns Bett startet die Heilung (wie Linde), Bett funkelt und Linde trägt das „!“ (Motor: Szenen-Flags zählen jetzt für das Aufgaben-Zeichen), Hinweis „zurück zu Jörn“ nach dem Federfund. Auf main.
 
 ## Stand (15.12.2026) – Q16 „Die goldene Feder“ gebaut
 - **Q16 (Tag 16) fertig, Version 0.19.** Gebaut ohne Hilfs-Agenten, Grundlage Story-Bibel V2 (Jörns Rettung).
