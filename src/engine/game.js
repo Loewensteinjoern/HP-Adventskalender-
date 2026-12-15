@@ -536,7 +536,8 @@ const G = {
   hatAufgabe(n, offen) {
     const t = pickTalk(n.talk, this.ctx()); if (!t || t.zauber && !this.spells().length) return false;
     const P = t.ordnen && DATA.puzzles[t.ordnen];
-    const sets = (t.set || []).concat(t.win && t.win.set || [], P && P.win && P.win.set || []);
+    const Z = t.szene && DATA.szenen[t.szene] || [];
+    const sets = (t.set || []).concat(t.win && t.win.set || [], P && P.win && P.win.set || [], ...Z.map(st => st.aktion && st.aktion.set || []));
     return sets.some(f => offen[f]);
   },
   schmuckZahl() { return Object.keys(this.save.flags).filter(k => k.indexOf('schmuck_') === 0).length; },

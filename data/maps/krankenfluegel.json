@@ -79,10 +79,7 @@
       "flag:q16_feder",
       "!flag:q16_geheilt"
      ],
-     "szene": "q16_heilung",
-     "set": [
-      "q16_geheilt"
-     ]
+     "szene": "q16_heilung"
     },
     {
      "if": [
@@ -117,10 +114,7 @@
       "flag:q16_feder",
       "!flag:q16_geheilt"
      ],
-     "szene": "q16_heilung",
-     "set": [
-      "q16_geheilt"
-     ]
+     "szene": "q16_heilung"
     },
     {
      "if": [
