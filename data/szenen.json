@@ -5468,7 +5468,7 @@
  "q16_heilung": [
   { "balken": true },
   { "sag": "q16_heilung_a" },
-  { "figur": { "char": "linde", "nach": [4, 2], "dir": "left" } },
+  { "figur": { "char": "linde", "nach": [5, 3], "dir": "left" } },
   { "warte": 0.6 },
   { "ton": "zauber" },
   { "fx": { "art": "funken", "x": 3, "y": 2, "zeit": 2 } },

@@ -71,6 +71,28 @@
    "if": [
     "day>=16",
     "day<17"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_feder",
+      "!flag:q16_geheilt"
+     ],
+     "szene": "q16_heilung",
+     "set": [
+      "q16_geheilt"
+     ]
+    },
+    {
+     "if": [
+      "flag:q16_geheilt"
+     ],
+     "dialog": "joern_bett_wach"
+    },
+    {
+     "dialog": "joern_bett_eis"
+    }
    ]
   }
  ],
@@ -95,7 +117,10 @@
       "flag:q16_feder",
       "!flag:q16_geheilt"
      ],
-     "szene": "q16_heilung"
+     "szene": "q16_heilung",
+     "set": [
+      "q16_geheilt"
+     ]
     },
     {
      "if": [

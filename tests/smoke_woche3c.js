@@ -135,7 +135,8 @@ const SHOTS = process.argv[2] || null;
 
   // Krankenflügel: Schwester Linde
   await reise('krankenfluegel'); await drain();
-  await npc('linde');
+  // Charly geht direkt zu Jörns Bett (dort liegt es nahe, die Feder zu benutzen)
+  await walk(3, 3); await key('ArrowUp', 1, 400); await drain(); await talk();
   await expect('q16_linde', 'Q16: Lindes Vorstellung (q16_linde_vorstellung) läuft nicht');
   await shot('q16b_linde');
 
@@ -192,7 +193,8 @@ const SHOTS = process.argv[2] || null;
 
   // Zurück zu Linde: Die Feder heilt Jörn
   await reise('krankenfluegel'); await drain();
-  await npc('linde');
+  // Charly geht direkt zu Jörns Bett (dort liegt es nahe, die Feder zu benutzen)
+  await walk(3, 3); await key('ArrowUp', 1, 400); await drain(); await talk();
   await expect('q16_geheilt', 'Q16: Die Heilungsszene (q16_heilung) läuft nicht');
   if (!(await st()).followers.some(f => f.char === 'diego')) errors.push('Q16: Diego kehrt nach der Heilung nicht als Begleiter zurück');
   if ((await st()).followers.some(f => f.char === 'lotte')) errors.push('Q16: Lotte bleibt fälschlich weiter dabei');

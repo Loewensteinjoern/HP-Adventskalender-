@@ -6966,6 +6966,10 @@
   [
    "",
    "Die goldene Feder schwebt sanft in Charlys Hand. Sie ist warm – wirklich warm, mitten im kalten Dachboden."
+  ],
+  [
+   "charly",
+   "Schnell zurück in den Krankenflügel – zu Jörn!"
   ]
  ],
  "nest_leer": [
@@ -7142,6 +7146,26 @@
   [
    "",
    "Charly sitzt mit Diego am Kamin. Lotte ist schon unterwegs zu Direktorin Sternwald. Oben im Krankenflügel schläft Jörn, zum ersten Mal seit Tagen ruhig."
+  ]
+ ],
+ "joern_bett_eis": [
+  [
+   "",
+   "Jörn liegt unter drei Decken. Raureif glitzert noch in seinen Haaren, sein Atem geht ganz flach."
+  ],
+  [
+   "charly",
+   "Halt durch. Ich hol dir die Feder."
+  ]
+ ],
+ "joern_bett_wach": [
+  [
+   "joern",
+   "Mir geht’s gut. Wirklich. Linde übertreibt."
+  ],
+  [
+   "linde",
+   "Liegen bleiben!"
   ]
  ]
 }
