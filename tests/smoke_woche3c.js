@@ -155,7 +155,7 @@ const SHOTS = process.argv[2] || null;
   await shot('q16d_waechter');
 
   // Balken-Ordnen-Rätsel: erst eine falsche Reihenfolge, dann die richtige
-  await walk(7, 7); await key('ArrowUp', 1, 400); await drain(); await talk();
+  await walk(7, 5); await key('ArrowUp', 1, 400); await drain(); await talk();
   if (!(await page.evaluate(() => window.__frage()))) errors.push('Q16: Balken-Rätsel startet nicht');
   else {
     for (let n = 0; n < 4; n++) {

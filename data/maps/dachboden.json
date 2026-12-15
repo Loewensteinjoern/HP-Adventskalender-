@@ -48,6 +48,23 @@
    "v": 0,
    "if": [
     "!flag:balken1_weg"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_wache_sieg",
+      "!flag:q16_balken"
+     ],
+     "ordnen": "q16_balken"
+    },
+    {
+     "if": [
+      "quest:Q16",
+      "!flag:q16_wache_sieg"
+     ],
+     "dialog": "q16_balken_noch_bewacht"
+    }
    ]
   },
   {
@@ -58,6 +75,23 @@
    "v": 1,
    "if": [
     "!flag:balken2_weg"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_wache_sieg",
+      "!flag:q16_balken"
+     ],
+     "ordnen": "q16_balken"
+    },
+    {
+     "if": [
+      "quest:Q16",
+      "!flag:q16_wache_sieg"
+     ],
+     "dialog": "q16_balken_noch_bewacht"
+    }
    ]
   },
   {
@@ -68,6 +102,23 @@
    "v": 2,
    "if": [
     "!flag:balken3_weg"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_wache_sieg",
+      "!flag:q16_balken"
+     ],
+     "ordnen": "q16_balken"
+    },
+    {
+     "if": [
+      "quest:Q16",
+      "!flag:q16_wache_sieg"
+     ],
+     "dialog": "q16_balken_noch_bewacht"
+    }
    ]
   },
   {
@@ -78,6 +129,23 @@
    "v": 3,
    "if": [
     "!flag:balken4_weg"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q16",
+      "flag:q16_wache_sieg",
+      "!flag:q16_balken"
+     ],
+     "ordnen": "q16_balken"
+    },
+    {
+     "if": [
+      "quest:Q16",
+      "!flag:q16_wache_sieg"
+     ],
+     "dialog": "q16_balken_noch_bewacht"
+    }
    ]
   },
   {
@@ -188,35 +256,6 @@
    "tx": 3,
    "ty": 1,
    "dir": "down"
-  }
- ],
- "spots": [
-  {
-   "x": 7,
-   "y": 5,
-   "if": [
-    "quest:Q16",
-    "flag:q16_wache_sieg",
-    "!flag:q16_balken"
-   ],
-   "talk": [
-    {
-     "ordnen": "q16_balken"
-    }
-   ]
-  },
-  {
-   "x": 7,
-   "y": 5,
-   "if": [
-    "quest:Q16",
-    "!flag:q16_wache_sieg"
-   ],
-   "talk": [
-    {
-     "dialog": "q16_balken_noch_bewacht"
-    }
-   ]
   }
  ],
  "secrets": [
