@@ -7699,5 +7699,31 @@
    "joern",
    "Rückwärts laufende Zeiger … Ist dir hier im Schloss schon einmal etwas rückwärts gelaufen?"
   ]
+ ],
+ "q17_q08_a": [
+  [
+   "charly",
+   "Eine Tür … Meister Bogenstein, in der Wärmekammer im Gewächshaus lag Schnee. Obwohl der Schutzzauber genau das verhindern soll."
+  ]
+ ],
+ "q17_q08_b": [
+  [
+   "bogenstein",
+   "Die Wärmekammer. Natürlich. Dort habe ich sie eingebaut – unter der alten Bodenplatte, damit er es in der längsten Nacht warm hat."
+  ],
+  [
+   "bogenstein",
+   "Ein Schutzzauber hält Kälte von außen ab. Aber meine Tür gehört zum Haus selbst. Wer durch sie kommt, ist für den Zauber längst drinnen."
+  ]
+ ],
+ "q17_q08_c": [
+  [
+   "bogenstein",
+   "Ich fürchte, er hat nur nachgesehen, ob sie noch aufgeht. Und sie ging auf."
+  ],
+  [
+   "joern",
+   "Das war also die „Naht“, von der Sternwald gesprochen hat. Wurzelgrün sollte die Bodenplatte im Auge behalten."
+  ]
  ]
 }

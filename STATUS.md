@@ -8,7 +8,8 @@
 - **Testsprung:** ab `testtag>16` Diego zurück, Lotte weg; ab `testtag>17` Jörn wieder dabei; ab `testtag>4` ist der lose Stein im Uhrenturm offen (`geheimgang_uhr` – war vorher im Testmodus zu, der rechte Turmteil unerreichbar). Betrifft nur den Testmodus.
 - **Tests:** 240 Kern-Tests (Kiste nachgerechnet, Kampf `q17_schatten` ≥ 90 % auf Stufe 1, Lotse meidet Geheimgänge). Neuer Rauchtest `tests/smoke_woche3d.js` spielt Q17 komplett zu Fuß (inkl. Kampf, Schloss mit Fehlversuch, falscher Zauber, alle drei Gänge durchlaufen, N13, Haken 17).
 - Noch nicht von Jörn gespielt.
-- **Offen (Frage an Jörn):** Bogensteins Tür könnte der Grund sein, warum in Q08 Schnee in die Wärmekammer kam (offener Faden aus Q08/Q12) – noch nicht eingebaut.
+- **Q08-Faden aufgelöst (Wunsch Jörn, 16.12.):** Im Geständnis fragt Charly nach dem Schnee in der Wärmekammer; Kameraschnitt in die Kammer (Frosthauch steigt aus dem Boden). Bogenstein: Seine Tür für Raureif liegt unter der alten Bodenplatte der Wärmekammer – sie gehört zum Haus, darum ist für den Schutzzauber, wer durch sie kommt, schon „drinnen“ (Sternwalds „Naht“ aus Q12). Raureif hat nur nachgesehen, ob sie noch aufgeht. Die vierte, blaue Linie im Haken ist ein *neuer* Weg ins Schloss. Q08 selbst unverändert.
+- **Auf `main` (16.12., Freigabe Jörn).**
 - **Nächster Schritt:** laut Fahrplan Q18 „Das Eis unter Schneeweiler“ (Dorf Schneeweiler, Wintergewölbe, Eisgolem, starke Frostschatten, Mailo führt).
 
 - Q16 auf Jörns Wunsch auf `main` gebracht (15.12., Testlink `?testtag=16`). Vorher hatte Jörn den alten Stand 0.18 gespielt (Jörn lief mit, keine Story).
