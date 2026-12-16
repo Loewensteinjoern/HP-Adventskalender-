@@ -8,7 +8,7 @@
 - **Entscheidung:** Ohne Pause hätte man den Golem nach dem Schattenkampf nur zu ~41 % gewonnen (Energie leer) – darum `aufwaermen` vor dem Golem. Mit Pause 100 %, Schatten mit Kuppel 100 % (ohne Kuppel ~15 %).
 - **Testsprung:** ab `testtag>18` Gänge da, Tee gefroren, blauer Schnee.
 - **Tests:** 260 Kern-Tests; neuer Rauchtest `tests/smoke_woche3e.js` spielt Q18 komplett zu Fuß (falsche Zauber, Kuppel, Golem, Orgel mit Fehlversuch, Siegel, Rückweg, N11, Haken 18). Alle Rauchtests grün.
-- Noch nicht von Jörn gespielt. Liegt auf `claude/great-curie-0idehy`, noch nicht auf `main`.
+- Noch nicht von Jörn gespielt. **Auf `main` (16.12., Freigabe Jörn).**
 - **Nächster Schritt:** laut Fahrplan Q19 „Der Ruf des Phönix“ (Funke, Diego schützt ihn im Kampf; eigene Nachtszene vor `nacht_q18` in `welt.naechte` einfügen).
 
 ## Stand (16.12.2026) – Q17 „Die Karte des Baumeisters“ gebaut
