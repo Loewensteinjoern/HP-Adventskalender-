@@ -90,6 +90,16 @@
      "dialog": "hintertuer_zu"
     }
    ]
+  },
+  {
+   "type": "zutat",
+   "v": "nuesse",
+   "x": 10,
+   "y": 3,
+   "if": [
+    "flag:n11_auftrag",
+    "!flag:n11_nuesse"
+   ]
   }
  ],
  "npcs": [
@@ -210,6 +220,24 @@
    "found": {
     "dialog": "geheim_initialen_huette",
     "sound": "spur"
+   }
+  },
+  {
+   "id": "n11_nuesse",
+   "x": 10,
+   "y": 3,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n11_auftrag",
+    "!flag:n11_nuesse"
+   ],
+   "found": {
+    "dialog": "n11_nuesse",
+    "set": [
+     "n11_nuesse"
+    ],
+    "sound": "fund"
    }
   }
  ],

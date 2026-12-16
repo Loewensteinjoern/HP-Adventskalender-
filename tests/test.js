@@ -126,6 +126,8 @@ const spiel = (g, klug, stufe) => {
     if (f.waerme <= 4 && kann(f, 'kakao')) a = { art: 'kakao' };
     else if (f.kakao === 0 && kann(f, 'kochen')) a = { art: 'kochen' };
     else if (f.eingefroren) a = { art: 'bellen', ziel: t.nr };
+    // klug: gegen starke Frostschatten zuerst Custodias Kuppel (Q18), dann die Schwäche
+    else if (klug && kann(f, 'zaubern') && !f.kuppel && C.kampfLebend(f).some(e => D.kampf.gegner[e.id].custodia)) a = { art: 'zauber', z: 'custodia', ziel: t.nr };
     else if (klug && kann(f, 'zaubern')) a = { art: 'zauber', z: D.kampf.gegner[t.id].schwaeche, ziel: t.nr };
     else if (klug && kann(f, 'kakao') && f.energie < 2) a = { art: 'kakao' };
     else a = { art: 'schneeball', ziel: t.nr };
@@ -428,6 +430,37 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(D.kampf.gruppen.q17_schatten.gegner.every(g => D.kampf.gegner[g].schwaeche === 'luxa'), 'Q17: Wächter der Kiste sind schwach gegen Luxa (hat Charly seit Tag 2)');
   ok(['kaminschacht', 'efeugang', 'zinnengang'].every(g => Object.values(D.maps).some(m => (m.doors || []).some(d => d.to === g && d.geheim))), 'Q17: Türen in Bogensteins Geheimgänge sind als geheim markiert (Lotsen nehmen sie nie)');
   ok(C.naechsterRaum('gemeinschaftsraum', 'grosse_halle') === 'kellergang', 'Lotse: nimmt den Kaminschacht nicht, auch wenn er kürzer wäre');
+}
+// --- Q18 (Das Eis unter Schneeweiler) ---
+{ const G = D.kampf.gegner;
+  ok(G.frostschatten_stark.schwaeche === 'luxa' && G.frostschatten_stark.custodia && D.zauber.custodia.tag <= 18, 'Q18: Starke Frostschatten – Schwäche Luxa, Custodia hilft (beides vor Tag 18 gelernt)');
+  ok(G.eisgolem.schwaeche === 'flammula' && G.eisgolem.langsam, 'Q18: Eisgolem – Schwäche Flammula, langsam');
+  // Ohne Custodia bleibt der Kampf schwer, mit Kuppel ist er klug gespielt sicher (siehe oben ≥ 90 %)
+  let ohne = 0;
+  for (let i = 0; i < 400; i++) {
+    const f = C.kampfNeu('q18_schatten', { zauber: ['luxa'] }); let n = 0;
+    while (!f.ende && n++ < 60) { const t = C.kampfLebend(f)[0];
+      C.kampfZug(f, f.waerme <= 4 && kann(f, 'kakao') ? { art: 'kakao' } : f.kakao === 0 && kann(f, 'kochen') ? { art: 'kochen' } : f.eingefroren ? { art: 'bellen', ziel: t.nr } : kann(f, 'zaubern') ? { art: 'zauber', z: 'luxa', ziel: t.nr } : kann(f, 'kakao') && f.energie < 2 ? { art: 'kakao' } : { art: 'schneeball', ziel: t.nr }, rnd); }
+    if (f.ende === 'sieg') ohne++;
+  }
+  ok(ohne < 200, 'Q18: Ohne Custodia gewinnt man gegen die starken Schatten selten (' + ohne + '/400) – die Kuppel ist der Schlüssel');
+  const F = C.kampfNeu('q18_schatten', { zauber: ['luxa', 'custodia'] });
+  C.kampfZug(F, { art: 'zauber', z: 'custodia', ziel: 0 }, nie);
+  ok(F.kuppel && F.gegner.every(e => e.kraft === e.max) && F.waerme >= 10 - 2, 'Q18: Custodia baut die Kuppel (kein Schaden am Gegner), Angriffe danach halbiert (' + F.waerme + ' Wärme)');
+  const kr = F.gegner.map(e => e.kraft); C.kampfZug(F, { art: 'schneeball', ziel: 0 }, nie);
+  ok(F.gegner[1].kraft === kr[1], 'Q18: Unter der Kuppel stehlen die Schatten keine Wärme');
+  const golemTalk = D.maps.wintergewoelbe.npcs.find(n => n.char === 'eisgolem').talk.find(t => t.kampf === 'q18_golem');
+  ok(golemTalk && golemTalk.aufwaermen, 'Q18: Vor dem Eisgolem Verschnaufpause (Wärme und Energie voll nach dem Schattenkampf)');
+  const Gm = C.kampfNeu('q18_golem', { zauber: ['flammula'] }); C.kampfZug(Gm, { art: 'schneeball', ziel: 0 }, nie);
+  const w1 = Gm.waerme; C.kampfZug(Gm, { art: 'schneeball', ziel: 0 }, nie);
+  ok(w1 === 10 && Gm.waerme < 10, 'Q18: Eisgolem holt in Runde 1 nur aus und schlägt in Runde 2 zu');
+  const P = D.puzzles.q18_orgel, L = P.runden.map(r => r.length);
+  ok(P.notes.length === 5 && L.join() === '4,5,6,8' && P.runden.every(r => r.every(v => v >= 1 && v <= 5)) && P.runden.some(r => new Set(r).size < r.length), 'Q18 Eisorgel: fünf Pfeifen, Durchgänge 4/5/6/8, Töne wiederholen sich');
+  const pf = D.maps.singende_halle.objects.filter(o => o.seq === 'q18_orgel').map(o => o.seqVal).sort();
+  ok(pf.join() === '1,2,3,4,5', 'Q18 Eisorgel: jede der fünf Pfeifen steht in der Halle');
+  ok(C.naechsterRaum('gemeinschaftsraum', 'schneeweiler') && ['seeweg', 'dorfweg', 'schneeweiler'].every(id => D.karte.orte[id]), 'Q18: Mailo findet den Weg vom Gemeinschaftsraum nach Schneeweiler');
+  ok(D.maps.seeweg.objects.some(o => o.x === 1 && o.y === 6 && (o.if || []).indexOf('day<18') >= 0 && D.objects[o.type].solid), 'Q18: Der Dorfweg ist vor Tag 18 zugeschneit');
+  ok(D.welt.naechte[0].szene === 'nacht_q18', 'Q18: Eigene Nachtszene steht vor nacht_q08 (Mailo läuft heute mit)');
 }
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));

@@ -45,7 +45,7 @@
   "YNNNNwwNNNNY",
   "YNNNNwwNNNNY",
   "YNNNNwwNNNN>",
-  "YNNNNwwNNNNY",
+  "<wwwwwwNNNNY",
   "YYYYYddYYYYY"
  ],
  "objects": [
@@ -128,6 +128,19 @@
      "dialog": "wegweiser_see"
     }
    ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 1,
+   "y": 6,
+   "if": [
+    "day<18"
+   ],
+   "talk": [
+    {
+     "dialog": "dorfweg_zu"
+    }
+   ]
   }
  ],
  "secrets": [
@@ -191,6 +204,14 @@
    "tx": 6,
    "ty": 3,
    "dir": "down"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "to": "dorfweg",
+   "tx": 14,
+   "ty": 5,
+   "dir": "left"
   }
  ]
 }

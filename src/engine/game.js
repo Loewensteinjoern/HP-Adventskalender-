@@ -520,7 +520,7 @@ const G = {
   },
   // Dialogtext mit Platzhaltern
   lines(id) {
-    return DATA.dialogs[id].map(([sp, tx, taste]) => [sp, tx.replace(/\{tage\}/g, String(this.daysLeft())).replace(/\{tag\}/g, String(this.day)).replace(/\{schmuck\}/g, String(this.schmuckZahl())).replace(/\{kerzenrunde\}/g, String(Math.min(4, (this.save.flags.kerzen_runde || 0) + 1))), taste]);
+    return DATA.dialogs[id].map(([sp, tx, taste]) => [sp, tx.replace(/\{tage\}/g, String(this.daysLeft())).replace(/\{tag\}/g, String(this.day)).replace(/\{schmuck\}/g, String(this.schmuckZahl())).replace(/\{kerzenrunde\}/g, String(Math.min(4, (this.save.flags.kerzen_runde || 0) + 1))).replace(/\{orgelrunde\}/g, String(Math.min(4, (this.save.flags.q18_orgel_runde || 0) + 1))), taste]);
   },
   // Schritt-Flags aller offenen Aufgaben, die noch fehlen: { flag: 'tag' | 'neben' }
   offeneSchritte() {
@@ -751,6 +751,8 @@ const G = {
       s.waerme = Math.min(nach, s.waerme + (nach - vor));
       this.banner(nach > vor ? 'Charly ist wärmer geworden! Wärme ' + nach : 'Glutsplitter ' + s.glut.length + ' – noch ' + (3 - s.glut.length % 3) + ' bis zu mehr Wärme');
     }
+    // Verschnaufpause vor einem schweren Kampf (z. B. Gretes Tee vor dem Eisgolem): Wärme und Energie voll
+    if (t.aufwaermen) { s.waerme = waermeMax(s); s.energie = ENERGIE_MAX; this.banner('Wärme und Energie wieder voll'); }
     if (t.schmuck && !s.flags['schmuck_' + t.schmuck]) { s.flags['schmuck_' + t.schmuck] = true; this.banner('Neuer Schmuck für den Baum in der Großen Halle!'); }
     if (t.geheimnis && s.secrets.indexOf(t.geheimnis) < 0) s.secrets.push(t.geheimnis);
     if (t.leave) { s.followers = s.followers.filter(c => c !== t.leave); this.followers = this.followers.filter(f => f.char !== t.leave); }
@@ -1316,6 +1318,8 @@ const G = {
       if (this.testDay > 16) { s.followers = ['diego']; delete s.flags.diego_bei_joern; }
       // Morgenfilm Tag 17: Jörn ist zurück und läuft wieder mit
       if (this.testDay > 17) { s.followers = ['joern', 'diego']; delete s.flags.joern_eis; s.flags.bauplan17_da = true; s.flags.blaugang17_da = true; }
+      // Q18: Raureifs Gang ist geöffnet und versiegelt, Gretes Tee gefroren, seitdem fällt blauer Schnee (Haken 18)
+      if (this.testDay > 18) ['nordgang_da', 'schlossgang_da', 'q18_tee_eis', 'blauschnee'].forEach(f => { s.flags[f] = true; });
     }
     return s;
   },

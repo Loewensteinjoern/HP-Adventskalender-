@@ -47,6 +47,8 @@ function findPath(m, from, to, ctx, maxLen) {
       const nx = x + d[0], ny = y + d[1], k = key(nx, ny);
       if (nx < 0 || ny < 0 || nx >= w || ny >= h || prev.has(k)) continue;
       if (blockedAt(m, nx, ny, ctx)) continue;
+      // Türen nur als Ziel betreten, nie unterwegs (sonst führt ein Weg quer über den Dorfplatz zurück in den Brunnen)
+      if (doorAt(m, nx, ny) && (nx !== to.x || ny !== to.y)) continue;
       prev.set(k, key(x, y)); q.push([nx, ny]);
     }
   }

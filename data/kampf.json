@@ -43,7 +43,9 @@
   "warum_kakao_lotte": "Der Tee ist alle. Lotte kann neuen kochen.",
   "warum_kocht_lotte": "Lotte kocht gerade Kräutertee.",
   "warum_voll_lotte": "Lotte hat schon genug Tee dabei.",
-  "warum_mut_lotte": "Charly hat keine Energie mehr – Mut geht erst wieder nach einem Tee."
+  "warum_mut_lotte": "Charly hat keine Energie mehr – Mut geht erst wieder nach einem Tee.",
+  "kuppel": "Eine goldene Kuppel wölbt sich über Charly, Jörn und Diego – die Kälte der Schatten prallt daran ab.",
+  "kuppel_haelt": "Die goldene Kuppel fängt den halben Frost ab – und keine Wärme entkommt."
  },
  "gegner": {
   "schneepixie": {
@@ -397,6 +399,61 @@
    "frost": "{name} pustet einen eisigen Hauch – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
    "betaeubt": "Er muss erst wieder zusammenfrieren.",
    "ep": 9
+  },
+  "frostschatten_stark": {
+   "name": "Starker Frostschatten",
+   "kraft": 4,
+   "angriff": [
+    2,
+    2,
+    3
+   ],
+   "ausweichen": 0.1,
+   "schwaeche": "luxa",
+   "custodia": true,
+   "stehlen": 1,
+   "angriffe": [
+    "{name} schlägt mit eisigen Schwingen nach Charly!",
+    "{name} wickelt sich wie ein Wintersturm um sie!",
+    "{name} reißt ihr die Wärme aus den Händen!"
+   ],
+   "stiehlt": "{name} trinkt die Wärme und wird schwärzer.",
+   "ausgewichen": "{name} zerfließt zu Nebel und sammelt sich hinter ihr.",
+   "treffer": "Licht flutet {name} – er kreischt und reißt auf!",
+   "aussetzen": "{name} muss seine Fetzen erst wieder einsammeln.",
+   "hinweis": "Diego knurrt: {name} ist dichter als die anderen – Licht schmerzt ihn, und gegen seine Kälte hilft eine schützende Kuppel.",
+   "besiegt": "{name} zerfasert im Licht. Ein eisiger Hauch, dann ist er fort.",
+   "frieren": 0.05,
+   "frost": "{name} streift Charly – ihre Hände werden starr!",
+   "betaeubt": "Er flackert und weiß nicht mehr, wo er ist.",
+   "ep": 8
+  },
+  "eisgolem": {
+   "name": "Eisgolem",
+   "kraft": 10,
+   "angriff": [
+    3,
+    4,
+    4
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "langsam": true,
+   "angriffe": [
+    "{name} lässt die riesige Eisfaust niedersausen!",
+    "{name} stampft – der ganze Boden bebt!",
+    "{name} schleudert einen Brocken aus blauem Eis!"
+   ],
+   "ausholen": "{name} hebt ächzend die Faust … ganz langsam.",
+   "ausgewichen": "{name} ist zu schwer, um sich zu ducken.",
+   "treffer": "Flammen lecken über {name} – Wasser rinnt in Strömen von ihm herab!",
+   "aussetzen": "{name} steht still und knirscht.",
+   "hinweis": "Diego schnüffelt: {name} ist aus uraltem, hartem Eis. Nur Feuer frisst sich da hinein – und er ist langsam: Erst holt er aus, dann schlägt er zu.",
+   "besiegt": "{name} sackt knirschend zusammen – nur ein Haufen nasser Eisblöcke bleibt.",
+   "frieren": 0.08,
+   "frost": "{name} haucht einen eisigen Nebel – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
+   "betaeubt": "Er wankt und muss sich fangen.",
+   "ep": 12
   }
  },
  "gruppen": {
@@ -545,6 +602,30 @@
     "frostschatten"
    ],
    "flucht": false
+  },
+  "q18_schatten": {
+   "gegner": [
+    "frostschatten_stark",
+    "frostschatten_stark"
+   ],
+   "flucht": false
+  },
+  "q18_golem": {
+   "gegner": [
+    "eisgolem"
+   ],
+   "flucht": false
+  },
+  "schatten_dorf": {
+   "gegner": [
+    "frostschatten"
+   ]
+  },
+  "schatten_dorf2": {
+   "gegner": [
+    "frostschatten",
+    "frostschatten"
+   ]
   }
  }
 }

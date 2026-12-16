@@ -7725,5 +7725,667 @@
    "joern",
    "Das war also die „Naht“, von der Sternwald gesprochen hat. Wurzelgrün sollte die Bodenplatte im Auge behalten."
   ]
+ ],
+ "morgen_18_a": [
+  [
+   "",
+   "{tag}. Dezember. Jörn sitzt schon am Tisch, die Decke um die Schultern, und hat Bogensteins Karte vor sich ausgebreitet."
+  ],
+  [
+   "joern",
+   "Ich hab die halbe Nacht draufgeschaut. Die blaue Linie kommt aus den Ruinen im Norden und läuft unter Schneeweiler hindurch. Genau unter dem Dorfplatz."
+  ],
+  [
+   "charly",
+   "Raureifs neuer Weg ins Schloss …"
+  ],
+  [
+   "",
+   "Da springt Mailo aus seinem Korb und tänzelt aufgeregt zur Tür."
+  ]
+ ],
+ "morgen_18_b": [
+  [
+   "",
+   "Mailos Pfoten glitzern eisblau. Wo er steht, wachsen kleine Eisblumen auf den Dielen."
+  ],
+  [
+   "diego",
+   "*schnüffelt an Mailos Pfoten und niest*"
+  ],
+  [
+   "joern",
+   "Eisblaue Pfoten … Mailo, warst du heute Nacht etwa im Dorf?"
+  ],
+  [
+   "mailo",
+   "Wuff!"
+  ],
+  [
+   "joern",
+   "Er will uns etwas zeigen. Und ich wette, es hat mit der blauen Linie zu tun. Lauf vor, Mailo – wir kommen!"
+  ]
+ ],
+ "q18_mailo_lotse": [
+  [
+   "",
+   "Mailo schaut zurück, wedelt und läuft weiter. Der Weg ins Dorf führt am Seeweg vorbei, dann einmal ums Schloss herum nach Norden."
+  ]
+ ],
+ "q18_dorf_a": [
+  [
+   "",
+   "Schneeweiler. Fachwerkhäuser mit dicken Schneemützen, in den Fenstern brennen Kerzen. Es duftet nach Zimt."
+  ],
+  [
+   "",
+   "Doch mitten auf dem Dorfplatz steigt aus dem Brunnen ein Hauch – nicht warm wie Dampf, sondern eisig und blau."
+  ]
+ ],
+ "q18_dorf_b": [
+  [
+   "joern",
+   "Der Brunnen raucht … aber kalt. Das hab ich noch nie gesehen."
+  ],
+  [
+   "charly",
+   "In der Teestube brennt Licht. Vielleicht weiß da jemand mehr."
+  ],
+  [
+   "joern",
+   "Grete Zimtstern. Die kennt jeden Stein in Schneeweiler – und backt die besten Lebkuchen nördlich des Spiegelsees."
+  ]
+ ],
+ "q18_mailo_dorf": [
+  [
+   "",
+   "Mailo schnüffelt am Brunnenrand und winselt leise. Dann schaut er zur Teestube hinüber."
+  ]
+ ],
+ "q18_mailo_brunnen": [
+  [
+   "",
+   "Mailo kratzt am blauen Eis und wedelt ungeduldig. Er will da runter."
+  ]
+ ],
+ "q18_grete": [
+  [
+   "grete",
+   "Herein, herein, ihr bringt ja die halbe Kälte mit! Setzt euch. Tee? Ich hab gerade frischen aufgegossen."
+  ],
+  [
+   "charly",
+   "Danke, Frau Zimtstern. Wir wollten fragen … wegen des Brunnens."
+  ],
+  [
+   "grete",
+   "Ach, der Brunnen. Seit drei Nächten atmet er Kälte aus. Und das Eis darauf ist blau – heißes Wasser hilft da nichts, ich hab’s versucht."
+  ],
+  [
+   "grete",
+   "Und nachts … nachts hört man von unten Musik. Ganz leise, wie eine Orgel aus Glas."
+  ],
+  [
+   "joern",
+   "Musik? Unter dem Dorf?"
+  ],
+  [
+   "grete",
+   "Meine Großmutter hat immer gesagt, unter Schneeweiler liegt das alte Wintergewölbe. Dort hat einst der Winter gesungen, bevor es Menschen hier gab. Ich hielt das für ein Märchen."
+  ],
+  [
+   "grete",
+   "Aber wenn ihr nachsehen wollt – passt auf euch auf. Und kommt danach auf einen Tee vorbei, versprochen?"
+  ]
+ ],
+ "q18_grete_warte": [
+  [
+   "grete",
+   "Der Brunnen, Kind. Das blaue Eis. Ich hab ein ungutes Gefühl dabei."
+  ]
+ ],
+ "q18_grete_danach": [
+  [
+   "grete",
+   "Ihr wart da unten? Und ihr seid heil zurück! Hier, nehmt einen Zimtstern für den Weg."
+  ]
+ ],
+ "grete_1": [
+  [
+   "grete",
+   "Zimt hilft gegen alles. Gegen Kälte, gegen Kummer, gegen lange Winterabende."
+  ]
+ ],
+ "grete_2": [
+  [
+   "grete",
+   "Früher kamen die Schülerinnen und Schüler aus Løvestein jeden Samstag. Dann war hier kein Stuhl mehr frei."
+  ]
+ ],
+ "n11_auftrag": [
+  [
+   "grete",
+   "Ach, und noch etwas, wo ihr schon da seid: Für das Fest im Schloss möchte ich Lebkuchen backen. Ein ganzes Blech!"
+  ],
+  [
+   "grete",
+   "Aber mir fehlen Honig, Zimt und Nüsse. Professorin Wurzelgrün hat doch Bienen im Gewächshaus, oder? Und in der Großen Halle gibt es sicher Zimt. Nüsse hat Moosbrunn immer in seiner Hütte."
+  ]
+ ],
+ "n11_warten": [
+  [
+   "grete",
+   "Honig, Zimt und Nüsse. Mehr brauche ich nicht – den Rest macht der Ofen."
+  ]
+ ],
+ "n11_fertig": [
+  [
+   "grete",
+   "Honig, Zimt und Nüsse! Wunderbar. Ihr bekommt die ersten Lebkuchen, die aus dem Ofen kommen – am Festabend stehen sie in der Großen Halle."
+  ],
+  [
+   "grete",
+   "Und hier, das hab ich beim Teekochen im Ofen gefunden. Es glüht so schön, das gehört zu euch."
+  ]
+ ],
+ "n11_honig": [
+  [
+   "",
+   "Ein Töpfchen Honig, noch warm vom Gewächshaus. Auf dem Deckel klebt ein Zettel: „Für Grete. Gruß, W.“"
+  ]
+ ],
+ "n11_zimt": [
+  [
+   "",
+   "Ein Bündel Zimtstangen vom Buffet, mit rotem Band zusammengebunden. Es riecht nach Weihnachten."
+  ]
+ ],
+ "n11_nuesse": [
+  [
+   "",
+   "Ein Beutel Haselnüsse aus Moosbrunns Vorrat. Daneben ein Zettel: „Nimm ruhig. Mailo frisst die eh nicht.“"
+  ]
+ ],
+ "q18_brunnen_frueh": [
+  [
+   "",
+   "Der Brunnen ist unter dickem, blauem Eis begraben. Ein eisiger Hauch steigt daraus auf."
+  ],
+  [
+   "joern",
+   "Lass uns erst in der Teestube fragen. Grete weiß sicher, was hier los ist."
+  ]
+ ],
+ "brunnen_dorf": [
+  [
+   "",
+   "Ein alter Dorfbrunnen mit Holzdach. Das Eis darauf ist blau wie Raureifs Atem."
+  ]
+ ],
+ "q18_brunnen_hinweis": [
+  [
+   "",
+   "Das blaue Eis ist steinhart und kälter als jeder Schnee. Heißes Wasser hat nicht geholfen …"
+  ]
+ ],
+ "q18_brunnen_auf_a": [
+  [
+   "",
+   "Das Eis zischt und schmilzt in dicken Tropfen. Darunter: eine alte Leiter, die in die Tiefe führt."
+  ],
+  [
+   "",
+   "Von unten weht ein eisiger Hauch herauf – und ganz leise ein Ton, wie von einer fernen Orgel."
+  ]
+ ],
+ "q18_brunnen_auf_b": [
+  [
+   "joern",
+   "Mailo will vor. Na gut – aber du bleibst bei uns, hörst du?"
+  ],
+  [
+   "mailo",
+   "Wuff!"
+  ],
+  [
+   "",
+   "Mailo bleibt dicht an Charlys Seite."
+  ]
+ ],
+ "q18_gewoelbe_a": [
+  [
+   "",
+   "Ein riesiges Gewölbe, getragen von Säulen aus uraltem Eis. Auf dem Boden glimmt eine blaue Spur – sie führt nach Osten."
+  ],
+  [
+   "charly",
+   "Die blaue Linie von Bogensteins Karte. Hier ist sie wirklich."
+  ]
+ ],
+ "q18_gewoelbe_b": [
+  [
+   "",
+   "Aus dem Boden lösen sich zwei Schatten, größer und dichter als alle, die Charly bisher gesehen hat. Eisige Dornen ragen aus ihren Köpfen."
+  ],
+  [
+   "joern",
+   "Die sind stärker als die im Uhrenturm. Die trinken einem die Wärme aus den Knochen."
+  ],
+  [
+   "joern",
+   "Charly … weißt du noch, wie Sternwald in der Frostnacht die Kamine geschützt hat?"
+  ]
+ ],
+ "q18_schatten_warnung": [
+  [
+   "",
+   "Diego und Mailo knurren zugleich. Die starken Frostschatten gleiten heran – die Luft wird so kalt, dass sie knistert."
+  ]
+ ],
+ "q18_schatten_sieg": [
+  [
+   "",
+   "Die starken Frostschatten zerfasern. Ein letzter eisiger Hauch, dann ist es still."
+  ],
+  [
+   "",
+   "Ganz hinten, wo die blaue Spur endet, knirscht es. Zwei Augen glimmen auf."
+  ]
+ ],
+ "q18_golem_ruhe": [
+  [
+   "",
+   "Ein Riese aus blauem Eis steht im Durchgang. Er rührt sich nicht – noch nicht."
+  ]
+ ],
+ "q18_golem_warnung": [
+  [
+   "",
+   "Der Eisgolem hebt ächzend den Kopf. Eis knirscht, Schnee rieselt von seinen Schultern."
+  ],
+  [
+   "joern",
+   "Der ist langsam. Aber wenn der zuschlägt … Warte. Erst einen Schluck von Gretes Tee, der wärmt."
+  ],
+  [
+   "",
+   "Charly trinkt. Die Wärme kribbelt bis in die Zauberstabspitze."
+  ],
+  [
+   "mailo",
+   "Wuff! Wuff!"
+  ]
+ ],
+ "q18_golem_sieg": [
+  [
+   "",
+   "Der Eisgolem sackt zu einem Haufen nasser Eisblöcke zusammen. Dahinter schimmert ein Gang aus blauem Eis."
+  ],
+  [
+   "diego",
+   "Wuff!"
+  ]
+ ],
+ "q18_halle_a": [
+  [
+   "",
+   "Eine Halle ganz aus Eis. Vor der Wand stehen fünf Eispfeifen, und darüber glimmt ein großer Kristall wie ein offener Mund."
+  ],
+  [
+   "",
+   "Als Charly eintritt, singt der Kristall ein paar Töne. Die Pfeifen glimmen mit."
+  ]
+ ],
+ "q18_halle_b": [
+  [
+   "joern",
+   "„Unterm Dorf führt tief ein Gang …“ – die Zeile von gestern. Charly, ich glaube, wir sind da, wo der Winter gesungen hat."
+  ],
+  [
+   "charly",
+   "Und die blaue Spur endet genau vor der Wand. Als wäre dahinter noch etwas."
+  ]
+ ],
+ "q18_stimme": [
+  [
+   "",
+   "Die Winterstimme singt eine alte, traurige Melodie. Die Eispfeifen leuchten nacheinander mit."
+  ],
+  [
+   "",
+   "Vielleicht kann man sie auf den Pfeifen nachspielen …"
+  ]
+ ],
+ "q18_stimme_danach": [
+  [
+   "",
+   "Die Winterstimme summt leise vor sich hin. Sie klingt zufrieden."
+  ]
+ ],
+ "q18_pfeife_still": [
+  [
+   "",
+   "Eine Pfeife aus Eis. Sie klingt hohl, aber stumm. Vielleicht muss man erst der großen Stimme zuhören."
+  ]
+ ],
+ "q18_orgel_weiter": [
+  [
+   "",
+   "Die Pfeifen klingen nach, die Eiswand knackt leise. Doch sie hält noch."
+  ],
+  [
+   "joern",
+   "Weiter so! Hör gut hin, jetzt kommt Durchgang {orgelrunde} von 4 – die Winterstimme singt dir eine längere Melodie vor."
+  ]
+ ],
+ "q18_orgel_falsch": [
+  [
+   "",
+   "Eine Pfeife klingt schief, das Eis jault auf."
+  ],
+  [
+   "joern",
+   "Uff. Durchgang {orgelrunde} noch einmal von vorn – die Winterstimme singt ihn dir gleich noch einmal vor."
+  ]
+ ],
+ "q18_orgel_geschafft": [
+  [
+   "",
+   "Die letzte Note klingt lange nach. Dann singen alle fünf Pfeifen zugleich – und die Winterstimme singt mit."
+  ]
+ ],
+ "q18_orgel_a": [
+  [
+   "",
+   "Die Eiswand links und rechts der Winterstimme bekommt Risse. Mit einem Krachen fallen zwei Platten heraus."
+  ]
+ ],
+ "q18_orgel_b": [
+  [
+   "",
+   "Dahinter: zwei Gänge. Der linke ist alt, verschneit, und führt nach Norden."
+  ],
+  [
+   "mailo",
+   "*schnüffelt am linken Gang und knurrt*"
+  ],
+  [
+   "",
+   "Der rechte ist neu. Seine Wände sind glatt wie Glas, und die blaue Spur führt hinein."
+  ],
+  [
+   "joern",
+   "Der ist frisch. Und er führt nach Süden … zum Schloss. Das ist Raureifs neuer Weg."
+  ]
+ ],
+ "q18_orgel_c": [
+  [
+   "",
+   "Mitten in der Halle leuchtet ein Kristall golden auf. Tief darin klingt eine Zeile, wie ein Lied, das auf jemanden gewartet hat."
+  ]
+ ],
+ "q18_kristall_zu": [
+  [
+   "",
+   "Tief in einem Kristall glimmt etwas Goldenes. Das Eis drumherum ist zu dick."
+  ]
+ ],
+ "q18_kristall": [
+  [
+   "",
+   "Der Kristall leuchtet warm und golden. Wenn man ganz still ist, hört man ihn summen."
+  ]
+ ],
+ "q18_nordgang": [
+  [
+   "",
+   "Ein alter Gang, halb verschneit. Er führt nach Norden, tief unter dem Dorf hindurch."
+  ],
+  [
+   "mailo",
+   "Grrrr …"
+  ],
+  [
+   "joern",
+   "Zu den Ruinen, schätze ich. Aber nicht heute, Mailo."
+  ]
+ ],
+ "q18_blaugang_zu": [
+  [
+   "",
+   "Ein warmes, goldenes Siegel verschließt Raureifs Gang. Dahinter knistert es leise."
+  ]
+ ],
+ "q18_siegel_hinweis": [
+  [
+   "",
+   "Aus dem blauen Gang weht eisiger Wind. Er führt geradewegs nach Løvestein. Wenn er heute Nacht offen bleibt …"
+  ]
+ ],
+ "q18_siegel_a": [
+  [
+   "",
+   "Eine goldene Kuppel wölbt sich über die Öffnung und erstarrt zu einem warmen, goldenen Siegel."
+  ]
+ ],
+ "q18_siegel_b": [
+  [
+   "joern",
+   "Das hält. Hoffe ich."
+  ],
+  [
+   "mailo",
+   "Wuff!"
+  ],
+  [
+   "charly",
+   "Lasst uns nach Hause gehen. Und vorher bei Grete einen Tee trinken – versprochen ist versprochen."
+  ]
+ ],
+ "nacht_q18_a": [
+  [
+   "",
+   "Zurück am Kamin. Mailo trottet zu seinem Korb, dreht sich dreimal im Kreis und schläft sofort ein."
+  ]
+ ],
+ "nacht_q18_b": [
+  [
+   "",
+   "Jörn studiert noch lange Bogensteins Karte. Die blaue Linie endet jetzt an einem kleinen goldenen Punkt."
+  ],
+  [
+   "joern",
+   "Er findet einen anderen Weg. Aber nicht heute Nacht."
+  ]
+ ],
+ "haken_18_a": [
+  [
+   "",
+   "Spät am Abend in der Teestube. Grete hat die letzten Tassen abgeräumt. Nur ihre eigene steht noch dampfend auf dem Tisch."
+  ]
+ ],
+ "haken_18_b": [
+  [
+   "grete",
+   "Mein Tee … gefroren. In der Tasse. Neben dem Kamin."
+  ]
+ ],
+ "haken_18_c": [
+  [
+   "",
+   "Draußen fällt Schnee. Aber er ist nicht weiß. Er ist blau – und er fällt ganz ohne einen Laut."
+  ]
+ ],
+ "dorfweg_zu": [
+  [
+   "",
+   "Hinter diesem Schneehaufen beginnt der alte Dorfweg nach Schneeweiler. Er ist meterhoch zugeschneit."
+  ]
+ ],
+ "wegweiser_dorf": [
+  [
+   "",
+   "Auf dem Wegweiser steht: „↑ Schneeweiler · → Løvestein und Spiegelsee“."
+  ]
+ ],
+ "wegweiser_schneeweiler": [
+  [
+   "",
+   "„Willkommen in Schneeweiler“. Darunter, kleiner: „Teestube Zimtstern – heute frische Lebkuchen“."
+  ]
+ ],
+ "dorf_tanne": [
+  [
+   "",
+   "Die Dorftanne ist mit Strohsternen und roten Äpfeln geschmückt. Unten steht ein Körbchen für Wunschzettel."
+  ]
+ ],
+ "dorf_schneemann": [
+  [
+   "",
+   "Ein Schneemann mit Topfhut und Pfeife. Jemand hat ihm einen Schal aus Løvestein umgebunden – Bernfuchs-Farben!"
+  ]
+ ],
+ "dorf_bank": [
+  [
+   "",
+   "Eine verschneite Bank. Von hier sieht man über die Dächer bis zu den Türmen von Løvestein."
+  ]
+ ],
+ "dorf_haus_a": [
+  [
+   "",
+   "Hinter den Fenstern brennt Licht, jemand singt ein Winterlied. Besser nicht stören."
+  ]
+ ],
+ "dorf_haus_c": [
+  [
+   "",
+   "An der Tür hängt ein Kranz aus Tannenzweigen. Es riecht nach Bratäpfeln."
+  ]
+ ],
+ "teestube_theke": [
+  [
+   "",
+   "Ein blitzender Samowar, drei bunte Teekannen und Gläser voller Zimtstangen."
+  ]
+ ],
+ "teestube_tisch": [
+  [
+   "",
+   "Auf dem Tisch stehen zwei Tassen, eine davon mit Lippenstiftrand. Grete hat noch nicht abgeräumt."
+  ]
+ ],
+ "teestube_tisch_grete": [
+  [
+   "",
+   "Gretes Lieblingsplatz am Kamin. Ihr Tee dampft, daneben liegt ein Strickzeug."
+  ]
+ ],
+ "teestube_tisch_eis": [
+  [
+   "",
+   "Gretes Tee ist in der Tasse zu blauem Eis gefroren. Grete hat einen Zettel danebengelegt: „Nicht anfassen. Erst Løvestein fragen.“"
+  ]
+ ],
+ "teestube_regal": [
+  [
+   "",
+   "Dosen über Dosen: Winterapfel, Waldbeere, Nordwind-Mischung. Die letzte ist leer."
+  ]
+ ],
+ "gewoelbe_eisklotz": [
+  [
+   "",
+   "Eine Säule aus uraltem Eis. Darin eingeschlossen: eine Schneeflocke, so groß wie eine Hand."
+  ]
+ ],
+ "glut_dorfweg": [
+  [
+   "",
+   "Unter einer Tanne am Wegrand glimmt ein Glutsplitter, als hätte er auf euch gewartet."
+  ]
+ ],
+ "geheim_dorfweg": [
+  [
+   "",
+   "Diego scharrt einen alten Grenzstein frei: „Schneeweiler · 1 Meile“. Darunter hat jemand eine kleine Krone geritzt."
+  ]
+ ],
+ "glut_schneeweiler": [
+  [
+   "",
+   "Neben der Hauswand, wo die Sonne mittags hinscheint, glimmt ein Glutsplitter im Schnee."
+  ]
+ ],
+ "geheim_schneeweiler": [
+  [
+   "",
+   "Diego findet unter dem Schnee eine alte Kupfermünze. Auf der einen Seite ein Phönix, auf der anderen eine Schneeflocke."
+  ]
+ ],
+ "geheim_teestube": [
+  [
+   "",
+   "Diego schnüffelt unter der Bank – und findet einen halben Lebkuchen. Er schaut Charly fragend an."
+  ],
+  [
+   "charly",
+   "Na gut. Aber nur, weil heute so ein langer Tag ist."
+  ]
+ ],
+ "geheim_brunnenschacht": [
+  [
+   "",
+   "In die Wand des Schachts sind Kerben geritzt, eine für jedes Jahr. Die letzte ist 300 Jahre alt."
+  ]
+ ],
+ "glut_gewoelbe": [
+  [
+   "",
+   "Zwischen zwei Eisblöcken glimmt ein Glutsplitter – das einzig Warme in diesem ganzen Gewölbe."
+  ]
+ ],
+ "geheim_gewoelbe": [
+  [
+   "",
+   "Diego schnüffelt an einer Säule. Im Eis ist ein Abdruck: eine kleine Hand, wie von einem Kind."
+  ]
+ ],
+ "geheim_eisgang": [
+  [
+   "",
+   "In der Eiswand ist eine Pfote eingefroren – nein, nur ein Abdruck. Mailo schnüffelt daran und wedelt. War er schon einmal hier?"
+  ]
+ ],
+ "glut_singende_halle": [
+  [
+   "",
+   "Am Fuß einer Säule glimmt ein Glutsplitter. Das Eis ringsum ist ein kleines bisschen geschmolzen."
+  ]
+ ],
+ "geheim_singende_halle": [
+  [
+   "",
+   "Diego legt den Kopf schief. Wenn man das Ohr ans Eis hält, singt die Halle ganz leise weiter – eine Melodie, die man fast kennt."
+  ]
+ ],
+ "glut_brunnenschacht": [
+  [
+   "",
+   "Auf einer Stufe, wo der Hauch von oben nicht hinkommt, glimmt ein Glutsplitter."
+  ]
+ ],
+ "glut_eisgang": [
+  [
+   "",
+   "In einer Eisnische glimmt ein Glutsplitter – das Eis um ihn herum ist ganz klar geworden."
+  ]
+ ],
+ "glut_teestube": [
+  [
+   "",
+   "Hinter dem Blumentopf glimmt ein Glutsplitter. Grete lacht: „Ach, den hab ich gesucht! Nimm ihn ruhig.“"
+  ]
  ]
 }

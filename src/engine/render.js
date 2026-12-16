@@ -210,7 +210,9 @@ const R = {
       if (o.type !== 'kamin' || Math.random() > 0.12) return;
       this.parts.push({ x: o.x * TILE + 36 + Math.random() * 24, y: o.y * TILE + 60, vx: (Math.random() - 0.5) * 8, vy: -18 - Math.random() * 14, life: 1.2 + Math.random(), t: 0, col: Math.random() < 0.5 ? '#ffd36a' : '#ff8a2a', mid: G.mapId });
     });
-    if (kind === 'schnee') for (let i = 0; i < 2; i++) if (Math.random() < 0.6) this.parts.push({ x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y - 4, vx: -3 + Math.random() * 6, vy: 30 + Math.random() * 22, life: 12, t: 0, col: '#eef4ff', mid: G.mapId, big: Math.random() < 0.3 });
+    // Ab Haken 18 fällt draußen blauer Schnee (Raureifs Winter rückt näher)
+    const blau = !!(G.save && G.save.flags.blauschnee);
+    if (kind === 'schnee') for (let i = 0; i < 2; i++) if (Math.random() < 0.6) this.parts.push({ x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y - 4, vx: -3 + Math.random() * 6, vy: 30 + Math.random() * 22, life: 12, t: 0, col: blau ? (Math.random() < 0.6 ? '#9cc8ff' : '#cfe4ff') : '#eef4ff', mid: G.mapId, big: Math.random() < 0.3 });
     if (G.frostnacht() && Math.random() < 0.18) this.parts.push({ x: this.cam.x + Math.random() * VIEW_W, y: this.cam.y + Math.random() * VIEW_H * 0.6, vx: (Math.random() - 0.5) * 6, vy: 4 + Math.random() * 6, life: 3.5, t: 0, col: Math.random() < 0.5 ? '#cfeaff' : '#eef8ff', mid: G.mapId, soft: 1 });
     if (kind === 'staub' && Math.random() < 0.06) this.parts.push({ x: this.cam.x + Math.random() * VIEW_W, y: this.cam.y + Math.random() * VIEW_H, vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 3, life: 4, t: 0, col: '#d8d0e8', mid: G.mapId, soft: 1 });
     const dt = 1 / 60;

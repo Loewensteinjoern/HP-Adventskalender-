@@ -133,5 +133,24 @@
   },
   "J": {
     "paint": "aussenmauer"
+  },
+  "u": {
+    "paint": "dach",
+    "solid": true
+  },
+  "c": {
+    "paint": "fachwerk",
+    "solid": true
+  },
+  "o": {
+    "paint": "haustuer"
+  },
+  "B": {
+    "paint": "eiswand",
+    "solid": true
+  },
+  "a": {
+    "paint": "haustuer",
+    "solid": true
   }
 }

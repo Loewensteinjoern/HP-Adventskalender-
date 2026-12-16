@@ -226,6 +226,43 @@
    "y": 49,
    "kurz": "Zinnengang",
    "draussen": true
+  },
+  "dorfweg": {
+   "x": 140,
+   "y": 58,
+   "kurz": "Dorfweg",
+   "draussen": true
+  },
+  "schneeweiler": {
+   "x": 156,
+   "y": 56,
+   "kurz": "Schneeweiler",
+   "draussen": true
+  },
+  "teestube": {
+   "x": 180,
+   "y": 56,
+   "kurz": "Teestube"
+  },
+  "brunnenschacht": {
+   "x": 158,
+   "y": 72,
+   "kurz": "Brunnenschacht"
+  },
+  "wintergewoelbe": {
+   "x": 168,
+   "y": 72,
+   "kurz": "Wintergewölbe"
+  },
+  "eisgang": {
+   "x": 190,
+   "y": 72,
+   "kurz": "Eisgang"
+  },
+  "singende_halle": {
+   "x": 190,
+   "y": 81,
+   "kurz": "Singende Halle"
   }
  }
 }

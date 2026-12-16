@@ -886,7 +886,8 @@
    "pose": "schlaf",
    "if": [
     "flag:q08_mailo_bleibt",
-    "!follower:mailo"
+    "!follower:mailo",
+    "!quest:Q18"
    ],
    "talk": [
     {
@@ -913,6 +914,18 @@
    "dir": "down",
    "if": [
     "flag:m17_joern"
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 11,
+   "y": 4,
+   "dir": "right",
+   "if": [
+    "flag:q08_mailo_bleibt",
+    "!follower:mailo",
+    "quest:Q18",
+    "!flag:q18_auftakt"
    ]
   }
  ],

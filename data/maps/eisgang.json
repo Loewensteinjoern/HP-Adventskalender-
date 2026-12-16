@@ -1,0 +1,89 @@
+{
+ "name": "Eisgang",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.5,
+  "tint": "30,60,120",
+  "particles": "staub"
+ },
+ "tiles": [
+  "BBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBB",
+  "BIIIIBBIIIIIIB",
+  "IIIIIIIIIBIIII",
+  "BIIBIIIIIIIIIB",
+  "BBIIIIBBIIIBBB",
+  "BBBBBBBBBBBBBB"
+ ],
+ "objects": [
+  {
+   "type": "eisspur",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "eisspur",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "eisspur",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "eisspur",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "eisspur",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "eisspur",
+   "x": 12,
+   "y": 3
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_eisgang",
+   "x": 8,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_eisgang",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "glut_eisgang",
+   "x": 3,
+   "y": 4,
+   "found": {
+    "dialog": "glut_eisgang",
+    "sound": "fund",
+    "glut": "eisgang"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 3,
+   "to": "wintergewoelbe",
+   "tx": 18,
+   "ty": 7,
+   "dir": "left"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "to": "singende_halle",
+   "tx": 1,
+   "ty": 6,
+   "dir": "right"
+  }
+ ]
+}

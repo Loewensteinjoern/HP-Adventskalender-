@@ -5417,266 +5417,1665 @@
  ],
  "morgen_16": [
   {
-   "gehe": { "map": "gemeinschaftsraum", "x": 13, "y": 4, "dir": "left" }
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
   },
-  { "balken": true },
-  { "fx": { "art": "morgenlicht", "x": 0, "y": 0, "zeit": 7 } },
-  { "warte": 0.8 },
-  { "blase": { "char": "lotte", "text": "*reibt sich die Augen*" } },
-  { "warte": 1.2 },
-  { "sag": "morgen_16" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "morgenlicht",
+    "x": 0,
+    "y": 0,
+    "zeit": 7
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "blase": {
+    "char": "lotte",
+    "text": "*reibt sich die Augen*"
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "morgen_16"
+  },
+  {
+   "balken": false
+  }
  ],
  "q16_auftakt": [
-  { "balken": true },
-  { "ort": { "map": "krankenfluegel", "kamera": [6, 3] } },
-  { "warte": 1.2 },
-  { "blase": { "char": "diego", "text": "*wimmert leise*" } },
-  { "warte": 0.8 },
-  { "sag": "q16_auftakt_a" },
-  { "ort": null },
-  { "kamera": null, "zeit": 0.6 },
-  { "sag": "q16_auftakt_b" },
-  { "aktion": { "set": ["q16_auftakt"] } },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "krankenfluegel",
+    "kamera": [
+     6,
+     3
+    ]
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "*wimmert leise*"
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q16_auftakt_a"
+  },
+  {
+   "ort": null
+  },
+  {
+   "kamera": null,
+   "zeit": 0.6
+  },
+  {
+   "sag": "q16_auftakt_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q16_auftakt"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
  ],
  "q16_linde_vorstellung": [
-  { "balken": true },
-  { "sag": "q16_linde_a" },
-  { "figur": { "char": "linde", "nach": [6, 4], "dir": "down" } },
-  { "blase": { "char": "diego", "text": "*hebt kurz den Kopf*" } },
-  { "warte": 0.8 },
-  { "sag": "q16_linde_b" },
-  { "aktion": { "set": ["q16_linde"] } },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "sag": "q16_linde_a"
+  },
+  {
+   "figur": {
+    "char": "linde",
+    "nach": [
+     6,
+     4
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "*hebt kurz den Kopf*"
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q16_linde_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q16_linde"
+    ]
+   }
+  },
+  {
+   "balken": false
+  }
  ],
  "q16_balken_szene": [
-  { "balken": true },
-  { "ton": "zauber" },
-  { "fx": { "art": "funken", "x": 8, "y": 4, "zeit": 1.4 } },
-  { "ausblenden": "balken1", "zeit": 1.2 },
-  { "warte": 1.4 },
-  { "ausblenden": "balken2", "zeit": 1.2 },
-  { "warte": 1.4 },
-  { "ausblenden": "balken3", "zeit": 1.2 },
-  { "warte": 1.4 },
-  { "ausblenden": "balken4", "zeit": 1.2 },
-  { "warte": 1.6 },
-  { "sag": "q16_balken_frei" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 8,
+    "y": 4,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ausblenden": "balken1",
+   "zeit": 1.2
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "ausblenden": "balken2",
+   "zeit": 1.2
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "ausblenden": "balken3",
+   "zeit": 1.2
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "ausblenden": "balken4",
+   "zeit": 1.2
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "sag": "q16_balken_frei"
+  },
+  {
+   "balken": false
+  }
  ],
  "q16_heilung": [
-  { "balken": true },
-  { "sag": "q16_heilung_a" },
-  { "figur": { "char": "linde", "nach": [5, 3], "dir": "left" } },
-  { "warte": 0.6 },
-  { "ton": "zauber" },
-  { "fx": { "art": "funken", "x": 3, "y": 2, "zeit": 2 } },
-  { "fx": { "art": "licht", "x": 3, "y": 2, "zeit": 2.4 } },
-  { "warte": 1.8 },
-  { "blase": { "char": "diego", "text": "*winselt – und wedelt plötzlich mit dem Schwanz*" } },
-  { "warte": 1 },
-  { "sag": "q16_heilung_b" },
-  { "warte": 0.6 },
-  { "sag": "q16_heilung_c" },
-  { "aktion": { "set": ["q16_geheilt"], "unset": ["diego_bei_joern"], "join": "diego", "leave": "lotte" } },
-  { "warte": 0.6 },
-  { "sag": "q16_heilung_d" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "sag": "q16_heilung_a"
+  },
+  {
+   "figur": {
+    "char": "linde",
+    "nach": [
+     5,
+     3
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 3,
+    "y": 2,
+    "zeit": 2
+   }
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 3,
+    "y": 2,
+    "zeit": 2.4
+   }
+  },
+  {
+   "warte": 1.8
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "*winselt – und wedelt plötzlich mit dem Schwanz*"
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "q16_heilung_b"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q16_heilung_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q16_geheilt"
+    ],
+    "unset": [
+     "diego_bei_joern"
+    ],
+    "join": "diego",
+    "leave": "lotte"
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q16_heilung_d"
+  },
+  {
+   "balken": false
+  }
  ],
  "haken_16": [
-  { "balken": true },
-  { "ort": { "map": "krankenfluegel", "kamera": [6, 2], "nacht": true } },
-  { "warte": 1 },
-  { "figur": { "char": "linde", "nach": [3, 1], "dir": "left" } },
-  { "warte": 0.6 },
-  { "blase": { "char": "linde", "text": "Schlaf gut, du Dickkopf." } },
-  { "warte": 1 },
-  { "sag": "haken_16_a" },
-  { "ton": "wusch" },
-  { "einblenden": "krone16", "zeit": 2 },
-  { "warte": 1.6 },
-  { "sag": "haken_16_b" },
-  { "warte": 1.2 },
-  { "ausblenden": "krone16", "zeit": 1.5 },
-  { "warte": 0.8 },
-  { "ort": null },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "krankenfluegel",
+    "kamera": [
+     6,
+     2
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "figur": {
+    "char": "linde",
+    "nach": [
+     3,
+     1
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "blase": {
+    "char": "linde",
+    "text": "Schlaf gut, du Dickkopf."
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "haken_16_a"
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "einblenden": "krone16",
+   "zeit": 2
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "sag": "haken_16_b"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "ausblenden": "krone16",
+   "zeit": 1.5
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ],
  "nacht_q16": [
-  { "balken": true },
-  { "kamera": [14, 2], "zeit": 1.2 },
-  { "sag": "nacht_q16" },
-  { "warte": 0.6 }
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    14,
+    2
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "nacht_q16"
+  },
+  {
+   "warte": 0.6
+  }
  ],
  "morgen_17": [
-  { "gehe": { "map": "gemeinschaftsraum", "x": 13, "y": 4, "dir": "left" } },
-  { "balken": true },
-  { "fx": { "art": "morgenlicht", "x": 0, "y": 0, "zeit": 7 } },
-  { "warte": 0.8 },
-  { "ton": "tuer" },
-  { "aktion": { "set": ["m17_joern"] } },
-  { "warte": 0.4 },
-  { "blase": { "char": "diego", "text": "*spitzt die Ohren*" } },
-  { "figur": { "char": "joern", "nach": [15, 5], "dir": "left" } },
-  { "blase": { "char": "diego", "text": "Wuff! Wuff! Wuff!" } },
-  { "sag": "morgen_17_a" },
-  { "aktion": { "join": "joern", "unset": ["joern_eis", "m17_joern"] } },
-  { "warte": 0.6 },
-  { "ton": "stein" },
-  { "fx": { "art": "funken", "x": 11, "y": 2, "w": 2, "zeit": 2.2 } },
-  { "warte": 2 },
-  { "sag": "morgen_17_b" },
-  { "balken": false }
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "morgenlicht",
+    "x": 0,
+    "y": 0,
+    "zeit": 7
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "aktion": {
+    "set": [
+     "m17_joern"
+    ]
+   }
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "*spitzt die Ohren*"
+   }
+  },
+  {
+   "figur": {
+    "char": "joern",
+    "nach": [
+     15,
+     5
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "Wuff! Wuff! Wuff!"
+   }
+  },
+  {
+   "sag": "morgen_17_a"
+  },
+  {
+   "aktion": {
+    "join": "joern",
+    "unset": [
+     "joern_eis",
+     "m17_joern"
+    ]
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 11,
+    "y": 2,
+    "w": 2,
+    "zeit": 2.2
+   }
+  },
+  {
+   "warte": 2
+  },
+  {
+   "sag": "morgen_17_b"
+  },
+  {
+   "balken": false
+  }
  ],
  "q17_gestaendnis": [
-  { "balken": true },
-  { "sag": "q17_gestaendnis_a" },
-  { "fx": { "art": "licht", "x": 3, "y": 2, "zeit": 2 } },
-  { "warte": 0.8 },
-  { "sag": "q17_gestaendnis_b" },
-  { "warte": 0.5 },
-  { "sag": "q17_q08_a" },
-  { "ort": { "map": "gewaechshaus_kammer", "kamera": [4, 3] } },
-  { "warte": 0.8 },
-  { "ton": "eiswind" },
-  { "fx": { "art": "hauch", "x": 4, "y": 6, "x2": 4, "y2": 2, "zeit": 2.2, "warten": true } },
-  { "fx": { "art": "frost", "x": 4, "y": 2, "w": 2, "zeit": 2 } },
-  { "sag": "q17_q08_b" },
-  { "ort": null },
-  { "warte": 0.4 },
-  { "sag": "q17_q08_c" },
-  { "sag": "q17_gestaendnis_c" },
-  { "ton": "spur" },
-  { "fx": { "art": "funken", "x": 3, "y": 3, "zeit": 1.5 } },
-  { "aktion": { "set": ["q17_gestaendnis"] } },
-  { "warte": 0.8 },
-  { "kamera": [9, 6], "zeit": 1.4 },
-  { "warte": 0.6 },
-  { "sag": "q17_gestaendnis_d" },
-  { "kamera": null, "zeit": 0.8 },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "sag": "q17_gestaendnis_a"
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 3,
+    "y": 2,
+    "zeit": 2
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q17_gestaendnis_b"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q17_q08_a"
+  },
+  {
+   "ort": {
+    "map": "gewaechshaus_kammer",
+    "kamera": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "hauch",
+    "x": 4,
+    "y": 6,
+    "x2": 4,
+    "y2": 2,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 4,
+    "y": 2,
+    "w": 2,
+    "zeit": 2
+   }
+  },
+  {
+   "sag": "q17_q08_b"
+  },
+  {
+   "ort": null
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "sag": "q17_q08_c"
+  },
+  {
+   "sag": "q17_gestaendnis_c"
+  },
+  {
+   "ton": "spur"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 3,
+    "y": 3,
+    "zeit": 1.5
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_gestaendnis"
+    ]
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "kamera": [
+    9,
+    6
+   ],
+   "zeit": 1.4
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q17_gestaendnis_d"
+  },
+  {
+   "kamera": null,
+   "zeit": 0.8
+  },
+  {
+   "balken": false
+  }
  ],
  "q17_karte_szene": [
-  { "balken": true },
-  { "ton": "zauber" },
-  { "fx": { "art": "funken", "x": 3, "y": 3, "zeit": 1.6 } },
-  { "warte": 0.8 },
-  { "kamera": [10, 5], "zeit": 1.2 },
-  { "fx": { "art": "licht", "x": 12, "y": 4, "zeit": 2.4 } },
-  { "einblenden": "bauplan17", "zeit": 1.6 },
-  { "bauplan": { "an": true, "von": [11, 4], "blick": "gold", "zeit": 1.6 } },
-  { "sag": "q17_karte_a" },
-  { "sag": "q17_karte_b" },
-  { "sag": "q17_karte_c" },
-  { "bauplan": { "an": false, "zeit": 1 } },
-  { "blase": { "char": "diego", "text": "*wedelt*" } },
-  { "warte": 0.8 },
-  { "aktion": { "set": ["q17_karte"] } },
-  { "kamera": null, "zeit": 0.8 },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 3,
+    "y": 3,
+    "zeit": 1.6
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "kamera": [
+    10,
+    5
+   ],
+   "zeit": 1.2
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 12,
+    "y": 4,
+    "zeit": 2.4
+   }
+  },
+  {
+   "einblenden": "bauplan17",
+   "zeit": 1.6
+  },
+  {
+   "bauplan": {
+    "an": true,
+    "von": [
+     11,
+     4
+    ],
+    "blick": "gold",
+    "zeit": 1.6
+   }
+  },
+  {
+   "sag": "q17_karte_a"
+  },
+  {
+   "sag": "q17_karte_b"
+  },
+  {
+   "sag": "q17_karte_c"
+  },
+  {
+   "bauplan": {
+    "an": false,
+    "zeit": 1
+   }
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "*wedelt*"
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_karte"
+    ]
+   }
+  },
+  {
+   "kamera": null,
+   "zeit": 0.8
+  },
+  {
+   "balken": false
+  }
  ],
  "q17_gang1_auf": [
-  { "balken": true },
-  { "fx": { "art": "funken", "x": 12, "y": 2, "zeit": 1.4 } },
-  { "ausblenden": "zeichen_g1a", "zeit": 1.2 },
-  { "ton": "stein" },
-  { "aktion": { "set": ["q17_gang_1"] } },
-  { "warte": 0.5 },
-  { "sag": "q17_gang1_auf" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 12,
+    "y": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ausblenden": "zeichen_g1a",
+   "zeit": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_gang_1"
+    ]
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q17_gang1_auf"
+  },
+  {
+   "balken": false
+  }
  ],
  "q17_gang2_auf": [
-  { "balken": true },
-  { "fx": { "art": "funken", "x": 18, "y": 2, "zeit": 1.4 } },
-  { "ausblenden": "zeichen_g2a", "zeit": 1.2 },
-  { "ton": "stein" },
-  { "aktion": { "set": ["q17_gang_2"] } },
-  { "warte": 0.5 },
-  { "sag": "q17_gang2_auf" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 18,
+    "y": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ausblenden": "zeichen_g2a",
+   "zeit": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_gang_2"
+    ]
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q17_gang2_auf"
+  },
+  {
+   "balken": false
+  }
  ],
  "q17_gang3_auf": [
-  { "balken": true },
-  { "fx": { "art": "funken", "x": 13, "y": 2, "zeit": 1.4 } },
-  { "ausblenden": "zeichen_g3a", "zeit": 1.2 },
-  { "ton": "stein" },
-  { "aktion": { "set": ["q17_gang_3"] } },
-  { "warte": 0.5 },
-  { "sag": "q17_gang3_auf" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 13,
+    "y": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ausblenden": "zeichen_g3a",
+   "zeit": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_gang_3"
+    ]
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q17_gang3_auf"
+  },
+  {
+   "balken": false
+  }
  ],
  "haken_17": [
-  { "balken": true },
-  { "ort": { "map": "portraetgalerie", "kamera": [10, 5], "nacht": true } },
-  { "warte": 1.2 },
-  { "sag": "haken_17_a" },
-  { "bauplan": { "an": true, "von": [11, 4], "blick": "gold", "zeit": 1.8 } },
-  { "warte": 1.6 },
-  { "ton": "eiswind" },
-  { "bauplan": { "blick": "nord", "zeit": 2 } },
-  { "ton": "wusch" },
-  { "bauplan": { "blau": true, "zeit": 4.5 } },
-  { "warte": 0.6 },
-  { "sag": "haken_17_b" },
-  { "bauplan": { "blick": "ziel", "zeit": 1.8 } },
-  { "warte": 1.4 },
-  { "bauplan": { "an": false, "zeit": 1.2 } },
-  { "aktion": { "set": ["blaugang17_da"] } },
-  { "fx": { "art": "eiswind", "zeit": 2.2 } },
-  { "ton": "kalt" },
-  { "fx": { "art": "schrift", "text": "Ich kenne den Weg.", "x": 8, "y": 2, "size": 18, "grund": true, "zeit": 3.4 } },
-  { "warte": 2 },
-  { "sag": "haken_17_c" },
-  { "warte": 0.8 },
-  { "ort": null },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "portraetgalerie",
+    "kamera": [
+     10,
+     5
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_17_a"
+  },
+  {
+   "bauplan": {
+    "an": true,
+    "von": [
+     11,
+     4
+    ],
+    "blick": "gold",
+    "zeit": 1.8
+   }
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "bauplan": {
+    "blick": "nord",
+    "zeit": 2
+   }
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "bauplan": {
+    "blau": true,
+    "zeit": 4.5
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "haken_17_b"
+  },
+  {
+   "bauplan": {
+    "blick": "ziel",
+    "zeit": 1.8
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "bauplan": {
+    "an": false,
+    "zeit": 1.2
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "blaugang17_da"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 2.2
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "fx": {
+    "art": "schrift",
+    "text": "Ich kenne den Weg.",
+    "x": 8,
+    "y": 2,
+    "size": 18,
+    "grund": true,
+    "zeit": 3.4
+   }
+  },
+  {
+   "warte": 2
+  },
+  {
+   "sag": "haken_17_c"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ],
  "nacht_q17": [
-  { "balken": true },
-  { "kamera": [14, 2], "zeit": 1.2 },
-  { "sag": "nacht_q17" },
-  { "warte": 0.6 }
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    14,
+    2
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "nacht_q17"
+  },
+  {
+   "warte": 0.6
+  }
  ],
  "q17_gang1_auf_b": [
-  { "balken": true },
-  { "fx": { "art": "funken", "x": 10, "y": 2, "zeit": 1.4 } },
-  { "ausblenden": "zeichen_g1b", "zeit": 1.2 },
-  { "ton": "stein" },
-  { "aktion": { "set": ["q17_gang_1"] } },
-  { "warte": 0.5 },
-  { "sag": "q17_gang1_auf" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ausblenden": "zeichen_g1b",
+   "zeit": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_gang_1"
+    ]
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q17_gang1_auf"
+  },
+  {
+   "balken": false
+  }
  ],
  "q17_gang2_auf_b": [
-  { "balken": true },
-  { "fx": { "art": "funken", "x": 4, "y": 2, "zeit": 1.4 } },
-  { "ausblenden": "zeichen_g2b", "zeit": 1.2 },
-  { "ton": "stein" },
-  { "aktion": { "set": ["q17_gang_2"] } },
-  { "warte": 0.5 },
-  { "sag": "q17_gang2_auf" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 4,
+    "y": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ausblenden": "zeichen_g2b",
+   "zeit": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_gang_2"
+    ]
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q17_gang2_auf"
+  },
+  {
+   "balken": false
+  }
  ],
  "q17_gang3_auf_b": [
-  { "balken": true },
-  { "fx": { "art": "funken", "x": 6, "y": 2, "zeit": 1.4 } },
-  { "ausblenden": "zeichen_g3b", "zeit": 1.2 },
-  { "ton": "stein" },
-  { "aktion": { "set": ["q17_gang_3"] } },
-  { "warte": 0.5 },
-  { "sag": "q17_gang3_auf" },
-  { "balken": false }
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 6,
+    "y": 2,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ausblenden": "zeichen_g3b",
+   "zeit": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q17_gang_3"
+    ]
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q17_gang3_auf"
+  },
+  {
+   "balken": false
+  }
  ],
  "bauplan_ansehen": [
-  { "bauplan": { "an": true, "von": [11, 4], "blick": "gold", "zeit": 1.2 } },
-  { "sag": "bauplan_ansehen" },
-  { "bauplan": { "an": false, "zeit": 0.8 } }
+  {
+   "bauplan": {
+    "an": true,
+    "von": [
+     11,
+     4
+    ],
+    "blick": "gold",
+    "zeit": 1.2
+   }
+  },
+  {
+   "sag": "bauplan_ansehen"
+  },
+  {
+   "bauplan": {
+    "an": false,
+    "zeit": 0.8
+   }
+  }
  ],
  "bauplan_blau_ansehen": [
-  { "bauplan": { "an": true, "von": [11, 4], "blick": "nord", "zeit": 1.2 } },
-  { "bauplan": { "blau": true, "zeit": 1.6 } },
-  { "sag": "bauplan_blau_ansehen" },
-  { "bauplan": { "an": false, "zeit": 0.8 } }
+  {
+   "bauplan": {
+    "an": true,
+    "von": [
+     11,
+     4
+    ],
+    "blick": "nord",
+    "zeit": 1.2
+   }
+  },
+  {
+   "bauplan": {
+    "blau": true,
+    "zeit": 1.6
+   }
+  },
+  {
+   "sag": "bauplan_blau_ansehen"
+  },
+  {
+   "bauplan": {
+    "an": false,
+    "zeit": 0.8
+   }
+  }
+ ],
+ "morgen_18": [
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "morgenlicht",
+    "x": 0,
+    "y": 0,
+    "zeit": 7
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "morgen_18_a"
+  },
+  {
+   "ton": "wuff"
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Wuff! Wuff!"
+   }
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     12,
+     3
+    ],
+    "dir": "right"
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 12,
+    "y": 3,
+    "w": 1,
+    "zeit": 1.6
+   }
+  },
+  {
+   "sag": "morgen_18_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q18_auftakt"
+    ]
+   }
+  },
+  {
+   "lotse": [
+    12,
+    3
+   ]
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Wuff! Hier lang!"
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q18_dorf": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    11,
+    6
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "q18_dorf_a"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 10,
+    "y": 6,
+    "w": 2,
+    "zeit": 2.2
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     12,
+     8
+    ],
+    "dir": "left"
+   }
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Grrrr …"
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "kamera": [
+    12,
+    4
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q18_dorf_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q18_dorf"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q18_brunnen_auf": [
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 6,
+    "w": 2,
+    "zeit": 1.8
+   }
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "tropfen",
+    "x": 10,
+    "y": 7,
+    "w": 2,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q18_brunnen"
+    ]
+   }
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "sag": "q18_brunnen_auf_a"
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Wuff!"
+   }
+  },
+  {
+   "sag": "q18_brunnen_auf_b"
+  },
+  {
+   "aktion": {
+    "join": "mailo"
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q18_gewoelbe": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    10,
+    6
+   ],
+   "zeit": 1.4
+  },
+  {
+   "sag": "q18_gewoelbe_a"
+  },
+  {
+   "blase": {
+    "char": "mailo",
+    "text": "Grrr …"
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 3,
+    "y": 11,
+    "x2": 5,
+    "y2": 9,
+    "zeit": 1.4,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 16,
+    "y": 11,
+    "x2": 14,
+    "y2": 9,
+    "zeit": 1.4,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q18_gewoelbe"
+    ]
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "sag": "q18_gewoelbe_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q18_halle": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    4
+   ],
+   "zeit": 1.4
+  },
+  {
+   "sag": "q18_halle_a"
+  },
+  {
+   "note": "A4"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "C5"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "note": "D5"
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "q18_halle_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q18_halle"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q18_orgel_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 4,
+    "y": 3,
+    "w": 9,
+    "zeit": 2,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q18_orgel_a"
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 2,
+    "y": 1,
+    "w": 2,
+    "zeit": 1.2
+   }
+  },
+  {
+   "einblenden": "nordgang",
+   "zeit": 1.4
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 14,
+    "y": 1,
+    "w": 2,
+    "zeit": 1.2
+   }
+  },
+  {
+   "einblenden": "schlossgang",
+   "zeit": 1.4
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "sag": "q18_orgel_b"
+  },
+  {
+   "kamera": [
+    8,
+    7
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q18_orgel_c"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q18_siegel": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    15,
+    3
+   ],
+   "zeit": 0.8
+  },
+  {
+   "fx": {
+    "art": "kuppel",
+    "x": 14,
+    "y": 1,
+    "w": 2,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "ton": "kuppel"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q18_siegel"
+    ]
+   }
+  },
+  {
+   "sag": "q18_siegel_a"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 2
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "fx": {
+    "art": "schrift",
+    "text": "Verschließ ihn nur. Die Kälte findet immer einen Weg.",
+    "x": 9,
+    "y": 5,
+    "size": 16,
+    "grund": true,
+    "zeit": 3.6
+   }
+  },
+  {
+   "warte": 2.2
+  },
+  {
+   "sag": "q18_siegel_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "nacht_q18": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    12,
+    4
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "nacht_q18_a"
+  },
+  {
+   "figur": {
+    "char": "mailo",
+    "nach": [
+     11,
+     4
+    ],
+    "dir": "right"
+   }
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "pose": {
+    "char": "mailo",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "aktion": {
+    "leave": "mailo"
+   }
+  },
+  {
+   "kamera": [
+    14,
+    2
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "nacht_q18_b"
+  },
+  {
+   "warte": 0.6
+  }
+ ],
+ "haken_18": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "teestube",
+    "kamera": [
+     7,
+     4
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_18_a"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 8,
+    "y": 4,
+    "w": 2,
+    "zeit": 2.4,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q18_tee_eis"
+    ]
+   }
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.6
+   }
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "haken_18_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "blauschnee"
+    ]
+   }
+  },
+  {
+   "ort": {
+    "map": "schneeweiler",
+    "kamera": [
+     11,
+     6
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 3.2
+  },
+  {
+   "sag": "haken_18_c"
+  },
+  {
+   "warte": 2.4
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

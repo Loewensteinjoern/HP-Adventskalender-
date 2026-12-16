@@ -45,6 +45,7 @@ function boot() {
     window.__tourDoor = () => { const st = G.tourStation(), d = DATA.maps[G.mapId].doors.find(x => x.to === st.nach); G.player.x = G.player.fx = d.x; G.player.y = G.player.fy = d.y; G.onArrive(); };
     window.__pos = (x, y, d) => { const p = G.player; p.x = p.fx = x; p.y = p.fy = y; p.dir = d; p.moving = false; };
     window.__guideFrage = () => G.guideFrage();
+    window.__guide = () => (G.guide ? { char: G.guide.char, x: G.guide.x, y: G.guide.y } : null);
     window.__szene = id => SZ.start(id);
     window.__objIds = () => visibleObjs(DATA.maps[G.mapId], G.ctx()).map(o => o.id).filter(Boolean);
     window.__figurBild = () => { const cv = mkCanvas(6 * 36, 44), g = cv.getContext('2d'); ['down', 'left', 'right', 'up'].forEach((d, i) => g.drawImage(SPR.get('raureif', d, 0), i * 36, 2)); g.drawImage(SZ.schattenBild('right', 1), 4 * 36, 2); g.drawImage(SPR.get('charly', 'down', 0), 5 * 36, 2); return cv.toDataURL(); };
@@ -100,7 +101,7 @@ function boot() {
     window.__fernrohrBlick = (az, alt) => { if (G.mini && G.mini.type === 'fernrohr') G.mini.v = { az, alt }; };
     window.__pickSpell = z => { UI.sel = G.spells().indexOf(z); return G.mode; };
     window.__teleport = (x, y, d) => { G.enterMap(G.mapId, x, y, d); };
-    window.__kampf = () => (G.mode === 'kampf' && KB.F ? { phase: KB.phase, ende: KB.F.ende, waerme: KB.F.waerme, max: KB.F.max, gegner: KB.F.gegner.map(e => ({ id: e.id, kraft: e.kraft })), aktionen: KB.akts().map(a => a.art), ok: KB.akts().map(a => a.ok), energie: KB.F.energie, kakao: KB.F.kakao, eingefroren: KB.F.eingefroren, kochen: KB.F.kochen, schwaeche: KB.F.gegner.map(e => DATA.kampf.gegner[e.id].schwaeche), sel: KB.sel, zsel: KB.zsel, zauber: KB.F.zauber.slice(), ziel: KB.pend ? KB.pend.ziel : null } : null);
+    window.__kampf = () => (G.mode === 'kampf' && KB.F ? { phase: KB.phase, ende: KB.F.ende, waerme: KB.F.waerme, max: KB.F.max, gegner: KB.F.gegner.map(e => ({ id: e.id, kraft: e.kraft })), aktionen: KB.akts().map(a => a.art), ok: KB.akts().map(a => a.ok), energie: KB.F.energie, kakao: KB.F.kakao, eingefroren: KB.F.eingefroren, kochen: KB.F.kochen, schwaeche: KB.F.gegner.map(e => DATA.kampf.gegner[e.id].schwaeche), kuppel: KB.F.kuppel, custodia: KB.F.gegner.some(e => e.kraft > 0 && DATA.kampf.gegner[e.id].custodia), sel: KB.sel, zsel: KB.zsel, zauber: KB.F.zauber.slice(), ziel: KB.pend ? KB.pend.ziel : null } : null);
     window.__setWaerme = n => { G.save.waerme = n; };
     window.__giveEp = n => { epGeben(G.save, n); if (G.save.wahl > 0) G.stufeFrage(); };
     window.__startFight = g => G.startFight(g, null);

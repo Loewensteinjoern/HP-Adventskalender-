@@ -717,5 +717,59 @@
     "text": "Bring Pit seine vier Seiten."
    }
   ]
+ },
+ "Q18": {
+  "day": 18,
+  "title": "Das Eis unter Schneeweiler",
+  "steps": [
+   {
+    "flag": "q18_grete",
+    "text": "Mailo will unbedingt los. Folge ihm über den Seeweg und den Dorfweg nach Schneeweiler – Grete in der Teestube weiß bestimmt mehr."
+   },
+   {
+    "flag": "q18_brunnen",
+    "text": "Grete sagt: Der Dorfbrunnen atmet seit Tagen Kälte aus – von unten. Sieh ihn dir an. Eis wie dieses taut nicht von allein."
+   },
+   {
+    "flag": "q18_schatten_sieg",
+    "text": "Steig durch den Brunnenschacht hinab ins Wintergewölbe. Folge der blauen Spur."
+   },
+   {
+    "flag": "q18_golem_sieg",
+    "text": "Ein Eisgolem bewacht den Durchgang am Ende der blauen Spur."
+   },
+   {
+    "flag": "q18_orgel",
+    "text": "In der Singenden Halle singt die Winterstimme alte Melodien. Hör ihr zu und spiel sie auf den fünf Eispfeifen nach (vier Durchgänge)."
+   },
+   {
+    "flag": "q18_siegel",
+    "text": "Raureifs blauer Gang führt geradewegs ins Schloss. Sorg dafür, dass heute Nacht niemand hindurchkommt."
+   }
+  ],
+  "haken": "haken_18"
+ },
+ "N11": {
+  "day": 18,
+  "neben": true,
+  "title": "Lebkuchen fürs Fest",
+  "steps": [
+   {
+    "flag": "n11_auftrag",
+    "text": "Grete Zimtstern in der Teestube von Schneeweiler hat eine Bitte."
+   },
+   {
+    "flags": [
+     "n11_honig",
+     "n11_zimt",
+     "n11_nuesse"
+    ],
+    "text": "Grete fehlen Honig, Zimt und Nüsse ({n}/3): Schau im Gewächshaus, in der Großen Halle und in der Wildhüterhütte nach."
+   },
+   {
+    "flag": "n11_fertig",
+    "text": "Bring Grete die Zutaten in die Teestube."
+   }
+  ]
  }
 }

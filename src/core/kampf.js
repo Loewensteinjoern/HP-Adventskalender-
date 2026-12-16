@@ -41,7 +41,7 @@ function kampfNeu(gruppeId, opt) {
     waerme: clamp(isNum(opt.waerme) ? opt.waerme : max, 1, max), max,
     energie: clamp(isNum(opt.energie) ? opt.energie : emax, 0, emax), emax,
     kakao: clamp(isNum(opt.kakao) ? opt.kakao : KAKAO_START, 0, KAKAO_MAX),
-    kochen: 0, eingefroren: false, mut: 0, runde: 1, ende: null, kraft: opt.kraft || 0,
+    kochen: 0, eingefroren: false, mut: 0, kuppel: 0, runde: 1, ende: null, kraft: opt.kraft || 0,
     zauber: opt.zauber || [], diego: opt.diego !== false, joern: opt.joern !== false, helfer: opt.helfer || 'joern',
   };
 }
@@ -92,7 +92,12 @@ function kampfZug(F, akt, rnd) {
     case 'zauber': {
       const T = K.gegner[ziel.id], Z = DATA.zauber[akt.z] || { name: akt.z };
       F.energie = Math.max(0, F.energie - R.zauberKosten);
-      if (akt.z === T.schwaeche) {
+      if (akt.z === 'custodia' && kampfLebend(F).some(e => K.gegner[e.id].custodia)) {
+        // Custodia gegen starke Frostschatten (Q18): eine goldene Kuppel halbiert ihre Angriffe bis zum Kampfende
+        // und lässt sie keine Wärme mehr stehlen
+        F.kuppel = 1;
+        ev.push({ wer: 'charly', text: Z.name + '! ' + K.texte.kuppel, fx: 'zauber_custodia', ziel: ziel.nr, dmg: 0, kuppel: true });
+      } else if (akt.z === T.schwaeche) {
         // Betäuben nur mit etwas Glück und nie zwei Runden hintereinander
         ziel.erkannt = true;
         const betaeubt = !ziel.immun && rnd() < R.betaeubChance;
@@ -141,6 +146,8 @@ function kampfZug(F, akt, rnd) {
     const T = K.gegner[e.id];
     if (e.aus > 0) { e.aus--; e.immun = true; ev.push({ wer: '', text: fill(T.aussetzen, e), fx: 'aus', ziel: e.nr }); return; }
     e.immun = false;
+    // Langsame Gegner (Eisgolem) holen in jeder ungeraden Runde nur aus und schlagen erst in der nächsten zu
+    if (T.langsam && F.runde % 2 === 1) { ev.push({ wer: '', text: fill(T.ausholen, e), fx: 'aus', ziel: e.nr }); return; }
     // Frost-Angriff: Charly friert fest und muss eine Runde aussetzen
     if (T.frieren && !F.eingefroren && rnd() < T.frieren) {
       const dmg = 1; F.waerme = Math.max(0, F.waerme - dmg); F.eingefroren = true;
@@ -149,11 +156,14 @@ function kampfZug(F, akt, rnd) {
       let dmg = pickOne(T.angriff, rnd);
       const geschuetzt = F.mut > 0 && dmg > 0;
       if (geschuetzt) dmg = Math.max(0, dmg - R.mutSchutz);
+      const kuppel = F.kuppel > 0 && T.custodia && dmg > 0;
+      if (kuppel) dmg = Math.floor(dmg / 2);
       F.waerme = Math.max(0, F.waerme - dmg);
       // Frostschatten stehlen Wärme: was Charly verliert, macht sie selbst stärker
-      const heil = T.stehlen && dmg > 0 ? Math.min(T.stehlen, e.max - e.kraft) : 0;
+      // … außer unter Custodias Kuppel: Die Wärme bleibt drinnen
+      const heil = T.stehlen && dmg > 0 && !kuppel ? Math.min(T.stehlen, e.max - e.kraft) : 0;
       e.kraft += heil;
-      ev.push({ wer: '', text: fill(pickOne(T.angriffe, rnd), e) + (geschuetzt ? ' ' + kampfText(F, 'geschuetzt') : '') + (dmg ? ' ' + K.texte.kalt.replace('{n}', String(dmg)) : '') + (heil ? ' ' + fill(T.stiehlt || '', e) : ''), fx: 'angriff', von: e.nr, schaden: dmg });
+      ev.push({ wer: '', text: fill(pickOne(T.angriffe, rnd), e) + (geschuetzt ? ' ' + kampfText(F, 'geschuetzt') : '') + (kuppel ? ' ' + K.texte.kuppel_haelt : '') + (dmg ? ' ' + K.texte.kalt.replace('{n}', String(dmg)) : '') + (heil ? ' ' + fill(T.stiehlt || '', e) : ''), fx: 'angriff', von: e.nr, schaden: dmg });
     }
     if (F.waerme <= 0) { F.ende = 'kalt'; ev.push({ wer: '', text: K.texte.erfroren, fx: 'kalt' }); }
   });

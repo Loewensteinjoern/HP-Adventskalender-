@@ -200,8 +200,33 @@ function drawFrostschatten(fr) {
   outline(c, 'rgba(120,170,255,0.55)');
   return c;
 }
-const FOES = { frostschatten: drawFrostschatten, schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, frostwicht_klein: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
-const FOE_SCALE = { frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
+// Starker Frostschatten (Q18): dichter, mit Eisdornen-Krone und Schwingen aus Reif
+function drawFrostschattenStark(fr) {
+  const c = drawFrostschatten(fr), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0;
+  [[9, 3], [12, 1], [16, 0], [20, 1], [23, 3]].forEach(([x, y]) => { p.r(x, y + b, 2, 4, '#9ad0ff'); p.px(x, y + b, '#ffffff'); });
+  p.r(0, 20 - b, 5, 2, 'rgba(154,208,255,0.7)'); p.r(27, 20 + b, 5, 2, 'rgba(154,208,255,0.7)');
+  p.r(12, 10 + b, 3, 2, '#6ab4ff'); p.r(18, 10 + b, 3, 2, '#6ab4ff'); p.px(13, 10 + b, '#ffffff'); p.px(19, 10 + b, '#ffffff');
+  return c;
+}
+// Eisgolem (Q18): schwerer Block aus uraltem blauem Eis, glühende Augenritzen, riesige Fäuste
+function drawEisgolem(fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d')), b = fr % 2;
+  const E = '#8ab8dc', EH = '#c4e2f6', ED = '#4a7aa4', EK = '#2c4c70';
+  p.ell(16, 38, 14, 2, 'rgba(0,0,0,0.35)');
+  p.r(8, 30, 6, 8, ED); p.r(18, 30, 6, 8, ED); p.r(8, 30, 6, 2, E); p.r(18, 30, 6, 2, E);
+  p.r(6, 13, 20, 18, E); p.r(6, 13, 20, 3, EH); p.r(6, 28, 20, 3, ED); p.r(6, 13, 2, 18, EH); p.r(24, 13, 2, 18, ED);
+  p.line(10, 18, 15, 24, EK); p.line(15, 24, 13, 29, EK); p.line(20, 15, 22, 22, EK);
+  p.r(9, 4 + b, 14, 10, E); p.r(9, 4 + b, 14, 2, EH); p.r(9, 12 + b, 14, 2, ED);
+  p.r(11, 8 + b, 4, 2, '#e8f8ff'); p.r(17, 8 + b, 4, 2, '#e8f8ff'); p.r(12, 8 + b, 2, 2, '#4ab0ff'); p.r(18, 8 + b, 2, 2, '#4ab0ff');
+  p.r(1, 14 - b, 5, 12, E); p.r(26, 14 + b, 5, 12, E); p.r(1, 14 - b, 5, 2, EH); p.r(26, 14 + b, 5, 2, EH);
+  p.r(0, 25 - b, 7, 6, ED); p.r(25, 25 + b, 7, 6, ED); p.r(0, 25 - b, 7, 1, E); p.r(25, 25 + b, 7, 1, E);
+  [[10, 3], [16, 2], [21, 3]].forEach(([x, y]) => p.r(x, y + b, 2, 2, EH));
+  [[8, 20], [22, 26], [14, 34]].forEach(([x, y]) => p.px(x, y, '#ffffff'));
+  outline(c, '#16263e');
+  return c;
+}
+const FOES = { frostschatten_stark: drawFrostschattenStark, eisgolem: drawEisgolem, frostschatten: drawFrostschatten, schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, frostwicht_klein: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
+const FOE_SCALE = { eisgolem: 1.6, frostschatten_stark: 1.2, frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };
@@ -225,7 +250,7 @@ const KB = {
     if ((opt.kulisse || null) !== this.kulisse) { this.kulisse = opt.kulisse || null; this.bg = null; }
     this.onEnd = onEnd; this.phase = 'intro'; this.t = 0; this.sel = 0; this.evs = []; this.ev = null; this.pend = null; this.shake = 0;
     this.vis = this.F.gegner.map(e => ({ kraft: e.kraft, alpha: 1, gone: false, erkannt: false }));
-    this.visW = this.F.waerme; this.visMut = 0; this.visE = this.F.energie; this.visK = this.F.kakao; this.visKochen = false; this.visFrost = false;
+    this.visW = this.F.waerme; this.visMut = 0; this.visKuppel = 0; this.visE = this.F.energie; this.visK = this.F.kakao; this.visKochen = false; this.visFrost = false;
     this.charlyTaps = 0;
   },
   // Testhilfe (Jörn): zehn Tipps auf Charly während des Kampfs gewinnen ihn sofort
@@ -339,7 +364,7 @@ const KB = {
     if (e.fx === 'schnueffeln') AU.sfx('schnueffeln');
     if (e.fx === 'weg') AU.sfx('puff');
     if (e.fx === 'kalt') AU.sfx('kalt');
-    this.visMut = this.F.mut;
+    this.visMut = this.F.mut; this.visKuppel = this.F.kuppel;
   },
 
   // --- Zeichnen ---
@@ -441,6 +466,13 @@ const KB = {
       const a = e && e.fx === 'mut' ? Math.min(1, this.evT * 2) : 0.5;
       c.globalAlpha = a * (0.55 + 0.2 * Math.sin(time * 5)); c.strokeStyle = '#ffd36a'; c.lineWidth = 2;
       c.beginPath(); c.ellipse(ch.x + 32, ch.y - 36, 30, 44, 0, 0, 6.283); c.stroke(); c.lineWidth = 1; c.globalAlpha = 1;
+    }
+    // Custodias goldene Kuppel (Q18, gegen starke Frostschatten): bleibt bis zum Kampfende
+    if (this.visKuppel > 0) {
+      c.globalAlpha = 0.16 + 0.05 * Math.sin(time * 3); c.fillStyle = '#ffd36a';
+      c.beginPath(); c.ellipse(ch.x + 30, ch.y + 4, 92, 84, 0, Math.PI, 0); c.fill();
+      c.globalAlpha = 0.6 + 0.2 * Math.sin(time * 3); c.strokeStyle = '#ffe9a8'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(ch.x + 30, ch.y + 4, 92, 84, 0, Math.PI, 0); c.stroke(); c.lineWidth = 1; c.globalAlpha = 1;
     }
     // Gegner
     F.gegner.forEach((g, i) => {
@@ -601,7 +633,7 @@ const KB = {
     bar(y0 + 26, this.visW, F.max, gr, '#9cc0f0', '🔥 Wärme');
     const gb = c.createLinearGradient(20, 0, 178, 0); gb.addColorStop(0, '#4a5ad8'); gb.addColorStop(1, '#9cd8ff');
     bar(y0 + 60, this.visE, F.emax, gb, '#b090e0', '✦ Energie');
-    const lo = F.helfer === 'lotte', st = this.visFrost ? ['❄ Charly ist eingefroren!', '#9cd8ff'] : this.visKochen ? [lo ? '🔥 Lotte kocht Kräutertee …' : '🔥 Jörn kocht Kakao …', '#ffb060'] : this.visMut > 0 ? [lo ? '♥ Lottes Mut schützt' : '♥ Jörns Mut schützt', '#ffd36a'] : null;
+    const lo = F.helfer === 'lotte', st = this.visFrost ? ['❄ Charly ist eingefroren!', '#9cd8ff'] : this.visKochen ? [lo ? '🔥 Lotte kocht Kräutertee …' : '🔥 Jörn kocht Kakao …', '#ffb060'] : this.visMut > 0 ? [lo ? '♥ Lottes Mut schützt' : '♥ Jörns Mut schützt', '#ffd36a'] : this.visKuppel > 0 ? ['✦ Custodias Kuppel schützt', '#ffd36a'] : null;
     if (st) R.text(st[0], 20, y0 + 100, { size: 11, weight: 700, color: st[1] });
     c.fillStyle = 'rgba(224,154,44,0.4)'; c.fillRect(190, y0 + 10, 1, VIEW_H - y0 - 26);
     const rx = 202, rw = VIEW_W - rx - 16;

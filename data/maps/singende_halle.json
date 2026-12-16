@@ -1,0 +1,388 @@
+{
+ "name": "Singende Halle",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.42,
+  "tint": "30,64,130",
+  "particles": "staub"
+ },
+ "tiles": [
+  "BBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "IIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BBBBBBBBBBBBBBBBBB"
+ ],
+ "objects": [
+  {
+   "type": "winterstimme",
+   "x": 7,
+   "y": 1,
+   "talk": [
+    {
+     "if": [
+      "!flag:q18_orgel",
+      "flag:q18_golem_sieg"
+     ],
+     "dialog": "q18_stimme",
+     "set": [
+      "q18_orgel_bereit"
+     ],
+     "demo": "q18_orgel"
+    },
+    {
+     "if": [
+      "!flag:q18_orgel"
+     ],
+     "dialog": "q18_stimme",
+     "demo": "q18_orgel"
+    },
+    {
+     "dialog": "q18_stimme_danach",
+     "demo": "q18_orgel"
+    }
+   ]
+  },
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "eissaeule",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "eisblume",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "!flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisblume",
+   "x": 14,
+   "y": 1,
+   "if": [
+    "!flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "blauer_gang",
+   "id": "nordgang",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "flag:nordgang_da"
+   ],
+   "talk": [
+    {
+     "dialog": "q18_nordgang"
+    }
+   ]
+  },
+  {
+   "type": "blauer_gang",
+   "id": "schlossgang",
+   "x": 14,
+   "y": 1,
+   "if": [
+    "flag:schlossgang_da",
+    "!flag:q18_siegel"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q18",
+      "!flag:q18_siegel"
+     ],
+     "zauber": "custodia",
+     "hinweis": "q18_siegel_hinweis",
+     "szene": "q18_siegel"
+    },
+    {
+     "dialog": "q18_blaugang_zu"
+    }
+   ]
+  },
+  {
+   "type": "blauer_gang",
+   "v": "zu",
+   "x": 14,
+   "y": 1,
+   "if": [
+    "flag:q18_siegel"
+   ],
+   "talk": [
+    {
+     "dialog": "q18_blaugang_zu"
+    }
+   ]
+  },
+  {
+   "type": "liedkristall",
+   "x": 8,
+   "y": 8,
+   "talk": [
+    {
+     "if": [
+      "!flag:q18_orgel"
+     ],
+     "dialog": "q18_kristall_zu"
+    },
+    {
+     "dialog": "q18_kristall"
+    }
+   ]
+  },
+  {
+   "type": "eispfeife",
+   "v": "1",
+   "x": 4,
+   "y": 4,
+   "seq": "q18_orgel",
+   "seqVal": 1,
+   "talk": [
+    {
+     "if": [
+      "flag:q18_orgel"
+     ],
+     "seq": "q18_orgel",
+     "val": 1
+    },
+    {
+     "if": [
+      "flag:q18_orgel_bereit"
+     ],
+     "seq": "q18_orgel",
+     "val": 1
+    },
+    {
+     "dialog": "q18_pfeife_still"
+    }
+   ]
+  },
+  {
+   "type": "eispfeife",
+   "v": "2",
+   "x": 6,
+   "y": 4,
+   "seq": "q18_orgel",
+   "seqVal": 2,
+   "talk": [
+    {
+     "if": [
+      "flag:q18_orgel"
+     ],
+     "seq": "q18_orgel",
+     "val": 2
+    },
+    {
+     "if": [
+      "flag:q18_orgel_bereit"
+     ],
+     "seq": "q18_orgel",
+     "val": 2
+    },
+    {
+     "dialog": "q18_pfeife_still"
+    }
+   ]
+  },
+  {
+   "type": "eispfeife",
+   "v": "3",
+   "x": 8,
+   "y": 4,
+   "seq": "q18_orgel",
+   "seqVal": 3,
+   "talk": [
+    {
+     "if": [
+      "flag:q18_orgel"
+     ],
+     "seq": "q18_orgel",
+     "val": 3
+    },
+    {
+     "if": [
+      "flag:q18_orgel_bereit"
+     ],
+     "seq": "q18_orgel",
+     "val": 3
+    },
+    {
+     "dialog": "q18_pfeife_still"
+    }
+   ]
+  },
+  {
+   "type": "eispfeife",
+   "v": "4",
+   "x": 10,
+   "y": 4,
+   "seq": "q18_orgel",
+   "seqVal": 4,
+   "talk": [
+    {
+     "if": [
+      "flag:q18_orgel"
+     ],
+     "seq": "q18_orgel",
+     "val": 4
+    },
+    {
+     "if": [
+      "flag:q18_orgel_bereit"
+     ],
+     "seq": "q18_orgel",
+     "val": 4
+    },
+    {
+     "dialog": "q18_pfeife_still"
+    }
+   ]
+  },
+  {
+   "type": "eispfeife",
+   "v": "5",
+   "x": 12,
+   "y": 4,
+   "seq": "q18_orgel",
+   "seqVal": 5,
+   "talk": [
+    {
+     "if": [
+      "flag:q18_orgel"
+     ],
+     "seq": "q18_orgel",
+     "val": 5
+    },
+    {
+     "if": [
+      "flag:q18_orgel_bereit"
+     ],
+     "seq": "q18_orgel",
+     "val": 5
+    },
+    {
+     "dialog": "q18_pfeife_still"
+    }
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 3,
+   "y": 2,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 4,
+   "y": 3,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 5,
+   "y": 5,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 6,
+   "y": 6,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 11,
+   "y": 6,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 12,
+   "y": 5,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 13,
+   "y": 3,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 14,
+   "y": 2,
+   "if": [
+    "flag:q18_orgel"
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_singende_halle",
+   "x": 15,
+   "y": 7,
+   "found": {
+    "dialog": "glut_singende_halle",
+    "sound": "fund",
+    "glut": "singende_halle"
+   }
+  },
+  {
+   "id": "geheim_singende_halle",
+   "x": 1,
+   "y": 10,
+   "found": {
+    "dialog": "geheim_singende_halle",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 0,
+   "y": 6,
+   "to": "eisgang",
+   "tx": 12,
+   "ty": 3,
+   "dir": "left"
+  }
+ ]
+}

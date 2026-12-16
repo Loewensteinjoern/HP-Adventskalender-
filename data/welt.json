@@ -1,5 +1,5 @@
 {
- "version": "0.20 · Woche 3 (Tag 17)",
+ "version": "0.21 · Woche 3 (Tag 18)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -244,6 +244,31 @@
     "quest:Q16",
     "!flag:q16_auftakt"
    ]
+  },
+  {
+   "szene": "q18_dorf",
+   "if": [
+    "map:schneeweiler",
+    "quest:Q18",
+    "flag:q18_auftakt",
+    "!flag:q18_dorf"
+   ]
+  },
+  {
+   "szene": "q18_gewoelbe",
+   "if": [
+    "map:wintergewoelbe",
+    "quest:Q18",
+    "!flag:q18_gewoelbe"
+   ]
+  },
+  {
+   "szene": "q18_halle",
+   "if": [
+    "map:singende_halle",
+    "quest:Q18",
+    "!flag:q18_halle"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -266,7 +291,8 @@
   "haken_14": "Türchen 14 · Was warm ist",
   "haken_15": "Türchen 15 · Das Päckchen im Eis",
   "haken_16": "Türchen 16 · Die goldene Feder",
-  "haken_17": "Türchen 17 · Der vierte Gang"
+  "haken_17": "Türchen 17 · Der vierte Gang",
+  "haken_18": "Türchen 18 · Der gefrorene Tee"
  },
  "lotsen": [
   {
@@ -286,9 +312,34 @@
    ],
    "tuerBlase": "Wuff! Hier lang!",
    "dialog": "q08_mailo_lotse"
+  },
+  {
+   "id": "q18_mailo",
+   "char": "mailo",
+   "ziel": "schneeweiler",
+   "if": [
+    "quest:Q18",
+    "flag:q18_auftakt",
+    "!flag:q18_dorf",
+    "!follower:mailo"
+   ],
+   "blasen": [
+    "Wuff!",
+    "Wuff, wuff!",
+    "*schnuppert an der Tür*"
+   ],
+   "tuerBlase": "Wuff! Hier lang – zum Dorf!",
+   "dialog": "q18_mailo_lotse"
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q18",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q18_siegel"
+   ]
+  },
   {
    "szene": "nacht_q17",
    "if": [

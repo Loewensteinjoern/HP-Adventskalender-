@@ -6,7 +6,7 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 const CORE_FILES = ['util', 'unlock', 'conditions', 'save', 'world', 'lauf', 'schollen', 'schneeball', 'himmel', 'labyrinth', 'lichtfalle', 'schlange', 'quests', 'kampf', 'validate'].map(n => 'src/core/' + n + '.js');
-const ENGINE_FILES = ['pixel', 'paint_tiles', 'paint_objects', 'paint_schloss', 'paint_wald', 'paint_stern', 'paint_himmel', 'paint_chars', 'audio', 'input', 'render', 'dialog', 'szene', 'ui', 'battle', 'game', 'main'].map(n => 'src/engine/' + n + '.js');
+const ENGINE_FILES = ['pixel', 'paint_tiles', 'paint_objects', 'paint_schloss', 'paint_wald', 'paint_stern', 'paint_dorf', 'paint_himmel', 'paint_chars', 'audio', 'input', 'render', 'dialog', 'szene', 'ui', 'battle', 'game', 'main'].map(n => 'src/engine/' + n + '.js');
 const CORE_EXPORTS = ['SAVE_VERSION', 'SAVE_KEY', 'TEST_KEY', 'berlinDate', 'unlockedDay', 'daysUntilStart', 'parseTestDay', 'hoursUntilNextDay', 'PROLOG_FLAGS',
   'checkCond', 'condsOk', 'pickTalk', 'newSave', 'migrateSave', 'storeLoad', 'storeWrite', 'exportCode', 'importCode',
   'blockedAt', 'findPath', 'naechsterRaum', 'LAUF', 'laufStrecke', 'laufNeuStand', 'laufSchritt', 'laufTreffer', 'laufTempo', 'laufBot', 'laufSimuliere',

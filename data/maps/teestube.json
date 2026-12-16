@@ -1,0 +1,229 @@
+{
+ "name": "Teestube Zimtstern",
+ "music": "kamin",
+ "ambient": {
+  "dark": 0.3,
+  "tint": "44,24,14",
+  "particles": "funken"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTT",
+  "TWWWWWWWWWWWWT",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "T............T",
+  "TTTTTTdTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "fenster",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "fenster",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "kamin",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "theke",
+   "x": 1,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "teestube_theke"
+    }
+   ]
+  },
+  {
+   "type": "teetisch",
+   "x": 3,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "teestube_tisch"
+    }
+   ]
+  },
+  {
+   "type": "sessel",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "sessel",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "teetisch",
+   "x": 8,
+   "y": 5,
+   "if": [
+    "!flag:q18_tee_eis"
+   ],
+   "talk": [
+    {
+     "dialog": "teestube_tisch_grete"
+    }
+   ]
+  },
+  {
+   "type": "teetisch",
+   "v": "eis",
+   "x": 8,
+   "y": 5,
+   "if": [
+    "flag:q18_tee_eis"
+   ],
+   "talk": [
+    {
+     "dialog": "teestube_tisch_eis"
+    }
+   ]
+  },
+  {
+   "type": "sessel",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "sessel",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "regal_hoch",
+   "x": 11,
+   "y": 7,
+   "talk": [
+    {
+     "dialog": "teestube_regal"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 1,
+   "y": 7
+  }
+ ],
+ "npcs": [
+  {
+   "char": "grete",
+   "x": 5,
+   "y": 3,
+   "dir": "down",
+   "wander": 1,
+   "talk": [
+    {
+     "if": [
+      "quest:Q18",
+      "!flag:q18_grete"
+     ],
+     "dialog": "q18_grete",
+     "set": [
+      "q18_grete"
+     ],
+     "sound": "tuer"
+    },
+    {
+     "if": [
+      "flag:q18_grete",
+      "!flag:n11_auftrag"
+     ],
+     "dialog": "n11_auftrag",
+     "set": [
+      "n11_auftrag"
+     ]
+    },
+    {
+     "if": [
+      "flag:n11_honig",
+      "flag:n11_zimt",
+      "flag:n11_nuesse",
+      "!flag:n11_fertig"
+     ],
+     "dialog": "n11_fertig",
+     "set": [
+      "n11_fertig"
+     ],
+     "glut": "lebkuchen",
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "flag:n11_auftrag",
+      "!flag:n11_fertig",
+      "quest:Q18",
+      "!flag:q18_brunnen"
+     ],
+     "dialog": "q18_grete_warte"
+    },
+    {
+     "if": [
+      "flag:n11_auftrag",
+      "!flag:n11_fertig"
+     ],
+     "dialog": "n11_warten"
+    },
+    {
+     "if": [
+      "quest:Q18"
+     ],
+     "dialog": "q18_grete_danach"
+    },
+    {
+     "dialog": [
+      "grete_1",
+      "grete_2"
+     ]
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_teestube",
+   "x": 12,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_teestube",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "glut_teestube",
+   "x": 1,
+   "y": 4,
+   "found": {
+    "dialog": "glut_teestube",
+    "sound": "fund",
+    "glut": "teestube"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "to": "schneeweiler",
+   "tx": 12,
+   "ty": 3,
+   "dir": "down"
+  }
+ ]
+}

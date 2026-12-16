@@ -1421,6 +1421,16 @@
    "if": [
     "flag:q17_gang_1"
    ]
+  },
+  {
+   "type": "zutat",
+   "v": "zimt",
+   "x": 19,
+   "y": 13,
+   "if": [
+    "flag:n11_auftrag",
+    "!flag:n11_zimt"
+   ]
   }
  ],
  "npcs": [
@@ -1791,6 +1801,24 @@
     "hinweis": "q17_gang_hinweis",
     "zauber": "clavis",
     "szene": "q17_gang1_auf_b"
+   }
+  },
+  {
+   "id": "n11_zimt",
+   "x": 19,
+   "y": 13,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n11_auftrag",
+    "!flag:n11_zimt"
+   ],
+   "found": {
+    "dialog": "n11_zimt",
+    "set": [
+     "n11_zimt"
+    ],
+    "sound": "fund"
    }
   }
  ]

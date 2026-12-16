@@ -1,0 +1,282 @@
+{
+ "name": "Dorf Schneeweiler",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.3,
+  "tint": "24,30,70",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "uuuuuuuVVuuuuuuuVVuuuu",
+  "uuuuuuuVVuuuuuuuVVuuuu",
+  "cccacccnncccocccnncacc",
+  "VnnwnnnnnnnnwnnnnnnwnV",
+  "VnnwwwwwwwwwwwwwwwwwnV",
+  "VnnnnnnnnnwwnnnnnnnnnV",
+  "VnnnnnnnnnwwnnnnnnnnnV",
+  "VnnnnnnnnnyynnnnnnnnnV",
+  "VnnnnnnnnwwwwnnnnnnnnV",
+  "VnnnnnnnnnwwnnnnnnnnnV",
+  "VnnnnnnnnnwwnnnnnnnnnV",
+  "VnnnnnnnnnwwnnnnnnnnnV",
+  "VnnnnnnnnnwwnnnnnnnnnV",
+  "VVVVVVVVVVwwVVVVVVVVVV"
+ ],
+ "objects": [
+  {
+   "type": "brunnen_dorf",
+   "x": 10,
+   "y": 7,
+   "if": [
+    "!flag:q18_brunnen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q18",
+      "flag:q18_grete",
+      "!flag:q18_brunnen"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q18_brunnen_hinweis",
+     "szene": "q18_brunnen_auf"
+    },
+    {
+     "if": [
+      "quest:Q18",
+      "!flag:q18_grete"
+     ],
+     "dialog": "q18_brunnen_frueh"
+    },
+    {
+     "dialog": "brunnen_dorf"
+    }
+   ]
+  },
+  {
+   "type": "brunnen_offen",
+   "x": 10,
+   "y": 7,
+   "if": [
+    "flag:q18_brunnen"
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 6,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 15,
+   "y": 5,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 6,
+   "y": 11,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 15,
+   "y": 11,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "tannenbaum_gross",
+   "x": 2,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "dorf_tanne"
+    }
+   ]
+  },
+  {
+   "type": "schneemann",
+   "x": 18,
+   "y": 8,
+   "talk": [
+    {
+     "dialog": "dorf_schneemann"
+    }
+   ]
+  },
+  {
+   "type": "bank",
+   "x": 16,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "dorf_bank"
+    }
+   ]
+  },
+  {
+   "type": "wegweiser",
+   "x": 13,
+   "y": 12,
+   "talk": [
+    {
+     "dialog": "wegweiser_schneeweiler"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 1,
+   "y": 11,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 20,
+   "y": 12,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 4,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  }
+ ],
+ "spots": [
+  {
+   "x": 3,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "dorf_haus_a"
+    }
+   ]
+  },
+  {
+   "x": 19,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "dorf_haus_c"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "mailo",
+   "x": 13,
+   "y": 8,
+   "dir": "left",
+   "if": [
+    "quest:Q18",
+    "flag:q18_auftakt",
+    "!follower:mailo"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q18_grete"
+     ],
+     "dialog": "q18_mailo_dorf"
+    },
+    {
+     "dialog": "q18_mailo_brunnen"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_schneeweiler",
+   "x": 20,
+   "y": 5,
+   "found": {
+    "dialog": "glut_schneeweiler",
+    "sound": "fund",
+    "glut": "schneeweiler"
+   }
+  },
+  {
+   "id": "geheim_schneeweiler",
+   "x": 8,
+   "y": 11,
+   "found": {
+    "dialog": "geheim_schneeweiler",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 12,
+   "y": 2,
+   "to": "teestube",
+   "tx": 6,
+   "ty": 7,
+   "dir": "up"
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "to": "brunnenschacht",
+   "tx": 4,
+   "ty": 2,
+   "dir": "down"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "to": "brunnenschacht",
+   "tx": 4,
+   "ty": 2,
+   "dir": "down"
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "to": "dorfweg",
+   "tx": 2,
+   "ty": 1,
+   "dir": "down"
+  },
+  {
+   "x": 11,
+   "y": 13,
+   "to": "dorfweg",
+   "tx": 3,
+   "ty": 1,
+   "dir": "down"
+  }
+ ]
+}

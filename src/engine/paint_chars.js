@@ -41,6 +41,9 @@ const LOOKS = {
   // Schwester Linde, die Krankenschwester im Krankenflügel: hellgraues Haar zum Knoten, helle Pflegerobe
   linde: { hair: '#8a7a68', hairD: '#5a4e40', hairL: '#b0a088', long: false, bun: true, skin: '#f0cdae', skinD: '#dca888',
     robe: '#e8eef2', robeD: '#c4ccd4', robeL: '#ffffff', trim: '#6a8a9a', eye: '#3a5a6a' },
+  // Grete Zimtstern, Wirtin der Teestube in Schneeweiler: weißes Haar im Knoten, zimtrotes Kleid, cremefarbene Schürzenborte
+  grete: { hair: '#e8e4dc', hairD: '#b8b0a4', hairL: '#ffffff', long: false, bun: true, skin: '#f0c8a8', skinD: '#d8a482',
+    robe: '#a8482a', robeD: '#7a3018', robeL: '#c8683e', trim: '#f4e6c8', eye: '#4a3020' },
 };
 
 function drawHuman(L, dir, fr) {
@@ -355,7 +358,13 @@ function drawFrostschattenWelt(dir, fr) {
   if (dir !== 'up') { const ex = dir === 'left' ? -2 : dir === 'right' ? 2 : 0; p.r(12 + ex, 10 + b, 2, 2, '#bfe6ff'); p.r(18 + ex, 10 + b, 2, 2, '#bfe6ff'); }
   return c;
 }
-const ANIMALS = { klirr: drawKlirr, frostschatten: drawFrostschattenWelt, diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
+// Starker Frostschatten in der Welt (Q18): mit Eisdornen-Krone
+function drawFrostschattenStarkWelt(dir, fr) {
+  const c = drawFrostschattenWelt(dir, fr), p = Pen(c.getContext('2d')), b = fr % 2 ? 1 : 0;
+  [[11, 3], [14, 2], [17, 1], [20, 3]].forEach(([x, y]) => { p.r(x, y + b, 1, 3, '#9ad0ff'); p.px(x, y + b, '#ffffff'); });
+  return c;
+}
+const ANIMALS = { eisgolem: (dir, fr) => drawEisgolem(fr), frostschatten_stark: drawFrostschattenStarkWelt, klirr: drawKlirr, frostschatten: drawFrostschattenWelt, diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
 
 // Charly von der Seite für den Blüten-Lauf (läuft nach rechts, Blüte in der Hand), 44×48, Fußsohle auf Zeile 47
 // pose: 'lauf' (fr 0–3), 'sprung', 'duck' (fr 0–1). Trefferbox: stehend ab x 14 (16 breit), geduckt ab x 12 (22 breit)

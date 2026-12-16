@@ -473,5 +473,29 @@
    "Pssst, hier wird geschlafen.",
    "Wärme, Ruhe, Tee."
   ]
+ },
+ "grete": {
+  "name": "Grete Zimtstern",
+  "sprite": "grete",
+  "blasen": [
+   "Noch ein Tässchen?",
+   "Zimt hilft gegen alles."
+  ]
+ },
+ "eisgolem": {
+  "name": "Eisgolem",
+  "sprite": "eisgolem",
+  "blasen": [
+   "*knirsch*",
+   "*KNIRSCH*"
+  ]
+ },
+ "frostschatten_stark": {
+  "name": "Starker Frostschatten",
+  "sprite": "frostschatten_stark",
+  "blasen": [
+   "…",
+   "*zischt*"
+  ]
  }
 }

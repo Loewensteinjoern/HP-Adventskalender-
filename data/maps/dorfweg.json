@@ -1,0 +1,155 @@
+{
+ "name": "Dorfweg",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.36,
+  "tint": "20,30,76",
+  "particles": "schnee"
+ },
+ "kampf": {
+  "if": [
+   "flag:zauber_luxa"
+  ],
+  "chance": 0.08,
+  "schonung": 5,
+  "gruppen": [
+   {
+    "g": "schatten_dorf",
+    "ab": 18,
+    "w": 4
+   },
+   {
+    "g": "schatten_dorf2",
+    "ab": 18,
+    "w": 1,
+    "stufe": 3
+   },
+   {
+    "g": "schneewolf_duo",
+    "ab": 7,
+    "w": 2,
+    "stufe": 3
+   }
+  ]
+ },
+ "tiles": [
+  "VVwwVVVVVVVVVVVV",
+  "VUwwnnUUVVVVUUVV",
+  "VUnwwnnNNUUVUnnV",
+  "VnnnwwwnNNnnnnUV",
+  "VUNNnnwwwwnnNNnV",
+  "VNNNNnnnnwwwwwww",
+  "VUNNNNnnNNnnnnUV",
+  "VVUUUNNUUUUUUUVV",
+  "VVVVVVVVVVVVVVVV"
+ ],
+ "objects": [
+  {
+   "type": "tanne",
+   "x": 5,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 12,
+   "y": 3,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "tanne",
+   "x": 3,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "tanne"
+    }
+   ]
+  },
+  {
+   "type": "laterne",
+   "x": 8,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "laterne"
+    }
+   ]
+  },
+  {
+   "type": "wegweiser",
+   "x": 13,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "wegweiser_dorf"
+    }
+   ]
+  },
+  {
+   "type": "schneehaufen",
+   "x": 10,
+   "y": 6,
+   "talk": [
+    {
+     "dialog": "schneehaufen"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_dorfweg",
+   "x": 14,
+   "y": 2,
+   "found": {
+    "dialog": "glut_dorfweg",
+    "sound": "fund",
+    "glut": "dorfweg"
+   }
+  },
+  {
+   "id": "geheim_dorfweg",
+   "x": 2,
+   "y": 4,
+   "found": {
+    "dialog": "geheim_dorfweg",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 15,
+   "y": 5,
+   "to": "seeweg",
+   "tx": 1,
+   "ty": 6,
+   "dir": "right"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "to": "schneeweiler",
+   "tx": 10,
+   "ty": 12,
+   "dir": "up"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "to": "schneeweiler",
+   "tx": 11,
+   "ty": 12,
+   "dir": "up"
+  }
+ ]
+}

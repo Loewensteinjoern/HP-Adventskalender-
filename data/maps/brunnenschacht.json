@@ -1,0 +1,97 @@
+{
+ "name": "Brunnenschacht",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.6,
+  "tint": "18,36,78",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTqTTTT",
+  "TXXXqXXXT",
+  "TpppeeppT",
+  "TpppeeppT",
+  "TpeeIIepT",
+  "TeeIpIeeT",
+  "TpeeeeepT",
+  "TpppeppIT",
+  "TppIeIppT",
+  "TTTTdTTTT"
+ ],
+ "objects": [
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "eissaeule",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "eisspur",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "eisspur",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "eisspur",
+   "x": 4,
+   "y": 8
+  }
+ ],
+ "secrets": [
+  {
+   "id": "geheim_brunnenschacht",
+   "x": 7,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_brunnenschacht",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "glut_brunnenschacht",
+   "x": 1,
+   "y": 8,
+   "found": {
+    "dialog": "glut_brunnenschacht",
+    "sound": "fund",
+    "glut": "brunnenschacht"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 0,
+   "to": "schneeweiler",
+   "tx": 10,
+   "ty": 8,
+   "dir": "down"
+  },
+  {
+   "x": 4,
+   "y": 9,
+   "to": "wintergewoelbe",
+   "tx": 9,
+   "ty": 3,
+   "dir": "down"
+  }
+ ]
+}

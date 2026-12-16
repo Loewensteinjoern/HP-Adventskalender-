@@ -49,6 +49,16 @@
      "dialog": "schneehaufen"
     }
    ]
+  },
+  {
+   "type": "zutat",
+   "v": "honig",
+   "x": 12,
+   "y": 7,
+   "if": [
+    "flag:n11_auftrag",
+    "!flag:n11_honig"
+   ]
   }
  ],
  "npcs": [
@@ -168,6 +178,24 @@
     "dialog": "glut_gewaechshaus",
     "sound": "fund",
     "glut": "gewaechshaus"
+   }
+  },
+  {
+   "id": "n11_honig",
+   "x": 12,
+   "y": 7,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n11_auftrag",
+    "!flag:n11_honig"
+   ],
+   "found": {
+    "dialog": "n11_honig",
+    "set": [
+     "n11_honig"
+    ],
+    "sound": "fund"
    }
   }
  ]

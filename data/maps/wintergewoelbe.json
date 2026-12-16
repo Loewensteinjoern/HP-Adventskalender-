@@ -1,0 +1,234 @@
+{
+ "name": "Wintergewölbe",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.58,
+  "tint": "16,34,80",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTTTTTTTTTTTTTT",
+  "TXXXXXXXXXXXXXXXXXXT",
+  "TXXXXXXXXOXXXXXXXXXT",
+  "TppppppppppppppppppT",
+  "TpppppppIIIIpppppppT",
+  "TppppIIIppIIIppppppT",
+  "TpppIIppppppIIpppppT",
+  "TppppIIIppIIIpppppp>",
+  "TpppppppIIIIpppppppT",
+  "TppppppppppppppppppT",
+  "TppIpppppppppppIpppT",
+  "TppppppppppppppppppT",
+  "TTTTTTTTTTTTTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "eissaeule",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "eissaeule",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "eisblume",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "eisblume",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "eissaeule",
+   "x": 6,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "gewoelbe_eisklotz"
+    }
+   ]
+  },
+  {
+   "type": "eissaeule",
+   "x": 13,
+   "y": 10,
+   "talk": [
+    {
+     "dialog": "gewoelbe_eisklotz"
+    }
+   ]
+  },
+  {
+   "type": "eisspur",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "eisspur",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "eisspur",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "eisspur",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "eisspur",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "eisspur",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "eisspur",
+   "x": 16,
+   "y": 7
+  }
+ ],
+ "npcs": [
+  {
+   "char": "frostschatten_stark",
+   "x": 5,
+   "y": 9,
+   "dir": "right",
+   "verfolgt": true,
+   "if": [
+    "quest:Q18",
+    "flag:q18_gewoelbe",
+    "!flag:q18_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q18_schatten",
+    "win": {
+     "dialog": "q18_schatten_sieg",
+     "set": [
+      "q18_schatten_sieg"
+     ]
+    },
+    "warnung": "q18_schatten_warnung",
+    "warnFlag": "q18_schatten_gesehen"
+   }
+  },
+  {
+   "char": "frostschatten_stark",
+   "x": 14,
+   "y": 9,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q18",
+    "flag:q18_gewoelbe",
+    "!flag:q18_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q18_schatten",
+    "win": {
+     "dialog": "q18_schatten_sieg",
+     "set": [
+      "q18_schatten_sieg"
+     ]
+    },
+    "warnung": "q18_schatten_warnung",
+    "warnFlag": "q18_schatten_gesehen"
+   }
+  },
+  {
+   "char": "eisgolem",
+   "x": 18,
+   "y": 7,
+   "dir": "left",
+   "if": [
+    "day>=18",
+    "!flag:q18_golem_sieg"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q18_schatten_sieg"
+     ],
+     "dialog": "q18_golem_ruhe"
+    },
+    {
+     "dialog": "q18_golem_warnung",
+     "kampf": "q18_golem",
+     "win": {
+      "dialog": "q18_golem_sieg",
+      "set": [
+       "q18_golem_sieg"
+      ],
+      "sound": "fund"
+     },
+     "if": [
+      "quest:Q18"
+     ],
+     "aufwaermen": true
+    },
+    {
+     "dialog": "q18_golem_ruhe"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_gewoelbe",
+   "x": 2,
+   "y": 10,
+   "found": {
+    "dialog": "glut_gewoelbe",
+    "sound": "fund",
+    "glut": "gewoelbe"
+   }
+  },
+  {
+   "id": "geheim_gewoelbe",
+   "x": 16,
+   "y": 3,
+   "found": {
+    "dialog": "geheim_gewoelbe",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 9,
+   "y": 2,
+   "to": "brunnenschacht",
+   "tx": 4,
+   "ty": 8,
+   "dir": "up"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "to": "eisgang",
+   "tx": 1,
+   "ty": 3,
+   "dir": "right"
+  }
+ ]
+}
