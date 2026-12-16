@@ -1315,7 +1315,7 @@ const G = {
       // Q16-Heilung: Diego ist zurück, Lotte geht; Jörn schläft noch im Krankenflügel (kommt erst im Morgenfilm von Tag 17 zurück)
       if (this.testDay > 16) { s.followers = ['diego']; delete s.flags.diego_bei_joern; }
       // Morgenfilm Tag 17: Jörn ist zurück und läuft wieder mit
-      if (this.testDay > 17) { s.followers = ['joern', 'diego']; delete s.flags.joern_eis; }
+      if (this.testDay > 17) { s.followers = ['joern', 'diego']; delete s.flags.joern_eis; s.flags.bauplan17_da = true; s.flags.blaugang17_da = true; }
     }
     return s;
   },

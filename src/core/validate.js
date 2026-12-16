@@ -119,7 +119,7 @@ function validateData() {
 
   // Szenen (data/szenen.json)
   const objIds = new Set(); Object.keys(maps).forEach(mid => (maps[mid].objects || []).forEach(o => { if (o.id) objIds.add(o.id); }));
-  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour', 'lotse', 'pose', 'fernrohr'];
+  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour', 'lotse', 'pose', 'fernrohr', 'bauplan'];
   const posOk = (mid, x, y) => maps[mid] && !tileSolid(maps[mid], x, y);
   Object.keys(DATA.szenen || {}).forEach(id => {
     const where = 'Szene ' + id;

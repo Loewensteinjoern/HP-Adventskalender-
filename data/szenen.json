@@ -5565,11 +5565,13 @@
   { "kamera": [10, 5], "zeit": 1.2 },
   { "fx": { "art": "licht", "x": 12, "y": 4, "zeit": 2.4 } },
   { "einblenden": "bauplan17", "zeit": 1.6 },
+  { "bauplan": { "an": true, "von": [11, 4], "blick": "gold", "zeit": 1.6 } },
   { "sag": "q17_karte_a" },
-  { "blase": { "char": "diego", "text": "*wedelt*" } },
-  { "warte": 0.8 },
   { "sag": "q17_karte_b" },
   { "sag": "q17_karte_c" },
+  { "bauplan": { "an": false, "zeit": 1 } },
+  { "blase": { "char": "diego", "text": "*wedelt*" } },
+  { "warte": 0.8 },
   { "aktion": { "set": ["q17_karte"] } },
   { "kamera": null, "zeit": 0.8 },
   { "balken": false }
@@ -5609,14 +5611,19 @@
   { "ort": { "map": "portraetgalerie", "kamera": [10, 5], "nacht": true } },
   { "warte": 1.2 },
   { "sag": "haken_17_a" },
+  { "bauplan": { "an": true, "von": [11, 4], "blick": "gold", "zeit": 1.8 } },
+  { "warte": 1.6 },
   { "ton": "eiswind" },
-  { "fx": { "art": "eiswind", "zeit": 2.6 } },
-  { "warte": 0.8 },
+  { "bauplan": { "blick": "nord", "zeit": 2 } },
   { "ton": "wusch" },
-  { "fx": { "art": "licht", "x": 12, "y": 4, "zeit": 3 } },
-  { "einblenden": "blaugang17", "zeit": 2.6 },
-  { "warte": 0.8 },
+  { "bauplan": { "blau": true, "zeit": 4.5 } },
+  { "warte": 0.6 },
   { "sag": "haken_17_b" },
+  { "bauplan": { "blick": "ziel", "zeit": 1.8 } },
+  { "warte": 1.4 },
+  { "bauplan": { "an": false, "zeit": 1.2 } },
+  { "aktion": { "set": ["blaugang17_da"] } },
+  { "fx": { "art": "eiswind", "zeit": 2.2 } },
   { "ton": "kalt" },
   { "fx": { "art": "schrift", "text": "Ich kenne den Weg.", "x": 8, "y": 2, "size": 18, "grund": true, "zeit": 3.4 } },
   { "warte": 2 },
@@ -5660,5 +5667,16 @@
   { "warte": 0.5 },
   { "sag": "q17_gang3_auf" },
   { "balken": false }
+ ],
+ "bauplan_ansehen": [
+  { "bauplan": { "an": true, "von": [11, 4], "blick": "gold", "zeit": 1.2 } },
+  { "sag": "bauplan_ansehen" },
+  { "bauplan": { "an": false, "zeit": 0.8 } }
+ ],
+ "bauplan_blau_ansehen": [
+  { "bauplan": { "an": true, "von": [11, 4], "blick": "nord", "zeit": 1.2 } },
+  { "bauplan": { "blau": true, "zeit": 1.6 } },
+  { "sag": "bauplan_blau_ansehen" },
+  { "bauplan": { "an": false, "zeit": 0.8 } }
  ]
 }

@@ -1027,6 +1027,95 @@ const UI = {
     g.strokeStyle = '#3a2210'; g.lineWidth = 1; g.strokeRect(0.5, 0.5, w * s - 1, h * s - 1);
     return (this.grundriss[key] = cv);
   },
+  // --- Q17: Bogensteins Bauplan groß (Zoom vom Tisch aufs Pergament, wie die Schlosskarte) ---
+  // Ausschnitte in Grundriss-Kacheln [x, y, Breite, Höhe]
+  BAUBLICK: { gold: [14, 6, 86, 68], nord: [-2, -27, 142, 126], ziel: [34, 22, 36, 32] },
+  BAUGOLD: [[['gemeinschaftsraum', 12, 2], ['grosse_halle', 10, 2]], [['bibliothek', 18, 2], ['innenhof', 4, 2]], [['uhrenturm', 13, 2], ['eulenturm', 6, 2]]],
+  // die vierte Linie: von den Ruinen im Norden, unter Schneeweiler hindurch (gestrichelt), mitten ins Schloss
+  BAUBLAU: [[46, -19, 0], [51, -15, 0], [57, -11, 1], [64, -9, 1], [70, -5, 1], [66, 0, 0], [62, 8, 0], [58, 20, 0], [54, 33, 0], [51, 46, 0]],
+  bauCv: null,
+  bauplanKarte(c0, time, o) {
+    if (!this.bauCv) this.bauCv = mkCanvas(VIEW_W, VIEW_H);
+    if (!this.pergament) this.buildPergament();
+    const cv = this.bauCv, c = cv.getContext('2d'), K = DATA.karte.orte, rc = R.ctx;
+    c.clearRect(0, 0, VIEW_W, VIEW_H);
+    c.drawImage(this.pergament, 12, 10);
+    R.ctx = c; // R.text malt auf R.ctx
+    try {
+      R.text(DATA.karte.titel, VIEW_W / 2, 38, { size: 18, weight: 700, serif: true, align: 'center', color: '#4a2a14', shadow: false });
+      c.fillStyle = '#7a4a24'; c.fillRect(VIEW_W / 2 - 80, 44, 160, 1);
+      R.text('Bauplan · gez. A. B.', VIEW_W - 40, 34, { size: 10, align: 'right', color: '#6a4a2a', shadow: false, serif: true });
+      const AX = 24, AY = 50, AW = VIEW_W - 48, AH = VIEW_H - 76, v = o.blick;
+      const sc = Math.min(AW / v[2], AH / v[3]), ox = AX + (AW - v[2] * sc) / 2 - v[0] * sc, oy = AY + (AH - v[3] * sc) / 2 - v[1] * sc;
+      const tx = x => ox + x * sc, ty = y => oy + y * sc;
+      c.save(); c.beginPath(); c.rect(AX, AY, AW, AH); c.clip();
+      c.imageSmoothingEnabled = false;
+      const ids = Object.keys(K).filter(id => K[id].x < 140);
+      // Norden: Ruinen und Schneeweiler als Tintenskizze
+      c.strokeStyle = 'rgba(74,42,20,0.85)'; c.fillStyle = 'rgba(74,42,20,0.85)'; c.lineWidth = Math.max(1, sc * 0.3);
+      [[42, -22, 2, 5], [45, -21, 2, 3], [48, -23, 2, 6], [51, -20, 2, 2]].forEach(([x, y, w, h]) => c.fillRect(tx(x), ty(y), w * sc, h * sc));
+      c.beginPath(); c.moveTo(tx(41), ty(-17)); c.lineTo(tx(54), ty(-17)); c.stroke();
+      for (let i = 0; i < 6; i++) { const hx = 56 + i * 3 + (i % 2), hy = -12 + (i % 3); c.fillStyle = 'rgba(248,236,208,0.9)'; c.fillRect(tx(hx), ty(hy), 2.4 * sc, 1.8 * sc); c.strokeRect(tx(hx), ty(hy), 2.4 * sc, 1.8 * sc);
+        c.fillStyle = 'rgba(122,60,30,0.85)'; c.beginPath(); c.moveTo(tx(hx - 0.4), ty(hy)); c.lineTo(tx(hx + 1.2), ty(hy - 1.4)); c.lineTo(tx(hx + 2.8), ty(hy)); c.closePath(); c.fill(); }
+      for (let i = 0; i < 9; i++) { const bx = 30 + i * 6 + (i * 7) % 4, by = -4 - (i * 5) % 6; if (bx > 40 && bx < 76) continue; c.fillStyle = 'rgba(60,80,50,0.7)'; c.beginPath(); c.moveTo(tx(bx), ty(by - 2)); c.lineTo(tx(bx - 1.2), ty(by + 1)); c.lineTo(tx(bx + 1.2), ty(by + 1)); c.closePath(); c.fill(); }
+      const lab = (t, x, y, size) => { c.font = '700 ' + size + 'px ' + R.SERIF; const tw = c.measureText(t).width + 8; c.fillStyle = 'rgba(248,236,208,0.92)'; c.fillRect(x - tw / 2, y - size, tw, size + 4); R.text(t, x, y, { size, align: 'center', weight: 700, serif: true, color: '#3a2210', shadow: false }); };
+      // Räume als Grundriss
+      const gs = 4;
+      ids.forEach(id => { const m = DATA.maps[id], X = tx(K[id].x), Y = ty(K[id].y), W = mapW(m) * sc, H = mapH(m) * sc;
+        c.fillStyle = 'rgba(60,36,16,0.3)'; c.fillRect(X + 2, Y + 2, W, H); c.drawImage(this.grundrissBild(id, gs), X, Y, W, H); });
+      c.imageSmoothingEnabled = true;
+      // drei goldene Abkürzungen mit Diegos Pfotenspuren
+      const pfote = (x, y, r) => { c.fillStyle = 'rgba(248,236,208,0.85)'; c.beginPath(); c.arc(x, y - r * 0.15, r * 1.25, 0, 6.283); c.fill(); c.fillStyle = '#4a2a12'; c.beginPath(); c.ellipse(x, y + r * 0.3, r * 0.55, r * 0.45, 0, 0, 6.283); c.fill();
+        [[-0.6, -0.45], [-0.2, -0.8], [0.2, -0.8], [0.6, -0.45]].forEach(([a, b]) => { c.beginPath(); c.arc(x + a * r, y + b * r, r * 0.22, 0, 6.283); c.fill(); }); };
+      const pr = clamp(sc * 1.4, 4, 9), lw = Math.max(2.5, sc * 0.5);
+      this.BAUGOLD.forEach(([[a, ax, ay], [b, bx, by]], i) => {
+        const x1 = tx(K[a].x + ax + 0.5), y1 = ty(K[a].y + ay + 0.5), x2 = tx(K[b].x + bx + 0.5), y2 = ty(K[b].y + by + 0.5);
+        const mx = (x1 + x2) / 2 + (y2 - y1) * 0.12, my = (y1 + y2) / 2 - (x2 - x1) * 0.12;
+        const kurve = () => { c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); };
+        c.lineCap = 'round'; kurve(); c.strokeStyle = '#6a4210'; c.lineWidth = lw + 2; c.stroke();
+        kurve(); c.strokeStyle = '#e8b838'; c.lineWidth = lw; c.shadowColor = '#ffd36a'; c.shadowBlur = 4 + 2 * Math.sin(time * 3 + i); c.stroke(); c.shadowBlur = 0;
+        [x1, x2].forEach((x, j) => { const y = j ? y2 : y1; c.fillStyle = '#ffd36a'; c.beginPath(); c.arc(x, y, lw + 1, 0, 6.283); c.fill(); c.strokeStyle = '#6a4210'; c.lineWidth = 1; c.stroke(); });
+        [0.3, 0.5, 0.7].forEach(t => { const u = 1 - t, px = u * u * x1 + 2 * u * t * mx + t * t * x2, py = u * u * y1 + 2 * u * t * my + t * t * y2; pfote(px + pr * 1.9, py - pr * 1.2, pr); });
+      });
+      // Raumnamen: die wichtigen immer, die übrigen nur nah genug
+      const wichtig = ['gemeinschaftsraum', 'grosse_halle', 'bibliothek', 'innenhof', 'uhrenturm', 'eulenturm', 'schlosskern'];
+      ids.forEach(id => { if (wichtig.indexOf(id) < 0) return; const m = DATA.maps[id];
+        lab(K[id].kurz || m.name, tx(K[id].x + mapW(m) / 2), ty(K[id].y + mapH(m) / 2) + 4, sc >= 4.5 ? 11 : sc >= 3.5 ? 9 : 8); });
+      lab('Ruinen', tx(47), ty(-24.5), sc >= 4 ? 11 : 9); lab('Schneeweiler', tx(64), ty(-14.5), sc >= 4 ? 11 : 9);
+      // die vierte Linie, eisblau, zeichnet sich selbst
+      if (o.blau > 0) {
+        const P = this.BAUBLAU, len = []; let L = 0;
+        for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); len.push(d); L += d; }
+        let rest = L * o.blau, hx = tx(P[0][0]), hy = ty(P[0][1]);
+        const bw = Math.max(3, sc * 0.65);
+        for (const pass of [0, 1]) {
+          let r2 = rest;
+          for (let i = 1; i < P.length && r2 > 0; i++) {
+            const f = Math.min(1, r2 / len[i - 1]); r2 -= len[i - 1];
+            const x1 = tx(P[i - 1][0]), y1 = ty(P[i - 1][1]), x2 = tx(P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f), y2 = ty(P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f);
+            c.setLineDash(P[i - 1][2] ? [bw * 1.6, bw * 1.2] : []); c.lineCap = 'round';
+            c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2);
+            if (pass === 0) { c.strokeStyle = 'rgba(40,90,190,0.8)'; c.lineWidth = bw + 3; c.shadowColor = '#7ab8ff'; c.shadowBlur = 12; }
+            else { c.strokeStyle = '#bfe6ff'; c.lineWidth = bw * 0.55; c.shadowBlur = 0; }
+            c.stroke(); hx = x2; hy = y2;
+          }
+        }
+        c.setLineDash([]); c.shadowBlur = 0;
+        // leuchtende Spitze bzw. pochendes Ende
+        const puls = 0.5 + 0.5 * Math.sin(time * 5), rr = bw * (o.blau < 1 ? 1.3 : 1.6 + puls);
+        const g = c.createRadialGradient(hx, hy, 0, hx, hy, rr * 3); g.addColorStop(0, 'rgba(234,248,255,0.95)'); g.addColorStop(0.35, 'rgba(140,200,255,0.6)'); g.addColorStop(1, 'rgba(90,150,255,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(hx, hy, rr * 3, 0, 6.283); c.fill();
+        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(hx, hy, rr * 0.5, 0, 6.283); c.fill();
+        if (o.blau < 1) for (let i = 0; i < 4; i++) { const a = time * 7 + i * 1.57, d = rr * (1.6 + Math.sin(time * 9 + i)); c.fillRect(hx + Math.cos(a) * d - 1, hy + Math.sin(a) * d - 1, 2, 2); }
+      }
+      c.restore();
+    } finally { R.ctx = rc; }
+    // Zoom: das Pergament wächst vom Tisch aus über das ganze Bild
+    const k = o.k, e = k * k * (3 - 2 * k), sx = o.von ? o.von[0] : VIEW_W / 2, sy = o.von ? o.von[1] : VIEW_H / 2;
+    const w = 52 + (VIEW_W - 52) * e, h = w * VIEW_H / VIEW_W, x = sx - w / 2 + (VIEW_W / 2 - sx) * e, y = sy - h / 2 + (VIEW_H / 2 - sy) * e;
+    c0.fillStyle = 'rgba(10,6,14,' + (0.85 * e).toFixed(3) + ')'; c0.fillRect(0, 0, VIEW_W, VIEW_H);
+    c0.globalAlpha = Math.min(1, k * 2.5); c0.drawImage(cv, x, y, w, h); c0.globalAlpha = 1;
+  },
   karte(G, time) {
     const c = R.ctx, K = DATA.karte.orte, seen = G.save.besucht, ox = 12, oy = 10;
     c.fillStyle = 'rgba(10,6,14,0.88)'; c.fillRect(0, 0, VIEW_W, VIEW_H);

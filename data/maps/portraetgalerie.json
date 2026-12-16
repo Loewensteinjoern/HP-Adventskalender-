@@ -289,10 +289,10 @@
      "if": [
       "flag:blaugang17_da"
      ],
-     "dialog": "bauplan_blau_ansehen"
+     "szene": "bauplan_blau_ansehen"
     },
     {
-     "dialog": "bauplan_ansehen"
+     "szene": "bauplan_ansehen"
     }
    ]
   },

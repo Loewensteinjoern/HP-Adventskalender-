@@ -47,7 +47,7 @@ const SZ = {
   },
   ende() {
     const a = this.a; this.a = null;
-    this.balkenZiel = 0; this.kamera = null; G.autoPath = null; this.fern = null;
+    this.balkenZiel = 0; this.kamera = null; G.autoPath = null; this.fern = null; this.bau = null;
     if (G.ortAlt) this.ortZurueck();
     G.mode = 'play';
     if (a && a.cb) a.cb(); else G.next();
@@ -115,6 +115,17 @@ const SZ = {
       }
       this.warten('zeit', { dauer, fertig: o.an === false ? () => { this.fern = null; } : null });
     }
+    else if (st.bauplan) {
+      // Bogensteins Karte groß (Q17): an (wächst vom Tisch auf), blick (Ausschnitt wechseln), blau (vierte Linie zeichnet sich), an:false
+      const o = st.bauplan, dauer = o.zeit || 1.5, B = this.bau;
+      if (o.an === true) this.bau = { auf0: 0, auf1: 1, at0: G.time, ad: dauer, von: o.von || null, v0: UI.BAUBLICK[o.blick || 'gold'], v1: UI.BAUBLICK[o.blick || 'gold'], vt0: G.time, vd: 0.01, blau: null, bd: 1 };
+      else if (o.an === false && B) { B.auf0 = this.bauAuf(); B.auf1 = 0; B.at0 = G.time; B.ad = dauer; }
+      else if (B) {
+        if (o.blick) { B.v0 = this.bauBlick(); B.v1 = UI.BAUBLICK[o.blick]; B.vt0 = G.time; B.vd = dauer; }
+        if (o.blau) { B.blau = G.time; B.bd = dauer; }
+      }
+      this.warten('zeit', { dauer, fertig: o.an === false ? () => { this.bau = null; } : null });
+    }
     else if (st.tour) G.tourStart();
     else if (st.lotse) G.guideSpawn(Array.isArray(st.lotse) ? { x: st.lotse[0], y: st.lotse[1] } : null);
   },
@@ -154,6 +165,13 @@ const SZ = {
   // Overlays über der Welt (unter der Dialogbox)
   fernAuf() { const F = this.fern; if (!F) return 0; const k = clamp((G.time - F.at0) / F.ad, 0, 1), e = k * k * (3 - 2 * k); return F.auf0 + (F.auf1 - F.auf0) * e; },
   fernBlick() { const F = this.fern, k = clamp((G.time - F.vt0) / F.vd, 0, 1), e = k * k * (3 - 2 * k); return { az: F.v0.az + (F.v1.az - F.v0.az) * e, alt: F.v0.alt + (F.v1.alt - F.v0.alt) * e }; },
+  bauAuf() { const B = this.bau; if (!B) return 0; const k = clamp((G.time - B.at0) / B.ad, 0, 1), e = k * k * (3 - 2 * k); return B.auf0 + (B.auf1 - B.auf0) * e; },
+  bauBlick() { const B = this.bau, k = clamp((G.time - B.vt0) / B.vd, 0, 1), e = k * k * (3 - 2 * k); return B.v0.map((v, i) => v + (B.v1[i] - v) * e); },
+  bauZeichnen(c, time) {
+    const B = this.bau, k = this.bauAuf(); if (!B || k <= 0.001) return;
+    const blau = B.blau === null ? 0 : clamp((time - B.blau) / B.bd, 0, 1);
+    UI.bauplanKarte(c, time, { k, blick: this.bauBlick(), blau, von: B.von ? [B.von[0] * TILE + 32 - R.cam.x, B.von[1] * TILE + 8 - R.cam.y] : null });
+  },
   // Linse wächst aus dem Fernrohr heraus bis fast über das ganze Bild, außen wird es schwarz
   fernZeichnen(c, time) {
     const F = this.fern, k = this.fernAuf(); if (!F || k <= 0.001) return;
@@ -254,6 +272,7 @@ const SZ = {
     this.fernZeichnen(c, time);
     const h = Math.round(this.balken * 34);
     if (h > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, VIEW_W, h); c.fillRect(0, VIEW_H - h, VIEW_W, h); }
+    this.bauZeichnen(c, time); // Karte liegt über den Kinobalken
   },
 
   // Schatten des Winterkönigs: dieselbe Pixelfigur wie Raureif, dunkel eingefärbt, nur die Eiskrone glänzt.
