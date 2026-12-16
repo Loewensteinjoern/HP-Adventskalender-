@@ -430,30 +430,37 @@
   },
   "eisgolem": {
    "name": "Eisgolem",
-   "kraft": 10,
+   "kraft": 6,
    "angriff": [
-    3,
-    4,
-    4
+    1,
+    2,
+    2
    ],
    "ausweichen": 0,
    "schwaeche": "flammula",
-   "langsam": true,
    "angriffe": [
     "{name} lässt die riesige Eisfaust niedersausen!",
     "{name} stampft – der ganze Boden bebt!",
     "{name} schleudert einen Brocken aus blauem Eis!"
    ],
-   "ausholen": "{name} hebt ächzend die Faust … ganz langsam.",
    "ausgewichen": "{name} ist zu schwer, um sich zu ducken.",
    "treffer": "Flammen lecken über {name} – Wasser rinnt in Strömen von ihm herab!",
    "aussetzen": "{name} steht still und knirscht.",
-   "hinweis": "Diego schnüffelt: {name} ist aus uraltem, hartem Eis. Nur Feuer frisst sich da hinein – und er ist langsam: Erst holt er aus, dann schlägt er zu.",
+   "hinweis": "Diego schnüffelt: {name} steht zu weit weg, und sein Eispanzer ist steinhart. Erst muss er herangeholt werden – dann frisst sich nur Feuer hinein.",
    "besiegt": "{name} sackt knirschend zusammen – nur ein Haufen nasser Eisblöcke bleibt.",
-   "frieren": 0.08,
+   "frieren": 0.06,
    "frost": "{name} haucht einen eisigen Nebel – Charly ist im Eis gefangen! Sie muss eine Runde aussetzen.",
    "betaeubt": "Er wankt und muss sich fangen.",
-   "ep": 12
+   "ep": 12,
+   "fern": true,
+   "herangezogen": "Ein Sog packt {name} – ächzend schlittert er heran, ganz nah vor Charly!",
+   "schon_nah": "{name} steht schon direkt vor Charly.",
+   "zu_weit": "Der Zauber verpufft auf halbem Weg – {name} steht viel zu weit weg.",
+   "zu_weit_ball": "Der Schneeball fällt weit vor {name} in den Schnee. Er steht zu weit weg.",
+   "abgeprallt": "Der Zauber prallt am Eispanzer von {name} ab.",
+   "abgeprallt_ball": "Der Schneeball zerstiebt am Eispanzer von {name}. Nicht mal ein Kratzer.",
+   "bellen_nix": "Diego bellt, so laut er kann – {name} hört ihn nicht einmal.",
+   "zurueck": "{name} brüllt vor Hitze und stampft zurück in die Tiefe des Gewölbes."
   }
  },
  "gruppen": {

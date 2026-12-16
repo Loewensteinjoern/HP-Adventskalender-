@@ -127,6 +127,8 @@ const R = {
     this.lights(G, m, objs, pp, time);
     // Leuchtende Objekte (z. B. Raureif-Hand) über der Dunkelheit noch einmal zeichnen
     objs.forEach(o => { if (o.leuchtet) draw(o, this.objFrame(o, time)); });
+    // Blauer Schnee leuchtet über der Dunkelheit (sonst verschluckt ihn die Nacht)
+    this.parts.forEach(p => { if (!p.blau || p.mid !== G.mapId) return; const x = Math.round(p.x - this.cam.x), y = Math.round(p.y - this.cam.y); c.globalAlpha = (1 - p.t / p.life) * 0.35; c.fillStyle = '#6aa8ff'; c.fillRect(x - 1, y - 1, p.big ? 4 : 3, p.big ? 4 : 3); c.globalAlpha = (1 - p.t / p.life) * 0.95; c.fillStyle = p.col; c.fillRect(x, y, p.big ? 2 : 1, p.big ? 2 : 1); });
     // Eisschauer leuchten über der Dunkelheit
     this.parts.forEach(p => { if (!p.streak) return; c.globalAlpha = (1 - p.t / p.life) * 0.85; c.fillStyle = p.col; c.fillRect(Math.round(p.x - this.cam.x), Math.round(p.y - this.cam.y), 7, 1); c.fillRect(Math.round(p.x - this.cam.x) + 7, Math.round(p.y - this.cam.y), 3, 1); });
     c.globalAlpha = 1;
@@ -212,7 +214,9 @@ const R = {
     });
     // Ab Haken 18 fällt draußen blauer Schnee (Raureifs Winter rückt näher)
     const blau = !!(G.save && G.save.flags.blauschnee);
-    if (kind === 'schnee') for (let i = 0; i < 2; i++) if (Math.random() < 0.6) this.parts.push({ x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y - 4, vx: -3 + Math.random() * 6, vy: 30 + Math.random() * 22, life: 12, t: 0, col: blau ? (Math.random() < 0.6 ? '#9cc8ff' : '#cfe4ff') : '#eef4ff', mid: G.mapId, big: Math.random() < 0.3 });
+    // Blauer Schnee (Haken 18) ist sofort überall im Bild, nicht erst von oben
+    if (kind === 'schnee' && blau && !this.parts.some(p => p.mid === G.mapId && p.blau)) for (let i = 0; i < 160; i++) this.parts.push({ x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y + Math.random() * VIEW_H, vx: -3 + Math.random() * 6, vy: 26 + Math.random() * 22, life: 6 + Math.random() * 6, t: Math.random() * 3, col: Math.random() < 0.6 ? '#9cc8ff' : '#cfe4ff', mid: G.mapId, big: Math.random() < 0.4, blau: true });
+    if (kind === 'schnee') for (let i = 0; i < (blau ? 4 : 2); i++) if (Math.random() < 0.6) this.parts.push({ blau, x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y - 4, vx: -3 + Math.random() * 6, vy: 30 + Math.random() * 22, life: 12, t: 0, col: blau ? (Math.random() < 0.6 ? '#9cc8ff' : '#cfe4ff') : '#eef4ff', mid: G.mapId, big: Math.random() < 0.3 });
     if (G.frostnacht() && Math.random() < 0.18) this.parts.push({ x: this.cam.x + Math.random() * VIEW_W, y: this.cam.y + Math.random() * VIEW_H * 0.6, vx: (Math.random() - 0.5) * 6, vy: 4 + Math.random() * 6, life: 3.5, t: 0, col: Math.random() < 0.5 ? '#cfeaff' : '#eef8ff', mid: G.mapId, soft: 1 });
     if (kind === 'staub' && Math.random() < 0.06) this.parts.push({ x: this.cam.x + Math.random() * VIEW_W, y: this.cam.y + Math.random() * VIEW_H, vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 3, life: 4, t: 0, col: '#d8d0e8', mid: G.mapId, soft: 1 });
     const dt = 1 / 60;
@@ -234,8 +238,11 @@ const R = {
       const t = objType(o); if (!t.light) return;
       let fl = t.light.flicker ? 1 + Math.sin(time * 9 + o.x) * 0.04 + Math.sin(time * 23 + o.y) * 0.03 : 1;
       // Unheimliche Szene: Lichter zucken, gehen kurz fast aus
+      const aus = SZ.lichtAus(o, time); if (aus <= 0.02) return; fl *= aus;
       if (SZ.flackern()) { const n = Math.sin(time * 13 + o.x * 7) * Math.sin(time * 5.3 + o.y * 3); fl *= n > 0.75 ? 0.15 : 0.6 + 0.4 * Math.abs(Math.sin(time * 17 + o.x)); }
-      srcs.push({ x: o.x * TILE + t.light.x - this.cam.x, y: o.y * TILE - t.up + t.light.y - this.cam.y + t.up, r: t.light.r * fl, col: t.light.col });
+      // Variante mit eigenem Licht (z. B. gefrorener Tee leuchtet eisblau)
+      const li = (t.lightV && t.lightV[o.v]) || t.light;
+      srcs.push({ x: o.x * TILE + li.x - this.cam.x, y: o.y * TILE - t.up + li.y - this.cam.y + t.up, r: li.r * fl, col: li.col, stark: li.stark });
     });
     const fin = G.finsternis();
     if (fin) {
@@ -246,7 +253,7 @@ const R = {
       if (!G.hidePlayer) srcs.push({ x: pp.x + 16 + d[0] * 10 - this.cam.x, y: pp.y + 12 + d[1] * 10 - this.cam.y, r: (luxa ? 74 : 24) * (1 + Math.sin(time * 7) * 0.03), col: luxa ? '255,240,200' : '160,170,200' });
     } else if (!G.hidePlayer) srcs.push({ x: pp.x + 16 - this.cam.x, y: pp.y + 12 - this.cam.y, r: 70, col: '255,220,180', soft: true });
     L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, VIEW_W, VIEW_H);
-    if (G.nacht) srcs.forEach(q => { q.r *= 0.62; });
+    if (G.nacht) srcs.forEach(q => { if (!q.stark) q.r *= 0.62; });
     const frost = !fin && !G.nacht && G.frostnacht();
     // Frostnacht: alle Lichter schrumpfen, Kälte frisst die Wärme
     if (frost) srcs.forEach(q => { if (!q.soft) q.r *= 0.6; });
@@ -262,7 +269,7 @@ const R = {
     srcs.forEach(s => {
       if (s.soft) return;
       const g = c.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 0.8);
-      g.addColorStop(0, 'rgba(' + s.col + ',0.16)'); g.addColorStop(1, 'rgba(' + s.col + ',0)');
+      g.addColorStop(0, 'rgba(' + s.col + ',' + (s.stark ? 0.55 + 0.12 * Math.sin(time * 3) : 0.16) + ')'); g.addColorStop(1, 'rgba(' + s.col + ',0)');
       c.fillStyle = g; c.fillRect(s.x - s.r, s.y - s.r, s.r * 2, s.r * 2);
     });
     c.globalCompositeOperation = 'source-over';
@@ -278,6 +285,12 @@ const R = {
     c.textAlign = 'left';
   },
   // Raureifs Schrift: aufrecht, weit gesperrt, jeder Buchstabe glimmt und atmet leicht
+  // Breite einer Raureif-Schrift (für Umbruch und Einpassen ins Bild)
+  mystischBreite(str, size, sp) {
+    const c = this.ctx; size = size || 18; c.font = '300 ' + size + 'px ' + this.SERIF;
+    const chars = [...str.toUpperCase()];
+    return chars.reduce((a, ch) => a + c.measureText(ch).width, 0) + size * (sp || 0.55) * (chars.length - 1);
+  },
   mystisch(str, x, y, o) {
     o = o || {}; const c = this.ctx, size = o.size || 18, sp = size * (o.sp || 0.55), t = o.time || 0;
     str = str.toUpperCase();

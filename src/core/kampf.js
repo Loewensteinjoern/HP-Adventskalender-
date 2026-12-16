@@ -37,7 +37,7 @@ function kampfNeu(gruppeId, opt) {
   const max = opt.max || WAERME_GRUND, emax = opt.emax || ENERGIE_MAX;
   return {
     gruppe: gruppeId, tutorial: !!g.tutorial, flucht: g.flucht !== false,
-    gegner: g.gegner.map((id, i) => { const t = DATA.kampf.gegner[id]; return { id, nr: i, kraft: t.kraft, max: t.kraft, aus: 0, immun: false, erkannt: false }; }),
+    gegner: g.gegner.map((id, i) => { const t = DATA.kampf.gegner[id]; return { id, nr: i, kraft: t.kraft, max: t.kraft, aus: 0, immun: false, erkannt: false, weit: !!t.fern }; }),
     waerme: clamp(isNum(opt.waerme) ? opt.waerme : max, 1, max), max,
     energie: clamp(isNum(opt.energie) ? opt.energie : emax, 0, emax), emax,
     kakao: clamp(isNum(opt.kakao) ? opt.kakao : KAKAO_START, 0, KAKAO_MAX),
@@ -92,7 +92,19 @@ function kampfZug(F, akt, rnd) {
     case 'zauber': {
       const T = K.gegner[ziel.id], Z = DATA.zauber[akt.z] || { name: akt.z };
       F.energie = Math.max(0, F.energie - R.zauberKosten);
-      if (akt.z === 'custodia' && kampfLebend(F).some(e => K.gegner[e.id].custodia)) {
+      if (T.fern) {
+        // Eisgolem (Q18): steht zu weit weg und trägt einen Eispanzer. Erst Advoco zieht ihn heran,
+        // dann frisst sich Flammula hinein – danach stampft er wieder zurück. Alles andere prallt ab.
+        if (akt.z === 'advoco') {
+          if (ziel.weit) { ziel.weit = false; ev.push({ wer: 'charly', text: Z.name + '! ' + fill(T.herangezogen, ziel), fx: 'zauber_advoco', ziel: ziel.nr, dmg: 0, weit: false }); }
+          else ev.push({ wer: 'charly', text: Z.name + '! ' + fill(T.schon_nah, ziel), fx: 'zauber_advoco', ziel: ziel.nr, dmg: 0, vorbei: true });
+        } else if (ziel.weit) ev.push({ wer: 'charly', text: Z.name + '! ' + fill(T.zu_weit, ziel), fx: 'zauber_' + akt.z, ziel: ziel.nr, dmg: 0, vorbei: true });
+        else if (akt.z === T.schwaeche) {
+          ziel.erkannt = true;
+          hit(ziel, schadenStark(F), Z.name + '! ' + fill(T.treffer, ziel), 'zauber_' + akt.z);
+          if (ziel.kraft > 0) { ziel.weit = true; ev.push({ wer: '', text: fill(T.zurueck, ziel), fx: 'zurueck', ziel: ziel.nr, weit: true }); }
+        } else ev.push({ wer: 'charly', text: Z.name + '! ' + fill(T.abgeprallt, ziel), fx: 'zauber_' + akt.z, ziel: ziel.nr, dmg: 0, vorbei: true });
+      } else if (akt.z === 'custodia' && kampfLebend(F).some(e => K.gegner[e.id].custodia)) {
         // Custodia gegen starke Frostschatten (Q18): eine goldene Kuppel halbiert ihre Angriffe bis zum Kampfende
         // und lässt sie keine Wärme mehr stehlen
         F.kuppel = 1;
@@ -110,7 +122,8 @@ function kampfZug(F, akt, rnd) {
     }
     case 'schneeball': {
       const T = K.gegner[ziel.id];
-      if (T.ausweichen && rnd() < T.ausweichen) ev.push({ wer: 'charly', text: fill(T.ausgewichen, ziel), fx: 'schneeball', ziel: ziel.nr, dmg: 0, vorbei: true });
+      if (T.fern) ev.push({ wer: 'charly', text: fill(ziel.weit ? T.zu_weit_ball : T.abgeprallt_ball, ziel), fx: 'schneeball', ziel: ziel.nr, dmg: 0, vorbei: true });
+      else if (T.ausweichen && rnd() < T.ausweichen) ev.push({ wer: 'charly', text: fill(T.ausgewichen, ziel), fx: 'schneeball', ziel: ziel.nr, dmg: 0, vorbei: true });
       else hit(ziel, schadenSchwach(F), fill(K.texte.schneeball, ziel), 'schneeball');
       break;
     }
@@ -124,6 +137,7 @@ function kampfZug(F, akt, rnd) {
     case 'kochen': F.kochen = R.kochRunden; ev.push({ wer: F.helfer, text: kampfText(F, 'kochen'), fx: 'kochen' }); break;
     case 'mut': F.mut = R.mutRunden; ev.push({ wer: F.helfer, text: kampfText(F, 'mut'), fx: 'mut' }); break;
     case 'bellen':
+      if (K.gegner[ziel.id].fern) { ev.push({ wer: 'diego', text: fill(K.gegner[ziel.id].bellen_nix, ziel), fx: 'bellen', ziel: ziel.nr }); break; }
       if (ziel.immun) { ev.push({ wer: 'diego', text: fill(K.texte.bellen_immun, ziel), fx: 'bellen', ziel: ziel.nr }); break; }
       ziel.aus = Math.max(ziel.aus, 1); ev.push({ wer: 'diego', text: fill(K.texte.bellen, ziel), fx: 'bellen', ziel: ziel.nr }); break;
     case 'schnueffeln': {

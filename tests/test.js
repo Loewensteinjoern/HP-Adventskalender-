@@ -128,7 +128,8 @@ const spiel = (g, klug, stufe) => {
     else if (f.eingefroren) a = { art: 'bellen', ziel: t.nr };
     // klug: gegen starke Frostschatten zuerst Custodias Kuppel (Q18), dann die Schwäche
     else if (klug && kann(f, 'zaubern') && !f.kuppel && C.kampfLebend(f).some(e => D.kampf.gegner[e.id].custodia)) a = { art: 'zauber', z: 'custodia', ziel: t.nr };
-    else if (klug && kann(f, 'zaubern')) a = { art: 'zauber', z: D.kampf.gegner[t.id].schwaeche, ziel: t.nr };
+    // klug: den Eisgolem (Q18) erst mit Advoco heranholen, dann die Schwäche
+    else if (klug && kann(f, 'zaubern')) a = { art: 'zauber', z: t.weit ? 'advoco' : D.kampf.gegner[t.id].schwaeche, ziel: t.nr };
     else if (klug && kann(f, 'kakao') && f.energie < 2) a = { art: 'kakao' };
     else a = { art: 'schneeball', ziel: t.nr };
     C.kampfZug(f, a, rnd);
@@ -434,7 +435,7 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
 // --- Q18 (Das Eis unter Schneeweiler) ---
 { const G = D.kampf.gegner;
   ok(G.frostschatten_stark.schwaeche === 'luxa' && G.frostschatten_stark.custodia && D.zauber.custodia.tag <= 18, 'Q18: Starke Frostschatten – Schwäche Luxa, Custodia hilft (beides vor Tag 18 gelernt)');
-  ok(G.eisgolem.schwaeche === 'flammula' && G.eisgolem.langsam, 'Q18: Eisgolem – Schwäche Flammula, langsam');
+  ok(G.eisgolem.schwaeche === 'flammula' && G.eisgolem.fern && D.zauber.advoco.tag <= 18, 'Q18: Eisgolem – steht weit weg (Advoco, seit Tag 8), Schwäche Flammula');
   // Ohne Custodia bleibt der Kampf schwer, mit Kuppel ist er klug gespielt sicher (siehe oben ≥ 90 %)
   let ohne = 0;
   for (let i = 0; i < 400; i++) {
@@ -451,9 +452,30 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(F.gegner[1].kraft === kr[1], 'Q18: Unter der Kuppel stehlen die Schatten keine Wärme');
   const golemTalk = D.maps.wintergewoelbe.npcs.find(n => n.char === 'eisgolem').talk.find(t => t.kampf === 'q18_golem');
   ok(golemTalk && golemTalk.aufwaermen, 'Q18: Vor dem Eisgolem Verschnaufpause (Wärme und Energie voll nach dem Schattenkampf)');
-  const Gm = C.kampfNeu('q18_golem', { zauber: ['flammula'] }); C.kampfZug(Gm, { art: 'schneeball', ziel: 0 }, nie);
-  const w1 = Gm.waerme; C.kampfZug(Gm, { art: 'schneeball', ziel: 0 }, nie);
-  ok(w1 === 10 && Gm.waerme < 10, 'Q18: Eisgolem holt in Runde 1 nur aus und schlägt in Runde 2 zu');
+  // Wunsch Jörn (16.12.): Golem nur mit Heranholen + Feuer verwundbar, alles andere wirkungslos; er trifft Charly auch
+  const Gm = C.kampfNeu('q18_golem', { zauber: ['flammula', 'advoco', 'luxa'] }), k0 = Gm.gegner[0].kraft;
+  C.kampfZug(Gm, { art: 'zauber', z: 'flammula', ziel: 0 }, nie); C.kampfZug(Gm, { art: 'schneeball', ziel: 0 }, nie); C.kampfZug(Gm, { art: 'bellen', ziel: 0 }, nie);
+  ok(Gm.gegner[0].kraft === k0 && Gm.gegner[0].weit && !Gm.gegner[0].aus, 'Q18: Golem weit weg – Flammula, Schneeball und Bellen bringen nichts');
+  ok(Gm.waerme < 10, 'Q18: Golem trifft Charly (kein Aussetzen mehr)');
+  C.kampfZug(Gm, { art: 'zauber', z: 'advoco', ziel: 0 }, nie);
+  ok(!Gm.gegner[0].weit && Gm.gegner[0].kraft === k0, 'Q18: Advoco holt den Golem heran (noch kein Schaden)');
+  C.kampfZug(Gm, { art: 'zauber', z: 'luxa', ziel: 0 }, nie); C.kampfZug(Gm, { art: 'schneeball', ziel: 0 }, nie);
+  ok(Gm.gegner[0].kraft === k0 && !Gm.gegner[0].weit, 'Q18: Golem nah – andere Zauber und Schneebälle prallen am Eispanzer ab');
+  Gm.energie = 6; Gm.waerme = 10; Gm.eingefroren = false; Gm.ende = null; C.kampfZug(Gm, { art: 'zauber', z: 'flammula', ziel: 0 }, nie);
+  ok(Gm.gegner[0].kraft < k0 && Gm.gegner[0].weit, 'Q18: Flammula trifft den nahen Golem, danach stampft er wieder zurück');
+  let gNaiv = 0, gTreffer = 0;
+  for (let i = 0; i < 400; i++) {
+    const g = C.kampfNeu('q18_golem', { zauber: Object.keys(D.zauber) }); let n = 0;
+    while (!g.ende && n++ < 60) { const t = C.kampfLebend(g)[0];
+      C.kampfZug(g, g.waerme <= 4 && kann(g, 'kakao') ? { art: 'kakao' } : g.kakao === 0 && kann(g, 'kochen') ? { art: 'kochen' } : kann(g, 'zaubern') ? { art: 'zauber', z: 'flammula', ziel: t.nr } : kann(g, 'kakao') ? { art: 'kakao' } : { art: 'schneeball', ziel: t.nr }, rnd); }
+    if (g.ende === 'sieg') gNaiv++;
+    const h = C.kampfNeu('q18_golem', { zauber: Object.keys(D.zauber) }); let w = h.waerme; n = 0;
+    while (!h.ende && n++ < 60) { const t = C.kampfLebend(h)[0];
+      C.kampfZug(h, h.waerme <= 4 && kann(h, 'kakao') ? { art: 'kakao' } : h.kakao === 0 && kann(h, 'kochen') ? { art: 'kochen' } : h.eingefroren ? { art: 'bellen', ziel: t.nr } : kann(h, 'zaubern') ? { art: 'zauber', z: t.weit ? 'advoco' : 'flammula', ziel: t.nr } : kann(h, 'kakao') && h.energie < 2 ? { art: 'kakao' } : { art: 'schneeball', ziel: t.nr }, rnd);
+      if (h.waerme < w) gTreffer++; w = h.waerme; }
+  }
+  ok(gNaiv === 0, 'Q18: Nur mit Flammula (ohne Heranholen) ist der Golem nicht zu schaffen');
+  ok(gTreffer / 400 >= 3, 'Q18: Der Golem trifft Charly klug gespielt im Schnitt mehrmals (' + (gTreffer / 400).toFixed(1) + ' Treffer)');
   const P = D.puzzles.q18_orgel, L = P.runden.map(r => r.length);
   ok(P.notes.length === 5 && L.join() === '4,5,6,8' && P.runden.every(r => r.every(v => v >= 1 && v <= 5)) && P.runden.some(r => new Set(r).size < r.length), 'Q18 Eisorgel: fünf Pfeifen, Durchgänge 4/5/6/8, Töne wiederholen sich');
   const pf = D.maps.singende_halle.objects.filter(o => o.seq === 'q18_orgel').map(o => o.seqVal).sort();

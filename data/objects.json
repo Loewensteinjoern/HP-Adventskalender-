@@ -1257,6 +1257,15 @@
    "r": 46,
    "col": "255,190,100",
    "flicker": true
+  },
+  "lightV": {
+   "eis": {
+    "x": 32,
+    "y": -8,
+    "r": 70,
+    "col": "110,180,255",
+    "stark": true
+   }
   }
  },
  "eissaeule": {

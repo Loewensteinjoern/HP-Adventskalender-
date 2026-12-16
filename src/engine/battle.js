@@ -249,7 +249,7 @@ const KB = {
     this.F = kampfNeu(gruppe, opt);
     if ((opt.kulisse || null) !== this.kulisse) { this.kulisse = opt.kulisse || null; this.bg = null; }
     this.onEnd = onEnd; this.phase = 'intro'; this.t = 0; this.sel = 0; this.evs = []; this.ev = null; this.pend = null; this.shake = 0;
-    this.vis = this.F.gegner.map(e => ({ kraft: e.kraft, alpha: 1, gone: false, erkannt: false }));
+    this.vis = this.F.gegner.map(e => ({ kraft: e.kraft, alpha: 1, gone: false, erkannt: false, weit: e.weit ? 1 : 0, weitZiel: e.weit ? 1 : 0 }));
     this.visW = this.F.waerme; this.visMut = 0; this.visKuppel = 0; this.visE = this.F.energie; this.visK = this.F.kakao; this.visKochen = false; this.visFrost = false;
     this.charlyTaps = 0;
   },
@@ -351,6 +351,7 @@ const KB = {
     // Anzeige nachziehen und Geräusch
     if (e.dmg) v.kraft = Math.max(0, v.kraft - e.dmg);
     if (e.fx === 'schnueffeln') v.erkannt = true;
+    if (v && e.weit !== undefined) { v.weitZiel = e.weit ? 1 : 0; if (e.weit) AU.sfx('stoss'); }
     if (e.fx && e.fx.indexOf('zauber_') === 0) { this.visE = Math.max(0, this.visE - DATA.kampf.regeln.zauberKosten); AU.sfx('zauber'); if (!e.vorbei && e.dmg >= DATA.kampf.regeln.zauberSchaden) v.erkannt = true; }
     if (e.fx === 'schneeball') AU.sfx('schneeball');
     if (e.dmg) setTimeout(() => AU.sfx('treffer'), 450);
@@ -427,7 +428,9 @@ const KB = {
   },
   foePos(i) {
     const n = this.F.gegner.length;
-    if (n === 1) return { x: 360, y: 246 };
+    // Eisgolem (Q18): steht weit hinten im Gewölbe, bis Advoco ihn heranholt
+    const w = this.vis && this.vis[i] ? this.vis[i].weit : 0;
+    if (n === 1) return { x: 360 + Math.round(w * 70), y: 246 - Math.round(w * 34) };
     return [{ x: 310, y: 232 }, { x: 408, y: 254 }, { x: 360, y: 214 }][i] || { x: 360, y: 240 };
   },
   draw(time) {
@@ -478,7 +481,8 @@ const KB = {
     F.gegner.forEach((g, i) => {
       const v = this.vis[i]; if (v.gone) return;
       const P = this.foePos(i), T = DATA.kampf.gegner[g.id];
-      const scale = FOE_SCALE[g.id] || 1, fw = 64 * scale, fh = 80 * scale;
+      if (v.weit !== v.weitZiel) v.weit = v.weitZiel > v.weit ? Math.min(v.weitZiel, v.weit + 0.04) : Math.max(v.weitZiel, v.weit - 0.04);
+      const scale = (FOE_SCALE[g.id] || 1) * (1 - 0.42 * v.weit), fw = 64 * scale, fh = 80 * scale;
       let x = P.x - (fw - 64) / 2, y = P.y - fh, alpha = 1;
       if (g.id === 'schneepixie') y -= 14 + Math.round(Math.sin(time * 3 + i) * 4);
       const meins = e && e.ziel === i;

@@ -7063,13 +7063,27 @@
    }
   },
   {
-   "warte": 3.2
+   "warte": 1.4
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "lichter_aus",
+    "typ": "laterne",
+    "flackern": 1.8,
+    "zeit": 40
+   }
+  },
+  {
+   "warte": 4.2
   },
   {
    "sag": "haken_18_c"
   },
   {
-   "warte": 2.4
+   "warte": 2
   },
   {
    "ort": null

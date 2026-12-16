@@ -47,6 +47,7 @@ const SZ = {
   },
   ende() {
     const a = this.a; this.a = null;
+    this.fxList = this.fxList.filter(f => f.art !== 'lichter_aus');
     this.balkenZiel = 0; this.kamera = null; G.autoPath = null; this.fern = null; this.bau = null;
     if (G.ortAlt) this.ortZurueck();
     G.mode = 'play';
@@ -210,14 +211,24 @@ const SZ = {
       if (f.art !== 'schrift' || f.mid !== G.mapId) return;
       const a = clamp(Math.min((time - f.t0) / 1.4, (f.bis - time) / 0.8), 0, 1);
       c.globalAlpha = a;
+      // Lange Sätze brechen in Zeilen um und werden ganz ins Bild geschoben (Wunsch Jörn, Q18)
+      const size = f.size || 20, maxW = VIEW_W - 40;
+      if (!f.zeilen) {
+        f.zeilen = []; let cur = '';
+        f.text.split(' ').forEach(w => { const t = cur ? cur + ' ' + w : w; if (cur && R.mystischBreite(t, size, f.sp) > maxW) { f.zeilen.push(cur); cur = w; } else cur = t; });
+        f.zeilen.push(cur);
+      }
+      const bw = Math.max(...f.zeilen.map(z => R.mystischBreite(z, size, f.sp))), lh = Math.round(size * 1.6);
+      const cx = clamp(f.x * TILE + 16 - R.cam.x, bw / 2 + 14, VIEW_W - bw / 2 - 14);
+      const y0 = clamp(f.y * TILE + 20 - R.cam.y - (f.zeilen.length - 1) * lh / 2, size + 10, VIEW_H - 20 - (f.zeilen.length - 1) * lh);
       if (f.grund) {
         // dunkler Frosthauch hinter der Schrift, damit sie auf hellem Boden lesbar bleibt
-        const gx = f.x * TILE + 16 - R.cam.x, gy = f.y * TILE + 14 - R.cam.y, rx = f.text.length * (f.size || 20) * 0.52;
-        c.save(); c.translate(gx, gy); c.scale(1, (f.size || 20) * 1.5 / rx);
+        const gy = y0 - size * 0.35 + (f.zeilen.length - 1) * lh / 2, rx = bw * 0.62 + 20, ry = size * 1.1 + (f.zeilen.length - 1) * lh / 2 + 10;
+        c.save(); c.translate(cx, gy); c.scale(1, ry / rx);
         const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(6,12,30,0.78)'); g.addColorStop(0.7, 'rgba(6,12,30,0.55)'); g.addColorStop(1, 'rgba(6,12,30,0)');
         c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, 6.283); c.fill(); c.restore();
       }
-      R.mystisch(f.text, f.x * TILE + 16 - R.cam.x, f.y * TILE + 20 - R.cam.y, { size: f.size || 20, sp: f.sp, align: 'center', time });
+      f.zeilen.forEach((z, i) => R.mystisch(z, cx, y0 + i * lh, { size, sp: f.sp, align: 'center', time }));
       c.globalAlpha = 1;
     });
     // Frostauge unter dem Eis: öffnet sich für einen Lidschlag und schließt sich wieder
@@ -307,6 +318,16 @@ const SZ = {
   klirrPos(f, time) {
     const k = clamp((time - f.t0) / (f.bis - f.t0), 0, 1), e = k * k * (3 - 2 * k), x2 = f.x2 !== undefined ? f.x2 : f.x, y2 = f.y2 !== undefined ? f.y2 : f.y;
     return { x: (f.x + (x2 - f.x) * e) * TILE + 16, y: (f.y + (y2 - f.y) * e) * TILE + 10 - Math.sin(e * Math.PI) * (f.hoch || 0) * TILE + Math.sin(time * 7) * 3 };
+  },
+  // Lichter flackern und gehen eins nach dem anderen aus (Haken 18): Faktor 0..1 für ein Licht
+  lichtAus(o, time) {
+    const f = this.fxList.find(f => f.art === 'lichter_aus' && f.mid === G.mapId && (!f.typ || f.typ === o.type));
+    if (!f) return 1;
+    const t = time - f.t0, aus = (f.flackern || 2.4) + ((o.x * 7 + o.y * 13) % 5) * 0.35;
+    if (t >= aus + 0.3) return 0;
+    const n = Math.sin(time * 19 + o.x * 5) * Math.sin(time * 7.7 + o.y * 3);
+    const zuck = n > 0.55 ? 0.1 : 0.55 + 0.45 * Math.abs(Math.sin(time * 23 + o.x));
+    return t > aus ? zuck * (1 - (t - aus) / 0.3) * 0.5 : t > 0.5 ? zuck : 1;
   },
   flackern() { return this.fxList.some(f => f.art === 'flackern' && f.mid === G.mapId); },
   // Haken: andere Karte zeigen, ohne dass Charly dorthin geht

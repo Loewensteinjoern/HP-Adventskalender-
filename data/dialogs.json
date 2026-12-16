@@ -8001,11 +8001,15 @@
  "q18_golem_warnung": [
   [
    "",
-   "Der Eisgolem hebt ächzend den Kopf. Eis knirscht, Schnee rieselt von seinen Schultern."
+   "Der Eisgolem hebt ächzend den Kopf. Eis knirscht, Schnee rieselt von seinen Schultern. Dann stampft er weit zurück in die Tiefe des Gewölbes."
   ],
   [
    "joern",
-   "Der ist langsam. Aber wenn der zuschlägt … Warte. Erst einen Schluck von Gretes Tee, der wärmt."
+   "Er hält Abstand – und sein Panzer sieht steinhart aus. Von hier aus erreichen wir ihn nie."
+  ],
+  [
+   "joern",
+   "Warte. Erst einen Schluck von Gretes Tee, der wärmt."
   ],
   [
    "",
@@ -8206,6 +8210,10 @@
  ],
  "haken_18_b": [
   [
+   "",
+   "Das Eis in der Tasse glimmt von innen, kalt und blau."
+  ],
+  [
    "grete",
    "Mein Tee … gefroren. In der Tasse. Neben dem Kamin."
   ]
@@ -8214,6 +8222,10 @@
   [
    "",
    "Draußen fällt Schnee. Aber er ist nicht weiß. Er ist blau – und er fällt ganz ohne einen Laut."
+  ],
+  [
+   "",
+   "Eine Laterne nach der anderen flackert … und erlischt."
   ]
  ],
  "dorfweg_zu": [

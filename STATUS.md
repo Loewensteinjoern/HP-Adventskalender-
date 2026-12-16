@@ -9,6 +9,11 @@
 - **Testsprung:** ab `testtag>18` Gänge da, Tee gefroren, blauer Schnee.
 - **Tests:** 260 Kern-Tests; neuer Rauchtest `tests/smoke_woche3e.js` spielt Q18 komplett zu Fuß (falsche Zauber, Kuppel, Golem, Orgel mit Fehlversuch, Siegel, Rückweg, N11, Haken 18). Alle Rauchtests grün.
 - Noch nicht von Jörn gespielt. **Auf `main` (16.12., Freigabe Jörn).**
+- **Jörns Wünsche nach dem ersten Spielen (16.12.), Version 0.22:**
+  - **Neue Dorfmusik** `dorf` (fröhlich, abenteuerlich, D-Dur, 116 bpm: Spieluhr-Melodie, Zupf-Arpeggien, Bass, leise Pauke) für Schneeweiler und Dorfweg; Teestube bleibt `kamin`. Im Klangtest von `smoke.js`.
+  - **Raureif-Schrift im Bild:** Szenen-Effekt `schrift` bricht lange Sätze in Zeilen um und schiebt sie ganz ins Bild (gilt für alle Schriftzüge).
+  - **Eisgolem neu (Wunsch Jörn):** steht weit hinten (`fern`), nur **Advoco (heranholen) → Flammula** verwundet ihn, danach stampft er wieder zurück; Schneebälle, andere Zauber, Bellen bringen nichts. Kein „langsam“ mehr: Er trifft jede Runde (1–2). Kraft 6. Sim Stufe 1 klug 98 %, im Schnitt ~6 Treffer abbekommen; nur Flammula 0 %. Kampfbild: Golem klein im Hintergrund, rutscht bei Advoco nach vorn.
+  - **Haken 18:** gefrorener Tee leuchtet eisblau (Objekt-Licht `lightV`, `stark`), blauer Schnee ist sofort im ganzen Bild und leuchtet über der Nacht, **Laternen flackern und gehen nacheinander aus** (neuer Szenen-Effekt `lichter_aus`, nur während der Szene).
 - **Nächster Schritt:** laut Fahrplan Q19 „Der Ruf des Phönix“ (Funke, Diego schützt ihn im Kampf; eigene Nachtszene vor `nacht_q18` in `welt.naechte` einfügen).
 
 ## Stand (16.12.2026) – Q17 „Die Karte des Baumeisters“ gebaut
