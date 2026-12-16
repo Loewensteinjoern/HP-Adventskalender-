@@ -57,7 +57,7 @@ const SHOTS = process.argv[2] || null;
   fs.readdirSync(path.join(__dirname, '..', 'data', 'maps')).forEach(f => { MAPS[f.replace('.json', '')] = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'maps', f), 'utf8')); });
   const naechsteTuer = (von, ziel) => {
     const prev = { [von]: null }, q = [von];
-    while (q.length) { const a = q.shift(); if (a === ziel) break; (MAPS[a].doors || []).forEach(d => { if (!(d.to in prev)) { prev[d.to] = { a, d }; q.push(d.to); } }); }
+    while (q.length) { const a = q.shift(); if (a === ziel) break; (MAPS[a].doors || []).forEach(d => { if (!d.geheim && !(d.to in prev)) { prev[d.to] = { a, d }; q.push(d.to); } }); }
     if (!(ziel in prev)) return null;
     let k = ziel; while (prev[k].a !== von) k = prev[k].a;
     return prev[k].d;
