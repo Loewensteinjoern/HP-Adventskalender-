@@ -1634,5 +1634,42 @@
   },
   "failSound": "stoss",
   "frage": "Welcher Balken muss zuerst herunter, damit nichts einstürzt?"
+ },
+ "q17_kiste": {
+  "type": "zahlenschloss",
+  "titel": "Bogensteins Baumeister-Kiste",
+  "einheit": "Ring",
+  "schloesser": [
+   {
+    "text": "Für ein Turmfundament stapelte ich Steinkugeln zu einer Pyramide mit quadratischen Lagen: oben 1 Kugel, darunter 4, dann 9 und so weiter. Insgesamt sind es 204 Kugeln. Wie viele Lagen hat die Pyramide?",
+    "code": 8,
+    "tipp": "Gesucht ist n mit 1² + 2² + … + n² = 204. Die Summenformel lautet n·(n+1)·(2n+1)/6 – oder einfach aufsummieren."
+   },
+   {
+    "text": "Die Fensterrose in der Kapelle ist ein regelmäßiges Vieleck. Die Summe ihrer Innenwinkel beträgt 1980°. Wie viele Ecken hat sie?",
+    "code": 13,
+    "tipp": "Die Innenwinkelsumme eines n-Ecks ist (n − 2) · 180°."
+   },
+   {
+    "text": "Mein Plan wurde 50-mal hintereinander verdoppelt, aus 1 Blatt werden 2 hoch 50 Blätter. Wie viele Ziffern hat die Zahl 2 hoch 50?",
+    "code": 16,
+    "tipp": "Die Ziffernzahl von x ist ⌊lg x⌋ + 1, und lg 2 ≈ 0,30103. Es gilt 2^10 = 1024 ≈ 10^3."
+   },
+   {
+    "text": "Vom Tor zum Turm gehe ich auf einem Gitter aus Gängen nur nach rechts oder nach oben: 5 Felder nach rechts und 3 nach oben. Wie viele verschiedene kürzeste Wege gibt es?",
+    "code": 56,
+    "tipp": "Jeder Weg besteht aus 8 Schritten, davon 3 nach oben. Wie viele Möglichkeiten gibt es, die 3 Aufwärtsschritte zu verteilen? (8 über 3)"
+   },
+   {
+    "text": "Eine Werkzeugkiste ist 2 Ellen breit, 3 Ellen tief und 6 Ellen lang. Wie lang ist der längste gerade Stab, der genau von Ecke zu Ecke hineinpasst (in Ellen)?",
+    "code": 7,
+    "tipp": "Raumdiagonale eines Quaders: Wurzel aus (a² + b² + c²)."
+   },
+   {
+    "text": "Meine Wendeltreppe hat 10 Stufen. Ich nehme bei jedem Schritt 1 oder 2 Stufen auf einmal. Auf wie viele verschiedene Arten komme ich hinauf?",
+    "code": 89,
+    "tipp": "Zu Stufe n kommt man von Stufe n−1 oder n−2: W(n) = W(n−1) + W(n−2), mit W(1) = 1 und W(2) = 2."
+   }
+  ]
  }
 }

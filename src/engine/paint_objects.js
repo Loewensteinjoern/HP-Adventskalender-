@@ -494,4 +494,69 @@ const PAINT_OBJ = {
     p.r(22, 12, 9, 7, '#8a3a2a'); p.r(22, 12, 9, 2, '#b85a3a'); p.r(25, 12, 3, 7, '#e8c050');
     for (let i = 0; i < 3; i++) p.px(6 + ((i * 17) % 50), 9 + ((i * 11) % 4), 'rgba(207,232,255,0.55)');
   },
+  // Q17: Bogensteins Bleistiftstrich auf dem Boden (Spur): silbergraue Graphitstriche mit hellem Glanz
+  bleistift(p) {
+    const g = (x, y, l) => { p.r(x - 1, y + 1, l + 2, 3, 'rgba(20,20,28,0.35)'); p.r(x, y, l, 2, '#4a4a58'); p.r(x + 1, y, l - 2, 1, '#c4c4d4'); };
+    g(3, 13, 9); g(13, 16, 8); g(21, 13, 8);
+    p.px(12, 15, '#4a4a58'); p.px(20, 15, '#4a4a58');
+  },
+  // Q17: zerrissenes Kartenstück am Ende eines Bleistiftstrichs (funkelt leicht)
+  kartenstueck(p, f) {
+    p.ell(16, 22, 10, 3, 'rgba(0,0,0,0.3)');
+    p.r(8, 12, 16, 10, '#e6d4a8'); p.r(8, 12, 16, 1, '#f6e8c4');
+    p.r(8, 12, 2, 2, '#c8b488'); p.r(22, 19, 2, 3, '#c8b488');
+    p.r(10, 15, 8, 1, '#8a6a3a'); p.r(10, 18, 5, 1, '#8a6a3a'); p.r(17, 17, 4, 1, '#c8a040');
+    p.px(20, 14, '#3a2a1a'); p.px(21, 14, '#3a2a1a');
+    if (f % 2) { p.px(25, 10, '#ffffff'); p.px(24, 9, '#fff6c8'); p.px(26, 9, '#fff6c8'); } else p.px(7, 11, '#fff6c8');
+  },
+  // Q17: Bogensteins Eichenkiste mit Eisenbändern und eingeritztem Kompass
+  baumeisterkiste(p) {
+    const holz = '#6e4626', holzH = '#8e6038', holzD = '#46280f', eisen = '#5a5a66';
+    p.ell(16, 44, 14, 3, 'rgba(0,0,0,0.32)');
+    p.r(3, 24, 26, 20, holz); p.r(3, 24, 26, 2, holzH); p.r(3, 42, 26, 2, holzD);
+    p.r(2, 16, 28, 9, holzD); p.r(3, 15, 26, 3, holzH); p.r(3, 18, 26, 6, holz);
+    p.r(7, 15, 3, 29, eisen); p.r(22, 15, 3, 29, eisen); p.r(7, 15, 1, 29, '#8a8a96'); p.r(22, 15, 1, 29, '#8a8a96');
+    p.r(14, 25, 4, 5, '#c8a040'); p.px(15, 27, '#2a1a0a'); p.px(16, 27, '#2a1a0a');
+    p.px(16, 18, '#e8c050'); p.px(16, 22, '#e8c050'); p.px(14, 20, '#e8c050'); p.px(18, 20, '#e8c050'); p.px(16, 20, '#fff0a0');
+  },
+  // Q17: Bogensteins wieder heile Karte auf einem Tisch in der Porträtgalerie (drei goldene Linien, Pfotenspuren)
+  bauplan(p) {
+    const holz = '#5e3e22', holzH = '#7e5632', holzD = '#3a2412';
+    p.ell(32, 44, 28, 3, 'rgba(0,0,0,0.3)');
+    p.r(6, 28, 4, 16, holzD); p.r(54, 28, 4, 16, holzD); p.r(2, 22, 60, 7, holz); p.r(2, 22, 60, 2, holzH);
+    p.r(6, 8, 52, 17, '#e6d4a8'); p.r(6, 8, 52, 1, '#f6e8c4'); p.r(6, 24, 52, 1, '#b89a68');
+    // Grundriss in Tinte
+    p.r(14, 12, 18, 9, '#8a6a3a'); p.r(15, 13, 16, 7, '#e6d4a8'); p.r(36, 11, 8, 6, '#8a6a3a'); p.r(37, 12, 6, 4, '#e6d4a8');
+    p.r(46, 14, 6, 7, '#8a6a3a'); p.r(47, 15, 4, 5, '#e6d4a8'); p.r(10, 18, 4, 4, '#8a6a3a');
+    // drei goldene Abkürzungen
+    p.line(18, 19, 26, 14, '#d8a830'); p.line(30, 18, 40, 15, '#d8a830'); p.line(42, 13, 49, 17, '#d8a830');
+    // Diegos Pfotenspuren
+    [[22, 20], [35, 19], [45, 20]].forEach(([x, y]) => { p.px(x, y, '#6a4a2a'); p.px(x + 1, y - 1, '#6a4a2a'); p.px(x - 1, y - 1, '#6a4a2a'); p.px(x, y - 2, '#6a4a2a'); });
+  },
+  // Q17 Haken: die vierte, eisblaue Linie zeichnet sich von selbst – von Norden (oben links) mitten ins Schloss
+  bauplan_blau(p, f) {
+    const c = f % 2 ? '#7ab8ff' : '#a8d4ff', glow = 'rgba(90,150,255,0.45)';
+    const seg = [[6, 8, 14, 12], [14, 12, 20, 10], [20, 10, 26, 15], [26, 15, 30, 18]];
+    seg.forEach(([a, b, c2, d]) => { p.line(a, b + 1, c2, d + 1, glow); p.line(a, b - 1, c2, d - 1, glow); });
+    seg.forEach(([a, b, c2, d]) => { p.line(a, b, c2, d, c); p.line(a + 1, b, c2 + 1, d, c); });
+    p.circ(30, 18, 3, glow); p.circ(30, 18, 2, '#cfe8ff'); p.px(30, 18, '#ffffff');
+    if (f % 2) { p.px(7, 6, '#ffffff'); p.px(19, 8, '#ffffff'); p.px(27, 13, '#ffffff'); } else { p.px(11, 12, '#ffffff'); p.px(24, 11, '#ffffff'); }
+  },
+  // Unsichtbare Sperre vor einem noch verschlossenen Geheimgang (die Wand sieht aus wie immer)
+  sperre() {},
+  // Q17: Bogensteins Zeichen – ein kleiner Kompass, in den Stein geritzt, glimmt golden
+  baumeister_zeichen(p, f) {
+    const c = f % 2 ? '#e8c050' : '#c89a30', cx = 16, cy = 17;
+    p.circ(cx, cy, 6, 'rgba(255,210,110,0.18)');
+    p.r(cx, cy - 5, 1, 11, c); p.r(cx - 5, cy, 11, 1, c);
+    p.px(cx - 2, cy - 2, c); p.px(cx + 2, cy - 2, c); p.px(cx - 2, cy + 2, c); p.px(cx + 2, cy + 2, c);
+    p.px(cx, cy - 6, '#fff0a0'); p.px(cx, cy, '#fff0a0');
+  },
+  // Q17: geöffneter Geheimgang in der Wand – dunkle Öffnung mit Steinrahmen
+  geheimgang_offen(p) {
+    p.r(5, 6, 22, 26, '#8a7a66'); p.ell(16, 8, 11, 6, '#8a7a66');
+    p.r(8, 9, 16, 23, '#140e0a'); p.ell(16, 10, 8, 5, '#140e0a');
+    p.r(8, 28, 16, 4, '#2a1e16'); p.r(10, 24, 12, 2, '#22180f');
+    p.px(6, 12, '#a89a86'); p.px(25, 18, '#a89a86'); p.px(7, 26, '#a89a86');
+  },
 };

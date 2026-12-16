@@ -210,6 +210,22 @@
    "x": 37,
    "y": 0,
    "kurz": "Sternbär-Raum"
+  },
+  "kaminschacht": {
+   "x": 140,
+   "y": 32,
+   "kurz": "Kaminschacht"
+  },
+  "efeugang": {
+   "x": 140,
+   "y": 40,
+   "kurz": "Efeugang"
+  },
+  "zinnengang": {
+   "x": 140,
+   "y": 49,
+   "kurz": "Zinnengang",
+   "draussen": true
   }
  }
 }

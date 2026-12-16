@@ -124,5 +124,14 @@
   "L": {
     "paint": "zinne",
     "solid": true
+  },
+  "G": {
+    "paint": "wand_schloss"
+  },
+  "H": {
+    "paint": "wand_stein"
+  },
+  "J": {
+    "paint": "aussenmauer"
   }
 }

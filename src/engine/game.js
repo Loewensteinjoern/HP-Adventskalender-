@@ -1307,10 +1307,15 @@ const G = {
       Object.keys(DATA.zauber).forEach(z => { if (DATA.zauber[z].tag < this.testDay) s.flags['zauber_' + z] = true; });
       if (this.testDay > 1) s.flags.erklaert_schmuck = true;
       // Was unterwegs ohne Quest-Schritt gemerkt wird (sonst stünden Figuren doppelt herum oder alte Szenen kämen wieder)
+      if (this.testDay > 4) s.flags.geheimgang_uhr = true; // loser Stein im Uhrenturm (Q04), sonst ist der rechte Teil zu
       if (this.testDay > 7) ['q07_tau_sternwald', 'q07_tau_wurzelgruen', 'q07_mailo_ankunft', 'q07_such_offen'].forEach(f => { s.flags[f] = true; });
       if (this.testDay > 8) s.flags.q08_auftakt = s.flags.q08_mailo_bleibt = true;
       // Haken 15: Jörn erstarrt zu Eis, Diego bleibt bei ihm, Lotte bleibt Begleiterin statt Jörn/Diego
       if (this.testDay > 15) { s.followers = ['lotte']; s.flags.joern_eis = true; s.flags.diego_bei_joern = true; }
+      // Q16-Heilung: Diego ist zurück, Lotte geht; Jörn schläft noch im Krankenflügel (kommt erst im Morgenfilm von Tag 17 zurück)
+      if (this.testDay > 16) { s.followers = ['diego']; delete s.flags.diego_bei_joern; }
+      // Morgenfilm Tag 17: Jörn ist zurück und läuft wieder mit
+      if (this.testDay > 17) { s.followers = ['joern', 'diego']; delete s.flags.joern_eis; }
     }
     return s;
   },

@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTTTTTTTTTT",
   "TWWWWWWWWWWWWWWWWWWT",
-  "TWWWWWWWWOWWWWWWWWWT",
+  "TWWWWWWWWOWWWWWWWWDT",
   "T..................T",
   "T..................T",
   "T..................T",
@@ -303,6 +303,32 @@
      "sound": "fund"
     }
    ]
+  },
+  {
+   "type": "sperre",
+   "x": 18,
+   "y": 2,
+   "if": [
+    "!flag:q17_gang_2"
+   ]
+  },
+  {
+   "type": "baumeister_zeichen",
+   "x": 18,
+   "y": 2,
+   "id": "zeichen_g2a",
+   "if": [
+    "flag:q17_karte",
+    "!flag:q17_gang_2"
+   ]
+  },
+  {
+   "type": "geheimgang_offen",
+   "x": 18,
+   "y": 2,
+   "if": [
+    "flag:q17_gang_2"
+   ]
   }
  ],
  "npcs": [
@@ -431,6 +457,15 @@
    "tx": 4,
    "ty": 8,
    "dir": "up"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "to": "efeugang",
+   "tx": 1,
+   "ty": 5,
+   "dir": "up",
+   "geheim": true
   }
  ],
  "secrets": [
@@ -510,6 +545,41 @@
     "set": [
      "q10_rune_bib"
     ]
+   }
+  },
+  {
+   "id": "q17_gang_2",
+   "x": 18,
+   "y": 2,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_karte",
+    "!flag:q17_gang_2"
+   ],
+   "found": {
+    "hinweis": "q17_gang_hinweis",
+    "zauber": "clavis",
+    "szene": "q17_gang2_auf"
+   }
+  },
+  {
+   "id": "n13_seite_2",
+   "x": 17,
+   "y": 11,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n13_auftrag",
+    "!flag:n13_seite_2"
+   ],
+   "found": {
+    "dialog": "n13_seite_2",
+    "set": [
+     "n13_seite_2"
+    ],
+    "sound": "fund"
    }
   }
  ]

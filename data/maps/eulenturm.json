@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTT",
   "TXXXXXXXXXXT",
-  "TXXXXXXXXXOT",
+  "TXXXXXHXXXOT",
   "TzzzzzzzzzzT",
   "TzzzzzzzzzzT",
   "TzzzzzzzzzzT",
@@ -137,6 +137,32 @@
    "v": "eisvogel:an",
    "if": [
     "flag:q14_angekuendigt"
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 6,
+   "y": 2,
+   "if": [
+    "!flag:q17_gang_3"
+   ]
+  },
+  {
+   "type": "baumeister_zeichen",
+   "x": 6,
+   "y": 2,
+   "id": "zeichen_g3b",
+   "if": [
+    "flag:q17_karte",
+    "!flag:q17_gang_3"
+   ]
+  },
+  {
+   "type": "geheimgang_offen",
+   "x": 6,
+   "y": 2,
+   "if": [
+    "flag:q17_gang_3"
    ]
   }
  ],
@@ -326,6 +352,15 @@
    "tx": 2,
    "ty": 6,
    "dir": "up"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "to": "zinnengang",
+   "tx": 10,
+   "ty": 4,
+   "dir": "up",
+   "geheim": true
   }
  ],
  "secrets": [

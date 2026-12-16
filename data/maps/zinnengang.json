@@ -1,0 +1,78 @@
+{
+ "name": "Zinnengang",
+ "music": "hof",
+ "ambient": {
+  "dark": 0.3,
+  "tint": "20,30,80",
+  "particles": "schnee"
+ },
+ "tiles": [
+  "YYYYYYYYYYYY",
+  "YLLLLLLLLLLY",
+  "YnnnnnnnnnnY",
+  "YnnnnnnnnnnY",
+  "YnnnnnnnnnnY",
+  "YdYYYYYYYYdY"
+ ],
+ "objects": [
+  {
+   "type": "waldlaterne",
+   "x": 3,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "zinnengang_blick"
+    }
+   ]
+  },
+  {
+   "type": "waldlaterne",
+   "x": 8,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "zinnengang_blick"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 1,
+   "y": 5,
+   "to": "uhrenturm",
+   "tx": 13,
+   "ty": 3,
+   "dir": "down"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "to": "eulenturm",
+   "tx": 6,
+   "ty": 3,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_zinnengang",
+   "x": 5,
+   "y": 2,
+   "found": {
+    "dialog": "glut_zinnengang",
+    "sound": "fund",
+    "glut": "zinnengang"
+   }
+  },
+  {
+   "id": "geheim_zinnengang",
+   "x": 7,
+   "y": 4,
+   "found": {
+    "dialog": "geheim_zinnengang",
+    "sound": "spur"
+   }
+  }
+ ]
+}

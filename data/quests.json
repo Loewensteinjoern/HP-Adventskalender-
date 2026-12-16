@@ -654,5 +654,68 @@
    }
   ],
   "haken": "haken_16"
+ },
+ "Q17": {
+  "day": 17,
+  "title": "Die Karte des Baumeisters",
+  "steps": [
+   {
+    "flag": "q17_gestaendnis",
+    "text": "Bogenstein hat eine Nachricht an die Wand gezeichnet: „Galerie. Es ist Zeit.“ Geh zu seinem Porträt in der Porträtgalerie."
+   },
+   {
+    "flags": [
+     "q17_stueck_1",
+     "q17_stueck_2",
+     "q17_stueck_3"
+    ],
+    "text": "Folge Bogensteins Bleistiftstrich durch den Ahnengang ins Treppenhaus. Dort teilt er sich in drei – geh jedem Strich bis an sein Ende ({n}/3)."
+   },
+   {
+    "flag": "q17_wache_sieg",
+    "text": "Auf den drei Kartenstücken steht: „Wo einst die Zeiger rückwärts liefen, ruht meine Mitte.“ Wo könnte das sein?"
+   },
+   {
+    "flag": "q17_mitte",
+    "text": "Öffne Bogensteins Kiste. Die drei Kartenstücke passen in den Deckel."
+   },
+   {
+    "flag": "q17_karte",
+    "text": "Bring alle vier Stücke zu Bogenstein in die Porträtgalerie. Zerrissenes muss wieder ganz werden."
+   },
+   {
+    "flags": [
+     "q17_gang_1",
+     "q17_gang_2",
+     "q17_gang_3"
+    ],
+    "text": "Öffne Bogensteins drei Abkürzungen ({n}/3): am Bernfuchs-Kamin, in der Bibliothek und im Uhrenturm. Sein Zeichen ist ein kleiner Kompass im Stein."
+   }
+  ],
+  "haken": "haken_17"
+ },
+ "N13": {
+  "day": 17,
+  "neben": true,
+  "title": "Pits verlorene Seiten",
+  "steps": [
+   {
+    "flag": "n13_auftrag",
+    "text": "Pit Honigwabe im Gemeinschaftsraum sieht ganz verzweifelt aus."
+   },
+   {
+    "flags": [
+     "n13_seite_1",
+     "n13_seite_2",
+     "n13_seite_3",
+     "n13_seite_4"
+    ],
+    "text": "Pits letztes Kapitel ist in den Lesesesseln verstreut ({n}/4): Gemeinschaftsraum, Bibliothek, Treppenhaus und Große Halle."
+   },
+   {
+    "flag": "n13_fertig",
+    "text": "Bring Pit seine vier Seiten."
+   }
+  ]
  }
 }

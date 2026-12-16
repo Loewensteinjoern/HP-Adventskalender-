@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTTTTTTTTTTTTTT",
   "TKKKKKKKKKKKKKKKKKKKKKKT",
-  "TKKKKKKKKKKKKKKKKKKKKKKT",
+  "TKKKKKKKKKGKKKKKKKKKKKKT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
   "TMMMMMMMMMMRRMMMMMMMMMMT",
@@ -1395,6 +1395,32 @@
    "if": [
     "flag:h14_sk4"
    ]
+  },
+  {
+   "type": "sperre",
+   "x": 10,
+   "y": 2,
+   "if": [
+    "!flag:q17_gang_1"
+   ]
+  },
+  {
+   "type": "baumeister_zeichen",
+   "x": 10,
+   "y": 2,
+   "id": "zeichen_g1b",
+   "if": [
+    "flag:q17_karte",
+    "!flag:q17_gang_1"
+   ]
+  },
+  {
+   "type": "geheimgang_offen",
+   "x": 10,
+   "y": 2,
+   "if": [
+    "flag:q17_gang_1"
+   ]
   }
  ],
  "npcs": [
@@ -1683,6 +1709,15 @@
    "tx": 7,
    "ty": 3,
    "dir": "down"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "to": "kaminschacht",
+   "tx": 7,
+   "ty": 4,
+   "dir": "up",
+   "geheim": true
   }
  ],
  "secrets": [
@@ -1721,6 +1756,24 @@
     "set": [
      "q10_rune_halle"
     ]
+   }
+  },
+  {
+   "id": "n13_seite_4",
+   "x": 6,
+   "y": 13,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n13_auftrag",
+    "!flag:n13_seite_4"
+   ],
+   "found": {
+    "dialog": "n13_seite_4",
+    "set": [
+     "n13_seite_4"
+    ],
+    "sound": "fund"
    }
   }
  ]

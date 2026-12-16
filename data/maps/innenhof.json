@@ -9,7 +9,7 @@
  "tiles": [
   "YYYYYYYYYYYYYYYYYYYYYY",
   "YYYYYYYYYYYYYYYYYYYYYY",
-  "YYYYYYYYYYOOYYYYYYOYYY",
+  "YYYYJYYYYYOOYYYYYYOYYY",
   "YnnnnnnnnnwwnnnnnnwnnY",
   "YnnnnnnnnnwwnnnnnnwnnY",
   "YnnnnnnnnnwwwwwwwwwnnO",
@@ -314,6 +314,32 @@
    "if": [
     "day>=8"
    ]
+  },
+  {
+   "type": "sperre",
+   "x": 4,
+   "y": 2,
+   "if": [
+    "!flag:q17_gang_2"
+   ]
+  },
+  {
+   "type": "baumeister_zeichen",
+   "x": 4,
+   "y": 2,
+   "id": "zeichen_g2b",
+   "if": [
+    "flag:q17_karte",
+    "!flag:q17_gang_2"
+   ]
+  },
+  {
+   "type": "geheimgang_offen",
+   "x": 4,
+   "y": 2,
+   "if": [
+    "flag:q17_gang_2"
+   ]
   }
  ],
  "secrets": [
@@ -471,6 +497,15 @@
    "tx": 1,
    "ty": 2,
    "dir": "right"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "to": "efeugang",
+   "tx": 6,
+   "ty": 5,
+   "dir": "up",
+   "geheim": true
   }
  ],
  "npcs": [

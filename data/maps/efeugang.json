@@ -1,0 +1,89 @@
+{
+ "name": "Efeugang",
+ "music": "flur",
+ "ambient": {
+  "dark": 0.46,
+  "tint": "18,40,22",
+  "particles": "staub"
+ },
+ "tiles": [
+  "TTTTTTTT",
+  "TXXXXXXT",
+  "TqqqqqqT",
+  "TqqqqqqT",
+  "TqqqqqqT",
+  "TqqqqqqT",
+  "TdTTTTdT"
+ ],
+ "objects": [
+  {
+   "type": "farn",
+   "x": 3,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "efeugang_wand"
+    }
+   ]
+  },
+  {
+   "type": "pflanze",
+   "x": 4,
+   "y": 2,
+   "talk": [
+    {
+     "dialog": "efeugang_wand"
+    }
+   ]
+  },
+  {
+   "type": "waldlaterne",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "farn",
+   "x": 1,
+   "y": 2
+  }
+ ],
+ "doors": [
+  {
+   "x": 1,
+   "y": 6,
+   "to": "bibliothek",
+   "tx": 18,
+   "ty": 3,
+   "dir": "down"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "to": "innenhof",
+   "tx": 4,
+   "ty": 3,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_efeugang",
+   "x": 3,
+   "y": 4,
+   "found": {
+    "dialog": "glut_efeugang",
+    "sound": "fund",
+    "glut": "efeugang"
+   }
+  },
+  {
+   "id": "geheim_efeugang",
+   "x": 5,
+   "y": 3,
+   "found": {
+    "dialog": "geheim_efeugang",
+    "sound": "spur"
+   }
+  }
+ ]
+}

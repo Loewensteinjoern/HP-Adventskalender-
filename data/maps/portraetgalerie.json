@@ -48,6 +48,44 @@
     },
     {
      "if": [
+      "quest:Q17",
+      "!flag:q17_gestaendnis"
+     ],
+     "szene": "q17_gestaendnis"
+    },
+    {
+     "if": [
+      "quest:Q17",
+      "flag:q17_mitte",
+      "!flag:q17_karte"
+     ],
+     "zauber": "restauro",
+     "hinweis": "q17_restauro_hinweis",
+     "szene": "q17_karte_szene"
+    },
+    {
+     "if": [
+      "quest:Q17",
+      "flag:q17_gestaendnis",
+      "!flag:q17_mitte"
+     ],
+     "dialog": "bogenstein_q17_warten"
+    },
+    {
+     "if": [
+      "quest:Q17",
+      "flag:q17_karte"
+     ],
+     "dialog": "bogenstein_q17_gaenge"
+    },
+    {
+     "if": [
+      "flag:q17_karte"
+     ],
+     "dialog": "bogenstein_q17_spaeter"
+    },
+    {
+     "if": [
       "flag:n06_bogenstein_dank"
      ],
      "dialog": "bogenstein_dank_still"
@@ -236,6 +274,165 @@
    "v": "tannenhirsch:an",
    "if": [
     "flag:q14_angekuendigt"
+   ]
+  },
+  {
+   "type": "bauplan",
+   "id": "bauplan17",
+   "x": 11,
+   "y": 4,
+   "if": [
+    "flag:bauplan17_da"
+   ],
+   "talk": [
+    {
+     "if": [
+      "flag:blaugang17_da"
+     ],
+     "dialog": "bauplan_blau_ansehen"
+    },
+    {
+     "dialog": "bauplan_ansehen"
+    }
+   ]
+  },
+  {
+   "type": "bauplan_blau",
+   "id": "blaugang17",
+   "x": 11,
+   "y": 4,
+   "if": [
+    "flag:blaugang17_da"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 3,
+   "y": 3,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 3,
+   "y": 4,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 4,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 5,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 7,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 8,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 9,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 10,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 11,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 12,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 13,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 14,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
    ]
   }
  ],

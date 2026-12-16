@@ -95,6 +95,126 @@
    "type": "farn",
    "x": 9,
    "y": 4
+  },
+  {
+   "type": "bleistift",
+   "x": 1,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 2,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 3,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 4,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 5,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 8,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 9,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 10,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 11,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 12,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
   }
  ],
  "npcs": [

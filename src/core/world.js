@@ -54,13 +54,14 @@ function findPath(m, from, to, ctx, maxLen) {
 }
 
 // Nächster Raum auf dem kürzesten Weg (Breitensuche über die Türen) von Karte a nach Karte ziel
+// Geheimgänge (Tür mit "geheim": true, z. B. Bogensteins Abkürzungen aus Q17) nimmt ein Lotse nie – sie können noch verschlossen sein
 function naechsterRaum(a, ziel) {
   if (a === ziel || !DATA.maps[a] || !DATA.maps[ziel]) return null;
   const prev = { [a]: null }, q = [a];
   while (q.length) {
     const id = q.shift();
     if (id === ziel) { let k = id; while (prev[k] !== a) k = prev[k]; return k; }
-    ((DATA.maps[id] || {}).doors || []).forEach(d => { if (DATA.maps[d.to] && !(d.to in prev)) { prev[d.to] = id; q.push(d.to); } });
+    ((DATA.maps[id] || {}).doors || []).forEach(d => { if (DATA.maps[d.to] && !d.geheim && !(d.to in prev)) { prev[d.to] = id; q.push(d.to); } });
   }
   return null;
 }

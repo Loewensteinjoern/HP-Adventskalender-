@@ -1,5 +1,5 @@
 {
- "version": "0.19 · Woche 3 (Tag 16)",
+ "version": "0.20 · Woche 3 (Tag 17)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -265,7 +265,8 @@
   "haken_13": "Türchen 13 · Gandalfs Flüstern",
   "haken_14": "Türchen 14 · Was warm ist",
   "haken_15": "Türchen 15 · Das Päckchen im Eis",
-  "haken_16": "Türchen 16 · Die goldene Feder"
+  "haken_16": "Türchen 16 · Die goldene Feder",
+  "haken_17": "Türchen 17 · Der vierte Gang"
  },
  "lotsen": [
   {
@@ -288,6 +289,13 @@
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q17",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q17_karte"
+   ]
+  },
   {
    "szene": "nacht_q16",
    "if": [

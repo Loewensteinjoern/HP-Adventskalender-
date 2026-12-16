@@ -1,0 +1,83 @@
+{
+ "name": "Kaminschacht",
+ "music": "kamin",
+ "ambient": {
+  "dark": 0.58,
+  "tint": "46,24,12",
+  "particles": "funken"
+ },
+ "tiles": [
+  "TTTTTTTTT",
+  "TXXXXXXXT",
+  "TpppppppT",
+  "TpppppppT",
+  "TpppppppT",
+  "TdTTTTTdT"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 2,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "kaminschacht_wand"
+    }
+   ]
+  },
+  {
+   "type": "wandkerze",
+   "x": 6,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "kaminschacht_wand"
+    }
+   ]
+  },
+  {
+   "type": "buecherstapel",
+   "x": 4,
+   "y": 2
+  }
+ ],
+ "doors": [
+  {
+   "x": 1,
+   "y": 5,
+   "to": "gemeinschaftsraum",
+   "tx": 12,
+   "ty": 3,
+   "dir": "down"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "to": "grosse_halle",
+   "tx": 10,
+   "ty": 3,
+   "dir": "down"
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_kaminschacht",
+   "x": 3,
+   "y": 2,
+   "found": {
+    "dialog": "glut_kaminschacht",
+    "sound": "fund",
+    "glut": "kaminschacht"
+   }
+  },
+  {
+   "id": "geheim_kaminschacht",
+   "x": 5,
+   "y": 4,
+   "found": {
+    "dialog": "geheim_kaminschacht",
+    "sound": "spur"
+   }
+  }
+ ]
+}

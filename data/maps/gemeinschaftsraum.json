@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTTTTTTTTTT",
   "TWWWWWWWWWWWWWWWWWWT",
-  "TgggggggggfWWWWWWDWT",
+  "TgggggggggfWDWWWWDWT",
   "Tgggggggggf........T",
   "Tgggggggggf........T",
   "TFFFFFFFFsf........T",
@@ -587,6 +587,32 @@
      "dialog": "q15_kamin_kalt"
     }
    ]
+  },
+  {
+   "type": "sperre",
+   "x": 12,
+   "y": 2,
+   "if": [
+    "!flag:q17_gang_1"
+   ]
+  },
+  {
+   "type": "baumeister_zeichen",
+   "x": 12,
+   "y": 2,
+   "id": "zeichen_g1a",
+   "if": [
+    "flag:q17_karte",
+    "!flag:q17_gang_1"
+   ]
+  },
+  {
+   "type": "geheimgang_offen",
+   "x": 12,
+   "y": 2,
+   "if": [
+    "flag:q17_gang_1"
+   ]
   }
  ],
  "npcs": [
@@ -638,6 +664,44 @@
    "y": 3,
    "dir": "down",
    "talk": [
+    {
+     "if": [
+      "day>=17",
+      "!flag:n13_auftrag"
+     ],
+     "dialog": "n13_auftrag",
+     "set": [
+      "n13_auftrag"
+     ]
+    },
+    {
+     "if": [
+      "flag:n13_seite_1",
+      "flag:n13_seite_2",
+      "flag:n13_seite_3",
+      "flag:n13_seite_4",
+      "!flag:n13_fertig"
+     ],
+     "dialog": "n13_fertig",
+     "set": [
+      "n13_fertig"
+     ],
+     "glut": "pit",
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "flag:n13_auftrag",
+      "!flag:n13_fertig"
+     ],
+     "dialog": "n13_warten"
+    },
+    {
+     "if": [
+      "flag:n13_fertig"
+     ],
+     "dialog": "pit_n13_danach"
+    },
     {
      "if": [
       "day>=1"
@@ -841,6 +905,15 @@
    "if": [
     "flag:h15_lotte"
    ]
+  },
+  {
+   "char": "joern",
+   "x": 17,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:m17_joern"
+   ]
   }
  ],
  "secrets": [
@@ -1001,6 +1074,41 @@
      "q10_rune_raum"
     ]
    }
+  },
+  {
+   "id": "q17_gang_1",
+   "x": 12,
+   "y": 2,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_karte",
+    "!flag:q17_gang_1"
+   ],
+   "found": {
+    "hinweis": "q17_gang_hinweis",
+    "zauber": "clavis",
+    "szene": "q17_gang1_auf"
+   }
+  },
+  {
+   "id": "n13_seite_1",
+   "x": 3,
+   "y": 10,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n13_auftrag",
+    "!flag:n13_seite_1"
+   ],
+   "found": {
+    "dialog": "n13_seite_1",
+    "set": [
+     "n13_seite_1"
+    ],
+    "sound": "fund"
+   }
   }
  ],
  "doors": [
@@ -1011,6 +1119,15 @@
    "tx": 8,
    "ty": 5,
    "dir": "up"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "to": "kaminschacht",
+   "tx": 1,
+   "ty": 4,
+   "dir": "up",
+   "geheim": true
   }
  ]
 }

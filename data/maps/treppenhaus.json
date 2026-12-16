@@ -234,6 +234,306 @@
      "dialog": "dachbodentuer_zu"
     }
    ]
+  },
+  {
+   "type": "bleistift",
+   "x": 1,
+   "y": 12,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 2,
+   "y": 12,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 3,
+   "y": 12,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 4,
+   "y": 12,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_mitte"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 4,
+   "y": 11,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_1"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 3,
+   "y": 10,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_1"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 3,
+   "y": 9,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_1"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 2,
+   "y": 8,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_1"
+   ]
+  },
+  {
+   "type": "kartenstueck",
+   "x": 2,
+   "y": 7,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_1"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 5,
+   "y": 12,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 11,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 10,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 9,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 8,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 6,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 5,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 7,
+   "y": 4,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 8,
+   "y": 4,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 9,
+   "y": 4,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 10,
+   "y": 4,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "kartenstueck",
+   "x": 11,
+   "y": 4,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 5,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 6,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 7,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 8,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 9,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 10,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
+  },
+  {
+   "type": "bleistift",
+   "x": 11,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
+  },
+  {
+   "type": "kartenstueck",
+   "x": 12,
+   "y": 13,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ]
   }
  ],
  "npcs": [
@@ -333,6 +633,163 @@
     "sound": "fund",
     "glut": "kronleuchter",
     "zauber": "levitas"
+   }
+  },
+  {
+   "id": "q17_stueck_1_fertig",
+   "x": 2,
+   "y": 7,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_1",
+    "flag:q17_stueck_2",
+    "flag:q17_stueck_3"
+   ],
+   "found": {
+    "dialog": "q17_stueck_1_fertig",
+    "set": [
+     "q17_stueck_1"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q17_stueck_1",
+   "x": 2,
+   "y": 7,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_1"
+   ],
+   "found": {
+    "dialog": "q17_stueck_1",
+    "set": [
+     "q17_stueck_1"
+    ],
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "q17_stueck_2_fertig",
+   "x": 11,
+   "y": 4,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2",
+    "flag:q17_stueck_1",
+    "flag:q17_stueck_3"
+   ],
+   "found": {
+    "dialog": "q17_stueck_2_fertig",
+    "set": [
+     "q17_stueck_2"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q17_stueck_2",
+   "x": 11,
+   "y": 4,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_2"
+   ],
+   "found": {
+    "dialog": "q17_stueck_2",
+    "set": [
+     "q17_stueck_2"
+    ],
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "q17_stueck_3_fertig",
+   "x": 12,
+   "y": 13,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3",
+    "flag:q17_stueck_1",
+    "flag:q17_stueck_2"
+   ],
+   "found": {
+    "dialog": "q17_stueck_3_fertig",
+    "set": [
+     "q17_stueck_3"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q17_stueck_3",
+   "x": 12,
+   "y": 13,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_stueck_3"
+   ],
+   "found": {
+    "dialog": "q17_stueck_3",
+    "set": [
+     "q17_stueck_3"
+    ],
+    "sound": "fund"
+   }
+  },
+  {
+   "id": "q17_gabel",
+   "x": 4,
+   "y": 12,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_gestaendnis",
+    "!flag:q17_gabel_gesehen"
+   ],
+   "found": {
+    "dialog": "q17_spur_gabel",
+    "set": [
+     "q17_gabel_gesehen"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "n13_seite_3",
+   "x": 13,
+   "y": 11,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n13_auftrag",
+    "!flag:n13_seite_3"
+   ],
+   "found": {
+    "dialog": "n13_seite_3",
+    "set": [
+     "n13_seite_3"
+    ],
+    "sound": "fund"
    }
   }
  ]

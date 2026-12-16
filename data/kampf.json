@@ -538,6 +538,13 @@
     "frostwicht_klein"
    ],
    "flucht": false
+  },
+  "q17_schatten": {
+   "gegner": [
+    "frostschatten",
+    "frostschatten"
+   ],
+   "flucht": false
   }
  }
 }

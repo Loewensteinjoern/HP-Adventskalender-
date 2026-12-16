@@ -1144,5 +1144,79 @@
   "solid": true,
   "frames": 2,
   "fps": 1
+ },
+ "bleistift": {
+  "paint": "bleistift",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": false,
+  "decal": true
+ },
+ "kartenstueck": {
+  "paint": "kartenstueck",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": false,
+  "decal": true,
+  "frames": 2,
+  "fps": 2
+ },
+ "baumeisterkiste": {
+  "paint": "baumeisterkiste",
+  "w": 1,
+  "h": 1,
+  "up": 14,
+  "solid": true
+ },
+ "bauplan": {
+  "paint": "bauplan",
+  "w": 2,
+  "h": 1,
+  "up": 14,
+  "solid": true
+ },
+ "bauplan_blau": {
+  "paint": "bauplan_blau",
+  "w": 2,
+  "h": 1,
+  "up": 14,
+  "solid": false,
+  "overlay": true,
+  "frames": 2,
+  "fps": 2,
+  "light": {
+   "x": 32,
+   "y": 8,
+   "r": 46,
+   "col": "90,150,255"
+  }
+ },
+ "sperre": {
+  "paint": "sperre",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true,
+  "wall": true
+ },
+ "baumeister_zeichen": {
+  "paint": "baumeister_zeichen",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": false,
+  "wall": true,
+  "frames": 2,
+  "fps": 1
+ },
+ "geheimgang_offen": {
+  "paint": "geheimgang_offen",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": false,
+  "wall": true
  }
 }

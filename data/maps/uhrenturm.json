@@ -9,7 +9,7 @@
  "tiles": [
   "TTTTTTTTTTTTTTTT",
   "TXXXXXXXXXXXXXXT",
-  "TXXXXXXOXOXXXXXT",
+  "TXXXXXXOXOXXXHXT",
   "TMMMMMMMMMXMMMMT",
   "TMMMMMMMMMXMMMMT",
   "TMMMMMMMMMXMMMMT",
@@ -238,6 +238,73 @@
    "if": [
     "flag:q14_angekuendigt"
    ]
+  },
+  {
+   "type": "sperre",
+   "x": 13,
+   "y": 2,
+   "if": [
+    "!flag:q17_gang_3"
+   ]
+  },
+  {
+   "type": "baumeister_zeichen",
+   "x": 13,
+   "y": 2,
+   "id": "zeichen_g3a",
+   "if": [
+    "flag:q17_karte",
+    "!flag:q17_gang_3"
+   ]
+  },
+  {
+   "type": "geheimgang_offen",
+   "x": 13,
+   "y": 2,
+   "if": [
+    "flag:q17_gang_3"
+   ]
+  },
+  {
+   "type": "baumeisterkiste",
+   "x": 13,
+   "y": 9,
+   "if": [
+    "day>=17"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q17",
+      "flag:q17_stueck_1",
+      "flag:q17_stueck_2",
+      "flag:q17_stueck_3",
+      "flag:q17_wache_sieg",
+      "!flag:q17_mitte"
+     ],
+     "dialog": "q17_kiste_frage",
+     "minigame": {
+      "type": "zahlenschloss",
+      "raetsel": "q17_kiste"
+     },
+     "win": {
+      "dialog": "q17_kiste_auf",
+      "set": [
+       "q17_mitte"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "if": [
+      "!flag:q17_mitte"
+     ],
+     "dialog": "q17_kiste_zu"
+    },
+    {
+     "dialog": "q17_kiste_leer"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -351,6 +418,56 @@
    "y": 9,
    "dir": "right",
    "wander": 2
+  },
+  {
+   "char": "frostschatten",
+   "x": 12,
+   "y": 5,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_stueck_1",
+    "flag:q17_stueck_2",
+    "flag:q17_stueck_3",
+    "!flag:q17_wache_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q17_schatten",
+    "win": {
+     "dialog": "q17_schatten_sieg",
+     "set": [
+      "q17_wache_sieg"
+     ]
+    },
+    "warnung": "q17_schatten_warnung",
+    "warnFlag": "q17_schatten_gesehen"
+   }
+  },
+  {
+   "char": "frostschatten",
+   "x": 13,
+   "y": 7,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_stueck_1",
+    "flag:q17_stueck_2",
+    "flag:q17_stueck_3",
+    "!flag:q17_wache_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q17_schatten",
+    "win": {
+     "dialog": "q17_schatten_sieg",
+     "set": [
+      "q17_wache_sieg"
+     ]
+    },
+    "warnung": "q17_schatten_warnung",
+    "warnFlag": "q17_schatten_gesehen"
+   }
   }
  ],
  "secrets": [
@@ -412,6 +529,23 @@
     "sound": "fund",
     "schmuck": "4"
    }
+  },
+  {
+   "id": "q17_gang_3",
+   "x": 13,
+   "y": 2,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_karte",
+    "!flag:q17_gang_3"
+   ],
+   "found": {
+    "hinweis": "q17_gang_hinweis",
+    "zauber": "clavis",
+    "szene": "q17_gang3_auf"
+   }
   }
  ],
  "doors": [
@@ -438,6 +572,15 @@
    "tx": 7,
    "ty": 6,
    "dir": "up"
+  },
+  {
+   "x": 13,
+   "y": 2,
+   "to": "zinnengang",
+   "tx": 1,
+   "ty": 4,
+   "dir": "up",
+   "geheim": true
   }
  ]
 }

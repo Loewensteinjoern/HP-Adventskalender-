@@ -7167,5 +7167,537 @@
    "linde",
    "Liegen bleiben!"
   ]
+ ],
+ "morgen_17_a": [
+  [
+   "",
+   "{tag}. Dezember. Die Tür des Gemeinschaftsraums knarrt – und da steht Jörn, eine graue Krankenflügel-Decke um die Schultern, noch ein bisschen blass."
+  ],
+  [
+   "joern",
+   "Linde hat mich gehen lassen. Unter einer Bedingung: Ich kämpfe heute nicht wie ein Held, sondern koche Tee."
+  ],
+  [
+   "charly",
+   "Jörn! Du bist wieder da!"
+  ],
+  [
+   "joern",
+   "Ich war ja nicht weit weg. Nur … ziemlich kalt. Danke, Charly. Für die Feder."
+  ]
+ ],
+ "morgen_17_b": [
+  [
+   "",
+   "Da kratzt es an der Wand neben dem Kamin. Ein feiner silbergrauer Bleistiftstrich zieht sich wie von selbst über den Putz und formt Buchstaben: „Galerie. Es ist Zeit. – A. B.“"
+  ],
+  [
+   "joern",
+   "A. B. … Alwin Bogenstein? Der Baumeister in der Porträtgalerie?"
+  ],
+  [
+   "charly",
+   "Er hat damals mitten im Satz aufgehört: „Einer der Gründer schwieg –“"
+  ],
+  [
+   "joern",
+   "Dann will er den Satz wohl heute zu Ende sagen. Gehen wir."
+  ]
+ ],
+ "q17_gestaendnis_a": [
+  [
+   "bogenstein",
+   "Ihr seid gekommen. Gut. Ich habe lange genug geschwiegen."
+  ],
+  [
+   "bogenstein",
+   "„Einer der Gründer schwieg.“ Der war ich, Kind. Ich habe dieses Schloss gebaut – Stein für Stein, Gang für Gang."
+  ]
+ ],
+ "q17_gestaendnis_b": [
+  [
+   "bogenstein",
+   "Raureif war damals kein König. Er war ein kleiner Wintergeist. Jedes Frühjahr ist er geschmolzen, und jedes Jahr hat ihn die Welt vergessen."
+  ],
+  [
+   "bogenstein",
+   "Er tat mir leid. Also habe ich ihm eine Tür gebaut. Eine einzige, gut versteckt – damit er in der längsten Nacht am Feuer sitzen kann wie alle anderen."
+  ],
+  [
+   "bogenstein",
+   "Als die anderen Gründer ihn später verbannten, habe ich von der Tür nichts gesagt. Kein Wort. Ich habe sie in meinen Plan gezeichnet – und den Plan in vier Stücke gerissen."
+  ]
+ ],
+ "q17_gestaendnis_c": [
+  [
+   "bogenstein",
+   "Drei Stücke zeigen meine Abkürzungen durchs Schloss. Das vierte, die Mitte, habe ich weggeschlossen. Holt sie zurück, bevor er es tut."
+  ],
+  [
+   "bogenstein",
+   "Mein Strich zeigt euch den Weg zu den dreien. Und die drei verraten euch, wo die Mitte schläft."
+  ]
+ ],
+ "q17_gestaendnis_d": [
+  [
+   "joern",
+   "Charly, schau – ein Bleistiftstrich! Er läuft quer über den Boden, zur Tür hinaus."
+  ],
+  [
+   "charly",
+   "Dann los. Diego, du bleibst dicht dran."
+  ]
+ ],
+ "bogenstein_q17_warten": [
+  [
+   "bogenstein",
+   "Folgt meinem Strich. Und bringt mir alle vier Stücke – die Mitte zuletzt."
+  ]
+ ],
+ "q17_spur_gabel": [
+  [
+   "",
+   "Hier teilt sich der Bleistiftstrich in drei: einer schlängelt sich nach links in die Nische, einer klettert die Treppe hinauf, einer läuft weiter nach rechts."
+  ],
+  [
+   "joern",
+   "Drei Stücke, drei Striche. Jeder führt zu einem, nehme ich an."
+  ]
+ ],
+ "q17_stueck_1": [
+  [
+   "",
+   "Wo der Strich endet, ragt eine Papierecke unter einer losen Bodenfliese hervor: ein vergilbtes Kartenstück!"
+  ],
+  [
+   "",
+   "Darauf in feiner Schrift: „Wo einst die Zeiger …“"
+  ],
+  [
+   "joern",
+   "Ein Stück! Gut gemacht, ihr zwei."
+  ]
+ ],
+ "q17_stueck_2": [
+  [
+   "",
+   "Oben auf der Galerie steckt ein gefaltetes Kartenstück hinter einem Bilderrahmen. Diego wedelt stolz."
+  ],
+  [
+   "",
+   "Darauf steht: „… rückwärts liefen, …“"
+  ]
+ ],
+ "q17_stueck_3": [
+  [
+   "",
+   "Unter dem Treppenrand, im Staub: das nächste Kartenstück, an den Rändern angesengt, aber gut lesbar."
+  ],
+  [
+   "",
+   "Darauf steht: „… ruht meine Mitte.“"
+  ],
+  [
+   "joern",
+   "Prima. Das klingt schon fast wie ein Rätsel."
+  ]
+ ],
+ "q17_vers": [
+  [
+   "",
+   "Charly legt die drei Stücke aneinander. Die Risse passen genau – und die Worte ergeben einen Satz:"
+  ],
+  [
+   "",
+   "„Wo einst die Zeiger rückwärts liefen, ruht meine Mitte.“"
+  ],
+  [
+   "joern",
+   "Rückwärts laufende Zeiger … Ist dir hier im Schloss schon einmal etwas rückwärts gelaufen?"
+  ]
+ ],
+ "q17_schatten_warnung": [
+  [
+   "",
+   "Diego knurrt. Zwischen den Zahnrädern lösen sich zwei Schatten aus der Dunkelheit und gleiten auf eine Eichenkiste zu."
+  ],
+  [
+   "joern",
+   "Frostschatten. Sie bewachen etwas. Charly – du weißt, was gegen Dunkelheit hilft."
+  ]
+ ],
+ "q17_schatten_sieg": [
+  [
+   "",
+   "Die Schatten zerfasern im Licht. Hinter ihnen steht eine schwere Eichenkiste mit einem eingeritzten Kompass – Bogensteins Zeichen."
+  ],
+  [
+   "joern",
+   "Puh. Den Tee hab ich mir verdient. Du auch."
+  ]
+ ],
+ "q17_kiste_zu": [
+  [
+   "",
+   "Eine schwere Eichenkiste mit einem eingeritzten Kompass. Im Deckel sind drei flache, unregelmäßige Mulden – wie für zerrissene Papierstücke."
+  ]
+ ],
+ "q17_kiste_frage": [
+  [
+   "",
+   "Charly legt die drei Kartenstücke in die Mulden. Sie passen genau – und leuchten kurz auf. Unter dem Deckel klappen sechs Zahlenringe heraus."
+  ],
+  [
+   "bogenstein",
+   "(eine Stimme aus dem Holz) „Nur wer rechnet wie ein Baumeister, bekommt meine Mitte.“"
+  ],
+  [
+   "joern",
+   "Sechs Schlösser, sechs Aufgaben. Ich halte dir den Rücken frei."
+  ]
+ ],
+ "q17_kiste_auf": [
+  [
+   "",
+   "Der sechste Ring rastet ein. Der Deckel springt auf: Darin liegt das Mittelstück der Karte, sorgfältig gefaltet – und daneben ein Stummel Bleistift."
+  ],
+  [
+   "joern",
+   "Jetzt fehlt nur noch, dass Bogenstein seine Karte wiederbekommt."
+  ]
+ ],
+ "q17_kiste_leer": [
+  [
+   "",
+   "Die Kiste ist leer. Nur ein kleiner Bleistiftstummel liegt noch darin."
+  ]
+ ],
+ "q17_restauro_hinweis": [
+  [
+   "",
+   "Charly breitet alle vier Stücke unter Bogensteins Porträt aus. Die Risse sind ausgefranst und brüchig – so halten sie nie zusammen."
+  ],
+  [
+   "bogenstein",
+   "Na los, Kind. Was zerrissen ist, heilt man nicht mit Kleister."
+  ]
+ ],
+ "q17_karte_a": [
+  [
+   "",
+   "Die Risse schließen sich, Faser für Faser. Vor Charly liegt Bogensteins Plan, so glatt, als hätte er ihn gestern gezeichnet: das ganze Schloss, mit drei goldenen Linien."
+  ],
+  [
+   "bogenstein",
+   "Meine Karte. Nach all den Jahren."
+  ]
+ ],
+ "q17_karte_b": [
+  [
+   "bogenstein",
+   "Hm. Was sind denn das für kleine Abdrücke an jeder Linie? Die habe ich nie gezeichnet."
+  ],
+  [
+   "joern",
+   "Das sind Pfotenspuren. Diego war wohl schneller als dein Stift."
+  ],
+  [
+   "",
+   "Diego setzt sich aufrecht hin und sieht sehr wichtig aus."
+  ]
+ ],
+ "q17_karte_c": [
+  [
+   "bogenstein",
+   "Drei Abkürzungen: vom Bernfuchs-Kamin in die Große Halle, von der Bibliothek hinaus in den Innenhof und vom Uhrenturm über die Zinnen zum Eulenturm."
+  ],
+  [
+   "bogenstein",
+   "Jeder Gang ist mit meinem Zeichen versiegelt. Was verschlossen ist, das öffnest du ja längst selbst."
+  ],
+  [
+   "joern",
+   "Drei Zeichen, drei Türen. Schauen wir sie uns an."
+  ]
+ ],
+ "bogenstein_q17_gaenge": [
+  [
+   "bogenstein",
+   "Mein Zeichen ist ein kleiner Kompass im Stein. Neben dem Bernfuchs-Kamin, in der Bibliothek und im Uhrenturm. Euer Hund weiß bestimmt, wo."
+  ]
+ ],
+ "bogenstein_q17_spaeter": [
+  [
+   "bogenstein",
+   "Danke, Kind. Jetzt, wo ich es gesagt habe, ist mein Rahmen nicht mehr so kalt."
+  ]
+ ],
+ "q17_gang_hinweis": [
+  [
+   "",
+   "In den Stein ist ein kleiner Kompass geritzt – Bogensteins Zeichen. Dahinter klingt es hohl. Ein Schloss ohne Schlüsselloch …"
+  ]
+ ],
+ "q17_gang1_auf": [
+  [
+   "",
+   "Das Zeichen glüht auf, die Steine neben dem Kamin weichen lautlos zurück. Dahinter führt ein rußiger Schacht ins Dunkel."
+  ],
+  [
+   "joern",
+   "Der Kaminschacht! Damit sind wir im Nu in der Großen Halle."
+  ]
+ ],
+ "q17_gang2_auf": [
+  [
+   "",
+   "Das Zeichen glüht auf, die Wand schwingt wie eine Tür nach innen. Eine efeuüberwucherte Holzstiege führt hinab."
+  ],
+  [
+   "joern",
+   "Der Efeugang. Von hier direkt in den Innenhof – das spart die ganze Lauferei."
+  ]
+ ],
+ "q17_gang3_auf": [
+  [
+   "",
+   "Das Zeichen glüht auf, kalte Luft strömt herein. Hinter der Mauer beginnt ein schmaler Weg über die verschneiten Zinnen."
+  ],
+  [
+   "joern",
+   "Der Zinnengang! Vom Uhrenturm rüber zum Eulenturm, ohne einmal durch den Hof."
+  ]
+ ],
+ "kaminschacht_wand": [
+  [
+   "",
+   "Die Steine sind warm vom Kamin nebenan und schwarz vom Ruß."
+  ]
+ ],
+ "efeugang_wand": [
+  [
+   "",
+   "Efeu rankt durch die Ritzen. Irgendwo tropft Schmelzwasser."
+  ]
+ ],
+ "zinnengang_blick": [
+  [
+   "",
+   "Von hier oben sieht man über das ganze verschneite Schloss bis zum Wald."
+  ]
+ ],
+ "glut_kaminschacht": [
+  [
+   "",
+   "Zwischen zwei rußigen Steinen glimmt etwas: ein Glutsplitter, noch warm vom Kamin!"
+  ]
+ ],
+ "geheim_kaminschacht": [
+  [
+   "",
+   "In die Wand ist klein „A. B.“ geritzt – und daneben ein winziges Herz."
+  ]
+ ],
+ "glut_efeugang": [
+  [
+   "",
+   "Unter dem Efeu glüht ein Glutsplitter, als hätte er sich hier versteckt."
+  ]
+ ],
+ "geheim_efeugang": [
+  [
+   "",
+   "Auf einer Stufe liegt ein uralter Bauplan-Fetzen: „Stiege, 31 Stufen, ACHTUNG: die siebte knarrt.“"
+  ]
+ ],
+ "glut_zinnengang": [
+  [
+   "",
+   "Im Schnee zwischen den Zinnen glimmt ein Glutsplitter. Er hat den Schnee rundherum geschmolzen."
+  ]
+ ],
+ "geheim_zinnengang": [
+  [
+   "",
+   "In eine Zinne ist ein kleiner Wintergeist geritzt – mit einer Krone aus Eiszapfen. Darunter: „Für R.“"
+  ]
+ ],
+ "haken_17_a": [
+  [
+   "",
+   "Nacht in der Porträtgalerie. Bogensteins Karte liegt ausgebreitet auf dem Tisch. Der alte Baumeister kann nicht schlafen und betrachtet sie im Mondlicht."
+  ]
+ ],
+ "haken_17_b": [
+  [
+   "",
+   "Da kriecht eine vierte Linie über das Papier. Blau wie Eis. Sie beginnt weit im Norden, bei den alten Ruinen, taucht unter dem Dorf Schneeweiler hindurch – und endet mitten im Schloss."
+  ],
+  [
+   "bogenstein",
+   "Den … den habe ich nie gezeichnet."
+  ]
+ ],
+ "haken_17_c": [
+  [
+   "bogenstein",
+   "Er kennt den Weg. Er hat ihn die ganze Zeit gekannt."
+  ]
+ ],
+ "nacht_q17": [
+  [
+   "",
+   "Jörn sitzt in seine Decke gewickelt am Kamin und kocht Tee, wie Linde es befohlen hat. Diego liegt quer über seinen Füßen, damit er ja nicht wieder verschwindet."
+  ]
+ ],
+ "n13_auftrag": [
+  [
+   "pit",
+   "Charly! Eine Katastrophe! Das letzte Kapitel von „Der Eisbär von Nordholm“ – die Seiten sind raus!"
+  ],
+  [
+   "pit",
+   "Ich hab überall gelesen, in jedem Sessel im Schloss. Irgendwo dazwischen müssen sie rausgerutscht sein. Vier Seiten!"
+  ],
+  [
+   "joern",
+   "In den Lesesesseln also. Davon gibt es zum Glück nicht so viele."
+  ]
+ ],
+ "n13_warten": [
+  [
+   "pit",
+   "Hast du meine Seiten? Ich hab in den Sesseln hier, in der Bibliothek, im Treppenhaus und in der Großen Halle gelesen."
+  ]
+ ],
+ "n13_fertig": [
+  [
+   "charly",
+   "Hier, Pit. Alle vier Seiten."
+  ],
+  [
+   "pit",
+   "Seite 211, 212, 213 … und 214! Danke! Und jetzt weiß ich auch, wie es ausgeht – und das verrate ich keinem."
+  ],
+  [
+   "pit",
+   "Weißt du was? Am Weihnachtsfest lese ich das letzte Kapitel allen vor. Hier – den hab ich in Seite 213 als Lesezeichen gefunden."
+  ]
+ ],
+ "pit_n13_danach": [
+  [
+   "pit",
+   "Ich übe schon fürs Vorlesen. Mit verschiedenen Stimmen. Der Eisbär brummt so: Brrrmm."
+  ]
+ ],
+ "n13_seite_1": [
+  [
+   "",
+   "Zwischen Sitzkissen und Lehne steckt ein zerknittertes Blatt: „Seite 211 – Der Eisbär sah zum Nordlicht auf …“ (Pits Seiten: 1 gefunden)"
+  ]
+ ],
+ "n13_seite_2": [
+  [
+   "",
+   "Im Bibliothekssessel, unter einem Kissen: „Seite 212 – … und das Eis unter seinen Tatzen begann zu singen.“ Noch eine für Pit!"
+  ]
+ ],
+ "n13_seite_3": [
+  [
+   "",
+   "Im Sessel im Treppenhaus raschelt Papier: „Seite 213“ – mit einem Glutsplitter als Lesezeichen! Pit wird sich freuen."
+  ]
+ ],
+ "n13_seite_4": [
+  [
+   "",
+   "Tief im Sessel der Großen Halle: „Seite 214 – Ende.“ Das letzte Blatt für Pit!"
+  ]
+ ],
+ "bauplan_blau_ansehen": [
+  [
+   "",
+   "Bogensteins Karte: drei goldene Linien mit Diegos Pfotenspuren – und eine vierte, eisblaue, die von Norden unter dem Dorf hindurch mitten ins Schloss führt."
+  ]
+ ],
+ "bauplan_ansehen": [
+  [
+   "",
+   "Bogensteins Karte: das ganze Schloss, drei goldene Linien und daneben Diegos Pfotenspuren."
+  ]
+ ],
+ "q17_stueck_1_fertig": [
+  [
+   "",
+   "Wo der Strich endet, ragt eine Papierecke unter einer losen Bodenfliese hervor: ein vergilbtes Kartenstück!"
+  ],
+  [
+   "",
+   "Darauf in feiner Schrift: „Wo einst die Zeiger …“"
+  ],
+  [
+   "joern",
+   "Ein Stück! Gut gemacht, ihr zwei."
+  ],
+  [
+   "",
+   "Charly legt die drei Stücke aneinander. Die Risse passen genau – und die Worte ergeben einen Satz:"
+  ],
+  [
+   "",
+   "„Wo einst die Zeiger rückwärts liefen, ruht meine Mitte.“"
+  ],
+  [
+   "joern",
+   "Rückwärts laufende Zeiger … Ist dir hier im Schloss schon einmal etwas rückwärts gelaufen?"
+  ]
+ ],
+ "q17_stueck_2_fertig": [
+  [
+   "",
+   "Oben auf der Galerie steckt ein gefaltetes Kartenstück hinter einem Bilderrahmen. Diego wedelt stolz."
+  ],
+  [
+   "",
+   "Darauf steht: „… rückwärts liefen, …“"
+  ],
+  [
+   "",
+   "Charly legt die drei Stücke aneinander. Die Risse passen genau – und die Worte ergeben einen Satz:"
+  ],
+  [
+   "",
+   "„Wo einst die Zeiger rückwärts liefen, ruht meine Mitte.“"
+  ],
+  [
+   "joern",
+   "Rückwärts laufende Zeiger … Ist dir hier im Schloss schon einmal etwas rückwärts gelaufen?"
+  ]
+ ],
+ "q17_stueck_3_fertig": [
+  [
+   "",
+   "Unter dem Treppenrand, im Staub: das nächste Kartenstück, an den Rändern angesengt, aber gut lesbar."
+  ],
+  [
+   "",
+   "Darauf steht: „… ruht meine Mitte.“"
+  ],
+  [
+   "joern",
+   "Prima. Das klingt schon fast wie ein Rätsel."
+  ],
+  [
+   "",
+   "Charly legt die drei Stücke aneinander. Die Risse passen genau – und die Worte ergeben einen Satz:"
+  ],
+  [
+   "",
+   "„Wo einst die Zeiger rückwärts liefen, ruht meine Mitte.“"
+  ],
+  [
+   "joern",
+   "Rückwärts laufende Zeiger … Ist dir hier im Schloss schon einmal etwas rückwärts gelaufen?"
+  ]
  ]
 }
