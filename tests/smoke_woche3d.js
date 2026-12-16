@@ -207,7 +207,8 @@ const SHOTS = process.argv[2] || null;
   // Drei Geheimgänge öffnen und durchlaufen
   await gang(1, 'gemeinschaftsraum', 12, 'grosse_halle', 7, 5);
   await gang(2, 'bibliothek', 18, 'innenhof', 6, 6);
-  await gang(3, 'uhrenturm', 13, 'eulenturm', 10, 5);
+  // Gang 3 absichtlich von der anderen Seite (Eulenturm) öffnen – jeder Gang geht von beiden Enden auf
+  await gang(3, 'eulenturm', 6, 'uhrenturm', 1, 5);
   await shot('q17f_zinnen');
   if ((await st()).done.indexOf('Q17') < 0) errors.push('Q17 nicht abgeschlossen');
 

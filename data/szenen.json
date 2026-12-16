@@ -5630,5 +5630,35 @@
   { "kamera": [14, 2], "zeit": 1.2 },
   { "sag": "nacht_q17" },
   { "warte": 0.6 }
+ ],
+ "q17_gang1_auf_b": [
+  { "balken": true },
+  { "fx": { "art": "funken", "x": 10, "y": 2, "zeit": 1.4 } },
+  { "ausblenden": "zeichen_g1b", "zeit": 1.2 },
+  { "ton": "stein" },
+  { "aktion": { "set": ["q17_gang_1"] } },
+  { "warte": 0.5 },
+  { "sag": "q17_gang1_auf" },
+  { "balken": false }
+ ],
+ "q17_gang2_auf_b": [
+  { "balken": true },
+  { "fx": { "art": "funken", "x": 4, "y": 2, "zeit": 1.4 } },
+  { "ausblenden": "zeichen_g2b", "zeit": 1.2 },
+  { "ton": "stein" },
+  { "aktion": { "set": ["q17_gang_2"] } },
+  { "warte": 0.5 },
+  { "sag": "q17_gang2_auf" },
+  { "balken": false }
+ ],
+ "q17_gang3_auf_b": [
+  { "balken": true },
+  { "fx": { "art": "funken", "x": 6, "y": 2, "zeit": 1.4 } },
+  { "ausblenden": "zeichen_g3b", "zeit": 1.2 },
+  { "ton": "stein" },
+  { "aktion": { "set": ["q17_gang_3"] } },
+  { "warte": 0.5 },
+  { "sag": "q17_gang3_auf" },
+  { "balken": false }
  ]
 }

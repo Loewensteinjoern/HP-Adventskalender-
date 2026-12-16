@@ -1775,6 +1775,23 @@
     ],
     "sound": "fund"
    }
+  },
+  {
+   "id": "q17_gang_1_b",
+   "x": 10,
+   "y": 2,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_karte",
+    "!flag:q17_gang_1"
+   ],
+   "found": {
+    "hinweis": "q17_gang_hinweis",
+    "zauber": "clavis",
+    "szene": "q17_gang1_auf_b"
+   }
   }
  ]
 }

@@ -391,6 +391,23 @@
     ],
     "zauber": "levitas"
    }
+  },
+  {
+   "id": "q17_gang_3_b",
+   "x": 6,
+   "y": 2,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_karte",
+    "!flag:q17_gang_3"
+   ],
+   "found": {
+    "hinweis": "q17_gang_hinweis",
+    "zauber": "clavis",
+    "szene": "q17_gang3_auf_b"
+   }
   }
  ]
 }

@@ -447,6 +447,23 @@
      "eulenfeder_5"
     ]
    }
+  },
+  {
+   "id": "q17_gang_2_b",
+   "x": 4,
+   "y": 2,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q17",
+    "flag:q17_karte",
+    "!flag:q17_gang_2"
+   ],
+   "found": {
+    "hinweis": "q17_gang_hinweis",
+    "zauber": "clavis",
+    "szene": "q17_gang2_auf_b"
+   }
   }
  ],
  "doors": [
