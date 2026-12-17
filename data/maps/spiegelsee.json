@@ -207,6 +207,251 @@
      "dialog": "eisrune_ansehen"
     }
    ]
+  },
+  {
+   "type": "phoenixnest",
+   "v": "eis",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "day>=19",
+    "!flag:q19_nest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q19",
+      "flag:q19_see"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q19_nest_hinweis",
+     "szene": "q19_nest"
+    },
+    {
+     "if": [
+      "quest:Q19",
+      "flag:q19_abend"
+     ],
+     "dialog": "q19_nest_eis"
+    },
+    {
+     "dialog": "q19_nest_eis_frueh"
+    }
+   ]
+  },
+  {
+   "type": "phoenixnest",
+   "v": "warm",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "flag:q19_nest",
+    "!flag:q19_ruf_bereit"
+   ],
+   "talk": [
+    {
+     "dialog": "q19_feder_legen",
+     "set": [
+      "q19_ruf_bereit"
+     ],
+     "demo": "q19_ruf"
+    }
+   ]
+  },
+  {
+   "type": "phoenixnest",
+   "v": "feder",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "flag:q19_ruf_bereit",
+    "!flag:q19_funke_da"
+   ],
+   "talk": [
+    {
+     "dialog": "q19_feder_singt",
+     "demo": "q19_ruf"
+    }
+   ]
+  },
+  {
+   "type": "phoenixnest",
+   "v": "funke",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "flag:q19_funke_da",
+    "!flag:q19_funke_fort"
+   ],
+   "talk": [
+    {
+     "dialog": "q19_nest_funke"
+    }
+   ]
+  },
+  {
+   "type": "phoenixnest",
+   "v": "leer",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "flag:q19_funke_fort"
+   ],
+   "talk": [
+    {
+     "dialog": "q19_nest_leer"
+    }
+   ]
+  },
+  {
+   "type": "klangstein",
+   "v": "1",
+   "x": 3,
+   "y": 7,
+   "if": [
+    "day>=19"
+   ],
+   "seq": "q19_ruf",
+   "seqVal": 1,
+   "talk": [
+    {
+     "if": [
+      "flag:q19_ruf"
+     ],
+     "seq": "q19_ruf",
+     "val": 1
+    },
+    {
+     "if": [
+      "flag:q19_ruf_bereit"
+     ],
+     "seq": "q19_ruf",
+     "val": 1
+    },
+    {
+     "dialog": "q19_stein_still"
+    }
+   ]
+  },
+  {
+   "type": "klangstein",
+   "v": "2",
+   "x": 4,
+   "y": 5,
+   "if": [
+    "day>=19"
+   ],
+   "seq": "q19_ruf",
+   "seqVal": 2,
+   "talk": [
+    {
+     "if": [
+      "flag:q19_ruf"
+     ],
+     "seq": "q19_ruf",
+     "val": 2
+    },
+    {
+     "if": [
+      "flag:q19_ruf_bereit"
+     ],
+     "seq": "q19_ruf",
+     "val": 2
+    },
+    {
+     "dialog": "q19_stein_still"
+    }
+   ]
+  },
+  {
+   "type": "klangstein",
+   "v": "3",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "day>=19"
+   ],
+   "seq": "q19_ruf",
+   "seqVal": 3,
+   "talk": [
+    {
+     "if": [
+      "flag:q19_ruf"
+     ],
+     "seq": "q19_ruf",
+     "val": 3
+    },
+    {
+     "if": [
+      "flag:q19_ruf_bereit"
+     ],
+     "seq": "q19_ruf",
+     "val": 3
+    },
+    {
+     "dialog": "q19_stein_still"
+    }
+   ]
+  },
+  {
+   "type": "klangstein",
+   "v": "4",
+   "x": 9,
+   "y": 5,
+   "if": [
+    "day>=19"
+   ],
+   "seq": "q19_ruf",
+   "seqVal": 4,
+   "talk": [
+    {
+     "if": [
+      "flag:q19_ruf"
+     ],
+     "seq": "q19_ruf",
+     "val": 4
+    },
+    {
+     "if": [
+      "flag:q19_ruf_bereit"
+     ],
+     "seq": "q19_ruf",
+     "val": 4
+    },
+    {
+     "dialog": "q19_stein_still"
+    }
+   ]
+  },
+  {
+   "type": "klangstein",
+   "v": "5",
+   "x": 10,
+   "y": 7,
+   "if": [
+    "day>=19"
+   ],
+   "seq": "q19_ruf",
+   "seqVal": 5,
+   "talk": [
+    {
+     "if": [
+      "flag:q19_ruf"
+     ],
+     "seq": "q19_ruf",
+     "val": 5
+    },
+    {
+     "if": [
+      "flag:q19_ruf_bereit"
+     ],
+     "seq": "q19_ruf",
+     "val": 5
+    },
+    {
+     "dialog": "q19_stein_still"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -217,7 +462,8 @@
    "dir": "down",
    "if": [
     "flag:q07_tau_sternwald",
-    "!quest:Q12"
+    "!quest:Q12",
+    "!quest:Q19"
    ],
    "talk": [
     {
@@ -315,6 +561,103 @@
      "dialog": "q07_kampf_ohne_flammula"
     }
    ]
+  },
+  {
+   "char": "sternwald",
+   "x": 8,
+   "y": 9,
+   "dir": "up",
+   "if": [
+    "quest:Q19",
+    "flag:q19_abend"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q19_nest"
+     ],
+     "dialog": "q19_sternwald_see"
+    },
+    {
+     "if": [
+      "!flag:q19_ruf"
+     ],
+     "dialog": "q19_sternwald_ruf"
+    },
+    {
+     "if": [
+      "!flag:q19_kampf"
+     ],
+     "dialog": "q19_sternwald_kampf"
+    },
+    {
+     "dialog": "q19_sternwald_danach"
+    }
+   ]
+  },
+  {
+   "char": "frostschatten",
+   "x": 2,
+   "y": 9,
+   "dir": "right",
+   "verfolgt": true,
+   "if": [
+    "quest:Q19",
+    "flag:q19_funke_da",
+    "!flag:q19_kampf"
+   ],
+   "kampf": {
+    "gruppe": "q19_funke",
+    "win": {
+     "szene": "q19_sieg"
+    },
+    "warnung": "q19_niederlage_kurz",
+    "warnFlag": "q19_kampf_gesehen",
+    "niederlage": {
+     "ort": {
+      "map": "spiegelsee",
+      "x": 6,
+      "y": 4,
+      "dir": "down"
+     },
+     "kakao": 2,
+     "flag": "q19_gerettet",
+     "szene": "q19_niederlage",
+     "szeneKurz": "q19_niederlage_kurz"
+    }
+   }
+  },
+  {
+   "char": "frostschatten",
+   "x": 11,
+   "y": 8,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q19",
+    "flag:q19_funke_da",
+    "!flag:q19_kampf"
+   ],
+   "kampf": {
+    "gruppe": "q19_funke",
+    "win": {
+     "szene": "q19_sieg"
+    },
+    "warnung": "q19_niederlage_kurz",
+    "warnFlag": "q19_kampf_gesehen",
+    "niederlage": {
+     "ort": {
+      "map": "spiegelsee",
+      "x": 6,
+      "y": 4,
+      "dir": "down"
+     },
+     "kakao": 2,
+     "flag": "q19_gerettet",
+     "szene": "q19_niederlage",
+     "szeneKurz": "q19_niederlage_kurz"
+    }
+   }
   }
  ],
  "secrets": [
@@ -324,7 +667,8 @@
    "y": 7,
    "offen": true,
    "if": [
-    "flag:q07_such_offen"
+    "flag:q07_such_offen",
+    "!quest:Q19"
    ],
    "found": {
     "dialog": "geheim_phoenixzeichen",
@@ -383,5 +727,13 @@
    "ty": 6,
    "dir": "up"
   }
- ]
+ ],
+ "ambientNacht": {
+  "if": [
+   "quest:Q19",
+   "flag:q19_abend"
+  ],
+  "dark": 0.74,
+  "tint": "4,8,40"
+ }
 }

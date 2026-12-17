@@ -457,7 +457,7 @@ const G = {
     const s = this.save, m = DATA.maps[this.mapId];
     this.mode = 'play'; this.kampfSchritte = 0;
     s.waerme = Math.max(1, F.waerme); s.energie = F.energie; s.kakao = F.kakao;
-    if (ende === 'kalt') {
+    if (ende === 'kalt' || ende === 'funke') {
       // Kein Game Over: Charly wacht am letzten warmen Ort auf (oder einem eigenen Rettungsort)
       const resc = talk && talk.niederlage;
       const w = (resc && resc.ort) || s.warm || DATA.welt.start;
@@ -681,7 +681,9 @@ const G = {
       this.mode = 'mini'; AU.sfx('zahnrad'); return;
     }
     if (cfg.type === 'zahlenschloss') {
-      this.mini = { cfg, onWin, type: 'zahlenschloss', raetsel: DATA.puzzles[cfg.raetsel], round: 0, digits: [0, 0], active: 0, phase: 'frage', t: 0, fehler: {} };
+      // Anzahl der Zahlenräder: "stellen" im Rätsel (Standard 2, Q19: 3)
+      const P = DATA.puzzles[cfg.raetsel];
+      this.mini = { cfg, onWin, type: 'zahlenschloss', raetsel: P, round: 0, digits: new Array(P.stellen || 2).fill(0), active: 0, phase: 'frage', t: 0, fehler: {} };
       this.mode = 'mini'; AU.sfx('zahnrad'); return;
     }
     if (cfg.type === 'lichtfalle') {
@@ -785,16 +787,18 @@ const G = {
       if (M.t > 1.6) {
         M.round++;
         if (M.round >= P.schloesser.length) { const cb = M.onWin; this.mini = null; this.mode = 'play'; cb(); return; }
-        M.phase = 'frage'; M.t = 0; M.digits = [0, 0]; M.active = 0;
+        M.phase = 'frage'; M.t = 0; M.digits = M.digits.map(() => 0); M.active = 0;
       }
       return;
     }
     if (M.phase === 'falsch' && M.t > 1.6) { M.phase = 'frage'; M.t = 0; }
-    if (IN.take('left') || IN.take('right')) { M.active = 1 - M.active; AU.sfx('zahnrad'); }
+    const nr = M.digits.length;
+    if (IN.take('left')) { M.active = (M.active + nr - 1) % nr; AU.sfx('zahnrad'); }
+    if (IN.take('right')) { M.active = (M.active + 1) % nr; AU.sfx('zahnrad'); }
     if (IN.take('up')) { M.digits[M.active] = (M.digits[M.active] + 1) % 10; AU.sfx('zahnrad'); }
     if (IN.take('down')) { M.digits[M.active] = (M.digits[M.active] + 9) % 10; AU.sfx('zahnrad'); }
     if (IN.take('a') && M.phase === 'frage') {
-      const code = M.digits[0] * 10 + M.digits[1];
+      const code = M.digits.reduce((z, d) => z * 10 + d, 0);
       if (code === P.schloesser[M.round].code) { M.phase = 'ok'; M.t = 0; AU.sfx('fund'); }
       else { M.phase = 'falsch'; M.t = 0; AU.sfx('stoss'); M.fehler = Object.assign({}, M.fehler, { [M.round]: true }); }
     }
@@ -1194,7 +1198,7 @@ const G = {
   verfolgerFaengtEin(n) {
     AU.sfx('knurren'); this.bubble = null; this.trail = null;
     const k = (n && n.kampf) || { gruppe: 'ruestungen_ahnengang', win: { dialog: 'q06_ruestung_sieg', set: ['q06_ruestung_sieg'] } };
-    this.startFight(k.gruppe, { win: k.win });
+    this.startFight(k.gruppe, { win: k.win, niederlage: k.niederlage });
   },
   // Vorführung eines Rätsels: Töne nacheinander, passende Objekte leuchten
   updateDemo() {
@@ -1320,6 +1324,8 @@ const G = {
       if (this.testDay > 17) { s.followers = ['joern', 'diego']; delete s.flags.joern_eis; s.flags.bauplan17_da = true; s.flags.blaugang17_da = true; }
       // Q18: Raureifs Gang ist geöffnet und versiegelt, Gretes Tee gefroren, seitdem fällt blauer Schnee (Haken 18)
       if (this.testDay > 18) ['nordgang_da', 'schlossgang_da', 'q18_tee_eis', 'blauschnee'].forEach(f => { s.flags[f] = true; });
+      // Q19: Der Funke ist in der Haken-Nacht nach Norden geflogen, das Nest ist leer
+      if (this.testDay > 19) ['q19_ruf_bereit', 'q19_funke_da', 'q19_funke_fort', 'q19_see', 'q19_kampf_gesehen'].forEach(f => { s.flags[f] = true; });
     }
     return s;
   },

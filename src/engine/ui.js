@@ -577,7 +577,7 @@ const UI = {
     R.text(P.titel || 'Ein Zahlenschloss', cx, 42, { size: 16, weight: 700, align: 'center', color: '#ffd36a', serif: true });
     R.text((P.einheit || 'Buch') + ' ' + (idx + 1) + ' von ' + P.schloesser.length, cx, 60, { size: 11, align: 'center', color: '#c8b898' });
     R.wrap(S.text, 390, 13, 600).forEach((l, i) => R.text(l, cx, 82 + i * 17, { size: 13, align: 'center', color: '#f4ead8', weight: 600 }));
-    [cx - 32, cx + 32].forEach((x, i) => {
+    M.digits.map((d, i) => cx + (i - (M.digits.length - 1) / 2) * 64).forEach((x, i) => {
       const active = M.active === i && M.phase === 'frage';
       p.r(x - 22, cy - 34, 44, 68, '#2a1f16'); p.r(x - 18, cy - 28, 36, 56, active ? '#3a2c1c' : '#241a10');
       for (let o = -1; o <= 1; o++) {

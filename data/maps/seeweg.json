@@ -213,5 +213,13 @@
    "ty": 5,
    "dir": "left"
   }
- ]
+ ],
+ "ambientNacht": {
+  "if": [
+   "quest:Q19",
+   "flag:q19_abend"
+  ],
+  "dark": 0.74,
+  "tint": "4,8,40"
+ }
 }

@@ -7091,5 +7091,554 @@
   {
    "balken": false
   }
+ ],
+ "morgen_19": [
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "morgenlicht",
+    "x": 0,
+    "y": 0,
+    "zeit": 7
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "warte": 0.35
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "warte": 0.35
+  },
+  {
+   "note": "D5"
+  },
+  {
+   "warte": 0.35
+  },
+  {
+   "note": "A4"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "morgen_19_a"
+  },
+  {
+   "blick": {
+    "char": "spieler",
+    "dir": "right"
+   }
+  },
+  {
+   "kamera": [
+    16,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 16,
+    "y": 3,
+    "w": 1,
+    "zeit": 2,
+    "warten": true
+   }
+  },
+  {
+   "sag": "morgen_19_b"
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "kamera": [
+    17,
+    2
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "morgen_19_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_auftakt"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_abend": [
+  {
+   "balken": true
+  },
+  {
+   "sag": "q19_abend_a"
+  },
+  {
+   "figur": {
+    "char": "sternwald",
+    "nach": [
+     7,
+     10
+    ],
+    "dir": "down"
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_abend"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "schnee",
+    "x": 7,
+    "y": 3,
+    "w": 12,
+    "zeit": 2.4
+   }
+  },
+  {
+   "sag": "q19_abend_b"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_see": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    7
+   ],
+   "zeit": 1.4
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 7,
+    "y": 7,
+    "w": 2,
+    "zeit": 2
+   }
+  },
+  {
+   "sag": "q19_see_a"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_see"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_nest": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    7
+   ],
+   "zeit": 0.8
+  },
+  {
+   "ton": "kochen"
+  },
+  {
+   "fx": {
+    "art": "tropfen",
+    "x": 7,
+    "y": 7,
+    "w": 2,
+    "zeit": 2
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 7,
+    "w": 2,
+    "zeit": 2,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_nest"
+    ]
+   }
+  },
+  {
+   "sag": "q19_nest_a"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_funke_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    6
+   ],
+   "zeit": 1
+  },
+  {
+   "ton": "tuerchen"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 6,
+    "w": 2,
+    "zeit": 2.6,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_funke_da"
+    ]
+   }
+  },
+  {
+   "sag": "q19_funke_a"
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.8
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 1,
+    "y": 9,
+    "x2": 3,
+    "y2": 9,
+    "zeit": 1.6
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 12,
+    "y": 9,
+    "x2": 10,
+    "y2": 8,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "Grrrr …!"
+   }
+  },
+  {
+   "sag": "q19_funke_b"
+  },
+  {
+   "sag": "q19_funke_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_kampf_gesehen"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_niederlage": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    6
+   ],
+   "zeit": 0.6
+  },
+  {
+   "fx": {
+    "art": "kuppel",
+    "x": 6,
+    "y": 7,
+    "w": 2,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q19_niederlage_a"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_niederlage_kurz": [
+  {
+   "sag": "q19_niederlage_kurz"
+  }
+ ],
+ "q19_sieg": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    6
+   ],
+   "zeit": 0.8
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 6,
+    "w": 3,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q19_sieg_a"
+  },
+  {
+   "sag": "q19_sieg_b"
+  },
+  {
+   "ton": "kuppel"
+  },
+  {
+   "fx": {
+    "art": "kuppel",
+    "x": 6,
+    "y": 7,
+    "w": 2,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q19_sieg_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_kampf"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "nacht_q19": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     13,
+     4
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "nacht_q19_a"
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "sag": "nacht_q19_b"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": null
+   }
+  }
+ ],
+ "haken_19": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "spiegelsee",
+    "kamera": [
+     7,
+     6
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_19_a"
+  },
+  {
+   "fx": {
+    "art": "flackern",
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 5,
+    "w": 1,
+    "zeit": 1.4,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_funke_fort"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 7,
+    "y": 6,
+    "x2": 7,
+    "y2": -2,
+    "hoch": 2,
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "sag": "haken_19_b"
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.6
+   }
+  },
+  {
+   "fx": {
+    "art": "schrift",
+    "text": "Danke.",
+    "x": 7,
+    "y": 4,
+    "size": 20,
+    "grund": true,
+    "zeit": 3.6,
+    "warten": true
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

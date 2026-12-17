@@ -230,7 +230,7 @@ const FOE_SCALE = { eisgolem: 1.6, frostschatten_stark: 1.2, frostwicht_wache: 1
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };
-const AKT_ICON = { zaubern: '✦', schneeball: '❄', kakao: '☕', kochen: '🔥', mut: '♥', bellen: '🐾', schnueffeln: '🐾', flucht: '↩' };
+const AKT_ICON = { decken: '🐾', zaubern: '✦', schneeball: '❄', kakao: '☕', kochen: '🔥', mut: '♥', bellen: '🐾', schnueffeln: '🐾', flucht: '↩' };
 const AKT_INFO = {
   zaubern: 'Charly zaubert (kostet 2 Energie). Der richtige Zauber wirkt besonders stark.',
   schneeball: 'Charly wirft einen Schneeball (schwach, aber immer möglich).',
@@ -239,6 +239,7 @@ const AKT_INFO = {
   mut: 'Jörn spricht Mut zu: Die nächsten Angriffe tun weniger weh.',
   bellen: 'Diego bellt einen Gegner an – der setzt eine Runde aus.',
   schnueffeln: 'Diego schnüffelt und verrät die Schwächen der Gegner.',
+  decken: 'Diego stellt sich vor den Phönixfunken. Ein Schatten, der ihn angreift, prallt ab und wird geblendet.',
   flucht: 'Zurück ins Warme. Der Kampf endet ohne Sieger.',
 };
 
@@ -252,6 +253,7 @@ const KB = {
     this.vis = this.F.gegner.map(e => ({ kraft: e.kraft, alpha: 1, gone: false, erkannt: false, weit: e.weit ? 1 : 0, weitZiel: e.weit ? 1 : 0 }));
     this.visW = this.F.waerme; this.visMut = 0; this.visKuppel = 0; this.visE = this.F.energie; this.visK = this.F.kakao; this.visKochen = false; this.visFrost = false;
     this.charlyTaps = 0;
+    this.visFunke = this.F.funke; this.visLauer = -1; this.visGedeckt = false; this.funkeHit = -9; this.funkeFlare = -9;
   },
   // Testhilfe (Jörn): zehn Tipps auf Charly während des Kampfs gewinnen ihn sofort
   tapCharly(x, y) {
@@ -342,6 +344,7 @@ const KB = {
     if (!this.ev) {
       if (this.F.ende) { this.phase = 'ende'; this.endT = this.t; if (this.F.ende === 'sieg') AU.sfx('sieg'); return; }
       this.visFrost = this.F.eingefroren; this.visKochen = this.F.kochen > 0;
+      this.visGedeckt = this.F.gedeckt; this.visLauer = this.F.lauer;
       this.phase = 'menu'; if (this.sel >= this.akts().length) this.sel = 0;
       // Eingefroren: Auswahl gleich auf Jörn springen
       const A = this.akts(); if (!A[this.sel].ok) { const i = A.findIndex(a => a.ok); if (i >= 0) this.sel = i; }
@@ -365,6 +368,13 @@ const KB = {
     if (e.fx === 'schnueffeln') AU.sfx('schnueffeln');
     if (e.fx === 'weg') AU.sfx('puff');
     if (e.fx === 'kalt') AU.sfx('kalt');
+    // Phönixfunke (Q19)
+    if (e.fx === 'decken') { this.visGedeckt = true; AU.sfx('wuff'); }
+    if (e.fx === 'lauer') { this.visLauer = e.ziel; AU.sfx('knurren'); }
+    if (e.fx === 'lauer_weg') this.visLauer = -1;
+    if (e.fx === 'gedeckt') { this.visLauer = -1; this.funkeFlare = this.t; AU.sfx('wuff'); }
+    if (e.fx === 'geblendet') AU.sfx('zauber');
+    if (e.fx === 'funke_treffer') { this.visLauer = -1; this.visFunke = e.funke; this.funkeHit = this.t; AU.sfx('kalt'); this.shake = 0.25; }
     this.visMut = this.F.mut; this.visKuppel = this.F.kuppel;
   },
 
@@ -384,6 +394,24 @@ const KB = {
       for (let y = 196; y < VIEW_H; y += 16) for (let x = (y / 16 % 2) * 16; x < VIEW_W; x += 32) p.r(x, y, 30, 14, '#565068');
       for (let i = 0; i < 120; i++) p.px(Rn() * VIEW_W, 200 + Rn() * 70, Rn() < 0.6 ? '#cfe8ff' : '#ffffff');
       p.ell(130, 252, 110, 10, 'rgba(200,230,255,0.35)'); p.ell(385, 250, 110, 10, 'rgba(200,230,255,0.35)');
+      return (this.bg = c);
+    }
+    if (this.kulisse === 'see') {
+      // Spiegelsee bei Nacht (Q19): Mond, Sterne, Tannen am Ufer, gefrorener See mit Mondspiegelung
+      p.vgrad(0, 0, VIEW_W, 170, '#04081c', '#18244a', 7);
+      for (let i = 0; i < 70; i++) p.px(Rn() * VIEW_W, Rn() * 140, Rn() < 0.7 ? '#c8d0f0' : '#ffffff');
+      p.circ(400, 46, 16, '#f4f0dc'); p.circ(404, 42, 4, '#dcd8c4'); p.circ(394, 52, 3, '#e4e0cc');
+      const tanne = (x, y, s) => { for (let i = 0; i < 4; i++) { const w = (8 + i * 6) * s, yy = y + i * 9 * s; p.ell(x, yy + 6 * s, w / 2, 5 * s, '#0e2a1c'); p.ell(x - 1, yy + 4 * s, w / 2 - 2, 2 * s, '#c8d4ec'); } p.r(x - 2, y + 40 * s, 4, 8 * s, '#2a1a12'); };
+      for (let x = -6; x < VIEW_W + 20; x += 26) tanne(x + Rn() * 10, 116 + Rn() * 12, 0.9);
+      p.r(0, 168, VIEW_W, 30, '#2a3a64'); p.r(0, 168, VIEW_W, 2, '#8aa8d8');
+      for (let i = 0; i < 14; i++) p.r(392 + Rn() * 16, 172 + i * 2, 6 + Rn() * 8, 1, 'rgba(244,240,220,' + (0.5 - i * 0.03).toFixed(2) + ')');
+      for (let i = 0; i < 40; i++) p.r(Rn() * VIEW_W, 172 + Rn() * 24, 6 + Rn() * 18, 1, '#3a4c7a');
+      p.r(0, 196, VIEW_W, VIEW_H - 196, '#b8c8e4');
+      for (let x = -10; x < VIEW_W; x += 40) p.ell(x + Rn() * 20, 198 + Rn() * 6, 30, 7, '#d4e0f4');
+      for (let i = 0; i < 90; i++) p.px(Rn() * VIEW_W, 210 + Rn() * 60, Rn() < 0.5 ? '#9cb0d4' : '#eef4ff');
+      // Das alte Nest im Schnee
+      p.ell(232, 248, 26, 7, '#5a3a22'); p.ell(232, 246, 20, 5, '#7a5432'); p.ell(232, 245, 14, 3, '#3a2414');
+      p.ell(130, 252, 110, 10, '#a8bad8'); p.ell(385, 250, 110, 10, '#a8bad8');
       return (this.bg = c);
     }
     if (this.kulisse === 'wald') {
@@ -423,7 +451,7 @@ const KB = {
   partyPos() {
     const F = this.F, L = [{ k: 'charly', x: 96, y: 250 }];
     if (F.joern) L.unshift({ k: F.helfer || 'joern', x: 34, y: 236 });
-    if (F.diego) L.push({ k: 'diego', x: 150, y: 260 });
+    if (F.diego) L.push({ k: 'diego', x: this.visGedeckt ? 184 : 150, y: 260 });
     return L;
   },
   foePos(i) {
@@ -431,6 +459,7 @@ const KB = {
     // Eisgolem (Q18): steht weit hinten im Gewölbe, bis Advoco ihn heranholt
     const w = this.vis && this.vis[i] ? this.vis[i].weit : 0;
     if (n === 1) return { x: 360 + Math.round(w * 70), y: 246 - Math.round(w * 34) };
+    if (this.F.funkeMax && this.visLauer === i) return [{ x: 262, y: 236 }, { x: 270, y: 258 }][i] || { x: 266, y: 246 };
     return [{ x: 310, y: 232 }, { x: 408, y: 254 }, { x: 360, y: 214 }][i] || { x: 360, y: 240 };
   },
   draw(time) {
@@ -477,6 +506,7 @@ const KB = {
       c.globalAlpha = 0.6 + 0.2 * Math.sin(time * 3); c.strokeStyle = '#ffe9a8'; c.lineWidth = 2;
       c.beginPath(); c.ellipse(ch.x + 30, ch.y + 4, 92, 84, 0, Math.PI, 0); c.stroke(); c.lineWidth = 1; c.globalAlpha = 1;
     }
+    if (F.funkeMax) this.funkeMalen(time);
     // Gegner
     F.gegner.forEach((g, i) => {
       const v = this.vis[i]; if (v.gone) return;
@@ -498,6 +528,7 @@ const KB = {
       c.globalAlpha = 1;
       if (meins && e.fx === 'weg') for (let s = 0; s < 14; s++) { const a = s / 14 * 6.283, r = this.evT * 60; c.fillStyle = '#ffffff'; c.globalAlpha = Math.max(0, 1 - this.evT); c.fillRect(P.x + 32 + Math.cos(a) * r, P.y - 40 + Math.sin(a) * r, 2, 2); c.globalAlpha = 1; }
       if (g.aus > 0 && !(meins && e.fx === 'weg') && this.phase !== 'ev') this.sterne(P.x + 32, y + 6, time);
+      if (F.funkeMax && this.visLauer === i && alpha > 0.3) R.text('!', P.x + 6, P.y - 70 + Math.round(Math.sin(time * 8) * 3), { size: 20, weight: 700, align: 'center', color: '#ff9a7a' });
       // Namensschild mit Kraft
       if (alpha > 0.3) {
         const nx = P.x + 32, ny = (g.id === 'schneepixie' ? P.y - 104 : P.y - 90 - (fh - 80));
@@ -527,6 +558,23 @@ const KB = {
       c.globalAlpha = a; R.panel(156, 88, 200, 62); R.text('Gewonnen!', VIEW_W / 2, 118, { size: 22, weight: 700, serif: true, align: 'center', color: '#ffd36a' });
       R.text('+' + ep + ' Erfahrung', VIEW_W / 2, 138, { size: 12, weight: 700, align: 'center', color: '#9ae07a' }); c.globalAlpha = 1;
     }
+  },
+  // Phönixfunke (Q19): schwebendes Glutlicht, Größe nach verbliebener Glut; flackert bei Treffern, flammt auf, wenn Diego ihn deckt
+  funkeMalen(time) {
+    const c = R.ctx, x = 232, y = 214 + Math.round(Math.sin(time * 2.4) * 3), F = this.F;
+    const hit = this.t - this.funkeHit < 0.8, flare = this.t - this.funkeFlare < 0.9;
+    const st = Math.max(0.15, this.visFunke / F.funkeMax), fl = hit ? 0.3 + 0.7 * Math.abs(Math.sin(this.t * 30)) : 1;
+    const r = (14 + 10 * st) * (flare ? 1.8 - (this.t - this.funkeFlare) : 1) * (0.94 + 0.06 * Math.sin(time * 11));
+    const gr = c.createRadialGradient(x, y, 0, x, y, r * 2.2);
+    gr.addColorStop(0, 'rgba(255,240,180,' + (0.9 * fl).toFixed(2) + ')'); gr.addColorStop(0.35, 'rgba(255,170,60,' + (0.55 * fl).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(255,120,40,0)');
+    c.fillStyle = gr; c.fillRect(x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4);
+    const p = Pen(c), k = Math.round(3 + 3 * st);
+    p.r(x - k, y - k, 2 * k, 2 * k, '#ffd36a'); p.r(x - k + 2, y - k + 2, 2 * k - 4, 2 * k - 4, '#fff6c8'); p.r(x - 1, y - k - 3, 2, 3, '#ffb040');
+    for (let i = 0; i < 4; i++) { const q = (time * 0.9 + i / 4) % 1; c.globalAlpha = (1 - q) * fl; c.fillStyle = i % 2 ? '#ffd36a' : '#ff8a2a'; c.fillRect(x - 6 + (i * 5) % 12 + Math.sin(q * 8 + i) * 3, y - q * 26, 2, 2); }
+    c.globalAlpha = 1;
+    // Glut des Funkens als kleine Flammen
+    for (let i = 0; i < F.funkeMax; i++) R.text('♦', x - (F.funkeMax - 1) * 6 + i * 12, y - 34, { size: 10, align: 'center', weight: 700, color: i < this.visFunke ? '#ffb040' : '#4a4058' });
+    R.text('Phönixfunke', x, y + 30, { size: 9, align: 'center', weight: 700, color: '#ffe9a8' });
   },
   sterne(x, y, time) {
     for (let i = 0; i < 3; i++) { const a = time * 3 + i * 2.09; R.text('★', x + Math.cos(a) * 12, y + Math.sin(a) * 3, { size: 9, align: 'center', color: '#ffe080', shadow: false }); }
@@ -612,7 +660,11 @@ const KB = {
     }
     if (e.fx === 'kakao_fertig') { const j = this.partyPos().find(q => q.k === (this.F.helfer || 'joern')); if (j) R.text('+' + e.kakaoPlus + (this.F.helfer === 'lotte' ? ' 🍵' : ' ☕'), j.x + 32, j.y - 90 - this.evT * 14, { size: 14, weight: 700, color: '#ffb060', align: 'center' }); }
     if (e.fx === 'kakao' && e.energie) R.text('+' + e.energie + ' ✦', ch.x + 66, ch.y - 80 - this.evT * 14, { size: 13, weight: 700, color: '#9cd8ff' });
-    if (e.fx === 'bellen') {
+    if (e.fx === 'funke_treffer') {
+      const P = this.foePos(e.von), t = Math.min(1, this.evT / 0.5);
+      for (let i = 0; i < 6; i++) { const q = Math.max(0, t - i * 0.06); c.fillStyle = i % 2 ? '#9cd8ff' : '#14162a'; c.fillRect(P.x + 20 + (232 - P.x - 20) * q, P.y - 40 + (214 - P.y + 40) * q + (i - 3) * 3, 4, 3); }
+    }
+    if (e.fx === 'bellen' || e.fx === 'decken' || e.fx === 'gedeckt') {
       const d = this.partyPos().find(q => q.k === 'diego');
       if (d) R.text('WUFF!', d.x + 46 + Math.sin(this.evT * 30) * 2, d.y - 62, { size: 14, weight: 700, color: '#fff2b0', align: 'center' });
     }

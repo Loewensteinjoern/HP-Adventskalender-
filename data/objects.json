@@ -1350,5 +1350,71 @@
   "h": 1,
   "up": 8,
   "solid": true
+ },
+ "goldfeder": {
+  "paint": "goldfeder",
+  "w": 1,
+  "h": 1,
+  "up": 16,
+  "solid": true,
+  "frames": 2,
+  "fps": 3,
+  "light": {
+   "x": 16,
+   "y": -4,
+   "r": 64,
+   "col": "255,210,120",
+   "stark": true
+  }
+ },
+ "phoenixnest": {
+  "paint": "phoenixnest",
+  "w": 2,
+  "h": 1,
+  "up": 12,
+  "solid": true,
+  "frames": 2,
+  "fps": 4,
+  "light": {
+   "x": 32,
+   "y": 6,
+   "r": 22,
+   "col": "170,210,255"
+  },
+  "lightV": {
+   "warm": {
+    "x": 32,
+    "y": 4,
+    "r": 50,
+    "col": "255,150,70"
+   },
+   "feder": {
+    "x": 32,
+    "y": 2,
+    "r": 64,
+    "col": "255,200,110",
+    "stark": true
+   },
+   "funke": {
+    "x": 32,
+    "y": -10,
+    "r": 96,
+    "col": "255,200,110",
+    "stark": true
+   }
+  }
+ },
+ "klangstein": {
+  "paint": "klangstein",
+  "w": 1,
+  "h": 1,
+  "up": 12,
+  "solid": true,
+  "light": {
+   "x": 16,
+   "y": 2,
+   "r": 34,
+   "col": "150,200,255"
+  }
  }
 }

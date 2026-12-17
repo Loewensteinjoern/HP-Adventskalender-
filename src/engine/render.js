@@ -232,7 +232,9 @@ const R = {
 
   // Dunkelheit mit ausgesparten Lichtern, dazu warmes Leuchten
   lights(G, m, objs, pp, time) {
-    const amb = m.ambient || {}, L = this.lctx, c = this.ctx;
+    // Abend/Nacht auf einer Karte nur unter Bedingungen (z. B. Spiegelsee am Abend von Q19): "ambientNacht" in der Karte
+    const an = m.ambientNacht && G.save && condsOk(m.ambientNacht.if, G.ctx()) ? m.ambientNacht : null;
+    const amb = an || m.ambient || {}, L = this.lctx, c = this.ctx;
     const srcs = [];
     objs.forEach(o => {
       const t = objType(o); if (!t.light) return;

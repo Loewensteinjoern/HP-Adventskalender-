@@ -1,5 +1,5 @@
 {
- "version": "0.22 · Woche 3 (Tag 18)",
+ "version": "0.23 · Woche 3 (Tag 19)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -269,6 +269,15 @@
     "quest:Q18",
     "!flag:q18_halle"
    ]
+  },
+  {
+   "szene": "q19_see",
+   "if": [
+    "map:spiegelsee",
+    "quest:Q19",
+    "flag:q19_abend",
+    "!flag:q19_see"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -292,7 +301,8 @@
   "haken_15": "Türchen 15 · Das Päckchen im Eis",
   "haken_16": "Türchen 16 · Die goldene Feder",
   "haken_17": "Türchen 17 · Der vierte Gang",
-  "haken_18": "Türchen 18 · Der gefrorene Tee"
+  "haken_18": "Türchen 18 · Der gefrorene Tee",
+  "haken_19": "Türchen 19 · Der Funke fliegt nach Norden"
  },
  "lotsen": [
   {
@@ -333,6 +343,13 @@
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q19",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q19_kampf"
+   ]
+  },
   {
    "szene": "nacht_q18",
    "if": [

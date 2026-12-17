@@ -1734,5 +1734,106 @@
   "weiter": {
    "dialog": "q18_orgel_weiter"
   }
+ },
+ "q19_sternenrechnung": {
+  "type": "zahlenschloss",
+  "titel": "Sternwalds Mondrechnung",
+  "einheit": "Rechnung",
+  "stellen": 3,
+  "schloesser": [
+   {
+    "text": "Die Mondscheibe im Fernrohr hat sieben Speichen und rückt bei jeder Drehung um eine weiter. Sternwald dreht 3 hoch 100 Mal. Auf welcher Speiche bleibt sie stehen? (Gesucht ist der Rest von 3^100 beim Teilen durch 7.)",
+    "code": 4,
+    "tipp": "Rechne die Reste der Potenzen: 3, 9 ≡ 2, 6, 4, 5, 1 – nach sechs Schritten wiederholt es sich. Was ist 100 modulo 6?"
+   },
+   {
+    "text": "Die Turmuhr der Sternwarte zeigt 9:20 Uhr. Wie groß ist der kleinere Winkel zwischen Stunden- und Minutenzeiger (in Grad)?",
+    "code": 160,
+    "tipp": "Der Minutenzeiger wandert 6° pro Minute, der Stundenzeiger 30° pro Stunde und dazu 0,5° pro Minute."
+   },
+   {
+    "text": "Die letzte Hüterin zündete in der ersten Adventsnacht 1 Kerze an, in der zweiten 2, in der dritten 3 – bis zur 24. Nacht. Wie viele Kerzen brannten insgesamt?",
+    "code": 300,
+    "tipp": "Gauß: 1 + 2 + … + n = n · (n + 1) / 2."
+   },
+   {
+    "text": "Ohne sein Feuer verliert ein Phönixfunke in jeder Nacht die Hälfte seiner Glut. Nach wie vielen Nächten ist zum ersten Mal weniger als ein Tausendstel übrig?",
+    "code": 10,
+    "tipp": "Gesucht ist das kleinste n mit (1/2)^n < 1/1000, also 2^n > 1000. Es gilt 2^10 = 1024."
+   },
+   {
+    "text": "Rund um das alte Nest liegen fünf Klangsteine. Wie viele verschiedene Rufe aus vier Tönen gibt es, wenn jeder Stein höchstens einmal erklingt und die Reihenfolge zählt?",
+    "code": 120,
+    "tipp": "Für den ersten Ton gibt es 5 Steine, für den zweiten noch 4 … – multipliziere."
+   },
+   {
+    "text": "Ein Funke steigt in der ersten Sekunde 1 Elle hoch, in jeder weiteren Sekunde halb so weit wie in der vorigen. Welcher Höhe (in Ellen) kommt er beliebig nahe, ohne sie je zu überschreiten?",
+    "code": 2,
+    "tipp": "Geometrische Reihe: 1 + 1/2 + 1/4 + … = 1 / (1 − q) mit q = 1/2."
+   }
+  ]
+ },
+ "q19_ruf": {
+  "notes": [
+   "A4",
+   "C5",
+   "D5",
+   "E5",
+   "G5"
+  ],
+  "win": {
+   "dialog": "q19_ruf_geschafft",
+   "set": [
+    "q19_ruf"
+   ],
+   "sound": "fund",
+   "szene": "q19_funke_szene"
+  },
+  "fail": {
+   "dialog": "q19_ruf_falsch",
+   "demo": "q19_ruf"
+  },
+  "failSound": "jaul",
+  "focus": [
+   7,
+   6
+  ],
+  "runden": [
+   [
+    5,
+    3,
+    4,
+    1
+   ],
+   [
+    5,
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    5,
+    3,
+    4,
+    1,
+    2,
+    4
+   ],
+   [
+    5,
+    3,
+    4,
+    1,
+    2,
+    4,
+    3,
+    1
+   ]
+  ],
+  "fertig": "q19_ruf",
+  "weiter": {
+   "dialog": "q19_ruf_weiter"
+  }
  }
 }

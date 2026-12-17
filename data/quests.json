@@ -771,5 +771,36 @@
     "text": "Bring Grete die Zutaten in die Teestube."
    }
   ]
+ },
+ "Q19": {
+  "day": 19,
+  "title": "Der Ruf des Phönix",
+  "steps": [
+   {
+    "flag": "q19_feder",
+    "text": "Die goldene Feder summt und leuchtet neben dem Kamin. Nimm sie an dich."
+   },
+   {
+    "flag": "q19_sternwald",
+    "text": "Pimpernell hat einen Zettel gebracht: Sternwald erwartet dich oben in der Sternwarte."
+   },
+   {
+    "flag": "q19_rechnung",
+    "text": "Rechne mit Sternwald am Fernrohr aus, wann der Mond im Spiegelsee steht (sechs Rechnungen)."
+   },
+   {
+    "flag": "q19_nest",
+    "text": "Geh im Mondlicht zum Spiegelsee. Das alte Nest ist vereist – mach es wieder warm."
+   },
+   {
+    "flag": "q19_ruf",
+    "text": "Leg die Feder ins Nest. Hör ihr zu und spiel ihren Ruf auf den fünf Klangsteinen nach (vier Durchgänge)."
+   },
+   {
+    "flag": "q19_kampf",
+    "text": "Frostschatten wollen den Funken! Wehr sie mit Luxa ab – und schleicht sich einer an, soll Diego den Funken decken."
+   }
+  ],
+  "haken": "haken_19"
  }
 }

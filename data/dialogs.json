@@ -8399,5 +8399,369 @@
    "",
    "Hinter dem Blumentopf glimmt ein Glutsplitter. Grete lacht: „Ach, den hab ich gesucht! Nimm ihn ruhig.“"
   ]
+ ],
+ "morgen_19_a": [
+  [
+   "",
+   "{tag}. Dezember. Noch bevor jemand wach ist, summt etwas im Gemeinschaftsraum – leise, wie ein Glas, über dessen Rand man streicht."
+  ],
+  [
+   "joern",
+   "Charly … hörst du das? Es kommt vom Kamin."
+  ]
+ ],
+ "morgen_19_b": [
+  [
+   "",
+   "Neben dem Kamin schwebt die goldene Feder, die Jörn aufgetaut hat. Sie leuchtet – und sie singt."
+  ],
+  [
+   "charly",
+   "Das ist … die Melodie vom Nordwind. Aus der Sternwarte!"
+  ],
+  [
+   "diego",
+   "*legt den Kopf schief und winselt leise*"
+  ]
+ ],
+ "morgen_19_c": [
+  [
+   "",
+   "Es klopft am Fenster. Pimpernell, die Federn noch voller Schnee, lässt einen gefalteten Zettel fallen."
+  ],
+  [
+   "",
+   "„Die Feder ruft nach ihrem Nest. Kommt zu mir in die Sternwarte – heute Nacht wird gerufen. Bringt Diego mit. – S.“"
+  ],
+  [
+   "joern",
+   "Heute Nacht … Sie meint den Phönix, oder?"
+  ]
+ ],
+ "q19_feder_nehmen": [
+  [
+   "",
+   "Charly schließt die Hand um die Feder. Sie ist warm wie ein Becher Kakao, und das Summen wird zu einem ruhigen Klang."
+  ],
+  [
+   "charly",
+   "Wir bringen dich nach Hause. Versprochen."
+  ]
+ ],
+ "q19_sternwald_a": [
+  [
+   "sternwald",
+   "Da seid ihr. Und die Feder singt, nicht wahr? Seit Mitternacht höre ich sie bis hier oben."
+  ],
+  [
+   "sternwald",
+   "Es ist die letzte Feder des alten Nests am Spiegelsee. Sie hat das Lied des Nordwinds gehört – euer Lied, Charly – und jetzt will sie es zurück zum Nest tragen."
+  ],
+  [
+   "charly",
+   "Heißt das, wir können den Phönix rufen? Jetzt schon?"
+  ],
+  [
+   "sternwald",
+   "Rufen, ja. Ob er kommt …"
+  ],
+  [
+   "sternwald",
+   "Die Hüterinnen riefen nur in einer Nacht, in der der Mond genau im Spiegelsee steht. Dann wirft das Eis sein Licht zurück in den Himmel, und ein Ruf trägt weiter als sonst."
+  ],
+  [
+   "sternwald",
+   "Ich habe die Rechnung am Fernrohr angefangen und bin hängen geblieben – meine Augen sind nicht mehr die jüngsten. Rechnest du mit mir zu Ende?"
+  ]
+ ],
+ "q19_sternwald_ohne": [
+  [
+   "sternwald",
+   "Charly! Hast du die Feder? Hol sie zuerst – ohne sie hat das alles keinen Sinn."
+  ]
+ ],
+ "q19_sternwald_erinnerung": [
+  [
+   "sternwald",
+   "Das Fernrohr dort drüben. Sechs Rechnungen, dann wissen wir, ob es heute Nacht ist."
+  ]
+ ],
+ "q19_rechnung_frage": [
+  [
+   "",
+   "Am Fernrohr hängt ein Zettel in Sternwalds feiner Schrift. Sechs Rechnungen, eine schwieriger als die andere."
+  ],
+  [
+   "sternwald",
+   "Ich halte das Fernrohr ruhig. Du drehst die Räder."
+  ]
+ ],
+ "q19_rechnung_auf": [
+  [
+   "",
+   "Das letzte Rad rastet ein. Im Fernrohr schiebt sich die Mondscheibe langsam über den Spiegelsee."
+  ],
+  [
+   "sternwald",
+   "Heute. Kurz vor Mitternacht steht er genau im See. Wir haben es geschafft."
+  ]
+ ],
+ "q19_abend_a": [
+  [
+   "sternwald",
+   "Geht schon voraus, solange der Weg noch hell ist. Ich komme nach – ich muss nur meinen Schal finden."
+  ],
+  [
+   "joern",
+   "Und warmen Kakao einpacken. Viel warmen Kakao."
+  ]
+ ],
+ "q19_abend_b": [
+  [
+   "",
+   "Draußen hinter den Fenstern sinkt die Dämmerung über das Schloss. Der blaue Schnee fällt lautlos, und über dem Raunwald geht der Mond auf."
+  ]
+ ],
+ "q19_sternwald_see": [
+  [
+   "sternwald",
+   "Das Nest liegt dort auf dem Eis. Sieh es dir an."
+  ]
+ ],
+ "q19_sternwald_ruf": [
+  [
+   "sternwald",
+   "Leg die Feder hinein. Sie singt dir den Ruf vor – Stück für Stück, immer ein wenig mehr."
+  ]
+ ],
+ "q19_sternwald_kampf": [
+  [
+   "sternwald",
+   "Halt sie vom Funken fern!"
+  ]
+ ],
+ "q19_sternwald_danach": [
+  [
+   "sternwald",
+   "Er schläft. Meine Kuppel hält bis zum Morgen. Geht ins Warme, ihr beiden – ihr drei."
+  ]
+ ],
+ "q19_see_a": [
+  [
+   "",
+   "Der Spiegelsee liegt still unter dem Mond. Sternwald wartet schon am Ufer, den Schal bis zur Nase gezogen. In der Mitte des Sees ragt ein Ring aus alten, dunklen Zweigen aus dem Eis."
+  ],
+  [
+   "sternwald",
+   "Das alte Nest. Seit dreihundert Wintern hat hier kein Feuer mehr gebrannt."
+  ],
+  [
+   "sternwald",
+   "Es ist ganz zugefroren. In ein kaltes Nest kommt kein Phönix, Charly."
+  ]
+ ],
+ "q19_nest_eis": [
+  [
+   "",
+   "Das alte Phönixnest, dick mit Eis überzogen. Darunter liegen die Zweige wie schlafend."
+  ]
+ ],
+ "q19_nest_eis_frueh": [
+  [
+   "",
+   "Ein alter Ring aus dunklen Zweigen, dick vereist. Sternwald hat gesagt, heute Nacht soll hier gerufen werden."
+  ]
+ ],
+ "q19_nest_hinweis": [
+  [
+   "",
+   "Das Eis liegt dick auf den Zweigen. Mit einem Zauber, der wärmt, könnte es schmelzen."
+  ]
+ ],
+ "q19_nest_a": [
+  [
+   "",
+   "Das Eis knackt und zischt. Wasser rinnt in kleinen Bächen über die Zweige, und darunter glimmt etwas – ganz schwach, wie Glut unter Asche."
+  ],
+  [
+   "sternwald",
+   "Es hat nie ganz aufgehört zu glühen. Dreihundert Jahre lang."
+  ]
+ ],
+ "q19_feder_legen": [
+  [
+   "",
+   "Charly legt die goldene Feder in die Mitte des Nests. Die Glut darunter leuchtet auf, und die Feder beginnt zu singen."
+  ],
+  [
+   "sternwald",
+   "Hör genau hin. Dann spiel es auf den Klangsteinen nach."
+  ]
+ ],
+ "q19_feder_singt": [
+  [
+   "",
+   "Die Feder im Nest singt ihren Ruf noch einmal."
+  ]
+ ],
+ "q19_stein_still": [
+  [
+   "",
+   "Ein glatter Stein aus Eis mit einer eingeritzten Rune. Wenn man ihn berührt, klingt er wie eine Glocke."
+  ]
+ ],
+ "q19_ruf_falsch": [
+  [
+   "",
+   "Der Ton zerspringt im kalten Wind. Die Feder flackert – und singt den Ruf geduldig noch einmal."
+  ]
+ ],
+ "q19_ruf_weiter": [
+  [
+   "",
+   "Die Feder leuchtet heller. Sie singt weiter – ein Stück länger als eben."
+  ]
+ ],
+ "q19_ruf_geschafft": [
+  [
+   "",
+   "Der letzte Ton hallt über das Eis, weit hinaus über den See, bis zu den Bergen im Norden."
+  ]
+ ],
+ "q19_funke_a": [
+  [
+   "",
+   "Die Feder glüht auf und löst sich in Licht auf. Aus der Glut im Nest steigt etwas empor: ein Funke, kaum größer als eine Kerzenflamme."
+  ],
+  [
+   "charly",
+   "Ist er das? Ist das … der Phönix?"
+  ],
+  [
+   "sternwald",
+   "Was von ihm übrig ist. Er ist so schwach, Charly. Ohne sein Feuer ist er nur ein Funke."
+  ]
+ ],
+ "q19_funke_b": [
+  [
+   "",
+   "Ein kalter Wind fegt über das Eis. Aus dem Dunkel am Ufer lösen sich Schatten und gleiten lautlos näher."
+  ],
+  [
+   "diego",
+   "Grrrrr …"
+  ],
+  [
+   "joern",
+   "Frostschatten! Sie wollen den Funken!"
+  ]
+ ],
+ "q19_funke_c": [
+  [
+   "sternwald",
+   "Charly, Luxa! Licht vertreibt sie."
+  ],
+  [
+   "joern",
+   "Und Diego – wenn sich einer an den Funken heranschleicht, stell dich davor! Der Funke flammt hinter dir auf und blendet ihn."
+  ],
+  [
+   "diego",
+   "Wuff!"
+  ]
+ ],
+ "q19_niederlage_a": [
+  [
+   "",
+   "Als Charly die Augen öffnet, wölbt sich eine goldene Kuppel über das Nest. Sternwald hält sie mit ausgestrecktem Stab – ihre Hand zittert."
+  ],
+  [
+   "sternwald",
+   "Ich halte sie nicht lange. Der Funke lebt noch. Versuch es noch einmal!"
+  ],
+  [
+   "joern",
+   "Pass auf, wenn sich einer anschleicht – dann muss Diego decken!"
+  ]
+ ],
+ "q19_niederlage_kurz": [
+  [
+   "sternwald",
+   "Der Funke lebt noch. Noch einmal, Charly!"
+  ]
+ ],
+ "q19_sieg_a": [
+  [
+   "",
+   "Der letzte Schatten zerfasert im Mondlicht. Der Funke zittert – dann leuchtet er auf, heller als vorher, und schwebt dicht an Diegos Nase vorbei."
+  ],
+  [
+   "diego",
+   "*niest*"
+  ],
+  [
+   "charly",
+   "Er … er bedankt sich bei dir, Diego!"
+  ]
+ ],
+ "q19_sieg_b": [
+  [
+   "sternwald",
+   "Er ist schwach. Er braucht sein Feuer zurück – das Feuer, das Raureif ihm vor langer Zeit genommen hat."
+  ],
+  [
+   "sternwald",
+   "Heute Nacht bleibt er hier. Ich lege eine Kuppel um das Nest, bis es Morgen wird."
+  ]
+ ],
+ "q19_sieg_c": [
+  [
+   "",
+   "Eine goldene Kuppel wölbt sich über das Nest. Darunter sinkt der Funke in die Glut und leuchtet ruhig wie ein Herzschlag."
+  ]
+ ],
+ "q19_nest_funke": [
+  [
+   "",
+   "Unter Sternwalds Kuppel glimmt der Funke im Nest, ruhig und warm."
+  ]
+ ],
+ "q19_nest_leer": [
+  [
+   "",
+   "Das alte Nest. Die Glut ist erloschen – nur eine kleine goldene Daune liegt noch zwischen den Zweigen."
+  ]
+ ],
+ "nacht_q19_a": [
+  [
+   "",
+   "Zurück am Kamin. Diego rollt sich so dicht ans Feuer, dass seine Pfoten fast die Glut berühren, und schnauft zufrieden."
+  ],
+  [
+   "joern",
+   "Ein Phönix. Ein echter Phönix … Und Diego hat ihn beschützt."
+  ]
+ ],
+ "nacht_q19_b": [
+  [
+   "charly",
+   "Er war so klein, Jörn. Was, wenn er das nicht schafft?"
+  ],
+  [
+   "joern",
+   "Dann helfen wir ihm. Wir sind doch schon so weit gekommen."
+  ]
+ ],
+ "haken_19_a": [
+  [
+   "",
+   "Mitternacht am Spiegelsee. Der Mond steht genau im Eis. Unter der goldenen Kuppel flackert der Funke unruhig."
+  ]
+ ],
+ "haken_19_b": [
+  [
+   "",
+   "Der Funke steigt auf, schlüpft durch die Kuppel wie durch Nebel und fliegt davon – nach Norden, über den Raunwald, zu den Ruinen."
+  ]
  ]
 }

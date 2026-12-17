@@ -613,6 +613,24 @@
    "if": [
     "flag:q17_gang_1"
    ]
+  },
+  {
+   "type": "goldfeder",
+   "x": 16,
+   "y": 3,
+   "if": [
+    "quest:Q19",
+    "!flag:q19_feder"
+   ],
+   "talk": [
+    {
+     "dialog": "q19_feder_nehmen",
+     "set": [
+      "q19_feder"
+     ],
+     "sound": "fund"
+    }
+   ]
   }
  ],
  "npcs": [

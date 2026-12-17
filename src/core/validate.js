@@ -219,7 +219,8 @@ function validateData() {
       if (!Array.isArray(P.schloesser) || P.schloesser.length < 2) return E('Rätsel ' + id + ': zu wenige Zahlenschlösser');
       const codes = P.schloesser.map(s => s.code);
       if (new Set(codes).size !== codes.length) E('Rätsel ' + id + ': Codes doppelt');
-      P.schloesser.forEach((s, i) => { if (!s.text || !s.tipp || !(s.code >= 0 && s.code <= 99) || s.code !== Math.round(s.code)) E('Rätsel ' + id + ' Schloss ' + (i + 1) + ': Aufgabe, Tipp oder Code ungültig (0–99)'); });
+      const hoch = Math.pow(10, P.stellen || 2) - 1;
+      P.schloesser.forEach((s, i) => { if (!s.text || !s.tipp || !(s.code >= 0 && s.code <= hoch) || s.code !== Math.round(s.code)) E('Rätsel ' + id + ' Schloss ' + (i + 1) + ': Aufgabe, Tipp oder Code ungültig (0–' + hoch + ')'); });
       return;
     }
     if (P.type === 'schlange') {

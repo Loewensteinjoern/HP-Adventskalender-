@@ -19,6 +19,7 @@
 //                             schrift (text im Raureif), auge (blinzelndes Frostauge an x,y, öffnet und schließt sich einmal),
 //                             gesicht (Raureifs Gesicht/Augen blitzen kurz an fester Stelle x,y auf und verblassen
 //                             wieder – z. B. unter einer gemalten Krone, die selbst nicht huscht wie bei schatten)
+//   fx funkenflug: der Phönixfunke fliegt wie klirr von x,y nach x2,y2 (Q19-Haken)
 //   fx klirr: Klirr fliegt von x,y nach x2,y2 (Bogen hoch:Kacheln), funkelnde Reifspur; kuppel: Custodia-Schutzkuppel
 //             wächst über x,y (w Kacheln breit); licht: greller Lichtblitz an x,y (Lichtfalle)
 //   gehe: {map, x, y, dir, nurWennWoanders}   Charly wechselt die Karte (mit Abblende)
@@ -158,6 +159,7 @@ const SZ = {
       if (f.art === 'eiswind') for (let i = 0; i < 4; i++) R.parts.push({ x: R.cam.x - 10, y: R.cam.y + Math.random() * VIEW_H, vx: 200 + Math.random() * 160, vy: (Math.random() - 0.3) * 30, life: 3, t: 0, col: pickOne(['#cfe8ff', '#eef8ff', '#9ad0ff']), mid: G.mapId, streak: true });
       if (f.art === 'hauch') { const k = clamp((G.time - f.t0) / (f.bis - f.t0), 0, 1), hx = (f.x + (f.x2 - f.x) * k) * TILE + 16, hy = (f.y + (f.y2 - f.y) * k) * TILE + 16;
         for (let i = 0; i < 3; i++) R.parts.push({ x: hx + (Math.random() - 0.5) * 18, y: hy + (Math.random() - 0.5) * 18, vx: (Math.random() - 0.5) * 12, vy: -6 - Math.random() * 8, life: 1.4, t: 0, col: pickOne(['#cfe8ff', '#eef8ff', '#9ad0ff']), mid: G.mapId, soft: 1 }); }
+      if (f.art === 'funkenflug') { const q = this.klirrPos(f, G.time); for (let i = 0; i < 2; i++) R.parts.push({ x: q.x + (Math.random() - 0.5) * 8, y: q.y + (Math.random() - 0.5) * 8, vx: (Math.random() - 0.5) * 20, vy: 10 + Math.random() * 20, life: 0.8, t: 0, col: pickOne(['#ffd36a', '#ff8a2a', '#fff2b0']), mid: G.mapId, big: true }); }
       if (f.art === 'klirr') { const q = this.klirrPos(f, G.time); if (Math.random() < 0.8) R.parts.push({ x: q.x + (Math.random() - 0.5) * 10, y: q.y + 8 + Math.random() * 8, vx: (Math.random() - 0.5) * 14, vy: 6 + Math.random() * 10, life: 0.9, t: 0, col: pickOne(['#eaf8ff', '#9ad0ff', '#ffffff']), mid: G.mapId }); }
       if (f.art === 'kuppel' && Math.random() < 0.6) R.parts.push({ x: X + (Math.random() - 0.5) * W, y: Y + 10 - Math.random() * 40, vx: (Math.random() - 0.5) * 8, vy: -10 - Math.random() * 14, life: 1.1, t: 0, col: pickOne(['#ffe38a', '#fff6c8', '#ffd36a']), mid: G.mapId, big: true });
       if (f.art === 'frost' && Math.random() < 0.5) R.parts.push({ x: X + (Math.random() - 0.5) * W, y: Y + (Math.random() - 0.5) * 30, vx: (Math.random() - 0.5) * 6, vy: -4, life: 1.6, t: 0, col: '#cfe8ff', mid: G.mapId, soft: 1 });
@@ -259,6 +261,13 @@ const SZ = {
       if (f.art !== 'klirr' || f.mid !== G.mapId) return;
       const q = this.klirrPos(f, time), dir = f.x2 === undefined || f.x2 === f.x ? 'down' : f.x2 > f.x ? 'right' : 'left';
       c.globalAlpha = 0.95; c.drawImage(SPR.get('klirr', dir, Math.floor(time * 6) % 2), Math.round(q.x - 16 - R.cam.x), Math.round(q.y - 24 - R.cam.y)); c.globalAlpha = 1;
+    });
+    // Phönixfunke fliegt davon (Haken 19): goldenes Glutlicht auf derselben Bogenbahn wie Klirr, mit Funkenschweif
+    this.fxList.forEach(f => {
+      if (f.art !== 'funkenflug' || f.mid !== G.mapId) return;
+      const q = this.klirrPos(f, time), x = Math.round(q.x - R.cam.x), y = Math.round(q.y - R.cam.y);
+      const g = c.createRadialGradient(x, y, 0, x, y, 26); g.addColorStop(0, 'rgba(255,240,180,0.95)'); g.addColorStop(0.4, 'rgba(255,170,60,0.5)'); g.addColorStop(1, 'rgba(255,120,40,0)');
+      c.fillStyle = g; c.fillRect(x - 26, y - 26, 52, 52); c.fillStyle = '#fff6c8'; c.fillRect(x - 2, y - 2, 4, 4);
     });
     // Custodia-Kuppel: wächst aus dem Boden, schimmert golden, Runen wandern über den Rand
     this.fxList.forEach(f => {

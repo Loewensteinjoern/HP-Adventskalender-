@@ -125,6 +125,8 @@ const spiel = (g, klug, stufe) => {
     n++; const t = C.kampfLebend(f)[0]; let a;
     if (f.waerme <= 4 && kann(f, 'kakao')) a = { art: 'kakao' };
     else if (f.kakao === 0 && kann(f, 'kochen')) a = { art: 'kochen' };
+    // klug: schleicht ein Schatten zum Phönixfunken (Q19), deckt Diego ihn
+    else if (klug && f.lauer >= 0 && !f.gedeckt && kann(f, 'decken')) a = { art: 'decken' };
     else if (f.eingefroren) a = { art: 'bellen', ziel: t.nr };
     // klug: gegen starke Frostschatten zuerst Custodias Kuppel (Q18), dann die Schwäche
     else if (klug && kann(f, 'zaubern') && !f.kuppel && C.kampfLebend(f).some(e => D.kampf.gegner[e.id].custodia)) a = { art: 'zauber', z: 'custodia', ziel: t.nr };
@@ -360,7 +362,8 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(v.az === H.AZ_MAX && v.alt === H.ALT_MAX, 'Fernrohr: Schwenken bleibt im erlaubten Bereich');
   ok(/Nordosten/.test(C.himmelRichtung(45, 40)) && /hoch oben/.test(C.himmelRichtung(0, 70)), 'Fernrohr: Tipps nennen Himmelsrichtung und Höhe');
   const fr = D.maps.sternwarte.objects.find(o => o.type === 'fernrohr');
-  ok(C.condsOk(fr.talk[0].if, { flags: { q12_lied: true }, day: 12, done: ['Q12'], followers: [], glut: 0, map: 'sternwarte' }) && !C.condsOk(fr.talk[0].if, { flags: {}, day: 12, done: [], followers: [], glut: 0, map: 'sternwarte' }), 'Fernrohr: Die Sternkarte gibt es erst nach dem Lied des Nordwinds');
+  const frK = fr.talk.find(t => t.minigame && t.minigame.raetsel === 'sternbilder');
+  ok(C.condsOk(frK.if, { flags: { q12_lied: true }, day: 12, done: ['Q12'], followers: [], glut: 0, map: 'sternwarte' }) && !C.condsOk(frK.if, { flags: {}, day: 12, done: [], followers: [], glut: 0, map: 'sternwarte' }), 'Fernrohr: Die Sternkarte gibt es erst nach dem Lied des Nordwinds');
   ok(D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.licht) && D.szenen.haken_12.some(st => st.fernrohr && st.fernrohr.an === true), 'Haken 12: zoomt ins Fernrohr und zeigt das blaue Licht in der Ruine');
 }
 
@@ -482,7 +485,41 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(pf.join() === '1,2,3,4,5', 'Q18 Eisorgel: jede der fünf Pfeifen steht in der Halle');
   ok(C.naechsterRaum('gemeinschaftsraum', 'schneeweiler') && ['seeweg', 'dorfweg', 'schneeweiler'].every(id => D.karte.orte[id]), 'Q18: Mailo findet den Weg vom Gemeinschaftsraum nach Schneeweiler');
   ok(D.maps.seeweg.objects.some(o => o.x === 1 && o.y === 6 && (o.if || []).indexOf('day<18') >= 0 && D.objects[o.type].solid), 'Q18: Der Dorfweg ist vor Tag 18 zugeschneit');
-  ok(D.welt.naechte[0].szene === 'nacht_q18', 'Q18: Eigene Nachtszene steht vor nacht_q08 (Mailo läuft heute mit)');
+  ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q18') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q08'), 'Q18: Eigene Nachtszene steht vor nacht_q08 (Mailo läuft heute mit)');
+}
+// --- Q19 (Der Ruf des Phönix) ---
+{ const P = D.puzzles.q19_sternenrechnung, c = P.schloesser.map(x => x.code);
+  let n = 0; while (Math.pow(2, n) <= 1000) n++;
+  let h = 0, sch = 1; for (let i = 0; i < 200; i++) { h += sch; sch /= 2; }
+  const winkel = (st, mi) => { const d = Math.abs((st % 12) * 30 + mi * 0.5 - mi * 6) % 360; return Math.min(d, 360 - d); };
+  const soll = [Number(3n ** 100n % 7n), winkel(9, 20), 24 * 25 / 2, n, 5 * 4 * 3 * 2, Math.round(h)];
+  ok(P.stellen === 3 && P.schloesser.length >= 6 && soll.every((v, i) => v === c[i]), 'Q19 Mondrechnung: sechs Aufgaben, Lösungen nachgerechnet (' + soll.join(', ') + ')');
+  ok(P.schloesser.every(x => x.tipp) && c.every(x => x <= 999), 'Q19 Mondrechnung: jede Aufgabe hat einen Tipp, Codes passen auf drei Räder');
+  const R = D.puzzles.q19_ruf, L = R.runden.map(r => r.length);
+  ok(L.join() === '4,5,6,8' && R.runden.some(r => new Set(r).size < r.length) && R.runden[3].join() === D.puzzles.q12_lied.runden[3].join(), 'Q19 Ruf: Durchgänge 4/5/6/8, Töne wiederholen sich, letzter Durchgang ist die Melodie des Nordwinds (Q12)');
+  ok(D.maps.spiegelsee.objects.filter(o => o.seq === 'q19_ruf').map(o => o.seqVal).sort().join() === '1,2,3,4,5', 'Q19 Ruf: fünf Klangsteine am See');
+  // Kampf: Diego deckt den Funken
+  const G = D.kampf.gruppen.q19_funke;
+  ok(G.funke > 0 && G.gegner.every(g => D.kampf.gegner[g].schwaeche === 'luxa') && D.zauber.luxa.tag <= 19, 'Q19: Frostschatten am Funken – Schwäche Luxa');
+  let F = C.kampfNeu('q19_funke', { zauber: ['luxa'] });
+  ok(C.kampfAktionen(F).some(a => a.art === 'decken' && a.ok) && !C.kampfAktionen(F).some(a => a.art === 'flucht'), 'Q19: Diego kann den Funken decken, kein Zurückziehen');
+  F.lauer = 0; C.kampfZug(F, { art: 'schneeball', ziel: 1 }, nie);
+  ok(F.funke === G.funke - 1, 'Q19: Ungedeckt verliert der Funke Glut, wenn der Schleicher angreift');
+  F = C.kampfNeu('q19_funke', { zauber: ['luxa'] }); F.lauer = 0; const k0 = F.gegner[0].kraft;
+  C.kampfZug(F, { art: 'decken' }, nie);
+  ok(F.funke === G.funke && F.gegner[0].kraft < k0 && !F.gedeckt, 'Q19: Gedeckt prallt der Schatten an Diego ab und wird vom Funken geblendet');
+  F = C.kampfNeu('q19_funke', { zauber: ['luxa'] }); F.funke = 1; F.lauer = 0; C.kampfZug(F, { art: 'schneeball', ziel: 1 }, nie);
+  ok(F.ende === 'funke', 'Q19: Erlischt der Funke, endet der Kampf (danach Neuversuch am See)');
+  let naiv = 0;
+  for (let i = 0; i < 400; i++) { const f = C.kampfNeu('q19_funke', { zauber: ['luxa'] }); let m = 0;
+    while (!f.ende && m++ < 60) { const t = C.kampfLebend(f)[0];
+      C.kampfZug(f, f.waerme <= 4 && kann(f, 'kakao') ? { art: 'kakao' } : f.kakao === 0 && kann(f, 'kochen') ? { art: 'kochen' } : f.eingefroren ? { art: 'bellen', ziel: t.nr } : kann(f, 'zaubern') ? { art: 'zauber', z: 'luxa', ziel: t.nr } : kann(f, 'kakao') ? { art: 'kakao' } : { art: 'schneeball', ziel: t.nr }, rnd); }
+    if (f.ende === 'funke') naiv++; }
+  ok(naiv >= 40, 'Q19: Wer den Funken nie deckt, verliert ihn spürbar oft (' + naiv + '/400)');
+  const nt = D.maps.spiegelsee.npcs.find(x => x.kampf && x.kampf.gruppe === 'q19_funke');
+  ok(nt && nt.kampf.niederlage && nt.kampf.niederlage.ort.map === 'spiegelsee', 'Q19: Niederlage führt zurück an den See (kein Game Over)');
+  ok(D.welt.naechte[0].szene === 'nacht_q19', 'Q19: Eigene Nachtszene steht vorn');
+  ok(D.maps.spiegelsee.ambientNacht && D.maps.seeweg.ambientNacht, 'Q19: Spiegelsee und Seeweg werden am Abend dunkel');
 }
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));

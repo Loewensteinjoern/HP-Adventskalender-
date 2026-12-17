@@ -43,6 +43,8 @@ function kampfNeu(gruppeId, opt) {
     kakao: clamp(isNum(opt.kakao) ? opt.kakao : KAKAO_START, 0, KAKAO_MAX),
     kochen: 0, eingefroren: false, mut: 0, kuppel: 0, runde: 1, ende: null, kraft: opt.kraft || 0,
     zauber: opt.zauber || [], diego: opt.diego !== false, joern: opt.joern !== false, helfer: opt.helfer || 'joern',
+    // Phönixfunke (Q19): Schatten schleichen zum Funken (lauer = Gegner-Nr.), Diego kann ihn decken
+    funke: g.funke || 0, funkeMax: g.funke || 0, lauer: -1, gedeckt: false,
   };
 }
 // Wer Charly im Kampf hilft (sonst Jörn): in der Frostnacht Lotte mit Kräutertee statt Kakao
@@ -66,7 +68,9 @@ function kampfAktionen(F) {
     a.push({ art: 'mut', label: 'Mut zusprechen', wer: h, ok: !F.kochen && F.energie > 0, warum: F.kochen ? tx('warum_kocht') : tx('warum_mut') });
   }
   if (F.diego) a.push({ art: 'bellen', label: 'Bellen', wer: 'diego', ok: true }, { art: 'schnueffeln', label: 'Schnüffeln', wer: 'diego', ok: true });
-  a.push({ art: 'flucht', label: 'Zurückziehen', wer: 'charly', ok: F.flucht, warum: T.keine_flucht });
+  // Beim Phönixfunken (Q19) gibt es kein Zurück – statt „Zurückziehen“ deckt Diego den Funken
+  if (F.funkeMax) a.push({ art: 'decken', label: 'Funken decken', wer: 'diego', ok: F.diego && F.funke > 0, warum: T.warum_decken || '' });
+  else a.push({ art: 'flucht', label: 'Zurückziehen', wer: 'charly', ok: F.flucht, warum: T.keine_flucht });
   return a;
 }
 // Braucht die Aktion ein Ziel?
@@ -149,17 +153,39 @@ function kampfZug(F, akt, rnd) {
       });
       break;
     }
+    case 'decken': F.gedeckt = true; ev.push({ wer: 'diego', text: K.texte.decken, fx: 'decken' }); break;
     case 'flucht': F.ende = 'flucht'; ev.push({ wer: '', text: kampfText(F, 'flucht'), fx: 'flucht' }); return ev;
     default: return ev;
   }
   F.eingefroren = false;
   if (!kampfLebend(F).length) { F.ende = 'sieg'; kochFertig(F, ev, true); return ev; }
-  // Gegner sind dran
+  // Gegner sind dran (ein besiegter Schleicher bedroht den Funken nicht mehr)
+  if (F.lauer >= 0 && !(F.gegner[F.lauer].kraft > 0)) F.lauer = -1;
   kampfLebend(F).forEach(e => {
     if (F.ende) return;
     const T = K.gegner[e.id];
-    if (e.aus > 0) { e.aus--; e.immun = true; ev.push({ wer: '', text: fill(T.aussetzen, e), fx: 'aus', ziel: e.nr }); return; }
+    if (e.aus > 0) {
+      e.aus--; e.immun = true; ev.push({ wer: '', text: fill(T.aussetzen, e), fx: 'aus', ziel: e.nr });
+      if (F.lauer === e.nr) { F.lauer = -1; ev.push({ wer: '', text: fill(K.texte.lauer_weg, e), fx: 'lauer_weg', ziel: e.nr }); }
+      return;
+    }
     e.immun = false;
+    // Phönixfunke (Q19): Wer zum Funken geschlichen ist, greift jetzt ihn an statt Charly
+    if (F.funkeMax && F.lauer === e.nr) {
+      F.lauer = -1;
+      if (F.gedeckt) {
+        // Diego steht im Weg, der Funke flammt hinter ihm auf und blendet den Schatten
+        ev.push({ wer: 'diego', text: fill(K.texte.funke_gedeckt, e), fx: 'gedeckt', von: e.nr });
+        const bl = Math.min(e.kraft, R.zauberSchaden); e.kraft -= bl;
+        ev.push({ wer: '', text: fill(K.texte.funke_blendet, e), fx: 'geblendet', ziel: e.nr, dmg: bl });
+        if (e.kraft <= 0) ev.push({ wer: '', text: fill(T.besiegt, e), fx: 'weg', ziel: e.nr });
+      } else {
+        F.funke = Math.max(0, F.funke - 1);
+        ev.push({ wer: '', text: fill(K.texte.funke_treffer, e), fx: 'funke_treffer', von: e.nr, funke: F.funke });
+        if (F.funke <= 0) { F.ende = 'funke'; ev.push({ wer: '', text: K.texte.funke_aus, fx: 'kalt' }); }
+      }
+      return;
+    }
     // Langsame Gegner (Eisgolem) holen in jeder ungeraden Runde nur aus und schlagen erst in der nächsten zu
     if (T.langsam && F.runde % 2 === 1) { ev.push({ wer: '', text: fill(T.ausholen, e), fx: 'aus', ziel: e.nr }); return; }
     // Frost-Angriff: Charly friert fest und muss eine Runde aussetzen
@@ -182,6 +208,17 @@ function kampfZug(F, akt, rnd) {
     if (F.waerme <= 0) { F.ende = 'kalt'; ev.push({ wer: '', text: K.texte.erfroren, fx: 'kalt' }); }
   });
   if (F.mut > 0) F.mut--;
+  F.gedeckt = false;
+  // Der aufflammende Funke kann den letzten Schatten vertreiben
+  if (!F.ende && !kampfLebend(F).length) { F.ende = 'sieg'; kochFertig(F, ev, true); F.runde++; return ev; }
+  // Nach dem Gegnerzug schleicht oft ein neuer Schatten zum Funken – eine Runde Vorwarnung
+  if (F.funkeMax && !F.ende && F.lauer < 0) {
+    const L = kampfLebend(F).filter(e => !e.aus);
+    if (L.length && rnd() < (K.gruppen[F.gruppe].lauern || 0.6)) {
+      const e = L[Math.floor(rnd() * L.length) % L.length]; F.lauer = e.nr;
+      ev.push({ wer: '', text: fill(K.texte.lauer, e), fx: 'lauer', ziel: e.nr });
+    }
+  }
   if (!F.ende) kochFertig(F, ev, false);
   F.runde++;
   return ev;

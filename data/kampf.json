@@ -45,7 +45,15 @@
   "warum_voll_lotte": "Lotte hat schon genug Tee dabei.",
   "warum_mut_lotte": "Charly hat keine Energie mehr – Mut geht erst wieder nach einem Tee.",
   "kuppel": "Eine goldene Kuppel wölbt sich über Charly, Jörn und Diego – die Kälte der Schatten prallt daran ab.",
-  "kuppel_haelt": "Die goldene Kuppel fängt den halben Frost ab – und keine Wärme entkommt."
+  "kuppel_haelt": "Die goldene Kuppel fängt den halben Frost ab – und keine Wärme entkommt.",
+  "decken": "Diego springt vor den Funken, stemmt die Pfoten in den Schnee und sträubt das Fell. Hier kommt keiner vorbei!",
+  "warum_decken": "Diego ist nicht dabei.",
+  "lauer": "{name} löst sich lautlos von den anderen und gleitet auf den Funken zu! (Nächste Runde greift er ihn an.)",
+  "lauer_weg": "{name} hat den Funken aus den Augen verloren.",
+  "funke_gedeckt": "{name} stürzt sich auf den Funken – doch Diego steht im Weg und knurrt ihn an!",
+  "funke_blendet": "Hinter Diego flammt der Funke golden auf. {name} weicht geblendet zurück!",
+  "funke_treffer": "{name} legt sich wie ein kalter Mantel über den Funken. Er flackert und wird schwächer!",
+  "funke_aus": "Der Funke ist nur noch ein winziges Glimmen … gleich erlischt er!"
  },
  "gegner": {
   "schneepixie": {
@@ -633,6 +641,16 @@
     "frostschatten",
     "frostschatten"
    ]
+  },
+  "q19_funke": {
+   "gegner": [
+    "frostschatten",
+    "frostschatten"
+   ],
+   "flucht": false,
+   "funke": 3,
+   "lauern": 0.75,
+   "kulisse": "see"
   }
  }
 }
