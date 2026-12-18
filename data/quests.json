@@ -793,8 +793,12 @@
     "text": "Geh im Mondlicht zum Spiegelsee. Das alte Nest ist vereist – mach es wieder warm."
    },
    {
-    "flag": "q19_ruf",
-    "text": "Leg die Feder ins Nest. Hör ihr zu und spiel ihren Ruf auf den fünf Klangsteinen nach (vier Durchgänge)."
+    "flag": "q19_funke_weg",
+    "text": "Leg die goldene Feder ins warme Nest und hör ihr zu."
+   },
+   {
+    "flag": "q19_flug",
+    "text": "Frostschatten tragen den Funken nach Norden! Schnapp dir den Besen am Ufer und flieg hinterher (drei Abschnitte)."
    },
    {
     "flag": "q19_kampf",
@@ -802,5 +806,28 @@
    }
   ],
   "haken": "haken_19"
+ },
+ "N12": {
+  "day": 19,
+  "neben": true,
+  "title": "Eisstock am Spiegelsee",
+  "steps": [
+   {
+    "flag": "n12_auftrag",
+    "text": "Moosbrunn in der Wildhüterhütte hat eine Idee für Diego."
+   },
+   {
+    "flags": [
+     "n12_stoecke",
+     "n12_daube",
+     "n12_besen"
+    ],
+    "text": "Such die Eisstöcke (Innenhof), die Daube (Vorhalle) und Moosbrunns Kehrbesen (Seeweg) ({n}/3)."
+   },
+   {
+    "flag": "n12_fertig",
+    "text": "Moosbrunn und Mailo warten am Spiegelsee. Schlag Diego im Eisstock!"
+   }
+  ]
  }
 }

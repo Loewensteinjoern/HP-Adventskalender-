@@ -8531,7 +8531,7 @@
  "q19_sternwald_ruf": [
   [
    "sternwald",
-   "Leg die Feder hinein. Sie singt dir den Ruf vor – Stück für Stück, immer ein wenig mehr."
+   "Leg die Feder hinein und hör gut zu. Sie weiß, wie man ihn ruft."
   ]
  ],
  "q19_sternwald_kampf": [
@@ -8591,41 +8591,7 @@
  "q19_feder_legen": [
   [
    "",
-   "Charly legt die goldene Feder in die Mitte des Nests. Die Glut darunter leuchtet auf, und die Feder beginnt zu singen."
-  ],
-  [
-   "sternwald",
-   "Hör genau hin. Dann spiel es auf den Klangsteinen nach."
-  ]
- ],
- "q19_feder_singt": [
-  [
-   "",
-   "Die Feder im Nest singt ihren Ruf noch einmal."
-  ]
- ],
- "q19_stein_still": [
-  [
-   "",
-   "Ein glatter Stein aus Eis mit einer eingeritzten Rune. Wenn man ihn berührt, klingt er wie eine Glocke."
-  ]
- ],
- "q19_ruf_falsch": [
-  [
-   "",
-   "Der Ton zerspringt im kalten Wind. Die Feder flackert – und singt den Ruf geduldig noch einmal."
-  ]
- ],
- "q19_ruf_weiter": [
-  [
-   "",
-   "Die Feder leuchtet heller. Sie singt weiter – ein Stück länger als eben."
-  ]
- ],
- "q19_ruf_geschafft": [
-  [
-   "",
-   "Der letzte Ton hallt über das Eis, weit hinaus über den See, bis zu den Bergen im Norden."
+   "Charly legt die goldene Feder in die Mitte des Nests. Die Glut darunter leuchtet auf, und die Feder beginnt leise zu singen."
   ]
  ],
  "q19_funke_a": [
@@ -8645,18 +8611,22 @@
  "q19_funke_b": [
   [
    "",
-   "Ein kalter Wind fegt über das Eis. Aus dem Dunkel am Ufer lösen sich Schatten und gleiten lautlos näher."
+   "Ein eisiger Wind fegt über den See. Aus dem Dunkel am Ufer lösen sich Schatten, gleiten lautlos heran – und schließen sich um den Funken."
   ],
   [
    "diego",
-   "Grrrrr …"
+   "Grrrrr …!"
   ],
   [
    "joern",
-   "Frostschatten! Sie wollen den Funken!"
+   "Frostschatten! Sie packen ihn!"
   ]
  ],
  "q19_funke_c": [
+  [
+   "",
+   "Die Schatten sinken lautlos aufs Ufer herab."
+  ],
   [
    "sternwald",
    "Charly, Luxa! Licht vertreibt sie."
@@ -8762,6 +8732,226 @@
   [
    "",
    "Der Funke steigt auf, schlüpft durch die Kuppel wie durch Nebel und fliegt davon – nach Norden, über den Raunwald, zu den Ruinen."
+  ]
+ ],
+ "q19_sternwald_flug": [
+  [
+   "sternwald",
+   "Nimm meinen Besen! Flieg ihnen nach, Charly – schnell!"
+  ]
+ ],
+ "q19_feder_lied": [
+  [
+   "charly",
+   "Das kenne ich … das ist die Nordwind-Melodie! Die aus der Sternwarte!"
+  ],
+  [
+   "sternwald",
+   "Der Ruf des Phönix. Ihr habt ihn die ganze Zeit gesungen, ohne es zu wissen."
+  ]
+ ],
+ "q19_funke_weg": [
+  [
+   "",
+   "Ganz langsam tragen die Schatten den Funken davon, hinaus über das Eis, nach Norden. Sein Licht wird kleiner und kleiner."
+  ],
+  [
+   "sternwald",
+   "Sie bringen ihn zu ihr! Zu Fuß holen wir sie nie ein."
+  ],
+  [
+   "joern",
+   "Charly – da, am Ufer! Ein Besen!"
+  ],
+  [
+   "sternwald",
+   "Mein alter Flugbesen. Ich habe ihn mitgebracht, für alle Fälle … ich selbst konnte nie gut damit fliegen."
+  ],
+  [
+   "charly",
+   "Aber ich vielleicht. Ich fliege hinterher!"
+  ],
+  [
+   "diego",
+   "Wuff?!"
+  ],
+  [
+   "joern",
+   "Diego und ich passen hier aufs Nest auf. Bring ihn zurück – und halt dich gut fest!"
+  ]
+ ],
+ "q19_nest_leer_warm": [
+  [
+   "",
+   "Das Nest glimmt noch, aber es ist leer. Weit draußen über dem See flackert ein winziges goldenes Licht – der Funke! Hinterher!"
+  ]
+ ],
+ "q19_besen_nehmen": [
+  [
+   "",
+   "Charly hebt den Besen aus dem Schnee. Er zittert in ihrer Hand, als hätte er nur darauf gewartet."
+  ],
+  [
+   "charly",
+   "Na dann. Hoch mit dir!"
+  ]
+ ],
+ "flug_abbruch": [
+  [
+   "",
+   "Charly landet am Ufer und holt tief Luft. Der Besen liegt bereit – heb ihn wieder auf, wenn du es noch einmal versuchen willst."
+  ]
+ ],
+ "q19_flug_a": [
+  [
+   "",
+   "Hoch über den Wolken holt Charly die Schatten ein. Sie greift mitten in die Kälte hinein – und hält den Funken fest in beiden Händen."
+  ],
+  [
+   "charly",
+   "Ich hab dich!"
+  ],
+  [
+   "",
+   "Im Sturzflug geht es zurück über den See. Hinter ihr heulen die Frostschatten auf und jagen hinterher."
+  ]
+ ],
+ "q19_flug_b": [
+  [
+   "",
+   "Charly landet schlitternd am Nest und setzt den Funken behutsam zurück in die Glut."
+  ],
+  [
+   "joern",
+   "Du bist geflogen! Charly, du bist wirklich geflogen!"
+  ]
+ ],
+ "n12_auftrag": [
+  [
+   "moosbrunn",
+   "Ah, Charly. Und der junge Herr Diego! Weißt du, was mir fehlt? Eine anständige Partie Eisstock am Spiegelsee."
+  ],
+  [
+   "moosbrunn",
+   "Mailo hat früher die blauen Stöcke mit der Nase geschoben. Inzwischen sind ihm die Pfoten zu steif dafür … aber Diego, der hat Kraft in der Nase."
+  ],
+  [
+   "diego",
+   "Wuff!"
+  ],
+  [
+   "moosbrunn",
+   "Nur ist mein Zeug in alle Winde verstreut. Die Stöcke hat sich Oskar für seinen Schneemann geborgt."
+  ],
+  [
+   "moosbrunn",
+   "Die Daube hat der Schlosskater in die Vorhalle geschleppt, und mein Kehrbesen steckt noch am Seeweg im Schnee."
+  ],
+  [
+   "moosbrunn",
+   "Bring alles an den See. Mailo und ich warten dort – ich mach den Schiedsrichter."
+  ]
+ ],
+ "n12_stoecke": [
+  [
+   "",
+   "Hinter Oskars Schneemann lehnen sechs Eisstöcke – drei goldene, drei blaue. Charly sammelt sie ein."
+  ],
+  [
+   "oskar",
+   "Ach, die brauchst du? Na gut. Der Schneemann hält auch so … hoffentlich."
+  ]
+ ],
+ "n12_daube": [
+  [
+   "",
+   "Unter der Bank liegt eine kleine Holzscheibe voller Krallenspuren: die Daube! Der Kater hat sie wohl als Spielzeug benutzt."
+  ]
+ ],
+ "n12_besen": [
+  [
+   "",
+   "Im Schnee am Wegrand steckt Moosbrunns Kehrbesen. Damit fegt er die Bahn auf dem Eis frei."
+  ]
+ ],
+ "n12_moosbrunn_warte": [
+  [
+   "moosbrunn",
+   "Hast du schon alles? Stöcke, Daube und den Besen zum Fegen. Mailo und ich warten am See."
+  ]
+ ],
+ "n12_start": [
+  [
+   "moosbrunn",
+   "Da ist ja alles! Ich fege die Bahn … so. Die Daube kommt dahin."
+  ],
+  [
+   "moosbrunn",
+   "Die Regeln sind einfach: Wessen Stock am Ende am nächsten an der Daube liegt, gewinnt die Kehre. Jeder eigene Stock, der näher liegt als der beste des Gegners, gibt einen Punkt."
+  ],
+  [
+   "moosbrunn",
+   "Drei Kehren, je drei Stöcke. Charly wirft golden, Diego schiebt blau. Und du darfst ruhig seine Stöcke wegschießen!"
+  ],
+  [
+   "diego",
+   "Wuff! Wuff!"
+  ]
+ ],
+ "n12_nochmal": [
+  [
+   "moosbrunn",
+   "Lust auf noch eine Partie? Diego jedenfalls wackelt schon mit dem Schwanz."
+  ]
+ ],
+ "eisstock_abbruch": [
+  [
+   "",
+   "Charly macht eine Pause. Moosbrunn wartet am Ufer – sprich ihn an, wenn ihr weiterspielen wollt."
+  ]
+ ],
+ "n12_sieg_a": [
+  [
+   "moosbrunn",
+   "Ha! Charly gewinnt! Das war eine Partie, wie früher."
+  ],
+  [
+   "",
+   "Diego jagt seinem letzten Stock hinterher, schlittert über das Eis und landet genau neben Mailo."
+  ],
+  [
+   "",
+   "Der alte Hund stupst ihn mit der Nase an – und dann tollen beide über den See, als wäre Mailo wieder ganz jung."
+  ],
+  [
+   "moosbrunn",
+   "Sieh dir das an. So hab ich ihn seit Jahren nicht mehr laufen sehen."
+  ],
+  [
+   "moosbrunn",
+   "Hier – den hab ich letzten Winter am Ufer gefunden. Ein Glutsplitter, glaube ich. Bei dir ist er besser aufgehoben."
+  ]
+ ],
+ "n12_nochmal_sieg": [
+  [
+   "moosbrunn",
+   "Wieder gewonnen! Diego, du musst noch üben."
+  ],
+  [
+   "diego",
+   "Wuff!"
+  ]
+ ],
+ "n12_mailo": [
+  [
+   "",
+   "Mailo liegt im Schnee und beobachtet die Bahn ganz genau. Sein Schwanz klopft auf das Eis."
+  ]
+ ],
+ "n12_moosbrunn_gleich": [
+  [
+   "moosbrunn",
+   "Alles beisammen? Großartig! Geh schon vor an den See, ich komme sofort nach."
   ]
  ]
 }

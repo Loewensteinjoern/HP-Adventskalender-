@@ -172,6 +172,33 @@
    "talk": [
     {
      "if": [
+      "day>=19",
+      "!flag:n12_auftrag",
+      "!quest:Q11"
+     ],
+     "dialog": "n12_auftrag",
+     "set": [
+      "n12_auftrag"
+     ]
+    },
+    {
+     "if": [
+      "flag:n12_stoecke",
+      "flag:n12_daube",
+      "flag:n12_besen",
+      "!flag:n12_fertig"
+     ],
+     "dialog": "n12_moosbrunn_gleich"
+    },
+    {
+     "if": [
+      "flag:n12_auftrag",
+      "!flag:n12_fertig"
+     ],
+     "dialog": "n12_moosbrunn_warte"
+    },
+    {
+     "if": [
       "quest:Q11",
       "!flag:q11_moosbrunn"
      ],

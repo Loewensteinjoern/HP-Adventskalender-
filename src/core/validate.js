@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -223,6 +223,14 @@ function validateData() {
       P.schloesser.forEach((s, i) => { if (!s.text || !s.tipp || !(s.code >= 0 && s.code <= hoch) || s.code !== Math.round(s.code)) E('Rätsel ' + id + ' Schloss ' + (i + 1) + ': Aufgabe, Tipp oder Code ungültig (0–' + hoch + ')'); });
       return;
     }
+    if (P.type === 'flug') {
+      // Besenflug: Abschnitte mit Dauer, Tempo [Anfang, Ende], Abstand der Wellen und Zahl gesperrter Ebenen (höchstens 4 von 5)
+      if (!Array.isArray(P.abschnitte) || !P.abschnitte.length) return E('Rätsel ' + id + ': Abschnitte fehlen');
+      P.abschnitte.forEach((A, i) => { const paar = (x, lo, hi) => Array.isArray(x) && x.length === 2 && x.every(v => v >= lo && v <= hi);
+        if (!A.name || !(A.dauer >= 10 && A.dauer <= 90) || !paar(A.tempo, 60, 500) || !paar(A.abstand, 0.45, 3) || !paar(A.sperre, 1, 4)) E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ': Werte ungültig'); });
+      return;
+    }
+    if (P.type === 'eisstock') return;
     if (P.type === 'schlange') {
       // Schlüsselschlange: Feld groß genug, Ziel mindestens 20, Tempo gemächlich (Felder je Sekunde)
       if (!(P.w >= 8 && P.h >= 6 && P.w <= 24 && P.h <= 16)) E('Rätsel ' + id + ': Feldgröße ungültig');

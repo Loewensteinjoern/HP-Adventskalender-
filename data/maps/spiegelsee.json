@@ -246,31 +246,41 @@
    "y": 7,
    "if": [
     "flag:q19_nest",
-    "!flag:q19_ruf_bereit"
+    "!flag:q19_feder_gelegt"
    ],
    "talk": [
     {
-     "dialog": "q19_feder_legen",
-     "set": [
-      "q19_ruf_bereit"
-     ],
-     "demo": "q19_ruf"
+     "szene": "q19_ruf_szene"
     }
    ]
   },
   {
    "type": "phoenixnest",
-   "v": "feder",
+   "v": "funke",
    "x": 6,
    "y": 7,
    "if": [
-    "flag:q19_ruf_bereit",
+    "flag:q19_feder_gelegt",
+    "!flag:q19_funke_weg"
+   ],
+   "talk": [
+    {
+     "dialog": "q19_nest_funke"
+    }
+   ]
+  },
+  {
+   "type": "phoenixnest",
+   "v": "warm",
+   "x": 6,
+   "y": 7,
+   "if": [
+    "flag:q19_funke_weg",
     "!flag:q19_funke_da"
    ],
    "talk": [
     {
-     "dialog": "q19_feder_singt",
-     "demo": "q19_ruf"
+     "dialog": "q19_nest_leer_warm"
     }
    ]
   },
@@ -304,152 +314,24 @@
    ]
   },
   {
-   "type": "klangstein",
-   "v": "1",
-   "x": 3,
-   "y": 7,
-   "if": [
-    "day>=19"
-   ],
-   "seq": "q19_ruf",
-   "seqVal": 1,
-   "talk": [
-    {
-     "if": [
-      "flag:q19_ruf"
-     ],
-     "seq": "q19_ruf",
-     "val": 1
-    },
-    {
-     "if": [
-      "flag:q19_ruf_bereit"
-     ],
-     "seq": "q19_ruf",
-     "val": 1
-    },
-    {
-     "dialog": "q19_stein_still"
-    }
-   ]
-  },
-  {
-   "type": "klangstein",
-   "v": "2",
-   "x": 4,
-   "y": 5,
-   "if": [
-    "day>=19"
-   ],
-   "seq": "q19_ruf",
-   "seqVal": 2,
-   "talk": [
-    {
-     "if": [
-      "flag:q19_ruf"
-     ],
-     "seq": "q19_ruf",
-     "val": 2
-    },
-    {
-     "if": [
-      "flag:q19_ruf_bereit"
-     ],
-     "seq": "q19_ruf",
-     "val": 2
-    },
-    {
-     "dialog": "q19_stein_still"
-    }
-   ]
-  },
-  {
-   "type": "klangstein",
-   "v": "3",
-   "x": 7,
-   "y": 5,
-   "if": [
-    "day>=19"
-   ],
-   "seq": "q19_ruf",
-   "seqVal": 3,
-   "talk": [
-    {
-     "if": [
-      "flag:q19_ruf"
-     ],
-     "seq": "q19_ruf",
-     "val": 3
-    },
-    {
-     "if": [
-      "flag:q19_ruf_bereit"
-     ],
-     "seq": "q19_ruf",
-     "val": 3
-    },
-    {
-     "dialog": "q19_stein_still"
-    }
-   ]
-  },
-  {
-   "type": "klangstein",
-   "v": "4",
-   "x": 9,
-   "y": 5,
-   "if": [
-    "day>=19"
-   ],
-   "seq": "q19_ruf",
-   "seqVal": 4,
-   "talk": [
-    {
-     "if": [
-      "flag:q19_ruf"
-     ],
-     "seq": "q19_ruf",
-     "val": 4
-    },
-    {
-     "if": [
-      "flag:q19_ruf_bereit"
-     ],
-     "seq": "q19_ruf",
-     "val": 4
-    },
-    {
-     "dialog": "q19_stein_still"
-    }
-   ]
-  },
-  {
-   "type": "klangstein",
-   "v": "5",
+   "type": "besen",
    "x": 10,
-   "y": 7,
+   "y": 9,
    "if": [
-    "day>=19"
+    "quest:Q19",
+    "flag:q19_funke_weg",
+    "!flag:q19_flug"
    ],
-   "seq": "q19_ruf",
-   "seqVal": 5,
    "talk": [
     {
-     "if": [
-      "flag:q19_ruf"
-     ],
-     "seq": "q19_ruf",
-     "val": 5
-    },
-    {
-     "if": [
-      "flag:q19_ruf_bereit"
-     ],
-     "seq": "q19_ruf",
-     "val": 5
-    },
-    {
-     "dialog": "q19_stein_still"
+     "dialog": "q19_besen_nehmen",
+     "minigame": {
+      "type": "flug",
+      "raetsel": "q19_flug"
+     },
+     "win": {
+      "szene": "q19_flug_szene"
+     }
     }
    ]
   }
@@ -580,9 +462,15 @@
     },
     {
      "if": [
-      "!flag:q19_ruf"
+      "!flag:q19_funke_weg"
      ],
      "dialog": "q19_sternwald_ruf"
+    },
+    {
+     "if": [
+      "!flag:q19_flug"
+     ],
+     "dialog": "q19_sternwald_flug"
     },
     {
      "if": [
@@ -658,6 +546,116 @@
      "szeneKurz": "q19_niederlage_kurz"
     }
    }
+  },
+  {
+   "char": "moosbrunn",
+   "x": 3,
+   "y": 10,
+   "dir": "right",
+   "if": [
+    "flag:n12_stoecke",
+    "flag:n12_daube",
+    "flag:n12_besen",
+    "!quest:Q19"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:n12_fertig"
+     ],
+     "dialog": "n12_start",
+     "minigame": {
+      "type": "eisstock",
+      "raetsel": "n12_eisstock"
+     },
+     "win": {
+      "szene": "n12_sieg"
+     }
+    },
+    {
+     "dialog": "n12_nochmal",
+     "minigame": {
+      "type": "eisstock",
+      "raetsel": "n12_eisstock"
+     },
+     "win": {
+      "dialog": "n12_nochmal_sieg"
+     }
+    }
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 2,
+   "y": 10,
+   "dir": "right",
+   "if": [
+    "flag:n12_stoecke",
+    "flag:n12_daube",
+    "flag:n12_besen",
+    "!quest:Q19"
+   ],
+   "talk": [
+    {
+     "dialog": "n12_mailo"
+    }
+   ]
+  },
+  {
+   "char": "moosbrunn",
+   "x": 3,
+   "y": 10,
+   "dir": "right",
+   "if": [
+    "flag:n12_stoecke",
+    "flag:n12_daube",
+    "flag:n12_besen",
+    "quest:Q19",
+    "!flag:q19_abend"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:n12_fertig"
+     ],
+     "dialog": "n12_start",
+     "minigame": {
+      "type": "eisstock",
+      "raetsel": "n12_eisstock"
+     },
+     "win": {
+      "szene": "n12_sieg"
+     }
+    },
+    {
+     "dialog": "n12_nochmal",
+     "minigame": {
+      "type": "eisstock",
+      "raetsel": "n12_eisstock"
+     },
+     "win": {
+      "dialog": "n12_nochmal_sieg"
+     }
+    }
+   ]
+  },
+  {
+   "char": "mailo",
+   "x": 2,
+   "y": 10,
+   "dir": "right",
+   "if": [
+    "flag:n12_stoecke",
+    "flag:n12_daube",
+    "flag:n12_besen",
+    "quest:Q19",
+    "!flag:q19_abend"
+   ],
+   "talk": [
+    {
+     "dialog": "n12_mailo"
+    }
+   ]
   }
  ],
  "secrets": [

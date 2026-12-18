@@ -141,6 +141,15 @@
      "dialog": "dorfweg_zu"
     }
    ]
+  },
+  {
+   "type": "kehrbesen",
+   "x": 7,
+   "y": 4,
+   "if": [
+    "flag:n12_auftrag",
+    "!flag:n12_besen"
+   ]
   }
  ],
  "secrets": [
@@ -161,6 +170,24 @@
    "found": {
     "dialog": "geheim_pfotenabdruck",
     "sound": "spur"
+   }
+  },
+  {
+   "id": "n12_besen",
+   "x": 7,
+   "y": 4,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n12_auftrag",
+    "!flag:n12_besen"
+   ],
+   "found": {
+    "dialog": "n12_besen",
+    "set": [
+     "n12_besen"
+    ],
+    "sound": "fund"
    }
   }
  ],

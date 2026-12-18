@@ -340,6 +340,15 @@
    "if": [
     "flag:q17_gang_2"
    ]
+  },
+  {
+   "type": "eisstoecke",
+   "x": 8,
+   "y": 13,
+   "if": [
+    "flag:n12_auftrag",
+    "!flag:n12_stoecke"
+   ]
   }
  ],
  "secrets": [
@@ -463,6 +472,24 @@
     "hinweis": "q17_gang_hinweis",
     "zauber": "clavis",
     "szene": "q17_gang2_auf_b"
+   }
+  },
+  {
+   "id": "n12_stoecke",
+   "x": 8,
+   "y": 13,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n12_auftrag",
+    "!flag:n12_stoecke"
+   ],
+   "found": {
+    "dialog": "n12_stoecke",
+    "set": [
+     "n12_stoecke"
+    ],
+    "sound": "fund"
    }
   }
  ],

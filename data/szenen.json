@@ -7322,96 +7322,6 @@
    "balken": false
   }
  ],
- "q19_funke_szene": [
-  {
-   "balken": true
-  },
-  {
-   "kamera": [
-    7,
-    6
-   ],
-   "zeit": 1
-  },
-  {
-   "ton": "tuerchen"
-  },
-  {
-   "fx": {
-    "art": "funken",
-    "x": 7,
-    "y": 6,
-    "w": 2,
-    "zeit": 2.6,
-    "warten": true
-   }
-  },
-  {
-   "aktion": {
-    "set": [
-     "q19_funke_da"
-    ]
-   }
-  },
-  {
-   "sag": "q19_funke_a"
-  },
-  {
-   "ton": "eiswind"
-  },
-  {
-   "fx": {
-    "art": "eiswind",
-    "zeit": 1.8
-   }
-  },
-  {
-   "fx": {
-    "art": "schatten",
-    "x": 1,
-    "y": 9,
-    "x2": 3,
-    "y2": 9,
-    "zeit": 1.6
-   }
-  },
-  {
-   "fx": {
-    "art": "schatten",
-    "x": 12,
-    "y": 9,
-    "x2": 10,
-    "y2": 8,
-    "zeit": 1.6,
-    "warten": true
-   }
-  },
-  {
-   "blase": {
-    "char": "diego",
-    "text": "Grrrr …!"
-   }
-  },
-  {
-   "sag": "q19_funke_b"
-  },
-  {
-   "sag": "q19_funke_c"
-  },
-  {
-   "aktion": {
-    "set": [
-     "q19_kampf_gesehen"
-    ]
-   }
-  },
-  {
-   "kamera": null
-  },
-  {
-   "balken": false
-  }
- ],
  "q19_niederlage": [
   {
    "balken": true
@@ -7636,6 +7546,335 @@
   },
   {
    "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_ruf_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    6
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q19_feder_legen"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_feder_gelegt"
+    ]
+   }
+  },
+  {
+   "note": "G5"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "note": "D5"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "note": "A4"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "note": "C5"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "note": "E5"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "note": "D5"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "note": "A4"
+  },
+  {
+   "warte": 0.42
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "q19_feder_lied"
+  },
+  {
+   "ton": "tuerchen"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 6,
+    "w": 2,
+    "zeit": 2.6,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q19_funke_a"
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.8
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 1,
+    "y": 9,
+    "x2": 6,
+    "y2": 6,
+    "zeit": 1.8
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 12,
+    "y": 9,
+    "x2": 8,
+    "y2": 6,
+    "zeit": 1.8,
+    "warten": true
+   }
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "Grrrr …!"
+   }
+  },
+  {
+   "sag": "q19_funke_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_funke_weg"
+    ]
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "kamera": [
+    7,
+    3
+   ],
+   "zeit": 3
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 7,
+    "y": 6,
+    "x2": 7,
+    "y2": -3,
+    "hoch": 1,
+    "zeit": 6
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 6,
+    "y": 6,
+    "x2": 6,
+    "y2": -3,
+    "zeit": 6
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 8,
+    "y": 6,
+    "x2": 8,
+    "y2": -3,
+    "zeit": 6,
+    "warten": true
+   }
+  },
+  {
+   "kamera": [
+    9,
+    8
+   ],
+   "zeit": 1.2
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 9,
+    "w": 2,
+    "zeit": 1.6
+   }
+  },
+  {
+   "sag": "q19_funke_weg"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q19_flug_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    5
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q19_flug_a"
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 7,
+    "y": -3,
+    "x2": 7,
+    "y2": 6,
+    "hoch": 1,
+    "zeit": 2.4,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_flug",
+     "q19_funke_da"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 6,
+    "w": 2,
+    "zeit": 1.6
+   }
+  },
+  {
+   "sag": "q19_flug_b"
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.6
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 2,
+    "y": -2,
+    "x2": 2,
+    "y2": 9,
+    "zeit": 1.6
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 11,
+    "y": -2,
+    "x2": 11,
+    "y2": 8,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "blase": {
+    "char": "diego",
+    "text": "Grrrr …!"
+   }
+  },
+  {
+   "sag": "q19_funke_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q19_kampf_gesehen"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "n12_sieg": [
+  {
+   "balken": true
+  },
+  {
+   "sag": "n12_sieg_a"
+  },
+  {
+   "aktion": {
+    "set": [
+     "n12_fertig"
+    ],
+    "glut": "eisstock"
+   }
+  },
+  {
+   "ton": "fund"
   },
   {
    "balken": false

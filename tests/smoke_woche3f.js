@@ -1,7 +1,8 @@
 // Rauchtest Woche 3, Teil 6: Q19 Der Ruf des Phönix – komplett zu Fuß (echte Türen):
 // Morgenfilm (Feder singt, Pimpernells Zettel), Feder am Kamin, Sternwald in der Sternwarte, Mondrechnung
 // (sechs Rechnungen, drei Räder, mit Fehlversuch), Abend, Spiegelsee bei Nacht, Nest mit Flammula (nach falschem Zauber),
-// Ruf auf fünf Klangsteinen (vier Durchgänge, mit Fehlversuch), Frostschatten am Funken (Niederlage → Neuversuch,
+// Feder singt im Nest, Frostschatten tragen den Funken fort, Besenflug (von Hand angespielt, abgebrochen, dann
+// alle drei Abschnitte), Frostschatten am Funken (Niederlage → Neuversuch,
 // dann Sieg mit Diego, der den Funken deckt), Nachtszene, Haken 19 (Funke fliegt nach Norden, „Danke.“).
 // Aufruf: node tests/smoke_woche3f.js [ordner-für-bilder]
 'use strict';
@@ -144,30 +145,28 @@ const SHOTS = process.argv[2] || null;
     }
     await drain();
   };
-  const ruf = async (fehler) => {
-    const ST = { 1: [3, 8], 2: [4, 6], 3: [7, 6], 4: [9, 6], 5: [10, 8] };
-    const an = async v => { await walk(ST[v][0], ST[v][1]); await key('ArrowUp', 1, 220); await key('Enter', 1, 220); };
-    let fehlerGemacht = !fehler;
-    for (let runde = 0; runde < 4; runde++) {
-      // Die Feder im Nest singt vor
-      await walk(6, 8); await key('ArrowUp', 1, 250); await key('Enter', 1, 200);
-      let d = null;
-      for (let i = 0; i < 40 && !(d = await page.evaluate(() => window.__demo())); i++) { if ((await st()).dialog) await key('Enter', 1, 150); else await wait(100); }
-      if (!d || d.id !== 'q19_ruf') { errors.push('Q19: Die Feder singt nichts vor'); return; }
-      await drain();
-      const r0 = (await st()).flags.q19_ruf_runde || 0;
-      await wait(d.folge.length * 750 + 500);
-      if (!fehlerGemacht && runde === 1) {
-        fehlerGemacht = true;
-        await an(d.folge[0] === 1 ? 2 : 1); await drain();
-        if (((await st()).flags.q19_ruf_runde || 0) !== r0) errors.push('Q19: Falscher Klangstein zählt trotzdem');
-        await wait(d.folge.length * 750 + 900); await drain();
-      }
-      for (const v of d.folge) await an(v);
-      await wait(500); await drain();
-      if (runde < 3 && ((await st()).flags.q19_ruf_runde || 0) !== r0 + 1) { errors.push('Q19: Durchgang ' + (r0 + 1) + ' des Rufs nicht geschafft'); return; }
-    }
-    await wait(800); await drain(); await wait(600); await drain();
+  // Besenflug: erst selbst ein paar Wellen fliegen (Treffer zählen), abbrechen, dann mit dem Mitspieler durch alle Abschnitte
+  const flug = async () => {
+    const besen = async () => { await walk(9, 9); await key('ArrowRight', 1, 250); await key('Enter', 1, 250); await drain(); };
+    await besen();
+    let m = await page.evaluate(() => window.__mini());
+    if (!m || m.type !== 'flug') { errors.push('Q19: Besen startet keinen Flug'); return; }
+    if (m.herzen !== 3 || m.abschnitt !== 0) errors.push('Q19: Flug beginnt nicht mit drei Herzen im ersten Abschnitt');
+    await wait(4500); await shot('q19e_flug');
+    m = await page.evaluate(() => window.__mini());
+    if (!m || m.phase !== 'flug') errors.push('Q19: Flug läuft nicht an (' + (m && m.phase) + ')');
+    for (let i = 0; i < 8; i++) { await key(i % 2 ? 'ArrowDown' : 'ArrowUp', 1, 300); }
+    await key('Escape', 1, 300); await drain();
+    if (await page.evaluate(() => window.__mini())) errors.push('Q19: Flug lässt sich nicht abbrechen');
+    await expectNot('q19_flug', 'Q19: Abgebrochener Flug zählt als geschafft');
+    await page.evaluate(() => window.__miniBot(true));
+    await besen();
+    let seen = new Set();
+    for (let i = 0; i < 400 && (m = await page.evaluate(() => window.__mini())); i++) { seen.add(m.abschnitt); if (m.abschnitt === 2 && !seen.has('shot')) { seen.add('shot'); await wait(9000); await shot('q19e2_flug_wolken'); } await wait(500); }
+    await page.evaluate(() => window.__miniBot(false));
+    if (!seen.has(2)) errors.push('Q19: Flug erreicht den dritten Abschnitt nicht');
+    if (m) errors.push('Q19: Flug endet nicht');
+    await drain(); await wait(500); await drain();
   };
 
   // --- Tag 19: Q19 Der Ruf des Phönix ---
@@ -210,13 +209,18 @@ const SHOTS = process.argv[2] || null;
   await expectNot('q19_nest', 'Q19: Falscher Zauber taut das Nest trotzdem auf');
   await key('Enter', 1, 200); await zaubern('flammula'); await wait(800); await drain(); await wait(400); await drain();
   await expect('q19_nest', 'Q19: Flammula taut das Nest nicht auf');
-  // Klangstein vor der Feder: still
-  await walk(4, 6); await key('ArrowUp', 1, 250); await talk();
-  await expectNot('q19_ruf_bereit', 'Q19: Klangsteine klingen, bevor die Feder im Nest liegt');
-  await ruf(true);
-  await expect('q19_ruf', 'Q19: Ruf nicht gelöst');
-  await expect('q19_funke_da', 'Q19: Funke erscheint nicht');
-  await shot('q19e_funke');
+  // Besen liegt erst da, wenn der Funke fort ist
+  if ((await ex()).objs.some(o => o.indexOf('besen@') === 0)) errors.push('Q19: Besen liegt schon vor dem Ruf am Ufer');
+  // Feder ins Nest: sie singt, der Funke steigt auf und wird fortgetragen
+  await walk(6, 8); await key('ArrowUp', 1, 300); await key('Enter', 1, 250);
+  for (let i = 0; i < 120 && !(await st()).flags.q19_funke_weg; i++) { if ((await st()).dialog) await key('Enter', 1, 150); else await wait(150); }
+  await expect('q19_feder_gelegt', 'Q19: Feder lässt sich nicht ins Nest legen');
+  await expect('q19_funke_weg', 'Q19: Frostschatten tragen den Funken nicht fort');
+  await wait(1500); await shot('q19e0_funke_fort'); await drain(); await wait(800); await drain();
+  if (!(await ex()).objs.some(o => o.indexOf('besen@10,9') === 0)) errors.push('Q19: Besen liegt nicht am Ufer');
+  await flug();
+  await expect('q19_flug', 'Q19: Flug nicht geschafft');
+  await expect('q19_funke_da', 'Q19: Funke ist nach dem Flug nicht zurück im Nest');
 
   // Kampf: erst eine Niederlage (Funke erlischt) → Neuversuch am See, dann Sieg
   for (let i = 0; i < 150 && (await st()).mode !== 'kampf'; i++) { if ((await st()).dialog) await drain(); else await wait(150); }
@@ -248,5 +252,5 @@ const SHOTS = process.argv[2] || null;
 
   await browser.close();
   if (errors.length) { console.error('Q19-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q19-Test ok: Morgenfilm, Feder am Kamin, Sternwald, Mondrechnung (drei Räder, mit Fehlversuch), Abend, Spiegelsee bei Nacht, Nest mit Flammula, Ruf in vier Durchgängen (mit Fehlversuch), Niederlage und Neuversuch, Sieg mit Diego (' + gedecktZahl + '× gedeckt), Nacht und Haken 19.');
+  console.log('Q19-Test ok: Morgenfilm, Feder am Kamin, Sternwald, Mondrechnung (drei Räder, mit Fehlversuch), Abend, Spiegelsee bei Nacht, Nest mit Flammula, Feder singt, Funke fortgetragen, Besenflug (drei Abschnitte, mit Abbruch), Niederlage und Neuversuch, Sieg mit Diego (' + gedecktZahl + '× gedeckt), Nacht und Haken 19.');
 })().catch(e => { console.error(e); process.exit(1); });

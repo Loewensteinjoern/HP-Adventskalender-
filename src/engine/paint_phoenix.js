@@ -1,6 +1,6 @@
 // ===== Der Ruf des Phönix (Q19) =====
 // Objekte: goldene Feder am Kamin, das alte Phönixnest am Spiegelsee (vereist, warm, mit Feder, mit Funke, leer),
-// fünf Klangsteine aus Eis rund um das Nest.
+// der Flugbesen am Ufer. Dazu die Dinge für den Eisstock (N12): Eisstöcke, Daube, Kehrbesen.
 
 Object.assign(PAINT_OBJ, {
   // Goldene Feder, schwebt und leuchtet von innen (Leinwand 32×48)
@@ -42,13 +42,37 @@ Object.assign(PAINT_OBJ, {
       p.r(30, y, 4, 4, '#ffd36a'); p.r(31, y + 1, 2, 2, '#ffffff'); p.px(32, y - 2 - b, '#ffb040'); p.px(29 + b * 6, y - 5, '#fff2b0');
     }
   },
-  // Klangstein aus Eis mit eingeritzter Rune (Leinwand 32×44), v = 1…5 (heller je höher der Ton)
-  klangstein(p, f, R, W, H, v) {
-    const n = +v || 1, hell = ['#6aa0d4', '#7ab0e0', '#8ac0ea', '#9ccff2', '#b0dcf8'][n - 1];
-    p.ell(16, H - 4, 12, 3, 'rgba(0,0,0,0.3)');
-    p.ell(16, H - 14, 12, 11, '#3a6a9a'); p.ell(16, H - 15, 11, 10, hell); p.ell(13, H - 19, 5, 4, '#e0f4ff');
-    for (let i = 0; i < n; i++) p.r(10 + i * 3, H - 12, 1, 4, '#ffe9a8');
-    p.r(10, H - 8, 3 * n - 2, 1, '#ffe9a8');
-    p.px(22, H - 20, '#ffffff');
+  // Moosbrunns alter Besen liegt im Schnee am Ufer (Leinwand 64×44)
+  besen(p, f, R, W, H) {
+    const y = H - 12;
+    p.ell(32, y + 6, 28, 4, 'rgba(0,0,0,0.28)');
+    // Stiel schräg im Schnee
+    for (let i = 0; i < 40; i++) { const x = 20 + i, yy = Math.round(y - i * 0.18); p.r(x, yy, 1, 3, '#7a4a26'); p.px(x, yy, '#a06a3a'); }
+    p.r(59, y - 8, 3, 4, '#5a3418');
+    // Reisigbündel mit Schnur
+    for (let i = 0; i < 6; i++) p.r(3 + (i % 2) * 2, y - 4 + i * 2, 19 - (i % 3), 2, i % 2 ? '#c89a4a' : '#e0b860');
+    p.r(18, y - 4, 3, 12, '#8a5a2a'); p.r(18, y - 2, 3, 1, '#c03a2a');
+    // ein wenig Schnee darauf
+    p.r(6, y - 5, 8, 2, '#f4f8ff'); p.r(34, y - 7, 6, 1, '#f4f8ff'); p.px(48, y - 10, '#ffffff');
+  },
+  // Sechs Eisstöcke, an Oskars Schneemann gelehnt (Leinwand 32×44): drei goldene, drei blaue
+  eisstoecke(p, f, R, W, H) {
+    p.ell(16, H - 4, 14, 3, 'rgba(0,0,0,0.25)');
+    [[6, 0, '#e09a2c', '#8a5a1a'], [16, 0, '#4a7ad0', '#24407a'], [26, 0, '#e09a2c', '#8a5a1a'], [11, -8, '#4a7ad0', '#24407a'], [21, -8, '#e09a2c', '#8a5a1a'], [16, -16, '#4a7ad0', '#24407a']].forEach(([x, dy, c1, c2]) => {
+      const y = H - 9 + dy;
+      p.ell(x, y, 6, 4, c2); p.ell(x, y - 1, 5, 3, c1); p.r(x - 1, y - 9, 2, 7, '#7a4a26'); p.r(x - 1, y - 10, 4, 2, '#5a3418');
+    });
+  },
+  // Die Daube: kleine Holzscheibe, an der der Kater gespielt hat (Leinwand 32×44)
+  daube(p, f, R, W, H) {
+    p.ell(16, H - 6, 7, 3, 'rgba(0,0,0,0.25)'); p.ell(16, H - 9, 7, 4, '#6a4420'); p.ell(16, H - 10, 6, 3, '#a8743a'); p.ell(15, H - 11, 3, 1, '#c8945a');
+    p.r(22, H - 14, 3, 1, '#ffffff'); p.px(9, H - 16, '#ffffff');
+  },
+  // Moosbrunns Kehrbesen, im Schnee steckend (Leinwand 32×44)
+  kehrbesen(p, f, R, W, H) {
+    p.ell(16, H - 4, 9, 2, 'rgba(0,0,0,0.25)');
+    p.r(15, H - 40, 3, 30, '#7a4a26'); p.r(15, H - 40, 1, 30, '#a06a3a');
+    for (let i = 0; i < 7; i++) p.r(9 + i * 2, H - 12, 2, 9, i % 2 ? '#c89a4a' : '#e0b860');
+    p.r(9, H - 13, 15, 2, '#8a5a2a'); p.r(8, H - 5, 17, 2, '#f4f8ff');
   },
 });

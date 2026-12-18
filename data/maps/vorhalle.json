@@ -273,6 +273,15 @@
      }
     }
    ]
+  },
+  {
+   "type": "daube",
+   "x": 15,
+   "y": 8,
+   "if": [
+    "flag:n12_auftrag",
+    "!flag:n12_daube"
+   ]
   }
  ],
  "npcs": [
@@ -522,6 +531,24 @@
     "set": [
      "kohle_vorhalle"
     ]
+   }
+  },
+  {
+   "id": "n12_daube",
+   "x": 15,
+   "y": 8,
+   "count": false,
+   "offen": true,
+   "if": [
+    "flag:n12_auftrag",
+    "!flag:n12_daube"
+   ],
+   "found": {
+    "dialog": "n12_daube",
+    "set": [
+     "n12_daube"
+    ],
+    "sound": "fund"
    }
   }
  ]

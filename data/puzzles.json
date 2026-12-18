@@ -449,7 +449,7 @@
     "ziel": 8,
     "oben": 1.7,
     "zielen": 0.5,
-    "flug": 1.0,
+    "flug": 1,
     "pause": [
      0.4,
      1.1
@@ -1491,7 +1491,7 @@
   "tempo": [
    1.6,
    1.8,
-   2.0,
+   2,
    2.2
   ]
  },
@@ -1773,67 +1773,66 @@
    }
   ]
  },
- "q19_ruf": {
-  "notes": [
-   "A4",
-   "C5",
-   "D5",
-   "E5",
-   "G5"
-  ],
-  "win": {
-   "dialog": "q19_ruf_geschafft",
-   "set": [
-    "q19_ruf"
-   ],
-   "sound": "fund",
-   "szene": "q19_funke_szene"
-  },
-  "fail": {
-   "dialog": "q19_ruf_falsch",
-   "demo": "q19_ruf"
-  },
-  "failSound": "jaul",
-  "focus": [
-   7,
-   6
-  ],
-  "runden": [
-   [
-    5,
-    3,
-    4,
-    1
-   ],
-   [
-    5,
-    3,
-    4,
-    1,
-    2
-   ],
-   [
-    5,
-    3,
-    4,
-    1,
-    2,
-    4
-   ],
-   [
-    5,
-    3,
-    4,
-    1,
-    2,
-    4,
-    3,
-    1
-   ]
-  ],
-  "fertig": "q19_ruf",
-  "weiter": {
-   "dialog": "q19_ruf_weiter"
+ "q19_flug": {
+  "type": "flug",
+  "titel": "Dem Funken hinterher",
+  "seed": 19,
+  "abschnitte": [
+   {
+    "name": "Über dem Spiegelsee",
+    "dauer": 28,
+    "tempo": [
+     170,
+     230
+    ],
+    "abstand": [
+     1.25,
+     0.95
+    ],
+    "sperre": [
+     2,
+     3
+    ]
+   },
+   {
+    "name": "Über den Tannen",
+    "dauer": 32,
+    "tempo": [
+     220,
+     290
+    ],
+    "abstand": [
+     0.95,
+     0.75
+    ],
+    "sperre": [
+     2.5,
+     3.5
+    ]
+   },
+   {
+    "name": "Hinauf in die Wolken",
+    "dauer": 36,
+    "tempo": [
+     270,
+     350
+    ],
+    "abstand": [
+     0.8,
+     0.6
+    ],
+    "sperre": [
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ "n12_eisstock": {
+  "type": "eisstock",
+  "diego": {
+   "winkel": 0.045,
+   "kraft": 0.09
   }
  }
 }

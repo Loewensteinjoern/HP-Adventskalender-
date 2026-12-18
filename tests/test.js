@@ -495,9 +495,37 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   const soll = [Number(3n ** 100n % 7n), winkel(9, 20), 24 * 25 / 2, n, 5 * 4 * 3 * 2, Math.round(h)];
   ok(P.stellen === 3 && P.schloesser.length >= 6 && soll.every((v, i) => v === c[i]), 'Q19 Mondrechnung: sechs Aufgaben, Lösungen nachgerechnet (' + soll.join(', ') + ')');
   ok(P.schloesser.every(x => x.tipp) && c.every(x => x <= 999), 'Q19 Mondrechnung: jede Aufgabe hat einen Tipp, Codes passen auf drei Räder');
-  const R = D.puzzles.q19_ruf, L = R.runden.map(r => r.length);
-  ok(L.join() === '4,5,6,8' && R.runden.some(r => new Set(r).size < r.length) && R.runden[3].join() === D.puzzles.q12_lied.runden[3].join(), 'Q19 Ruf: Durchgänge 4/5/6/8, Töne wiederholen sich, letzter Durchgang ist die Melodie des Nordwinds (Q12)');
-  ok(D.maps.spiegelsee.objects.filter(o => o.seq === 'q19_ruf').map(o => o.seqVal).sort().join() === '1,2,3,4,5', 'Q19 Ruf: fünf Klangsteine am See');
+  // Besenflug: fünf Ebenen, immer eine Lücke, schneller und dichter, schwer, aber mit Hilfe schaffbar
+  const FP = D.puzzles.q19_flug, sim = (a, r, v, h) => C.flugSimuliere(FP, a, S => C.flugBot(S, r), v, h);
+  ok(FP.type === 'flug' && FP.abschnitte.length === 3, 'Q19 Besenflug: drei Abschnitte');
+  ok(FP.abschnitte.every((A, a) => [0, 1, 2, 3, 4].every(v => C.flugPlan(FP, a, v).wellen.every(w => w.ebenen.length < C.FLUG.EBENEN && w.ebenen.indexOf(w.frei) < 0))), 'Q19 Besenflug: in jeder Welle bleibt eine Ebene frei');
+  ok(FP.abschnitte.every((A, a) => A.tempo[1] > A.tempo[0] && A.abstand[1] < A.abstand[0] && A.sperre[1] >= A.sperre[0]) && FP.abschnitte[2].tempo[1] > FP.abschnitte[0].tempo[0] * 1.8, 'Q19 Besenflug: Schatten werden schneller und mehr');
+  ok([0, 1, 2].every(a => [0, 1, 2, 3, 4, 5, 6, 7].every(v => sim(a, 0.2, v).ziel)), 'Q19 Besenflug: mit flotter Reaktion (0,2 s) jeder Abschnitt schaffbar');
+  ok([0, 1, 2].every(a => !C.flugSimuliere(FP, a, () => ({}), 0).ziel), 'Q19 Besenflug: wer nicht ausweicht, wird abgedrängt');
+  { let w = 0, wh = 0; for (let v = 0; v < 40; v++) { if (sim(2, 0.4, v).ziel) w++; if (sim(2, 0.4, v, C.flugHilfe(6)).ziel) wh++; }
+    ok(w <= 20 && wh >= 30, 'Q19 Besenflug: letzter Abschnitt ist schwer (zögerlich ' + w + '/40), mit der Hilfe nach Fehlversuchen schaffbar (' + wh + '/40)'); }
+  ok(C.flugHilfe(0) === 1 && C.flugHilfe(2) === 1 && C.flugHilfe(3) < 1 && C.flugHilfe(20) >= 0.8, 'Q19 Besenflug: Hilfe erst ab dem dritten verlorenen Versuch, höchstens 18 % langsamer');
+  { const bes = D.maps.spiegelsee.objects.find(o => o.type === 'besen'), t = bes && bes.talk[0];
+    ok(t && t.minigame.type === 'flug' && D.szenen[t.win.szene].some(x => x.aktion && (x.aktion.set || []).indexOf('q19_funke_da') >= 0), 'Q19: Besen am Ufer startet den Flug, danach ist der Funke zurück und der Kampf beginnt');
+    ok(D.szenen.q19_ruf_szene.filter(x => x.note).map(x => x.note).join() === D.puzzles.q12_lied.runden[3].map(i => D.puzzles.q12_lied.notes[i - 1]).join(), 'Q19: Die Feder singt die Nordwind-Melodie (Q12)'); }
+  // N12 Eisstock: Physik und Diego als Gegner
+  { const E = C.EIS, S = C.eisNeu(), z = C.eisZielWurf(0, E.DAUBE_Y - E.R - E.RD);
+    C.eisWurf(S, 0, z.winkel, z.kraft); C.eisRollen(S);
+    ok(Math.abs(S.steine[0].y - (E.DAUBE_Y - E.R - E.RD)) < 3 && !S.steine[0].aus, 'N12 Eisstock: ein genau gezielter Stock bleibt direkt vor der Daube liegen');
+    C.eisWurf(S, 1, 0, 1); C.eisRollen(S);
+    ok(S.steine[0].y > E.DAUBE_Y - E.R - E.RD + 10 && S.daube.y > E.DAUBE_Y, 'N12 Eisstock: ein kräftiger Stoß schiebt Stöcke und Daube weiter');
+    const T = C.eisNeu(); C.eisWurf(T, 0, E.WINKEL, 1); C.eisRollen(T);
+    ok(T.steine[0].aus, 'N12 Eisstock: wer zu schräg und zu fest wirft, landet im Schnee');
+    const W = C.eisNeu(); W.steine = [{ x: 0, y: 200, vx: 0, vy: 0, wer: 0 }, { x: 0, y: 150, vx: 0, vy: 0, wer: 1 }, { x: 5, y: 210, vx: 0, vy: 0, wer: 0 }];
+    ok(C.eisWertung(W).wer === 0 && C.eisWertung(W).punkte === 2, 'N12 Eisstock: Wertung zählt die eigenen Stöcke vor dem besten gegnerischen');
+    const DS = D.puzzles.n12_eisstock.diego, N = 8;
+    let gut = 0, zufall = 0;
+    for (let i = 1; i <= N; i++) { if (C.eisPartie((S, r) => C.eisPlan(S, 0, r, { winkel: 0.02, kraft: 0.04 }), i, DS).sieg) gut++; if (C.eisPartie((S, r) => ({ winkel: (r() - 0.5) * 0.4, kraft: r() }), i, DS).sieg) zufall++; }
+    ok(gut >= 3 && zufall <= 1, 'N12 Eisstock: Diego ist schlagbar, wer gut zielt, gewinnt oft (' + gut + '/' + N + '), blind werfen reicht nicht (' + zufall + '/' + N + ')'); }
+  { const sp = D.maps.spiegelsee.npcs.filter(n => n.char === 'moosbrunn');
+    ok(sp.length === 2 && sp.every(n => n.talk[0].minigame.type === 'eisstock') && sp.some(n => n.if.indexOf('!flag:q19_abend') >= 0), 'N12: Moosbrunn wartet am See, aber nicht in der Phönix-Nacht');
+    ok(['innenhof', 'vorhalle', 'seeweg'].every(k => (D.maps[k].secrets || []).some(x => /^n12_/.test(x.id) && x.offen)), 'N12: drei Fundstellen in drei Räumen');
+    ok(D.szenen.n12_sieg.some(x => x.aktion && x.aktion.glut === 'eisstock'), 'N12: Sieg bringt einen Glutsplitter'); }
   // Kampf: Diego deckt den Funken
   const G = D.kampf.gruppen.q19_funke;
   ok(G.funke > 0 && G.gegner.every(g => D.kampf.gegner[g].schwaeche === 'luxa') && D.zauber.luxa.tag <= 19, 'Q19: Frostschatten am Funken – Schwäche Luxa');

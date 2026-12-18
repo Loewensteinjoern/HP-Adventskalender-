@@ -1404,17 +1404,32 @@
    }
   }
  },
- "klangstein": {
-  "paint": "klangstein",
+ "besen": {
+  "paint": "besen",
+  "w": 2,
+  "h": 1,
+  "up": 12,
+  "solid": true
+ },
+ "eisstoecke": {
+  "paint": "eisstoecke",
   "w": 1,
   "h": 1,
   "up": 12,
-  "solid": true,
-  "light": {
-   "x": 16,
-   "y": 2,
-   "r": 34,
-   "col": "150,200,255"
-  }
+  "solid": true
+ },
+ "daube": {
+  "paint": "daube",
+  "w": 1,
+  "h": 1,
+  "up": 12,
+  "solid": true
+ },
+ "kehrbesen": {
+  "paint": "kehrbesen",
+  "w": 1,
+  "h": 1,
+  "up": 12,
+  "solid": true
  }
 }

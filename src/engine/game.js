@@ -667,6 +667,14 @@ const G = {
       this.mini = { cfg, onWin, type: 'lauf', raetsel: DATA.puzzles[cfg.raetsel], round: 0, fehl: 0, versuch: 0 };
       this.laufNeu(); this.mode = 'mini'; return;
     }
+    if (cfg.type === 'flug') {
+      this.mini = { cfg, onWin, type: 'flug', raetsel: DATA.puzzles[cfg.raetsel], abschnitt: 0, fehl: 0, versuch: 0 };
+      this.flugNeu(); this.mode = 'mini'; AU.sfx('wusch'); return;
+    }
+    if (cfg.type === 'eisstock') {
+      this.mini = { cfg, onWin, type: 'eisstock', raetsel: DATA.puzzles[cfg.raetsel], verloren: 0 };
+      this.eisNeuePartie(); this.mode = 'mini'; return;
+    }
     if (cfg.type === 'schollen') {
       this.mini = { cfg, onWin, type: 'schollen', raetsel: DATA.puzzles[cfg.raetsel], fehl: 0, versuch: 0 };
       this.schollenNeu(); this.mode = 'mini'; return;
@@ -707,6 +715,8 @@ const G = {
     if (this.mini.type === 'uhr') return this.updateUhr(dt);
     if (this.mini.type === 'tetris') return this.updateTetris(dt);
     if (this.mini.type === 'lauf') return this.updateLauf(dt);
+    if (this.mini.type === 'flug') return this.updateFlug(dt);
+    if (this.mini.type === 'eisstock') return this.updateEisstock(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
     if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);
@@ -1325,7 +1335,7 @@ const G = {
       // Q18: Raureifs Gang ist geöffnet und versiegelt, Gretes Tee gefroren, seitdem fällt blauer Schnee (Haken 18)
       if (this.testDay > 18) ['nordgang_da', 'schlossgang_da', 'q18_tee_eis', 'blauschnee'].forEach(f => { s.flags[f] = true; });
       // Q19: Der Funke ist in der Haken-Nacht nach Norden geflogen, das Nest ist leer
-      if (this.testDay > 19) ['q19_ruf_bereit', 'q19_funke_da', 'q19_funke_fort', 'q19_see', 'q19_kampf_gesehen'].forEach(f => { s.flags[f] = true; });
+      if (this.testDay > 19) ['q19_feder_gelegt', 'q19_funke_weg', 'q19_flug', 'q19_funke_da', 'q19_funke_fort', 'q19_see', 'q19_kampf_gesehen'].forEach(f => { s.flags[f] = true; });
     }
     return s;
   },
