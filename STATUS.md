@@ -6,7 +6,7 @@
 - **Quest-Schritte Q19 neu:** … `q19_nest` → `q19_funke_weg` (Feder ins Nest) → `q19_flug` (Besen, drei Abschnitte) → `q19_kampf`. `q19_ruf`, `q19_ruf_bereit`, Klangsteine und `klangstein`-Malfunktion entfernt. Testsprung ab `testtag>19` angepasst.
 - **N12 „Eisstock am Spiegelsee“ (ab Tag 19, mit Diego statt Mailo als Gegner):** Moosbrunn (Wildhüterhütte) → Eisstöcke (Innenhof, an Oskars Schneemann), Daube (Vorhalle, vom Kater verschleppt), Kehrbesen (Seeweg) – Fund durch Danebenstehen → Moosbrunn und Mailo am See (nicht in der Phönix-Nacht) → **Eisstock-Minispiel** (`eisstock`, Kern `src/core/eisstock.js`, Engine `src/engine/eisspiel.js`): Draufsicht, Richtung pendelt (A), Kraft pendelt (A), Stöcke stoßen sich und die Daube weg, drei Kehren à drei Stöcke, bei Gleichstand Zusatzkehre. Diego rechnet ~80 Probewürfe im Kopf durch (anlegen, vorbeilegen, wegschießen) und wirft dann mit Streuung (`n12_eisstock.diego`); nach zwei verlorenen Partien wird er übermütig (Streuung ×1,5). Sim: gut zielend ~60 %, mittel ~35 %, blind 0 %. Sieg: Szene Diego und Mailo toben übers Eis, Glutsplitter `eisstock`. Danach jederzeit Revanche bei Moosbrunn am See.
 - **Tests:** 296 Kern-Tests (Flug: immer eine Lücke, schneller/dichter, schaffbar, Untätigkeit verliert, Hilfe; Eisstock: Physik, Wertung, Diego schlagbar). Rauchtests `smoke_woche3f.js` (Q19 mit Besenflug: von Hand angespielt, abgebrochen, dann alle Abschnitte) und neu `smoke_n12.js` (N12 zu Fuß, Wurf von Hand, Abbruch, Partie gewonnen).
-- Noch nicht von Jörn gespielt. **Noch nicht auf `main`.**
+- Noch nicht von Jörn gespielt. **Auf `main` (18.12., Freigabe Jörn).**
 - **Nächster Schritt:** laut Fahrplan Q20 „Die Ruinen des ersten Winters“ (eigene Nachtszene vor `nacht_q19` in `welt.naechte`).
 
 ## Stand (17.12.2026) – Q19 „Der Ruf des Phönix“ gebaut
@@ -17,7 +17,7 @@
 - **Nebenbei behoben:** Das alte Phönixzeichen-Versteck (Q07) liegt unter dem Nest. War es im Spielstand nicht gefunden, schnappte es sich Flammula am Nest. Während Q19 ist es jetzt ausgeblendet (danach wieder da).
 - **Testsprung:** ab `testtag>19` Funke fort, Nest leer.
 - **Tests:** 281 Kern-Tests (Rechnung nachgerechnet, Funke-Regeln, Niederlage am See, Nachtszene vorn). Neuer Rauchtest `tests/smoke_woche3f.js` spielt Q19 komplett zu Fuß (Rechnung mit Fehlversuch, falscher Zauber, Ruf mit Fehlversuch, Niederlage + Neuversuch, Sieg mit Decken, Rückweg, Haken 19). Alle Rauchtests grün (einzeln gestartet; `npm run check` am Stück dauert inzwischen über 30 Minuten).
-- Noch nicht von Jörn gespielt. **Noch nicht auf `main`** (Branch `claude/busy-cannon-k91lre`).
+- **Auf `main` (18.12., Freigabe Jörn).**
 - (Ruf auf Klangsteinen am 18.12. durch den Besenflug ersetzt, siehe oben. N12 inzwischen gebaut.)
 - **Nächster Schritt:** laut Fahrplan Q20 „Die Ruinen des ersten Winters“ (Skarn, drei Fragen, Flammula schmilzt die Ketten; eigene Nachtszene vor `nacht_q19` in `welt.naechte` einfügen).
 
