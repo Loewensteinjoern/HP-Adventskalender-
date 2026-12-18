@@ -1,4 +1,4 @@
-// Rauchtest Woche 3, Teil 6: Q19 Der Ruf des Phönix – komplett zu Fuß (echte Türen):
+// Rauchtest Woche 3, Teil 6: Q19 Die letzte Glut – komplett zu Fuß (echte Türen):
 // Morgenfilm (Feder singt, Pimpernells Zettel), Feder am Kamin, Sternwald in der Sternwarte, Mondrechnung
 // (sechs Rechnungen, drei Räder, mit Fehlversuch), Abend, Spiegelsee bei Nacht, Nest mit Flammula (nach falschem Zauber),
 // Feder singt im Nest, Frostschatten tragen den Funken fort, Besenflug (von Hand angespielt, abgebrochen, dann
@@ -169,7 +169,7 @@ const SHOTS = process.argv[2] || null;
     await drain(); await wait(500); await drain();
   };
 
-  // --- Tag 19: Q19 Der Ruf des Phönix ---
+  // --- Tag 19: Q19 Die letzte Glut ---
   await startClean(19);
   await page.evaluate(() => window.__kampfChance(0));
   if ((await tag()).tag !== 19) errors.push('Testsprung: Tag 19 erwartet');

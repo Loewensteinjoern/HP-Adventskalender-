@@ -8431,11 +8431,11 @@
   ],
   [
    "",
-   "„Die Feder ruft nach ihrem Nest. Kommt zu mir in die Sternwarte – heute Nacht wird gerufen. Bringt Diego mit. – S.“"
+   "„Die Feder will zurück zu ihrem Nest, und es eilt. Kommt zu mir in die Sternwarte. Bringt Diego mit. – S.“"
   ],
   [
    "joern",
-   "Heute Nacht … Sie meint den Phönix, oder?"
+   "Zu ihrem Nest … Sie meint das Nest des Phönix, oder?"
   ]
  ],
  "q19_feder_nehmen": [
@@ -8455,19 +8455,27 @@
   ],
   [
    "sternwald",
-   "Es ist die letzte Feder des alten Nests am Spiegelsee. Sie hat das Lied des Nordwinds gehört – euer Lied, Charly – und jetzt will sie es zurück zum Nest tragen."
+   "Es ist die letzte Feder aus dem alten Nest am Spiegelsee. Dreihundert Winter lang hat dort unter dem Eis noch ein Rest Glut geglommen – das Letzte, was vom Phönix übrig ist."
   ],
   [
    "charly",
-   "Heißt das, wir können den Phönix rufen? Jetzt schon?"
+   "Heißt das, wir rufen ihn jetzt schon?"
   ],
   [
    "sternwald",
-   "Rufen, ja. Ob er kommt …"
+   "Nein. Rufen können wir ihn erst in der längsten Nacht, mit dem ganzen Lied. Aber seit gestern fällt der blaue Schnee … und die Glut erlischt."
   ],
   [
    "sternwald",
-   "Die Hüterinnen riefen nur in einer Nacht, in der der Mond genau im Spiegelsee steht. Dann wirft das Eis sein Licht zurück in den Himmel, und ein Ruf trägt weiter als sonst."
+   "Geht sie aus, gibt es kein Nest mehr, in das er zurückkehren kann. Dann wäre jede Zeile, die du gesammelt hast, umsonst."
+  ],
+  [
+   "sternwald",
+   "Die Feder spürt das. Sie will ihre Wärme heute Nacht zurück ins Nest tragen."
+  ],
+  [
+   "sternwald",
+   "Aber das gelingt nur, wenn der Mond genau im Spiegelsee steht. Dann wirft das Eis sein Licht zurück, und die Glut kann es fassen."
   ],
   [
    "sternwald",
@@ -8531,7 +8539,7 @@
  "q19_sternwald_ruf": [
   [
    "sternwald",
-   "Leg die Feder hinein und hör gut zu. Sie weiß, wie man ihn ruft."
+   "Leg die Feder hinein und hör gut zu. Sie weiß, was die Glut braucht."
   ]
  ],
  "q19_sternwald_kampf": [
@@ -8557,7 +8565,7 @@
   ],
   [
    "sternwald",
-   "Es ist ganz zugefroren. In ein kaltes Nest kommt kein Phönix, Charly."
+   "Ganz zugefroren. Darunter glimmt sie noch, die letzte Glut – aber nicht mehr lange."
   ]
  ],
  "q19_nest_eis": [
@@ -8569,7 +8577,7 @@
  "q19_nest_eis_frueh": [
   [
    "",
-   "Ein alter Ring aus dunklen Zweigen, dick vereist. Sternwald hat gesagt, heute Nacht soll hier gerufen werden."
+   "Ein alter Ring aus dunklen Zweigen, dick vereist. Sternwald hat gesagt, heute Nacht müsse die Feder hierher."
   ]
  ],
  "q19_nest_hinweis": [
@@ -8605,7 +8613,7 @@
   ],
   [
    "sternwald",
-   "Was von ihm übrig ist. Er ist so schwach, Charly. Ohne sein Feuer ist er nur ein Funke."
+   "Was von ihm übrig ist. Die Feder hat die Glut wieder entfacht. Solange dieser Funke brennt, hat er ein Zuhause, in das er zurückkehren kann."
   ]
  ],
  "q19_funke_b": [
@@ -8709,7 +8717,7 @@
   ],
   [
    "joern",
-   "Ein Phönix. Ein echter Phönix … Und Diego hat ihn beschützt."
+   "Der Funke des Phönix. Ein echter Funke … Und Diego hat ihn beschützt."
   ]
  ],
  "nacht_q19_b": [
@@ -8747,7 +8755,7 @@
   ],
   [
    "sternwald",
-   "Der Ruf des Phönix. Ihr habt ihn die ganze Zeit gesungen, ohne es zu wissen."
+   "Sein Lied. Die Glut hat es nie vergessen – und ihr habt es die ganze Zeit gesungen, ohne es zu wissen."
   ]
  ],
  "q19_funke_weg": [

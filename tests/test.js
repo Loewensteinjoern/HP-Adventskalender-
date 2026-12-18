@@ -487,7 +487,7 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(D.maps.seeweg.objects.some(o => o.x === 1 && o.y === 6 && (o.if || []).indexOf('day<18') >= 0 && D.objects[o.type].solid), 'Q18: Der Dorfweg ist vor Tag 18 zugeschneit');
   ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q18') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q08'), 'Q18: Eigene Nachtszene steht vor nacht_q08 (Mailo läuft heute mit)');
 }
-// --- Q19 (Der Ruf des Phönix) ---
+// --- Q19 (Die letzte Glut) ---
 { const P = D.puzzles.q19_sternenrechnung, c = P.schloesser.map(x => x.code);
   let n = 0; while (Math.pow(2, n) <= 1000) n++;
   let h = 0, sch = 1; for (let i = 0; i < 200; i++) { h += sch; sch /= 2; }

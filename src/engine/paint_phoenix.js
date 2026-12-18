@@ -1,4 +1,4 @@
-// ===== Der Ruf des Phönix (Q19) =====
+// ===== Die letzte Glut (Q19) =====
 // Objekte: goldene Feder am Kamin, das alte Phönixnest am Spiegelsee (vereist, warm, mit Feder, mit Funke, leer),
 // der Flugbesen am Ufer. Dazu die Dinge für den Eisstock (N12): Eisstöcke, Daube, Kehrbesen.
 
