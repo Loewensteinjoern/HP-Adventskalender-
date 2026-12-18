@@ -671,6 +671,7 @@ const G = {
       this.mini = { cfg, onWin, type: 'flug', raetsel: DATA.puzzles[cfg.raetsel], abschnitt: 0, fehl: 0, versuch: 0 };
       this.flugNeu(); this.mode = 'mini'; AU.sfx('wusch'); return;
     }
+    if (cfg.type === 'kurven') return this.kurvenStart(cfg, onWin);
     if (cfg.type === 'eisstock') {
       this.mini = { cfg, onWin, type: 'eisstock', raetsel: DATA.puzzles[cfg.raetsel], verloren: 0 };
       this.eisNeuePartie(); this.mode = 'mini'; return;
@@ -717,6 +718,7 @@ const G = {
     if (this.mini.type === 'lauf') return this.updateLauf(dt);
     if (this.mini.type === 'flug') return this.updateFlug(dt);
     if (this.mini.type === 'eisstock') return this.updateEisstock(dt);
+    if (this.mini.type === 'kurven') return this.updateKurven(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
     if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);

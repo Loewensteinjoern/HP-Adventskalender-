@@ -1735,44 +1735,6 @@
    "dialog": "q18_orgel_weiter"
   }
  },
- "q19_sternenrechnung": {
-  "type": "zahlenschloss",
-  "titel": "Sternwalds Mondrechnung",
-  "einheit": "Rechnung",
-  "stellen": 3,
-  "schloesser": [
-   {
-    "text": "Die Mondscheibe im Fernrohr hat sieben Speichen und rückt bei jeder Drehung um eine weiter. Sternwald dreht 3 hoch 100 Mal. Auf welcher Speiche bleibt sie stehen? (Gesucht ist der Rest von 3^100 beim Teilen durch 7.)",
-    "code": 4,
-    "tipp": "Rechne die Reste der Potenzen: 3, 9 ≡ 2, 6, 4, 5, 1 – nach sechs Schritten wiederholt es sich. Was ist 100 modulo 6?"
-   },
-   {
-    "text": "Die Turmuhr der Sternwarte zeigt 9:20 Uhr. Wie groß ist der kleinere Winkel zwischen Stunden- und Minutenzeiger (in Grad)?",
-    "code": 160,
-    "tipp": "Der Minutenzeiger wandert 6° pro Minute, der Stundenzeiger 30° pro Stunde und dazu 0,5° pro Minute."
-   },
-   {
-    "text": "Die letzte Hüterin zündete in der ersten Adventsnacht 1 Kerze an, in der zweiten 2, in der dritten 3 – bis zur 24. Nacht. Wie viele Kerzen brannten insgesamt?",
-    "code": 300,
-    "tipp": "Gauß: 1 + 2 + … + n = n · (n + 1) / 2."
-   },
-   {
-    "text": "Ohne sein Feuer verliert ein Phönixfunke in jeder Nacht die Hälfte seiner Glut. Nach wie vielen Nächten ist zum ersten Mal weniger als ein Tausendstel übrig?",
-    "code": 10,
-    "tipp": "Gesucht ist das kleinste n mit (1/2)^n < 1/1000, also 2^n > 1000. Es gilt 2^10 = 1024."
-   },
-   {
-    "text": "Rund um das alte Nest liegen fünf Klangsteine. Wie viele verschiedene Rufe aus vier Tönen gibt es, wenn jeder Stein höchstens einmal erklingt und die Reihenfolge zählt?",
-    "code": 120,
-    "tipp": "Für den ersten Ton gibt es 5 Steine, für den zweiten noch 4 … – multipliziere."
-   },
-   {
-    "text": "Ein Funke steigt in der ersten Sekunde 1 Elle hoch, in jeder weiteren Sekunde halb so weit wie in der vorigen. Welcher Höhe (in Ellen) kommt er beliebig nahe, ohne sie je zu überschreiten?",
-    "code": 2,
-    "tipp": "Geometrische Reihe: 1 + 1/2 + 1/4 + … = 1 / (1 − q) mit q = 1/2."
-   }
-  ]
- },
  "q19_flug": {
   "type": "flug",
   "titel": "Dem Funken hinterher",
@@ -1834,5 +1796,390 @@
    "winkel": 0.045,
    "kraft": 0.09
   }
+ },
+ "q19_sternenkurven": {
+  "type": "kurven",
+  "aufgaben": [
+   {
+    "f": "f(x) = −½·x + 1",
+    "name": "Bahn des Abendsterns",
+    "punkte": [
+     [
+      -4,
+      3
+     ],
+     [
+      -2,
+      2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      4,
+      -1
+     ]
+    ],
+    "koeder": [
+     [
+      -4,
+      -1
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      -4,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      4,
+      -3
+     ],
+     [
+      -3,
+      4
+     ]
+    ],
+    "tipp": "Setz x = 0 ein: f(0) = 1. Zwei Schritte nach rechts – ein Schritt nach unten.",
+    "graph": "gerade"
+   },
+   {
+    "f": "f(x) = |x + 1| − 2",
+    "name": "Knick des Nordwinds",
+    "punkte": [
+     [
+      -4,
+      1
+     ],
+     [
+      -3,
+      0
+     ],
+     [
+      -2,
+      -1
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "koeder": [
+     [
+      -4,
+      3
+     ],
+     [
+      -3,
+      2
+     ],
+     [
+      -2,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      -3,
+      4
+     ]
+    ],
+    "tipp": "Der Knick liegt dort, wo x + 1 = 0 ist: bei x = −1, ganz unten bei y = −2.",
+    "graph": "betrag"
+   },
+   {
+    "f": "f(x) = (x − 1)² − 4",
+    "name": "Bogen des Mondes",
+    "punkte": [
+     [
+      -1,
+      0
+     ],
+     [
+      0,
+      -3
+     ],
+     [
+      1,
+      -4
+     ],
+     [
+      2,
+      -3
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "koeder": [
+     [
+      -3,
+      0
+     ],
+     [
+      -2,
+      -3
+     ],
+     [
+      -1,
+      -4
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      -1,
+      2
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "tipp": "Der Scheitel liegt bei (1 | −4). Von dort geht es nach beiden Seiten gleich hoch: +1, +4, …",
+    "graph": "parabel"
+   },
+   {
+    "f": "f(x) = 2ˣ − 4",
+    "name": "Steigflug des Funkens",
+    "punkte": [
+     [
+      0,
+      -3
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "koeder": [
+     [
+      0,
+      -4
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      -1,
+      -3
+     ],
+     [
+      1,
+      -3
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "tipp": "2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8 – und davon jeweils 4 abziehen.",
+    "graph": "exp"
+   },
+   {
+    "f": "f(x) = log₂(x) + 1",
+    "name": "Spur der Eule",
+    "punkte": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "koeder": [
+     [
+      1,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "tipp": "log₂(x) ist die Hochzahl, mit der man 2 potenzieren muss: log₂(1) = 0, log₂(2) = 1, log₂(4) = 2.",
+    "graph": "log"
+   },
+   {
+    "f": "f(x) = x³ − 3x",
+    "name": "Tanz der Polarlichter",
+    "punkte": [
+     [
+      -2,
+      -2
+     ],
+     [
+      -1,
+      2
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "koeder": [
+     [
+      -2,
+      2
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      -1,
+      -4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "tipp": "Rechne f(−2), f(−1), f(0), f(1) und f(2) einzeln aus: (−2)³ = −8, also f(−2) = −8 + 6.",
+    "graph": "kubik"
+   }
+  ]
  }
 }

@@ -501,8 +501,8 @@
      ],
      "dialog": "q19_rechnung_frage",
      "minigame": {
-      "type": "zahlenschloss",
-      "raetsel": "q19_sternenrechnung"
+      "type": "kurven",
+      "raetsel": "q19_sternenkurven"
      },
      "win": {
       "dialog": "q19_rechnung_auf",

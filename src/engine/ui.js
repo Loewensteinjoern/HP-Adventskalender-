@@ -344,6 +344,7 @@ const UI = {
     if (M.type === 'lauf') return this.lauf(G, M, time);
     if (M.type === 'flug') return this.flug(G, M, time);
     if (M.type === 'eisstock') return this.eisstock(G, M, time);
+    if (M.type === 'kurven') return this.kurven(G, M, time);
     if (M.type === 'schollen') return this.schollen(G, M, time);
     if (M.type === 'schneeball') return this.schneeball(G, M, time);
     if (M.type === 'fernrohr') return this.fernrohr(G, M, time);

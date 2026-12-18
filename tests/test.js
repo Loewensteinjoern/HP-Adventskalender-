@@ -488,13 +488,18 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q18') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q08'), 'Q18: Eigene Nachtszene steht vor nacht_q08 (Mailo läuft heute mit)');
 }
 // --- Q19 (Die letzte Glut) ---
-{ const P = D.puzzles.q19_sternenrechnung, c = P.schloesser.map(x => x.code);
-  let n = 0; while (Math.pow(2, n) <= 1000) n++;
-  let h = 0, sch = 1; for (let i = 0; i < 200; i++) { h += sch; sch /= 2; }
-  const winkel = (st, mi) => { const d = Math.abs((st % 12) * 30 + mi * 0.5 - mi * 6) % 360; return Math.min(d, 360 - d); };
-  const soll = [Number(3n ** 100n % 7n), winkel(9, 20), 24 * 25 / 2, n, 5 * 4 * 3 * 2, Math.round(h)];
-  ok(P.stellen === 3 && P.schloesser.length >= 6 && soll.every((v, i) => v === c[i]), 'Q19 Mondrechnung: sechs Aufgaben, Lösungen nachgerechnet (' + soll.join(', ') + ')');
-  ok(P.schloesser.every(x => x.tipp) && c.every(x => x <= 999), 'Q19 Mondrechnung: jede Aufgabe hat einen Tipp, Codes passen auf drei Räder');
+{ // Sternwalds Bahnen: jede Funktion unabhängig nachgerechnet (alle Gitterpunkte −4…4 auf dem Graphen), Köder liegen nie darauf
+  const P = D.puzzles.q19_sternenkurven, B = 4;
+  const fn = [x => -x / 2 + 1, x => Math.abs(x + 1) - 2, x => (x - 1) ** 2 - 4, x => 2 ** x - 4, x => (x > 0 ? Math.log(x) / Math.log(2) + 1 : NaN), x => x ** 3 - 3 * x];
+  const auf = (f, x, y) => { const v = f(x); return isFinite(v) && Math.abs(v - y) < 1e-9; };
+  const soll = f => { const r = []; for (let x = -B; x <= B; x++) for (let y = -B; y <= B; y++) if (auf(f, x, y)) r.push(x + ',' + y); return r.sort().join(' '); };
+  ok(P.type === 'kurven' && P.aufgaben.length === 6, 'Q19 Bahnen: sechs Funktionen im Fernrohr');
+  ok(P.aufgaben.every((A, i) => soll(fn[i]) === A.punkte.map(q => q.join()).sort().join(' ')), 'Q19 Bahnen: die richtigen Sterne sind genau die Gitterpunkte auf jedem Graphen (nachgerechnet)');
+  ok(P.aufgaben.every((A, i) => A.koeder.length >= 5 && A.koeder.every(q => !auf(fn[i], q[0], q[1]))), 'Q19 Bahnen: mindestens fünf Ködersterne je Bahn, keiner liegt auf dem Graphen');
+  ok(P.aufgaben.every((A, i) => [-3.5, -1.5, 0.5, 2.5, 3.7].every(x => { const a = C.KURVEN_GRAPH[A.graph](x), b = fn[i](x); return (isNaN(a) && isNaN(b)) || Math.abs(a - b) < 1e-9; })), 'Q19 Bahnen: der leuchtende Graph passt zur Funktion');
+  const A = P.aufgaben[5], r = C.kurvenReihe(A);
+  ok(C.kurvenWahl(A, [], r[1]) === 'reihe' && C.kurvenWahl(A, [], A.koeder[0]) === 'falsch' && C.kurvenWahl(A, [], r[0]) === 'ok' && C.kurvenWahl(A, r.slice(0, -1), r[r.length - 1]) === 'fertig' && C.kurvenWahl(A, [r[0]], r[0]) === 'doppelt', 'Q19 Bahnen: Reihenfolge links nach rechts, Köder zählt als Fehler');
+  ok(P.aufgaben.every(A => A.tipp), 'Q19 Bahnen: jede Bahn hat einen Tipp (erscheint erst nach einem Fehler)');
   // Besenflug: fünf Ebenen, immer eine Lücke, schneller und dichter, schwer, aber mit Hilfe schaffbar
   const FP = D.puzzles.q19_flug, sim = (a, r, v, h) => C.flugSimuliere(FP, a, S => C.flugBot(S, r), v, h);
   ok(FP.type === 'flug' && FP.abschnitte.length === 3, 'Q19 Besenflug: drei Abschnitte');

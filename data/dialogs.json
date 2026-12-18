@@ -8479,7 +8479,15 @@
   ],
   [
    "sternwald",
-   "Ich habe die Rechnung am Fernrohr angefangen und bin hängen geblieben – meine Augen sind nicht mehr die jüngsten. Rechnest du mit mir zu Ende?"
+   "Die Hüterinnen haben sechs Bahnen in das Glas des Fernrohrs geschliffen – Bahnen von Mond und Sternen, als Kurven über einem Gitter."
+  ],
+  [
+   "sternwald",
+   "Wer sie alle nachzeichnet, dem zeigt das Fernrohr, wann der Mond im See steht."
+  ],
+  [
+   "sternwald",
+   "Meine Augen sind dafür nicht mehr die jüngsten. Zeichnest du sie mit mir nach?"
   ]
  ],
  "q19_sternwald_ohne": [
@@ -8491,23 +8499,23 @@
  "q19_sternwald_erinnerung": [
   [
    "sternwald",
-   "Das Fernrohr dort drüben. Sechs Rechnungen, dann wissen wir, ob es heute Nacht ist."
+   "Das Fernrohr dort drüben. Sechs Bahnen, dann wissen wir, ob es heute Nacht ist."
   ]
  ],
  "q19_rechnung_frage": [
   [
    "",
-   "Am Fernrohr hängt ein Zettel in Sternwalds feiner Schrift. Sechs Rechnungen, eine schwieriger als die andere."
+   "Im Fernrohr liegt ein feines Gitter aus Licht über dem Nachthimmel. Am Rand hängt ein Zettel in Sternwalds Schrift: sechs Funktionen."
   ],
   [
    "sternwald",
-   "Ich halte das Fernrohr ruhig. Du drehst die Räder."
+   "Jede Funktion ist eine Bahn. Verbinde die Sterne, durch die sie geht – der Reihe nach, von links nach rechts. Aber Vorsicht: Nicht jeder Stern gehört dazu."
   ]
  ],
  "q19_rechnung_auf": [
   [
    "",
-   "Das letzte Rad rastet ein. Im Fernrohr schiebt sich die Mondscheibe langsam über den Spiegelsee."
+   "Die sechste Bahn leuchtet auf. Alle Kurven glühen zugleich – und dort, wo sie sich treffen, schiebt sich die Mondscheibe langsam über den Spiegelsee."
   ],
   [
    "sternwald",
@@ -8960,6 +8968,12 @@
   [
    "moosbrunn",
    "Alles beisammen? Großartig! Geh schon vor an den See, ich komme sofort nach."
+  ]
+ ],
+ "kurven_abbruch": [
+  [
+   "",
+   "Charly nimmt das Auge vom Fernrohr. Die Bahnen warten – sprich das Fernrohr wieder an, wenn du weitermachen willst."
   ]
  ]
 }

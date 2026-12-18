@@ -1,6 +1,6 @@
 // Rauchtest Woche 3, Teil 6: Q19 Die letzte Glut – komplett zu Fuß (echte Türen):
-// Morgenfilm (Feder singt, Pimpernells Zettel), Feder am Kamin, Sternwald in der Sternwarte, Mondrechnung
-// (sechs Rechnungen, drei Räder, mit Fehlversuch), Abend, Spiegelsee bei Nacht, Nest mit Flammula (nach falschem Zauber),
+// Morgenfilm (Feder singt, Pimpernells Zettel), Feder am Kamin, Sternwald in der Sternwarte, Bahnen im Fernrohr
+// (Köderstern als Fehler, dann sechs Kurven), Abend, Spiegelsee bei Nacht, Nest mit Flammula (nach falschem Zauber),
 // Feder singt im Nest, Frostschatten tragen den Funken fort, Besenflug (von Hand angespielt, abgebrochen, dann
 // alle drei Abschnitte), Frostschatten am Funken (Niederlage → Neuversuch,
 // dann Sieg mit Diego, der den Funken deckt), Nachtszene, Haken 19 (Funke fliegt nach Norden, „Danke.“).
@@ -126,25 +126,26 @@ const SHOTS = process.argv[2] || null;
 
   const ex = () => page.evaluate(() => window.__extra());
   const hatFolger = async c => (await st()).followers.some(f => f.char === c);
-  const schloss = async (n, was) => {
-    let zs = null;
-    for (let i = 0; i < 30 && !(zs = ((await page.evaluate(() => window.__mini())) || {}).zahlenschloss); i++) await wait(150);
-    if (!zs) { errors.push(was + ': Zahlenschloss startet nicht'); return; }
-    await key('Enter', 1, 250); await drain();
-    if ((await page.evaluate(() => window.__mini())) === null) { errors.push(was + ': Falscher Code beendet das Schloss'); return; }
-    await wait(1800);
-    for (let round = 0; round < n; round++) {
-      zs = ((await page.evaluate(() => window.__mini())) || {}).zahlenschloss;
-      if (!zs || zs.round !== round) { errors.push(was + ': Runde ' + (round + 1) + ' fehlt'); return; }
-      const ziff = String(zs.code).padStart(zs.digits.length, '0').split('').map(Number);
-      for (let r = 0; r < ziff.length; r++) {
-        if (r) await key('ArrowRight', 1, 100);
-        for (let i = 0; i < 10 && zs.digits[r] !== ziff[r]; i++) { await key('ArrowUp', 1, 70); zs = (await page.evaluate(() => window.__mini())).zahlenschloss; }
-      }
-      await key('Enter', 1, 250); await wait(1800); await drain();
-    }
+  // Sternwalds Bahnen: erst von Hand ein Köderstern (Fehler, Tipp) und der erste richtige Stern, dann der Mitspieler
+  const kurven = async was => {
+    let m = null;
+    for (let i = 0; i < 30 && !((m = await page.evaluate(() => window.__mini())) && m.type === 'kurven'); i++) await wait(150);
+    if (!m || m.type !== 'kurven') { errors.push(was + ': Fernrohr zeigt keine Bahnen'); return; }
+    await wait(400);
+    await key('ArrowLeft', 4, 90); await key('ArrowDown', 1, 90); await key('Enter', 1, 250);
+    m = await page.evaluate(() => window.__mini());
+    if (!m || m.fehl !== 1 || m.gew !== 0) errors.push(was + ': Köderstern (−4|−1) zählt nicht als Fehler');
+    await key('ArrowUp', 4, 90); await key('Enter', 1, 250);
+    m = await page.evaluate(() => window.__mini());
+    if (!m || m.gew !== 1) errors.push(was + ': Richtiger Stern (−4|3) lässt sich nicht verbinden');
+    await shot('q19b2_bahnen');
+    await page.evaluate(() => window.__miniBot(true));
+    for (let i = 0; i < 200 && (await page.evaluate(() => window.__mini())); i++) await wait(250);
+    await page.evaluate(() => window.__miniBot(false));
+    if (await page.evaluate(() => window.__mini())) errors.push(was + ': Bahnen enden nicht');
     await drain();
   };
+
   // Besenflug: erst selbst ein paar Wellen fliegen (Treffer zählen), abbrechen, dann mit dem Mitspieler durch alle Abschnitte
   const flug = async () => {
     const besen = async () => { await walk(9, 9); await key('ArrowRight', 1, 250); await key('Enter', 1, 250); await drain(); };
@@ -190,10 +191,9 @@ const SHOTS = process.argv[2] || null;
   await expect('q19_sternwald', 'Q19: Sternwald erklärt nichts');
   await shot('q19b_sternwarte');
   await walk(12, 8); await key('ArrowUp', 1, 300); await key('Enter', 1, 250); await drain();
-  await key('Enter', 1, 250);
-  await schloss(6, 'Q19 Mondrechnung');
+  await kurven('Q19 Bahnen');
   for (let i = 0; i < 20 && !(await st()).flags.q19_abend; i++) { await wait(300); await drain(); }
-  await expect('q19_rechnung', 'Q19: Mondrechnung nicht gelöst');
+  await expect('q19_rechnung', 'Q19: Bahnen nicht gezeichnet');
   await expect('q19_abend', 'Q19: Abend bricht nicht an');
   if ((await page.evaluate(() => window.__npcs())).indexOf('sternwald') >= 0) errors.push('Q19: Sternwald bleibt nach der Rechnung in der Sternwarte');
 
@@ -252,5 +252,5 @@ const SHOTS = process.argv[2] || null;
 
   await browser.close();
   if (errors.length) { console.error('Q19-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q19-Test ok: Morgenfilm, Feder am Kamin, Sternwald, Mondrechnung (drei Räder, mit Fehlversuch), Abend, Spiegelsee bei Nacht, Nest mit Flammula, Feder singt, Funke fortgetragen, Besenflug (drei Abschnitte, mit Abbruch), Niederlage und Neuversuch, Sieg mit Diego (' + gedecktZahl + '× gedeckt), Nacht und Haken 19.');
+  console.log('Q19-Test ok: Morgenfilm, Feder am Kamin, Sternwald, Sternwalds Bahnen im Fernrohr (Köder, dann sechs Kurven), Abend, Spiegelsee bei Nacht, Nest mit Flammula, Feder singt, Funke fortgetragen, Besenflug (drei Abschnitte, mit Abbruch), Niederlage und Neuversuch, Sieg mit Diego (' + gedecktZahl + '× gedeckt), Nacht und Haken 19.');
 })().catch(e => { console.error(e); process.exit(1); });
