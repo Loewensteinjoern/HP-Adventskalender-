@@ -143,6 +143,20 @@
    ],
    "talk": [
     {
+     "if": [
+      "quest:Q20",
+      "!flag:q20_heim"
+     ],
+     "dialog": "q20_heim_start",
+     "minigame": {
+      "type": "drachenflug",
+      "raetsel": "q20_heimflug"
+     },
+     "win": {
+      "szene": "q20_heimkehr"
+     }
+    },
+    {
      "dialog": "q20_skarn_freund"
     }
    ]

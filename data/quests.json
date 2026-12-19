@@ -861,6 +861,10 @@
    {
     "flag": "q20_frei",
     "text": "Raureifs Frost hält Skarn in drei Eisketten gefangen. Nur Feuer an der richtigen Kette hilft – Diegos Nase weiß, welche."
+   },
+   {
+    "flag": "q20_heim",
+    "text": "Skarn ist frei und will euch heimbringen. Steig auf – und lass euch von Raureifs Wächtern nicht sehen."
    }
   ],
   "haken": "haken_20"

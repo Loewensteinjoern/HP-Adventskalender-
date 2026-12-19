@@ -2,7 +2,8 @@
 // Morgenfilm, Mailo führt bis zur Singenden Halle, Nordgang, Ruinenhof mit Funkenspur und Gabelung, vier Säulen mit
 // Flammula (erst falscher Zauber), starke Frostschatten an der vierten Säule, Tor mit den vier Runen, Bodenplatten im
 // Säulengang (von Hand eine falsche Platte, abgebrochen, dann alle drei Abschnitte), Skarns drei Fragen (mit einer
-// falschen Antwort), Kettenkampf (Niederlage → Neuversuch, dann Sieg mit Diegos Nase), Heimflug, Nacht, Haken 20.
+// falschen Antwort), Kettenkampf (Niederlage → Neuversuch, dann Sieg mit Diegos Nase), Heimflug auf Skarn als Ich-Sicht-Minispiel
+// (von Hand lenken, abbrechen, dann drei Abschnitte), Nacht, Haken 20.
 // Aufruf: node tests/smoke_woche4.js [ordner-für-bilder]
 'use strict';
 const fs = require('fs');
@@ -264,6 +265,37 @@ const SHOTS = process.argv[2] || null;
   for (let i = 0; i < 6; i++) { await drain(); if ((await st()).mode === 'stufe') await key('Enter', 1, 300); await wait(500); }
   await expect('q20_frei', 'Q20: Skarn nicht befreit');
   if (!schnueffelZahl) errors.push('Q20: Diego hat im Kettenkampf nie geschnüffelt');
+  await expectNot('q20_heim', 'Q20: Heimflug schon vor dem Aufsteigen gesetzt');
+  // Heimflug auf Skarn: aufsteigen, kurz von Hand lenken, abbrechen, dann alle drei Abschnitte
+  const aufsteigen = async () => {
+    await walk(11, 5); await key('ArrowUp', 1, 300); await key('Enter', 1, 250);
+    for (let i = 0; i < 60 && (await st()).mode !== 'mini'; i++) { if ((await st()).dialog) await key('Enter', 1, 150); else await wait(150); }
+  };
+  await aufsteigen();
+  if ((await st()).mode !== 'mini' || (await page.evaluate(() => window.__mini())).type !== 'drachenflug') errors.push('Q20: Heimflug startet nicht');
+  else {
+    await wait(3300); await shot('q20k_flug_start');
+    const d0 = (await page.evaluate(() => window.__mini())).drache;
+    await page.keyboard.down('ArrowLeft'); await page.keyboard.down('ArrowUp'); await wait(700); await page.keyboard.up('ArrowLeft'); await page.keyboard.up('ArrowUp');
+    const d1 = (await page.evaluate(() => window.__mini())).drache;
+    if (!(d1.x < d0.x - 0.2 && d1.y > d0.y + 0.2 && d1.d > d0.d)) errors.push('Q20: Skarn lässt sich nicht lenken (' + JSON.stringify([d0, d1]) + ')');
+    await wait(2500); await shot('q20k_flug_hand');
+    await key('Escape', 1, 400); await drain();
+    if ((await st()).mode === 'mini') errors.push('Q20: Heimflug lässt sich nicht abbrechen');
+    await expectNot('q20_heim', 'Q20: Abbruch zählt als Heimflug');
+    await aufsteigen();
+    await page.evaluate(() => window.__miniBot(true));
+    const seenD = new Set(); let lichtShot = false;
+    for (let i = 0; i < 900 && (await st()).mode === 'mini'; i++) {
+      const m = await page.evaluate(() => window.__mini()); seenD.add(m.abschnitt);
+      if (m.drache && m.abschnitt === 1 && !lichtShot && m.drache.d > 12) { lichtShot = true; await shot('q20k_flug_wald'); }
+      await wait(200);
+    }
+    await page.evaluate(() => window.__miniBot(false));
+    if (!seenD.has(2)) errors.push('Q20: Heimflug erreicht den dritten Abschnitt nicht');
+    await drain(); await wait(400); await drain();
+  }
+  await expect('q20_heim', 'Q20: Heimflug nicht geschafft');
   if ((await st()).map !== 'innenhof') errors.push('Q20: Skarn fliegt nicht heim in den Innenhof (' + (await st()).map + ')');
   if ((await st()).done.indexOf('Q20') < 0) errors.push('Q20 nicht abgeschlossen');
   await shot('q20k_heim');

@@ -2380,5 +2380,68 @@
     "tipp": "Zeile 16 des Phönixlieds – und was hat Jörn wieder aufgetaut?"
    }
   ]
+ },
+ "q20_heimflug": {
+  "type": "drachenflug",
+  "titel": "Heimflug auf Skarn",
+  "seed": 20,
+  "abschnitte": [
+   {
+    "name": "Über den Ruinen",
+    "laenge": 35,
+    "abstand": [
+     1.5,
+     1.1
+    ],
+    "schwund": 3,
+    "lichter": 1,
+    "lichtDauer": 3,
+    "lichtTempo": 1.5,
+    "ringe": 0.4,
+    "formen": [
+     "spitzen",
+     "fels",
+     "wand"
+    ]
+   },
+   {
+    "name": "Über dem Raunwald",
+    "laenge": 40,
+    "abstand": [
+     1.3,
+     0.95
+    ],
+    "schwund": 3.5,
+    "lichter": 2,
+    "lichtDauer": 3.2,
+    "lichtTempo": 1.7,
+    "ringe": 0.38,
+    "formen": [
+     "spitzen",
+     "balken",
+     "fels",
+     "wand"
+    ]
+   },
+   {
+    "name": "Über Schneeweiler",
+    "laenge": 45,
+    "abstand": [
+     1.1,
+     0.8
+    ],
+    "schwund": 4,
+    "lichter": 3,
+    "lichtDauer": 3.4,
+    "lichtTempo": 1.9,
+    "ringe": 0.36,
+    "formen": [
+     "spitzen",
+     "balken",
+     "fels",
+     "wand"
+    ]
+   }
+  ]
  }
 }

@@ -592,6 +592,24 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(C.kampfLebend(F).length === 3, 'Q20 Skarn: Flammula auf die falsche Kette schmilzt nichts');
   const vorher = F.frost; C.kampfZug(F, { art: 'zauber', z: 'flammula', ziel: F.frost }, () => 0.9);
   ok(C.kampfLebend(F).length === 2 && F.frost !== vorher && F.gegner[F.frost].kraft > 0, 'Q20 Skarn: richtige Kette zerspringt, der Frost flieht in eine andere');
+  // Heimflug auf Skarn: jede Form lässt eine Lücke, Untätigkeit verliert, kluges Fliegen gewinnt (≥ 90 %), Ringe geben Turbo, Licht verrät
+  const HP = D.puzzles.q20_heimflug, X = C.DRACHE;
+  let luecke = true;
+  for (let a = 0; a < HP.abschnitte.length; a++) for (let v = 0; v < 10; v++) C.drachePlan(HP, a, v, 1).forEach(e => { if (e.teile && C.dracheTrifft(e, e.fx, e.fy)) luecke = false; });
+  ok(luecke, 'Q20 Heimflug: jedes Hindernis lässt eine Lücke');
+  ok([0, 1, 2].every(a => C.dracheSimuliere(HP, a, null, 0).ende === 'gefangen'), 'Q20 Heimflug: wer nicht lenkt, wird eingeholt');
+  let siege = 0, n = 0, siegeSpaet = 0;
+  for (let a = 0; a < 3; a++) for (let v = 0; v < 15; v++) { n++; if (C.dracheSimuliere(HP, a, C.dracheBot(0.6, true), v).ende === 'geschafft') siege++; if (C.dracheSimuliere(HP, a, C.dracheBot(2.6, true), v).ende === 'geschafft') siegeSpaet++; }
+  ok(siege / n >= 0.9 && siegeSpaet / n >= 0.8, 'Q20 Heimflug: klug geflogen gewinnbar (' + siege + '/' + n + ', spät reagiert ' + siegeSpaet + '/' + n + ')');
+  const RS = C.dracheNeu(HP, 0, 0, 1); RS.plan = [{ art: 'ring', t: 0.5, x: 0, y: 0, r: X.RING_R }];
+  let rEv = []; for (let i = 0; i < 0.6 / X.DT; i++) rEv = rEv.concat(C.dracheSchritt(RS, X.DT, {}));
+  ok(rEv.some(e => e.art === 'ring') && RS.turbo > 0 && RS.ringe === 1, 'Q20 Heimflug: Glutring gibt Turbo');
+  const LS = C.dracheNeu(HP, 0, 0, 1); LS.plan = [{ art: 'licht', t: 0, dauer: 3, cx: 0, cy: 0, ax: 0, ay: 0, w: 1, w2: 1, p: 0, p2: 0, r: X.LICHT_R }];
+  const v0 = LS.vorsprung; let lEv = []; for (let i = 0; i < 1 / X.DT; i++) lEv = lEv.concat(C.dracheSchritt(LS, X.DT, {}));
+  ok(lEv.some(e => e.art === 'entdeckt') && LS.vorsprung < v0 - X.ENTDECKT + 1, 'Q20 Heimflug: im Lichtkegel wird Charly entdeckt');
+  ok(C.dracheHilfe(0) === 1 && C.dracheHilfe(3) < 1 && C.dracheHilfe(20) >= 0.76, 'Q20 Heimflug: Hilfe nach mehreren Fehlversuchen');
+  const sk = D.maps.thronsaal.objects.find(o => o.type === 'skarn' && o.v === 'frei'), heimRegel = sk && sk.talk[0];
+  ok(heimRegel && heimRegel.minigame && heimRegel.minigame.type === 'drachenflug' && D.szenen[heimRegel.win.szene].some(s => s.aktion && s.aktion.set.indexOf('q20_heim') >= 0) && D.quests.Q20.steps.some(s => s.flag === 'q20_heim'), 'Q20: Heimflug ist Minispiel und letzter Quest-Schritt');
   ok(D.welt.naechte[0].szene === 'nacht_q20' && D.szenen.haken_20 && D.welt.rueckblicke.haken_20, 'Q20: Nachtszene vorn, Haken mit Rückblick');
 }
 

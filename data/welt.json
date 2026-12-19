@@ -399,7 +399,7 @@
    "szene": "nacht_q20",
    "if": [
     "map:gemeinschaftsraum",
-    "flag:q20_frei"
+    "flag:q20_heim"
    ]
   },
   {

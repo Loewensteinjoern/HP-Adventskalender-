@@ -9610,12 +9610,16 @@
   [
    "charly",
    "Jörn. Steig auf."
+  ],
+  [
+   "",
+   "(Sprich mit Skarn, wenn du aufsteigen willst.)"
   ]
  ],
  "q20_flug": [
   [
    "",
-   "Skarn trägt sie durch eine Öffnung in der Decke hinaus in den blauen Schnee. Unter ihnen ziehen die Ruinen, der Raunwald und die Dächer von Schneeweiler vorbei."
+   "Die Frostschatten bleiben weit hinter ihnen zurück. Unter ihnen ziehen die Ruinen, der Raunwald und die Dächer von Schneeweiler vorbei."
   ],
   [
    "",
@@ -9738,6 +9742,30 @@
   [
    "",
    "Am Boden hat jemand mit dem Finger ins Eis geschrieben: „Nicht vergessen.“ Die Buchstaben sind krumm, wie von einem Kind."
+  ]
+ ],
+ "q20_heim_start": [
+  [
+   "skarn",
+   "Haltet euch an meinen Zacken fest. Raureifs Wächter leuchten den Himmel ab – sie dürfen uns nicht sehen."
+  ],
+  [
+   "skarn",
+   "Lenk mich durch die Lücken, Menschenkind. Und flieg durch die Glutringe meines alten Feuers – sie geben mir Kraft."
+  ],
+  [
+   "joern",
+   "Hinter uns … sind das Frostschatten?"
+  ],
+  [
+   "charly",
+   "Dann los!"
+  ]
+ ],
+ "drache_abbruch": [
+  [
+   "",
+   "Skarn landet sanft im Schnee vor dem Thron. „Ruh dich aus. Sprich mich an, wenn wir es noch einmal wagen.“"
   ]
  ]
 }

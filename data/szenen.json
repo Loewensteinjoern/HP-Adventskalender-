@@ -8240,32 +8240,6 @@
    "sag": "q20_frei_c"
   },
   {
-   "fx": {
-    "art": "eiswind",
-    "zeit": 1.4
-   }
-  },
-  {
-   "sag": "q20_flug"
-  },
-  {
-   "gehe": {
-    "map": "innenhof",
-    "x": 10,
-    "y": 8,
-    "dir": "down"
-   }
-  },
-  {
-   "sag": "q20_landung"
-  },
-  {
-   "fx": {
-    "art": "eiswind",
-    "zeit": 1.2
-   }
-  },
-  {
    "kamera": null
   },
   {
@@ -8384,6 +8358,41 @@
   },
   {
    "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q20_heimkehr": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_heim"
+    ]
+   }
+  },
+  {
+   "sag": "q20_flug"
+  },
+  {
+   "gehe": {
+    "map": "innenhof",
+    "x": 10,
+    "y": 8,
+    "dir": "down"
+   }
+  },
+  {
+   "sag": "q20_landung"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.2
+   }
   },
   {
    "balken": false

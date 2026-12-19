@@ -683,6 +683,7 @@ const G = {
     }
     if (cfg.type === 'kurven') return this.kurvenStart(cfg, onWin);
     if (cfg.type === 'platten') return this.plattenStart(cfg, onWin);
+    if (cfg.type === 'drachenflug') return this.dracheStart(cfg, onWin);
     if (cfg.type === 'quiz') return this.quizFrage(DATA.puzzles[cfg.raetsel], 0, onWin);
     if (cfg.type === 'eisstock') {
       this.mini = { cfg, onWin, type: 'eisstock', raetsel: DATA.puzzles[cfg.raetsel], verloren: 0 };
@@ -732,6 +733,7 @@ const G = {
     if (this.mini.type === 'eisstock') return this.updateEisstock(dt);
     if (this.mini.type === 'kurven') return this.updateKurven(dt);
     if (this.mini.type === 'platten') return this.updatePlatten(dt);
+    if (this.mini.type === 'drachenflug') return this.updateDrache(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
     if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);
