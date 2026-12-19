@@ -6,7 +6,7 @@
 - **Drei Abschnitte:** Über den Ruinen (35 s, 1 Wächter), Über dem Raunwald (40 s, 2), Über Schneeweiler (45 s, 3). Sim je 40 Läufe: klug 40/40 überall; spät reagierend 39/40, 40/40, 38/40; wer Ringe nicht gezielt holt, nur 25/16/4 von 40; wer nichts tut, verliert immer.
 - **Q20-Ende umgebaut:** Szene `q20_frei` endet jetzt mit „Steig auf“ (kein Sprung in den Innenhof). Skarn (frei) im Thronsaal startet den Flug (`q20_heim_start`, Abbruch `drache_abbruch`); Sieg → Szene `q20_heimkehr` (Flugtext, Landung im Innenhof). Neuer letzter Quest-Schritt `q20_heim`; Nachtszene `nacht_q20` hängt jetzt an `q20_heim`.
 - **Tests:** 322 Kern-Tests (Lücke in jeder Form, Untätigkeit verliert, klug ≥ 90 %, Ring gibt Turbo, Licht entdeckt, Hilfe, Einbau in Q20). Rauchtest `smoke_woche4.js` steigt auf, lenkt von Hand (prüft die Bewegung), bricht ab, steigt neu auf und fliegt alle drei Abschnitte bis zur Landung.
-- Noch nicht von Jörn gespielt, **noch nicht auf `main`**.
+- **Auf `main` (19.12., Freigabe Jörn).**
 - **Nächster Schritt:** unverändert Q21.
 
 ## Stand (19.12.2026) – Q20 „Die Ruinen des ersten Winters“ gebaut
@@ -18,7 +18,7 @@
 - **Neue Räume:** `nordstollen`, `ruinenhof`, `saeulengang`, `thronsaal` (alle in der Schlosskarte). Singende Halle: Nordgang ab Tag 20 begehbar (vorher Sperre). Neu `paint_ruine.js` (Funkenspur, Ruinensäule, Turm, Mauerrest, Tor, Plattenboden, Steintafel, Eisthron, Eiswände mit Bild, Skarn angekettet/frei, Skarns Kopf als Figur). Je Raum Glutsplitter und Geheimnis.
 - **Testsprung:** ab `testtag>20` Säulen auf, Schatten besiegt, Skarn wach.
 - **Tests:** 315 Kern-Tests (jede Platte per Sieb und eigener Auswertung nachgerechnet, Tipp-Zahlen geprüft, Bruch/Neustart, Diegos Spur, Fragen gegen das Lied, Kettenregeln). Neuer Rauchtest `tests/smoke_woche4.js` spielt Q20 komplett zu Fuß (falscher Zauber, bewachte Säule mit Kampf, Platte bricht, Abbruch, drei Abschnitte, falsche Antwort bei Skarn, Niederlage + Neuversuch, Sieg mit Schnüffeln, Heimflug, Haken 20). Grün.
-- Noch nicht von Jörn gespielt. Liegt auf dem Arbeitszweig, **noch nicht auf `main`**.
+- **Auf `main` (19.12., Freigabe Jörn).**
 - **Nächster Schritt:** laut Fahrplan Q21 „Die Krone des Winterkönigs“ (Erinnerungsbilder in den Eiswänden des Thronsaals ordnen; eigene Nachtszene vor `nacht_q20` in `welt.naechte` einfügen).
 
 ## Stand (18.12.2026) – Q19 umgebaut (Besenflug statt Klangsteine), N12 Eisstock mit Diego
