@@ -45,6 +45,8 @@ function kampfNeu(gruppeId, opt) {
     zauber: opt.zauber || [], diego: opt.diego !== false, joern: opt.joern !== false, helfer: opt.helfer || 'joern',
     // Phönixfunke (Q19): Schatten schleichen zum Funken (lauer = Gegner-Nr.), Diego kann ihn decken
     funke: g.funke || 0, funkeMax: g.funke || 0, lauer: -1, gedeckt: false,
+    // Eisdrache Skarn (Q20): Gegner sind seine Eisketten; Raureifs Frost sitzt immer in einer davon (frost = Gegner-Nr.)
+    drache: g.drache || null, frost: g.drache ? Math.floor((opt.rnd || Math.random)() * g.gegner.length) % g.gegner.length : -1,
   };
 }
 // Wer Charly im Kampf hilft (sonst Jörn): in der Frostnacht Lotte mit Kräutertee statt Kakao
@@ -96,7 +98,22 @@ function kampfZug(F, akt, rnd) {
     case 'zauber': {
       const T = K.gegner[ziel.id], Z = DATA.zauber[akt.z] || { name: akt.z };
       F.energie = Math.max(0, F.energie - R.zauberKosten);
-      if (T.fern) {
+      if (T.kette) {
+        // Skarns Ketten (Q20): Nur die Kette, in der Raureifs Frost sitzt, schmilzt unter Flammula.
+        // Danach flieht der Frost in eine andere Kette. Alles andere prallt am uralten Eis ab.
+        if (akt.z === 'custodia' && F.drache && K.gegner[F.drache].custodia) {
+          F.kuppel = 1;
+          ev.push({ wer: 'charly', text: Z.name + '! ' + K.texte.kuppel_drache, fx: 'zauber_custodia', ziel: ziel.nr, dmg: 0, kuppel: true });
+        } else if (akt.z === T.schwaeche && ziel.nr === F.frost) {
+          ziel.erkannt = true;
+          hit(ziel, ziel.kraft, Z.name + '! ' + fill(T.treffer, ziel), 'zauber_' + akt.z);
+          F.gegner.forEach(e => { e.erkannt = false; });
+          const rest = kampfLebend(F);
+          if (rest.length) { F.frost = rest[Math.floor(rnd() * rest.length) % rest.length].nr; ev.push({ wer: '', text: K.texte.frost_flieht, fx: 'frost_flieht' }); }
+          else F.frost = -1;
+        } else if (akt.z === T.schwaeche) ev.push({ wer: 'charly', text: Z.name + '! ' + fill(T.falsche_kette, ziel), fx: 'zauber_' + akt.z, ziel: ziel.nr, dmg: 0, vorbei: true });
+        else ev.push({ wer: 'charly', text: Z.name + '! ' + fill(T.abgeprallt, ziel), fx: 'zauber_' + akt.z, ziel: ziel.nr, dmg: 0, vorbei: true });
+      } else if (T.fern) {
         // Eisgolem (Q18): steht zu weit weg und trägt einen Eispanzer. Erst Advoco zieht ihn heran,
         // dann frisst sich Flammula hinein – danach stampft er wieder zurück. Alles andere prallt ab.
         if (akt.z === 'advoco') {
@@ -126,7 +143,8 @@ function kampfZug(F, akt, rnd) {
     }
     case 'schneeball': {
       const T = K.gegner[ziel.id];
-      if (T.fern) ev.push({ wer: 'charly', text: fill(ziel.weit ? T.zu_weit_ball : T.abgeprallt_ball, ziel), fx: 'schneeball', ziel: ziel.nr, dmg: 0, vorbei: true });
+      if (T.kette) ev.push({ wer: 'charly', text: fill(T.abgeprallt_ball, ziel), fx: 'schneeball', ziel: ziel.nr, dmg: 0, vorbei: true });
+      else if (T.fern) ev.push({ wer: 'charly', text: fill(ziel.weit ? T.zu_weit_ball : T.abgeprallt_ball, ziel), fx: 'schneeball', ziel: ziel.nr, dmg: 0, vorbei: true });
       else if (T.ausweichen && rnd() < T.ausweichen) ev.push({ wer: 'charly', text: fill(T.ausgewichen, ziel), fx: 'schneeball', ziel: ziel.nr, dmg: 0, vorbei: true });
       else hit(ziel, schadenSchwach(F), fill(K.texte.schneeball, ziel), 'schneeball');
       break;
@@ -141,10 +159,17 @@ function kampfZug(F, akt, rnd) {
     case 'kochen': F.kochen = R.kochRunden; ev.push({ wer: F.helfer, text: kampfText(F, 'kochen'), fx: 'kochen' }); break;
     case 'mut': F.mut = R.mutRunden; ev.push({ wer: F.helfer, text: kampfText(F, 'mut'), fx: 'mut' }); break;
     case 'bellen':
-      if (K.gegner[ziel.id].fern) { ev.push({ wer: 'diego', text: fill(K.gegner[ziel.id].bellen_nix, ziel), fx: 'bellen', ziel: ziel.nr }); break; }
+      if (K.gegner[ziel.id].fern || K.gegner[ziel.id].kette) { ev.push({ wer: 'diego', text: fill(K.gegner[ziel.id].bellen_nix, ziel), fx: 'bellen', ziel: ziel.nr }); break; }
       if (ziel.immun) { ev.push({ wer: 'diego', text: fill(K.texte.bellen_immun, ziel), fx: 'bellen', ziel: ziel.nr }); break; }
       ziel.aus = Math.max(ziel.aus, 1); ev.push({ wer: 'diego', text: fill(K.texte.bellen, ziel), fx: 'bellen', ziel: ziel.nr }); break;
     case 'schnueffeln': {
+      // Skarns Ketten: Diego riecht, in welcher Kette Raureifs Frost gerade sitzt
+      if (F.drache) {
+        const e = F.gegner[F.frost]; if (!e) break;
+        e.erkannt = true;
+        ev.push({ wer: 'diego', text: fill(K.gegner[e.id].hinweis, e), fx: 'schnueffeln', ziel: e.nr });
+        break;
+      }
       lebend.forEach(e => {
         e.erkannt = true;
         const z = K.gegner[e.id].schwaeche, Z = DATA.zauber[z];
@@ -161,7 +186,10 @@ function kampfZug(F, akt, rnd) {
   if (!kampfLebend(F).length) { F.ende = 'sieg'; kochFertig(F, ev, true); return ev; }
   // Gegner sind dran (ein besiegter Schleicher bedroht den Funken nicht mehr)
   if (F.lauer >= 0 && !(F.gegner[F.lauer].kraft > 0)) F.lauer = -1;
-  kampfLebend(F).forEach(e => {
+  // Skarn greift statt seiner Ketten an – nur nicht, wenn Diego schnüffelt: Den mag er sofort und schaut ihm zu
+  const angreifer = F.drache ? (akt.art === 'schnueffeln' ? [] : [{ id: F.drache, nr: -1, kraft: 1, max: 1, aus: 0 }]) : kampfLebend(F);
+  if (F.drache && akt.art === 'schnueffeln') ev.push({ wer: '', text: K.texte.skarn_schaut, fx: 'skarn_schaut' });
+  angreifer.forEach(e => {
     if (F.ende) return;
     const T = K.gegner[e.id];
     if (e.aus > 0) {

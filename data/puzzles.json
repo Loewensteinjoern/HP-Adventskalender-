@@ -2181,5 +2181,204 @@
     "graph": "kubik"
    }
   ]
+ },
+ "q20_platten": {
+  "type": "platten",
+  "titel": "Der Weg des Königs",
+  "vers": [
+   "Wer zum Thron des Winters will,",
+   "tritt nur Steine, stumm und still,",
+   "die keiner teilt als sie allein –",
+   "und Eins. Sonst bricht der Stein."
+  ],
+  "hinweis": "Rechne jede Platte aus, bevor du draufspringst. Die tragenden Platten bilden genau einen Weg nach oben.",
+  "abschnitte": [
+   {
+    "name": "Zweistellige Steine",
+    "start": 0,
+    "felder": [
+     [
+      "57",
+      "35",
+      "15",
+      "27",
+      "41",
+      "75"
+     ],
+     [
+      "93",
+      "99",
+      "33",
+      "81",
+      "23",
+      "65"
+     ],
+     [
+      "69",
+      "21",
+      "25",
+      "49",
+      "73",
+      "37"
+     ],
+     [
+      "55",
+      "51",
+      "87",
+      "77",
+      "63",
+      "83"
+     ],
+     [
+      "19",
+      "47",
+      "17",
+      "79",
+      "89",
+      "29"
+     ]
+    ],
+    "tipp": "Prüfe die Teiler 3, 7 und 11. 57 = 3 · 19, 91 = 7 · 13, 87 = 3 · 29."
+   },
+   {
+    "name": "Dreistellige Steine",
+    "start": 0,
+    "felder": [
+     [
+      "201",
+      "169",
+      "143",
+      "147",
+      "259",
+      "127"
+     ],
+     [
+      "209",
+      "253",
+      "171",
+      "121",
+      "249",
+      "173"
+     ],
+     [
+      "217",
+      "141",
+      "213",
+      "219",
+      "223",
+      "137"
+     ],
+     [
+      "111",
+      "207",
+      "129",
+      "151",
+      "149",
+      "117"
+     ],
+     [
+      "227",
+      "139",
+      "211",
+      "113",
+      "161",
+      "153"
+     ]
+    ],
+    "tipp": "Bis 250 reicht es, die Teiler bis 15 zu prüfen (15 · 15 = 225 … 16 · 16 = 256). Auch Quadrate wie 121 und 169 tarnen sich gut."
+   },
+   {
+    "name": "Steine mit Rechnungen",
+    "start": 5,
+    "felder": [
+     [
+      "2⁵+1",
+      "2·3·5+1",
+      "3⁵+2",
+      "7!+1",
+      "2⁹−1",
+      "2¹¹−1"
+     ],
+     [
+      "2³+3³",
+      "2⁸+1",
+      "12²−1",
+      "9²−4",
+      "4!·5+1",
+      "2⁶+1"
+     ],
+     [
+      "5!−1",
+      "2⁷−1",
+      "3³−2",
+      "15²−4",
+      "7·11·13",
+      "11²−4"
+     ],
+     [
+      "6²+7²",
+      "7²+8²",
+      "2⁴+1",
+      "3!+1",
+      "3²+4²",
+      "6!+1"
+     ],
+     [
+      "2⁵+5²",
+      "11·13+2",
+      "5!+1",
+      "8²+3",
+      "10²+1",
+      "10²−3"
+     ]
+    ],
+    "tipp": "Erst ausrechnen, dann prüfen: 2⁸+1 = 257, 2¹¹−1 = 2047 = 23 · 89, 7!+1 = 5041 = 71², 6!+1 = 721 = 7 · 103. 3! = 6, 5! = 120."
+   }
+  ]
+ },
+ "q20_skarn_fragen": {
+  "type": "quiz",
+  "titel": "Skarns Frage",
+  "wer": "skarn",
+  "abbruch": "q20_fragen_abbruch",
+  "falsch": "Falsch, Menschenkind. Aber ich bin geduldig. Ich hatte dreihundert Winter Zeit, geduldig zu sein.",
+  "fragen": [
+   {
+    "text": "Erste Frage. Im Lied heißt es: Einer schwieg, und schwieg so schwer. Wer war es, der geschwiegen hat?",
+    "opts": [
+     "Direktorin Sternwald",
+     "Baumeister Bogenstein",
+     "Sir Ottokar",
+     "Raureif selbst"
+    ],
+    "richtig": 1,
+    "ok": "Bogenstein. Der Mann mit dem Bleistift. Er hat Raureif eine Tür gebaut … und nie ein Wort darüber gesagt.",
+    "tipp": "Sechste Zeile des Phönixlieds – und denk an die Galerie am 17. Dezember."
+   },
+   {
+    "text": "Zweite Frage. Wie viele Flammen müssen das Feuer befreien, das Raureif eingeschlossen hat?",
+    "opts": [
+     "Drei",
+     "Vier",
+     "Sieben",
+     "Zwölf"
+    ],
+    "richtig": 1,
+    "ok": "Vier. So wie die vier Kamine, die du in der Frostnacht beschützt hast.",
+    "tipp": "Zeile 14 des Phönixlieds. Denk an die vier Häuser."
+   },
+   {
+    "text": "Dritte Frage. In der Frostnacht wurde alles kalt. Was blieb all die Jahre warm?",
+    "opts": [
+     "Die Glutrose",
+     "Der Kamin im Bernfuchs-Raum",
+     "Die Feder",
+     "Raureifs Krone"
+    ],
+    "richtig": 2,
+    "ok": "Die Feder. Ja. Ich habe sie gespürt, als der Funke letzte Nacht über die Ruinen flog.",
+    "tipp": "Zeile 16 des Phönixlieds – und was hat Jörn wieder aufgetaut?"
+   }
+  ]
  }
 }

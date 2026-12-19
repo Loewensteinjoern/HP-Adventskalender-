@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven', 'platten', 'quiz'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven', 'platten', 'quiz'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -178,7 +178,7 @@ function validateData() {
   // Rätsel (Reihenfolge)
   Object.keys(DATA.puzzles).forEach(id => {
     const P = DATA.puzzles[id];
-    if (P.fragen) { P.fragen.forEach((f, i) => { if (!f.text || !(f.stunde >= 1 && f.stunde <= 12)) E('Uhr-Rätsel ' + id + ' Frage ' + (i + 1) + ' ungültig'); }); return; }
+    if (P.fragen && P.type !== 'quiz') { P.fragen.forEach((f, i) => { if (!f.text || !(f.stunde >= 1 && f.stunde <= 12)) E('Uhr-Rätsel ' + id + ' Frage ' + (i + 1) + ' ungültig'); }); return; }
     if (P.type === 'lauf') {
       // Blüten-Lauf: je Durchgang "h1.8 W1.6 …" (Hindernis + Sekunden bis zum nächsten), Tempo in px/s
       if (!Array.isArray(P.runden) || !P.runden.length || !Array.isArray(P.tempo) || P.tempo.length !== P.runden.length || P.tempo.some(t => !(t > 0))) return E('Rätsel ' + id + ': Durchgänge oder Tempo ungültig');
@@ -231,6 +231,26 @@ function validateData() {
       return;
     }
     if (P.type === 'eisstock') return;
+    if (P.type === 'platten') {
+      // Bodenplatten (Q20): jede Aufschrift lesbar, Primzahl-Platten bilden genau einen Weg von unten nach oben
+      if (!Array.isArray(P.abschnitte) || P.abschnitte.length < 3 || !Array.isArray(P.vers) || !P.hinweis) return E('Rätsel ' + id + ': Abschnitte, Vers oder Hinweis fehlen');
+      P.abschnitte.forEach((A, i) => {
+        const w = (A.felder || [])[0] ? A.felder[0].length : 0;
+        if (!A.name || !A.tipp || !w || A.felder.some(r => r.length !== w) || !(A.start >= 0 && A.start < w)) return E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ': Angaben fehlen');
+        A.felder.forEach(r => r.forEach(t => { if (!isFinite(plattenWert(t))) E('Rätsel ' + id + ': Aufschrift „' + t + '“ unlesbar'); }));
+        const weg = plattenWeg(A, A.start, A.felder.length);
+        if (!weg) return E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ': kein Weg');
+        const prim = A.felder.reduce((n, r, y) => n + r.filter((t, x) => plattenTraegt(A, x, y)).length, 0);
+        if (prim !== weg.length) E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ': tragende Platten abseits des Wegs');
+      });
+      return;
+    }
+    if (P.type === 'quiz') {
+      // Skarns Fragen (Q20): Auswahlfragen mit genau einer richtigen Antwort und Tipp
+      if (!Array.isArray(P.fragen) || P.fragen.length < 3) return E('Rätsel ' + id + ': mindestens drei Fragen');
+      P.fragen.forEach((F, i) => { if (!F.text || !F.tipp || !Array.isArray(F.opts) || F.opts.length < 2 || !(F.richtig >= 0 && F.richtig < F.opts.length)) E('Rätsel ' + id + ' Frage ' + (i + 1) + ': Angaben ungültig'); });
+      return;
+    }
     if (P.type === 'kurven') {
       // Sternwalds Bahnen: jede Aufgabe mit Funktion, Graph, Tipp, mindestens drei Punkten; alle Sterne im Gitter, keiner doppelt
       if (!Array.isArray(P.aufgaben) || P.aufgaben.length < 6) return E('Rätsel ' + id + ': mindestens sechs Aufgaben');

@@ -1,0 +1,753 @@
+{
+ "name": "Ruinen des ersten Winters",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.3,
+  "tint": "30,50,110",
+  "particles": "schnee"
+ },
+ "kampf": {
+  "if": [
+   "flag:zauber_luxa"
+  ],
+  "chance": 0.06,
+  "schonung": 6,
+  "gruppen": [
+   {
+    "g": "schatten_dorf",
+    "ab": 20,
+    "w": 3
+   },
+   {
+    "g": "schatten_dorf2",
+    "ab": 20,
+    "w": 1,
+    "stufe": 3
+   }
+  ]
+ },
+ "tiles": [
+  "YYYYYYYYYOOYYYYYYYYY",
+  "YnnnnNNnnwwnnNNnnnnY",
+  "YnnnnNNnnwwnnNNnnnnY",
+  "YnnnnnnnnwwnnnnnnnnY",
+  "YNNnnnnnnwwnnnnnnNNY",
+  "YNNnnnnwwwwwwnnnnNNY",
+  "YnknnnnwnnnnwnnnnknY",
+  "YnnnnnnwnnnnwnnnnnnY",
+  "YNNnnnnwwwwwwnnnnNNY",
+  "YNNnnnnnnwwnnnnnnNNY",
+  "YnnnnnnnnwwnnnnnnnnY",
+  "YnnnnNNnnwwnnNNnnnnY",
+  "YnnnnNNnnwwnnNNnnnnY",
+  "YYYYYYYYYeeYYYYYYYYY"
+ ],
+ "objects": [
+  {
+   "type": "ruinenturm",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "ruinenturm",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "mauerrest",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "mauerrest",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "ruinentor",
+   "x": 9,
+   "y": 1,
+   "if": [
+    "!flag:q20_tor"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_runen"
+     ],
+     "dialog": "q20_tor_runen",
+     "szene": "q20_tor"
+    },
+    {
+     "if": [
+      "day>=20"
+     ],
+     "dialog": "q20_tor_zu"
+    },
+    {
+     "dialog": "q20_tor_zu"
+    }
+   ]
+  },
+  {
+   "type": "ruinentor_offen",
+   "v": "offen",
+   "x": 9,
+   "y": 1,
+   "if": [
+    "flag:q20_tor"
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "x": 3,
+   "y": 2,
+   "if": [
+    "!flag:q20_saeule_1"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft",
+      "flag:q20_saeule_2",
+      "flag:q20_saeule_3",
+      "flag:q20_saeule_4"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_1_fertig",
+     "set": [
+      "q20_saeule_1",
+      "q20_runen"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_1",
+     "set": [
+      "q20_saeule_1"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q20_saeule_alt"
+    }
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "v": "frei",
+   "x": 3,
+   "y": 2,
+   "if": [
+    "flag:q20_saeule_1"
+   ],
+   "talk": [
+    {
+     "dialog": "q20_saeule_1_danach"
+    }
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "x": 16,
+   "y": 2,
+   "if": [
+    "!flag:q20_saeule_2"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft",
+      "flag:q20_saeule_1",
+      "flag:q20_saeule_3",
+      "flag:q20_saeule_4"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_2_fertig",
+     "set": [
+      "q20_saeule_2",
+      "q20_runen"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_2",
+     "set": [
+      "q20_saeule_2"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q20_saeule_alt"
+    }
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "v": "frei",
+   "x": 16,
+   "y": 2,
+   "if": [
+    "flag:q20_saeule_2"
+   ],
+   "talk": [
+    {
+     "dialog": "q20_saeule_2_danach"
+    }
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "x": 3,
+   "y": 10,
+   "if": [
+    "!flag:q20_saeule_3"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft",
+      "flag:q20_saeule_1",
+      "flag:q20_saeule_2",
+      "flag:q20_saeule_4"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_3_fertig",
+     "set": [
+      "q20_saeule_3",
+      "q20_runen"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_3",
+     "set": [
+      "q20_saeule_3"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q20_saeule_alt"
+    }
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "v": "frei",
+   "x": 3,
+   "y": 10,
+   "if": [
+    "flag:q20_saeule_3"
+   ],
+   "talk": [
+    {
+     "dialog": "q20_saeule_3_danach"
+    }
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "x": 16,
+   "y": 10,
+   "if": [
+    "!flag:q20_saeule_4"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q20",
+      "!flag:q20_schatten_sieg"
+     ],
+     "dialog": "q20_saeule_bewacht"
+    },
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft",
+      "flag:q20_saeule_1",
+      "flag:q20_saeule_2",
+      "flag:q20_saeule_3"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_4_fertig",
+     "set": [
+      "q20_saeule_4",
+      "q20_runen"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
+      "quest:Q20",
+      "flag:q20_ankunft"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q20_saeule_hinweis",
+     "dialog": "q20_saeule_4",
+     "set": [
+      "q20_saeule_4"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q20_saeule_alt"
+    }
+   ]
+  },
+  {
+   "type": "ruinensaeule",
+   "v": "frei",
+   "x": 16,
+   "y": 10,
+   "if": [
+    "flag:q20_saeule_4"
+   ],
+   "talk": [
+    {
+     "dialog": "q20_saeule_4_danach"
+    }
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 10,
+   "y": 12,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_runen"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 10,
+   "y": 11,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_runen"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 10,
+   "y": 10,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_runen"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 10,
+   "y": 9,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_runen"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 10,
+   "y": 8,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_runen"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 9,
+   "y": 6,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_1"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 8,
+   "y": 5,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_1"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 7,
+   "y": 4,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_1"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 6,
+   "y": 4,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_1"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 5,
+   "y": 3,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_1"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 4,
+   "y": 3,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_1"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 11,
+   "y": 6,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_2"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 12,
+   "y": 5,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_2"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 13,
+   "y": 4,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_2"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 14,
+   "y": 3,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_2"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 15,
+   "y": 3,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_2"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 9,
+   "y": 8,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_3"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 8,
+   "y": 9,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_3"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 7,
+   "y": 9,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_3"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 6,
+   "y": 10,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_3"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 5,
+   "y": 10,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_3"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 11,
+   "y": 8,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_4"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 12,
+   "y": 9,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_4"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 13,
+   "y": 9,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_4"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 14,
+   "y": 10,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_4"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 3,
+   "y": 3,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_1"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 16,
+   "y": 3,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_2"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 4,
+   "y": 10,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_3"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 15,
+   "y": 10,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_saeule_4"
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "frostschatten_stark",
+   "x": 15,
+   "y": 11,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q20_schatten",
+    "win": {
+     "dialog": "q20_schatten_sieg",
+     "set": [
+      "q20_schatten_sieg"
+     ]
+    },
+    "warnung": "q20_schatten_warnung",
+    "warnFlag": "q20_schatten_gesehen"
+   }
+  },
+  {
+   "char": "frostschatten_stark",
+   "x": 17,
+   "y": 9,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q20_schatten",
+    "win": {
+     "dialog": "q20_schatten_sieg",
+     "set": [
+      "q20_schatten_sieg"
+     ]
+    },
+    "warnung": "q20_schatten_warnung",
+    "warnFlag": "q20_schatten_gesehen"
+   }
+  }
+ ],
+ "secrets": [
+  {
+   "id": "q20_gabel",
+   "x": 10,
+   "y": 7,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q20",
+    "flag:q20_ankunft",
+    "!flag:q20_gabel"
+   ],
+   "found": {
+    "dialog": "q20_gabel",
+    "set": [
+     "q20_gabel"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "glut_ruinenhof",
+   "x": 2,
+   "y": 12,
+   "if": [
+    "day>=20"
+   ],
+   "found": {
+    "dialog": "glut_ruinenhof",
+    "sound": "fund",
+    "glut": "ruinenhof"
+   }
+  },
+  {
+   "id": "geheim_ruinenhof",
+   "x": 18,
+   "y": 6,
+   "found": {
+    "dialog": "geheim_ruinenhof",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 9,
+   "y": 13,
+   "to": "nordstollen",
+   "tx": 4,
+   "ty": 1,
+   "dir": "down"
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "to": "nordstollen",
+   "tx": 4,
+   "ty": 1,
+   "dir": "down"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "to": "saeulengang",
+   "tx": 4,
+   "ty": 10,
+   "dir": "up"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "to": "saeulengang",
+   "tx": 5,
+   "ty": 10,
+   "dir": "up"
+  }
+ ]
+}

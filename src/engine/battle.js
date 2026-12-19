@@ -225,8 +225,16 @@ function drawEisgolem(fr) {
   outline(c, '#16263e');
   return c;
 }
-const FOES = { frostschatten_stark: drawFrostschattenStark, eisgolem: drawEisgolem, frostschatten: drawFrostschatten, schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, frostwicht_klein: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
-const FOE_SCALE = { eisgolem: 1.6, frostschatten_stark: 1.2, frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
+// Skarns Eiskette (Q20): hängt von oben herab bis zu einem Ring im Boden
+function drawKette(fr) {
+  const c = mkCanvas(32, 40), p = Pen(c.getContext('2d'));
+  for (let y = 0; y < 34; y += 5) { const x = 13 + ((y / 5 + fr) % 2 ? 1 : 0); p.r(x, y, 6, 4, '#7ab0dc'); p.r(x + 2, y + 1, 2, 2, '#2c4c70'); p.px(x + 1, y, '#e8f8ff'); }
+  p.ell(16, 36, 9, 3, '#4a7aa4'); p.ell(16, 35, 6, 2, '#2c4c70'); p.px(12, 34, '#cfeaff');
+  outline(c, '#16263e');
+  return c;
+}
+const FOES = { kette_links: drawKette, kette_mitte: drawKette, kette_rechts: drawKette, frostschatten_stark: drawFrostschattenStark, eisgolem: drawEisgolem, frostschatten: drawFrostschatten, schneepixie: drawPixie, schneepixie_klein: drawPixie, frostwicht: drawWicht, frostwicht_jung: drawWicht, frostwicht_klein: drawWicht, schneewolf: drawWolf, frostwicht_wache: fr => drawWichtWache('down', fr), frostrad: drawFrostrad, schneetroll: drawTroll, ruestung: drawRuestung, ruestung_stark: fr => drawRuestung(fr, true), beissendes_buch: drawBuch, fliegendes_tintenfass: drawTintenfass };
+const FOE_SCALE = { kette_links: 1.3, kette_mitte: 1.3, kette_rechts: 1.3, eisgolem: 1.6, frostschatten_stark: 1.2, frostwicht_wache: 1.3, frostwicht_jung: 0.8, schneepixie_klein: 0.8 };
 const FOE_SPR = { cache: {}, get(id, fr) { const k = id + fr; return this.cache[k] || (this.cache[k] = FOES[id](fr)); } };
 
 const SPELL_COL = { luxa: '255,244,190', flammula: '255,140,50', clavis: '200,180,255', restauro: '160,230,160', advoco: '180,220,255', levitas: '230,210,255', custodia: '255,220,120', phoenix: '255,180,80' };
@@ -414,6 +422,26 @@ const KB = {
       p.ell(130, 252, 110, 10, '#a8bad8'); p.ell(385, 250, 110, 10, '#a8bad8');
       return (this.bg = c);
     }
+    if (this.kulisse === 'thron' || this.kulisse === 'ruine') {
+      // Q20: Thronsaal ganz aus Eis – oder der Ruinenhof im blauen Schnee mit gebrochenen Türmen
+      const thron = this.kulisse === 'thron';
+      p.vgrad(0, 0, VIEW_W, 200, thron ? '#0e2040' : '#081428', thron ? '#3a6a9e' : '#24385e', 7);
+      if (thron) {
+        for (let x = 0; x < VIEW_W; x += 64) { p.r(x + 4, 20, 56, 150, '#4a7aa8'); p.r(x + 4, 20, 56, 3, '#9cc8ec'); p.ell(x + 32, 90, 16, 26, 'rgba(220,240,255,0.18)'); }
+        [[40, 100], [470, 100]].forEach(([x, y]) => { p.r(x - 10, y - 70, 20, 170, '#6a98c6'); p.r(x - 10, y - 70, 5, 170, '#bfe0f6'); });
+        p.r(150, 80, 70, 116, '#5a86b4'); p.r(150, 80, 70, 3, '#cfeaff'); [[150, 60], [170, 66], [185, 56], [200, 66]].forEach(([x, y]) => p.r(x, y, 12, 22, '#8ac0ea'));
+      } else {
+        for (let i = 0; i < 50; i++) p.px(Rn() * VIEW_W, Rn() * 120, '#9ab8ff');
+        const turm = (x, h) => { p.r(x, 196 - h, 50, h, '#3a3c4e'); for (let k = 0; k < 5; k++) p.r(x + k * 10, 196 - h - 6 - Rn() * 16, 9, 24, '#3a3c4e'); p.r(x + 18, 196 - h + 30, 14, 22, '#10121a'); };
+        turm(20, 120); turm(430, 140); turm(300, 80);
+        p.r(0, 170, VIEW_W, 26, '#2e3040');
+      }
+      p.r(0, 196, VIEW_W, VIEW_H - 196, thron ? '#8ab8dc' : '#a8bce4');
+      for (let x = -10; x < VIEW_W; x += 40) p.ell(x + Rn() * 20, 198 + Rn() * 6, 30, 7, thron ? '#a8d0f0' : '#c4d4f0');
+      for (let i = 0; i < 90; i++) p.px(Rn() * VIEW_W, 210 + Rn() * 60, Rn() < 0.5 ? '#7aa8d4' : '#eef6ff');
+      p.ell(130, 252, 110, 10, thron ? '#7aa8d0' : '#9cb0d8'); p.ell(385, 250, 110, 10, thron ? '#7aa8d0' : '#9cb0d8');
+      return (this.bg = c);
+    }
     if (this.kulisse === 'wald') {
       // Raunwald: Nachthimmel, Reihen dunkler Tannen, Nebelschleier, verschneiter Waldboden
       p.vgrad(0, 0, VIEW_W, 200, '#081420', '#1e3448', 7);
@@ -459,6 +487,7 @@ const KB = {
     // Eisgolem (Q18): steht weit hinten im Gewölbe, bis Advoco ihn heranholt
     const w = this.vis && this.vis[i] ? this.vis[i].weit : 0;
     if (n === 1) return { x: 360 + Math.round(w * 70), y: 246 - Math.round(w * 34) };
+    if (this.F.drache) return [{ x: 266, y: 258 }, { x: 340, y: 262 }, { x: 414, y: 258 }][i] || { x: 340, y: 260 };
     if (this.F.funkeMax && this.visLauer === i) return [{ x: 262, y: 236 }, { x: 270, y: 258 }][i] || { x: 266, y: 246 };
     return [{ x: 310, y: 232 }, { x: 408, y: 254 }, { x: 360, y: 214 }][i] || { x: 360, y: 240 };
   },
@@ -507,6 +536,7 @@ const KB = {
       c.beginPath(); c.ellipse(ch.x + 30, ch.y + 4, 92, 84, 0, Math.PI, 0); c.stroke(); c.lineWidth = 1; c.globalAlpha = 1;
     }
     if (F.funkeMax) this.funkeMalen(time);
+    if (F.drache) this.drachenMalen(time);
     // Gegner
     F.gegner.forEach((g, i) => {
       const v = this.vis[i]; if (v.gone) return;
@@ -536,7 +566,8 @@ const KB = {
         c.fillStyle = 'rgba(20,14,30,0.8)'; c.fillRect(nx - tw / 2, ny - 11, tw, 20);
         R.text(T.name, nx, ny - 1, { size: 10, align: 'center', weight: 700, color: '#eef4ff' });
         for (let p = 0; p < g.max; p++) { c.fillStyle = p < v.kraft ? '#9cd8ff' : '#3a4060'; c.fillRect(nx - g.max * 4 + p * 8 + 1, ny + 3, 6, 3); }
-        if (v.erkannt) R.text('Schwäche: ' + DATA.zauber[T.schwaeche].name, nx, ny + 19, { size: 9, align: 'center', weight: 700, color: '#ffd36a' });
+        if (T.kette) { if (v.erkannt && F.frost === i) R.text('❄ Hier sitzt der Frost!', nx, ny + 19, { size: 9, align: 'center', weight: 700, color: '#ffd36a' }); }
+        else if (v.erkannt) R.text('Schwäche: ' + DATA.zauber[T.schwaeche].name, nx, ny + 19, { size: 9, align: 'center', weight: 700, color: '#ffd36a' });
       }
     });
     if (e) this.effekt(e, k, time, ch);
@@ -558,6 +589,14 @@ const KB = {
       c.globalAlpha = a; R.panel(156, 88, 200, 62); R.text('Gewonnen!', VIEW_W / 2, 118, { size: 22, weight: 700, serif: true, align: 'center', color: '#ffd36a' });
       R.text('+' + ep + ' Erfahrung', VIEW_W / 2, 138, { size: 12, weight: 700, align: 'center', color: '#9ae07a' }); c.globalAlpha = 1;
     }
+  },
+  // Eisdrache Skarn (Q20): groß im Hintergrund, die drei Ketten hängen an seinem Hals
+  drachenMalen(time) {
+    const fr = Math.floor(time * 2) % 2;
+    if (!this.skarnBild || this.skarnBild.fr !== fr) { const c = mkCanvas(96, 104); PAINT_OBJ.skarn(Pen(c.getContext('2d')), fr, srand(5), 96, 104, 'kampf'); outline(c, '#16263e'); this.skarnBild = { c, fr }; }
+    const e = this.ev, wut = e && e.fx === 'angriff' && e.von === -1 && this.evT < 0.6 ? Math.round(Math.sin(this.evT / 0.6 * Math.PI) * 14) : 0;
+    R.ctx.drawImage(this.skarnBild.c, 300 - wut, 6, 211, 229);
+    if (e && e.fx === 'skarn_schaut') R.text('…', 342, 40, { size: 16, align: 'center', color: '#e8f4ff', weight: 700 });
   },
   // Phönixfunke (Q19): schwebendes Glutlicht, Größe nach verbliebener Glut; flackert bei Treffern, flammt auf, wenn Diego ihn deckt
   funkeMalen(time) {

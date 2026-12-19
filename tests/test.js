@@ -128,6 +128,9 @@ const spiel = (g, klug, stufe) => {
     // klug: schleicht ein Schatten zum Phönixfunken (Q19), deckt Diego ihn
     else if (klug && f.lauer >= 0 && !f.gedeckt && kann(f, 'decken')) a = { art: 'decken' };
     else if (f.eingefroren) a = { art: 'bellen', ziel: t.nr };
+    // klug: Skarns Ketten (Q20) – Diego schnüffelt den Frost, dann Flammula auf genau diese Kette
+    else if (klug && f.drache && C.kampfLebend(f).length > 1 && !f.gegner[f.frost].erkannt) a = { art: 'schnueffeln' };
+    else if (klug && f.drache && kann(f, 'zaubern')) a = { art: 'zauber', z: 'flammula', ziel: f.frost };
     // klug: gegen starke Frostschatten zuerst Custodias Kuppel (Q18), dann die Schwäche
     else if (klug && kann(f, 'zaubern') && !f.kuppel && C.kampfLebend(f).some(e => D.kampf.gegner[e.id].custodia)) a = { art: 'zauber', z: 'custodia', ziel: t.nr };
     // klug: den Eisgolem (Q18) erst mit Advoco heranholen, dann die Schwäche
@@ -551,9 +554,47 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(naiv >= 40, 'Q19: Wer den Funken nie deckt, verliert ihn spürbar oft (' + naiv + '/400)');
   const nt = D.maps.spiegelsee.npcs.find(x => x.kampf && x.kampf.gruppe === 'q19_funke');
   ok(nt && nt.kampf.niederlage && nt.kampf.niederlage.ort.map === 'spiegelsee', 'Q19: Niederlage führt zurück an den See (kein Game Over)');
-  ok(D.welt.naechte[0].szene === 'nacht_q19', 'Q19: Eigene Nachtszene steht vorn');
+  ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q19') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q18'), 'Q19: Eigene Nachtszene steht vor der von Q18');
   ok(D.maps.spiegelsee.ambientNacht && D.maps.seeweg.ambientNacht, 'Q19: Spiegelsee und Seeweg werden am Abend dunkel');
 }
+// --- Q20 Die Ruinen des ersten Winters ---
+{
+  const P = D.puzzles.q20_platten;
+  // Unabhängig nachrechnen: Sieb des Eratosthenes bis 10000 und eigene Auswertung der Aufschriften
+  const sieb = new Array(10001).fill(true); sieb[0] = sieb[1] = false;
+  for (let i = 2; i * i <= 10000; i++) if (sieb[i]) for (let j = i * i; j <= 10000; j += i) sieb[j] = false;
+  const hoch = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+  const fak = n => { let f = 1; for (let k = 2; k <= n; k++) f *= k; return f; };
+  const eigen = t => Function('"use strict";return (' + t.replace(/(\d+)!/g, (m, n) => String(fak(+n))).replace(/(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, b, e) => '(' + b + '**' + e.split('').map(c => hoch[c]).join('') + ')').replace(/·/g, '*').replace(/−/g, '-') + ')')();
+  let alleGleich = true, alleImSieb = true;
+  P.abschnitte.forEach(A => A.felder.forEach(r => r.forEach(t => { const v = eigen(t); if (v !== C.plattenWert(t)) alleGleich = false; if (!(v >= 2 && v <= 10000)) alleImSieb = false; if (sieb[v] !== C.plattenPrim(v)) alleGleich = false; })));
+  ok(alleGleich && alleImSieb, 'Q20 Platten: jede Aufschrift unabhängig nachgerechnet (Wert und Primzahl)');
+  ok(eigen('2⁸+1') === 257 && sieb[257] && eigen('2¹¹−1') === 2047 && 2047 === 23 * 89 && eigen('7!+1') === 5041 && 5041 === 71 * 71 && eigen('6!+1') === 721 && 721 === 7 * 103 && 57 === 3 * 19 && 91 === 7 * 13 && 87 === 3 * 29, 'Q20 Platten: Zahlen in den Tipps stimmen');
+  ok(P.abschnitte.length >= 3 && P.abschnitte.every(A => { const w = C.plattenWeg(A, A.start, A.felder.length); return w && w.length >= 9; }), 'Q20 Platten: drei Abschnitte, jeder Weg mindestens 9 Platten lang');
+  // Zu Fuß: dem Weg folgen = fertig; eine Nicht-Primzahl betreten = Bruch, zurück an den Start
+  const A = P.abschnitte[0]; let S = C.plattenNeu(A), r;
+  for (const [x, y] of C.plattenWeg(A, A.start, A.felder.length)) r = C.plattenSchritt(A, S, x - S.x, y - S.y);
+  r = C.plattenSchritt(A, S, 0, -1);
+  ok(r === 'fertig', 'Q20 Platten: dem Primzahlweg folgen führt hinaus');
+  let bruch = null; S = C.plattenNeu(A); C.plattenSchritt(A, S, 0, -1);
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, -1]]) { const nx = S.x + dx, ny = S.y + dy; if (ny >= 0 && nx >= 0 && nx < A.felder[0].length && !C.plattenTraegt(A, nx, ny)) { bruch = C.plattenSchritt(A, S, dx, dy); break; } }
+  ok(bruch === 'bricht' && S.y === A.felder.length && S.x === A.start && S.fehl === 1, 'Q20 Platten: falsche Platte bricht, Charly beginnt den Abschnitt neu');
+  ok(C.plattenSpur(A, C.plattenNeu(A)).join() === C.plattenWeg(A, A.start, A.felder.length)[0].join(), 'Q20 Platten: Diegos Nase zeigt die nächste tragende Platte');
+  // Skarns Fragen: Antworten stehen im Phönixlied
+  const Z = D.lied.zeilen, Fq = D.puzzles.q20_skarn_fragen.fragen;
+  ok(Fq.length === 3 && /schwieg/.test(Z[5]) && Fq[0].opts[Fq[0].richtig].indexOf('Bogenstein') >= 0 && /vier/i.test(Z[13]) && Fq[1].opts[Fq[1].richtig] === 'Vier' && /Feder/.test(Z[15]) && Fq[2].opts[Fq[2].richtig] === 'Die Feder', 'Q20: Skarns drei Fragen, Antworten aus dem Phönixlied');
+  // Kettenkampf: Schnüffeln zeigt den Frost und Skarn greift dann nicht an; falsche Kette schmilzt nicht; Frost wandert
+  let F = C.kampfNeu('q20_skarn', { zauber: ['flammula', 'luxa'], rnd: () => 0.5 });
+  const fr0 = F.frost, ev = C.kampfZug(F, { art: 'schnueffeln' }, () => 0.5);
+  ok(F.gegner[fr0].erkannt && !ev.some(e => e.fx === 'angriff'), 'Q20 Skarn: Diego schnüffelt den Frost, Skarn schaut nur zu');
+  const andere = [0, 1, 2].find(i => i !== F.frost);
+  C.kampfZug(F, { art: 'zauber', z: 'flammula', ziel: andere }, () => 0.9);
+  ok(C.kampfLebend(F).length === 3, 'Q20 Skarn: Flammula auf die falsche Kette schmilzt nichts');
+  const vorher = F.frost; C.kampfZug(F, { art: 'zauber', z: 'flammula', ziel: F.frost }, () => 0.9);
+  ok(C.kampfLebend(F).length === 2 && F.frost !== vorher && F.gegner[F.frost].kraft > 0, 'Q20 Skarn: richtige Kette zerspringt, der Frost flieht in eine andere');
+  ok(D.welt.naechte[0].szene === 'nacht_q20' && D.szenen.haken_20 && D.welt.rueckblicke.haken_20, 'Q20: Nachtszene vorn, Haken mit Rückblick');
+}
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);

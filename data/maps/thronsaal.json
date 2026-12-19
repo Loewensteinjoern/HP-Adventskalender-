@@ -1,0 +1,213 @@
+{
+ "name": "Thronsaal der Ruinen",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.4,
+  "tint": "26,52,120",
+  "particles": "staub"
+ },
+ "tiles": [
+  "BBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BIIIIIIIIIIIIIIIIB",
+  "BBBBBBBBeeBBBBBBBB"
+ ],
+ "objects": [
+  {
+   "type": "eisthron",
+   "x": 8,
+   "y": 2,
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_frei"
+     ],
+     "dialog": "q20_thron"
+    },
+    {
+     "dialog": "q20_thron_danach"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "x": 2,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "q20_wand"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "x": 5,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "q20_wand"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "x": 12,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "q20_wand"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "x": 15,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "q20_wand"
+    }
+   ]
+  },
+  {
+   "type": "skarn",
+   "x": 10,
+   "y": 3,
+   "if": [
+    "!flag:q20_frei"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q20",
+      "!flag:q20_fragen"
+     ],
+     "dialog": "q20_fragen_start",
+     "minigame": {
+      "type": "quiz",
+      "raetsel": "q20_skarn_fragen"
+     },
+     "win": {
+      "dialog": "q20_fragen_ok",
+      "set": [
+       "q20_fragen"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "if": [
+      "quest:Q20",
+      "!flag:q20_frei"
+     ],
+     "dialog": "q20_ketten_start",
+     "kampf": "q20_skarn",
+     "win": {
+      "szene": "q20_frei"
+     },
+     "niederlage": {
+      "ort": {
+       "map": "thronsaal",
+       "x": 8,
+       "y": 9,
+       "dir": "up"
+      },
+      "flag": "q20_niederlage",
+      "szene": "q20_niederlage",
+      "szeneKurz": "q20_niederlage_kurz",
+      "kakao": 2
+     },
+     "aufwaermen": true
+    },
+    {
+     "dialog": "q20_skarn_ruhe"
+    }
+   ]
+  },
+  {
+   "type": "skarn",
+   "v": "frei",
+   "x": 10,
+   "y": 3,
+   "if": [
+    "flag:q20_frei"
+   ],
+   "talk": [
+    {
+     "dialog": "q20_skarn_freund"
+    }
+   ]
+  },
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "eissaeule",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "eissaeule",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "eissaeule",
+   "x": 15,
+   "y": 10
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_thronsaal",
+   "x": 16,
+   "y": 2,
+   "if": [
+    "day>=20"
+   ],
+   "found": {
+    "dialog": "glut_thronsaal",
+    "sound": "fund",
+    "glut": "thronsaal"
+   }
+  },
+  {
+   "id": "geheim_thronsaal",
+   "x": 1,
+   "y": 11,
+   "found": {
+    "dialog": "geheim_thronsaal",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 8,
+   "y": 12,
+   "to": "saeulengang",
+   "tx": 4,
+   "ty": 1,
+   "dir": "down"
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "to": "saeulengang",
+   "tx": 5,
+   "ty": 1,
+   "dir": "down"
+  }
+ ]
+}

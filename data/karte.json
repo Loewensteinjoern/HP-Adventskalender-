@@ -263,6 +263,27 @@
    "x": 190,
    "y": 81,
    "kurz": "Singende Halle"
+  },
+  "nordstollen": {
+   "x": 210,
+   "y": 74,
+   "kurz": "Nordstollen"
+  },
+  "ruinenhof": {
+   "x": 222,
+   "y": 58,
+   "kurz": "Ruinenhof",
+   "draussen": true
+  },
+  "saeulengang": {
+   "x": 244,
+   "y": 58,
+   "kurz": "Säulengang"
+  },
+  "thronsaal": {
+   "x": 256,
+   "y": 58,
+   "kurz": "Thronsaal"
   }
  }
 }

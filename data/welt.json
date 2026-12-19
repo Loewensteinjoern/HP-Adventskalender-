@@ -1,5 +1,5 @@
 {
- "version": "0.23 · Woche 3 (Tag 19)",
+ "version": "0.24 · Woche 3 (Tag 20)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -278,6 +278,39 @@
     "flag:q19_abend",
     "!flag:q19_see"
    ]
+  },
+  {
+   "szene": "q20_halle",
+   "if": [
+    "map:singende_halle",
+    "quest:Q20",
+    "flag:q20_auftakt",
+    "!flag:q20_halle"
+   ]
+  },
+  {
+   "szene": "q20_ankunft",
+   "if": [
+    "map:ruinenhof",
+    "quest:Q20",
+    "!flag:q20_ankunft"
+   ]
+  },
+  {
+   "szene": "q20_gang",
+   "if": [
+    "map:saeulengang",
+    "quest:Q20",
+    "!flag:q20_gang"
+   ]
+  },
+  {
+   "szene": "q20_thronsaal",
+   "if": [
+    "map:thronsaal",
+    "quest:Q20",
+    "!flag:q20_skarn_wach"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -302,7 +335,8 @@
   "haken_16": "Türchen 16 · Die goldene Feder",
   "haken_17": "Türchen 17 · Der vierte Gang",
   "haken_18": "Türchen 18 · Der gefrorene Tee",
-  "haken_19": "Türchen 19 · Der Funke fliegt nach Norden"
+  "haken_19": "Türchen 19 · Der Funke fliegt nach Norden",
+  "haken_20": "Türchen 20 · Frag die Wände"
  },
  "lotsen": [
   {
@@ -340,9 +374,34 @@
    ],
    "tuerBlase": "Wuff! Hier lang – zum Dorf!",
    "dialog": "q18_mailo_lotse"
+  },
+  {
+   "id": "q20_mailo",
+   "char": "mailo",
+   "ziel": "singende_halle",
+   "if": [
+    "quest:Q20",
+    "flag:q20_auftakt",
+    "!flag:q20_halle",
+    "!follower:mailo"
+   ],
+   "blasen": [
+    "Wuff!",
+    "Wuff, wuff!",
+    "*schnüffelt Richtung Norden*"
+   ],
+   "tuerBlase": "Wuff! Hier lang!",
+   "dialog": "q20_mailo_lotse"
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q20",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q20_frei"
+   ]
+  },
   {
    "szene": "nacht_q19",
    "if": [

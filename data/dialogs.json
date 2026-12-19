@@ -8975,5 +8975,769 @@
    "",
    "Charly nimmt das Auge vom Fernrohr. Die Bahnen warten – sprich das Fernrohr wieder an, wenn du weitermachen willst."
   ]
+ ],
+ "morgen_20_a": [
+  [
+   "",
+   "{tag}. Dezember. Draußen fällt noch immer blauer Schnee – lautlos, als hätte jemand der Welt den Ton abgedreht."
+  ],
+  [
+   "joern",
+   "Charly … der Funke. Ich hab ihn heute Nacht vom Fenster aus gesehen. Er flog nach Norden."
+  ]
+ ],
+ "morgen_20_b": [
+  [
+   "",
+   "Diego steht an der Tür, die Nase hoch erhoben. Er schnüffelt, winselt und schaut immer wieder nach Norden."
+  ],
+  [
+   "charly",
+   "Er will hinterher. Zu den Ruinen."
+  ]
+ ],
+ "morgen_20_c": [
+  [
+   "",
+   "Pimpernell landet auf dem Fenstersims und lässt einen Zettel fallen."
+  ],
+  [
+   "",
+   "„Der Funke ist in die Ruinen des ersten Winters geflogen. Der alte Nordgang hinter der Singenden Halle führt hin. In den Ruinen wacht Skarn – seid höflich zu ihm. – S.“"
+  ],
+  [
+   "joern",
+   "Mailo kennt den Weg bis zur Singenden Halle."
+  ],
+  [
+   "joern",
+   "Skarn? Wer – oder was – ist Skarn?"
+  ],
+  [
+   "charly",
+   "Pit hat mal erzählt, in den Ruinen schläft ein Drache aus Eis. Ich dachte, das wäre eine Gruselgeschichte."
+  ]
+ ],
+ "q20_mailo_lotse": [
+  [
+   "mailo",
+   "Wuff! *rennt ein Stück voraus und schaut sich um*"
+  ],
+  [
+   "joern",
+   "Mailo kennt den Weg zur Singenden Halle. Hinterher!"
+  ]
+ ],
+ "q20_halle_a": [
+  [
+   "",
+   "In der Singenden Halle ist es still. Über dem alten Nordgang glimmt etwas Goldenes – wie ein Hauch, der im Eis hängen geblieben ist."
+  ],
+  [
+   "charly",
+   "Der Funke ist hier durchgeflogen. Der Gang ist offen!"
+  ]
+ ],
+ "q20_halle_b": [
+  [
+   "mailo",
+   "*setzt sich vor den Gang und winselt*"
+  ],
+  [
+   "joern",
+   "Weiter traut er sich nicht. Lauf heim zu Moosbrunn, Mailo. Wir schaffen das."
+  ],
+  [
+   "mailo",
+   "Wuff!"
+  ],
+  [
+   "",
+   "Mailo trabt davon. Diego schaut ihm nach – dann tappt er entschlossen in den Nordgang."
+  ]
+ ],
+ "q20_ankunft_a": [
+  [
+   "",
+   "Am Ende des Nordgangs führen alte Stufen hinauf ins Freie. Vor Charly liegen die Ruinen des ersten Winters: gebrochene Türme, verschneite Mauern, ein Tor aus schwarzem Stein."
+  ],
+  [
+   "",
+   "Blauer Schnee fällt. Kein Vogel, kein Wind. Nur das leise Knistern von Eis."
+  ]
+ ],
+ "q20_ankunft_b": [
+  [
+   "diego",
+   "*knurrt leise, das Fell gesträubt*"
+  ],
+  [
+   "joern",
+   "Da – im Schnee. Goldene Tropfen. Wie kleine Glutstücke."
+  ],
+  [
+   "charly",
+   "Die Spur des Funkens! Sie führt in den Hof."
+  ]
+ ],
+ "q20_gabel": [
+  [
+   "",
+   "Die goldene Spur teilt sich hier in vier Richtungen – zu vier Säulen in den Ecken des Hofs. Jede steckt in einem dicken Panzer aus blauem Eis."
+  ],
+  [
+   "joern",
+   "Der Funke ist an allen vier Säulen gewesen. Als hätte er etwas gesucht."
+  ],
+  [
+   "diego",
+   "*wedelt aufgeregt*"
+  ]
+ ],
+ "q20_saeule_hinweis": [
+  [
+   "",
+   "Unter dem blauen Eis der Säule schimmert eingemeißelte Schrift. Ganz innen glimmt es golden – dort hat der Funke das Eis schon ein wenig angewärmt."
+  ]
+ ],
+ "q20_saeule_alt": [
+  [
+   "",
+   "Eine alte Säule, in blaues Eis gepanzert. Darunter ahnt man Schrift."
+  ]
+ ],
+ "q20_saeule_bewacht": [
+  [
+   "",
+   "Zwei Frostschatten schweben um die Säule und lassen niemanden heran."
+  ],
+  [
+   "diego",
+   "*knurrt*"
+  ]
+ ],
+ "q20_saeule_1": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„Wer zum Thron des Winters will,“"
+  ],
+  [
+   "charly",
+   "Eine Zeile von vier, schätze ich. Die anderen Säulen!"
+  ]
+ ],
+ "q20_saeule_2": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„tritt nur Steine, stumm und still,“"
+  ],
+  [
+   "joern",
+   "Steine? Welche Steine?"
+  ]
+ ],
+ "q20_saeule_3": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„die keiner teilt als sie allein –“"
+  ],
+  [
+   "charly",
+   "Die keiner teilt … das klingt fast wie Mathe."
+  ]
+ ],
+ "q20_saeule_4": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„und Eins. Sonst bricht der Stein.“"
+  ],
+  [
+   "diego",
+   "*niest, als ein Wassertropfen auf seine Nase fällt*"
+  ]
+ ],
+ "q20_saeule_1_fertig": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„Wer zum Thron des Winters will,“"
+  ],
+  [
+   "",
+   "Alle vier Runen leuchten. Charly sagt den Vers laut auf:"
+  ],
+  [
+   "",
+   "„Wer zum Thron des Winters will, tritt nur Steine, stumm und still, die keiner teilt als sie allein – und Eins. Sonst bricht der Stein.“"
+  ],
+  [
+   "joern",
+   "Steine, die niemand teilen kann außer sie selbst – und die Eins … Hattest du nicht mal gesagt, solche Zahlen haben einen eigenen Namen?"
+  ],
+  [
+   "charly",
+   "Hmm. Lass mich kurz nachdenken."
+  ],
+  [
+   "",
+   "Im Norden des Hofs knirscht das schwarze Tor. Vier leere Mulden darin glimmen auf."
+  ]
+ ],
+ "q20_saeule_2_fertig": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„tritt nur Steine, stumm und still,“"
+  ],
+  [
+   "",
+   "Alle vier Runen leuchten. Charly sagt den Vers laut auf:"
+  ],
+  [
+   "",
+   "„Wer zum Thron des Winters will, tritt nur Steine, stumm und still, die keiner teilt als sie allein – und Eins. Sonst bricht der Stein.“"
+  ],
+  [
+   "joern",
+   "Steine, die niemand teilen kann außer sie selbst – und die Eins … Hattest du nicht mal gesagt, solche Zahlen haben einen eigenen Namen?"
+  ],
+  [
+   "charly",
+   "Hmm. Lass mich kurz nachdenken."
+  ],
+  [
+   "",
+   "Im Norden des Hofs knirscht das schwarze Tor. Vier leere Mulden darin glimmen auf."
+  ]
+ ],
+ "q20_saeule_3_fertig": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„die keiner teilt als sie allein –“"
+  ],
+  [
+   "",
+   "Alle vier Runen leuchten. Charly sagt den Vers laut auf:"
+  ],
+  [
+   "",
+   "„Wer zum Thron des Winters will, tritt nur Steine, stumm und still, die keiner teilt als sie allein – und Eins. Sonst bricht der Stein.“"
+  ],
+  [
+   "joern",
+   "Steine, die niemand teilen kann außer sie selbst – und die Eins … Hattest du nicht mal gesagt, solche Zahlen haben einen eigenen Namen?"
+  ],
+  [
+   "charly",
+   "Hmm. Lass mich kurz nachdenken."
+  ],
+  [
+   "",
+   "Im Norden des Hofs knirscht das schwarze Tor. Vier leere Mulden darin glimmen auf."
+  ]
+ ],
+ "q20_saeule_4_fertig": [
+  [
+   "",
+   "Das Eis zerläuft. Eine leuchtende Rune glüht auf, darunter eine Zeile:"
+  ],
+  [
+   "",
+   "„und Eins. Sonst bricht der Stein.“"
+  ],
+  [
+   "",
+   "Alle vier Runen leuchten. Charly sagt den Vers laut auf:"
+  ],
+  [
+   "",
+   "„Wer zum Thron des Winters will, tritt nur Steine, stumm und still, die keiner teilt als sie allein – und Eins. Sonst bricht der Stein.“"
+  ],
+  [
+   "joern",
+   "Steine, die niemand teilen kann außer sie selbst – und die Eins … Hattest du nicht mal gesagt, solche Zahlen haben einen eigenen Namen?"
+  ],
+  [
+   "charly",
+   "Hmm. Lass mich kurz nachdenken."
+  ],
+  [
+   "",
+   "Im Norden des Hofs knirscht das schwarze Tor. Vier leere Mulden darin glimmen auf."
+  ]
+ ],
+ "q20_saeule_1_danach": [
+  [
+   "",
+   "„Wer zum Thron des Winters will,“ – die Rune glüht warm."
+  ]
+ ],
+ "q20_saeule_2_danach": [
+  [
+   "",
+   "„tritt nur Steine, stumm und still,“ – die Rune glüht warm."
+  ]
+ ],
+ "q20_saeule_3_danach": [
+  [
+   "",
+   "„die keiner teilt als sie allein –“ – die Rune glüht warm."
+  ]
+ ],
+ "q20_saeule_4_danach": [
+  [
+   "",
+   "„und Eins. Sonst bricht der Stein.“ – die Rune glüht warm."
+  ]
+ ],
+ "q20_schatten_warnung": [
+  [
+   "diego",
+   "*knurrt tief, die Ohren flach*"
+  ],
+  [
+   "joern",
+   "Charly, pass auf! Die sind dichter als die anderen. Denk an Sternwalds Kuppel!"
+  ]
+ ],
+ "q20_schatten_sieg": [
+  [
+   "",
+   "Die Schatten zerfasern im Licht. Die vierte Säule steht frei."
+  ],
+  [
+   "joern",
+   "Die haben sie bewacht. Da drin muss etwas Wichtiges stecken."
+  ]
+ ],
+ "q20_tor_zu": [
+  [
+   "",
+   "Ein Tor aus schwarzem Stein, mit Reif überzogen. In der Mitte sind vier leere, runde Mulden."
+  ],
+  [
+   "joern",
+   "Vier Mulden. Und im Hof stehen vier Säulen …"
+  ]
+ ],
+ "q20_tor_runen": [
+  [
+   "",
+   "Charly legt die Hand auf das Tor. Aus den vier Säulen fliegen die leuchtenden Runen herüber und setzen sich in die Mulden – eine nach der anderen."
+  ]
+ ],
+ "q20_tor_b": [
+  [
+   "",
+   "Das schwarze Tor schwingt knirschend auf. Dahinter liegt ein langer Gang zwischen Säulen. Der Boden besteht aus Steinplatten mit eingemeißelten Zahlen."
+  ],
+  [
+   "joern",
+   "Zahlen im Boden … Charly, das sind die Steine aus dem Vers!"
+  ]
+ ],
+ "q20_gang_a": [
+  [
+   "",
+   "Ein Säulengang aus uraltem Stein. Am Anfang steht eine Steintafel mit dem Vers aus den Säulen. Dahinter: lauter Platten mit Zahlen. Manche sind schon gesprungen."
+  ],
+  [
+   "joern",
+   "Ich würde da nicht einfach draufspringen."
+  ],
+  [
+   "diego",
+   "*schnuppert vorsichtig an der ersten Platte*"
+  ]
+ ],
+ "q20_platten_start": [
+  [
+   "",
+   "Auf der Steintafel steht der Vers. Darunter, kleiner: „Drei Abschnitte hat der Weg des Königs.“"
+  ],
+  [
+   "charly",
+   "Dann wollen wir mal. Diego, bleib dicht bei mir."
+  ]
+ ],
+ "q20_platten_sieg": [
+  [
+   "",
+   "Charly springt von der letzten Platte auf festen Boden. Hinter ihr leuchten die tragenden Steine golden auf – ein Pfad durch alle drei Abschnitte."
+  ],
+  [
+   "joern",
+   "Primzahlen! Natürlich. Steine, die keiner teilt außer sie selbst und die Eins."
+  ],
+  [
+   "diego",
+   "*hüpft Charly nach, genau auf ihren Spuren*"
+  ]
+ ],
+ "q20_platten_danach": [
+  [
+   "",
+   "Die tragenden Platten leuchten noch immer golden. Der Weg zum Thronsaal ist frei."
+  ]
+ ],
+ "platten_abbruch": [
+  [
+   "",
+   "Charly springt zurück auf den festen Boden am Anfang. Die Platten warten – sprich die Tafel wieder an, wenn du weitermachen willst."
+  ]
+ ],
+ "q20_thronsaal_a": [
+  [
+   "",
+   "Ein Saal ganz aus Eis. Die Wände schimmern, als lägen Bilder darunter. In der Mitte steht ein leerer Thron aus blauem Eis."
+  ],
+  [
+   "",
+   "Neben dem Thron liegt etwas Riesiges zusammengerollt. Schuppen wie Raureif. Drei dicke Eisketten führen von seinem Hals zum Thron."
+  ]
+ ],
+ "q20_thronsaal_b": [
+  [
+   "skarn",
+   "…"
+  ],
+  [
+   "",
+   "Ein Auge öffnet sich. Es ist so groß wie ein Wagenrad und so blau wie der Schnee draußen."
+  ],
+  [
+   "skarn",
+   "Menschen. Und ein Hund. Lange her, dass jemand den Weg des Königs gegangen ist, ohne einzubrechen."
+  ],
+  [
+   "skarn",
+   "Ich bin Skarn. Ich wache hier. Ob ich will oder nicht."
+  ]
+ ],
+ "q20_thronsaal_c": [
+  [
+   "diego",
+   "*tappt furchtlos nach vorn und schnüffelt an Skarns riesiger Nase*"
+  ],
+  [
+   "skarn",
+   "…"
+  ],
+  [
+   "skarn",
+   "Der gefällt mir."
+  ],
+  [
+   "joern",
+   "Charly … er ist angekettet."
+  ]
+ ],
+ "q20_thron": [
+  [
+   "",
+   "Raureifs Thron. Leer. Auf der Sitzfläche liegt Reif in der Form einer Krone, als hätte bis eben noch jemand darauf gesessen."
+  ]
+ ],
+ "q20_thron_danach": [
+  [
+   "",
+   "Der leere Thron. Ohne die Ketten sieht er beinahe klein aus."
+  ]
+ ],
+ "q20_wand": [
+  [
+   "",
+   "Eine Wand aus klarem Eis. Darunter bewegt sich etwas – Schemen, Farben, ganz weit weg. Aber das Bild bleibt verschwommen."
+  ]
+ ],
+ "q20_fragen_start": [
+  [
+   "skarn",
+   "Raureif hat mich an seinen Thron gekettet. Ich soll jeden aufhalten, der zu ihm will."
+  ],
+  [
+   "skarn",
+   "Aber ich darf Fragen stellen. Wer das Lied des Phönix kennt, dem darf ich zuhören. Drei Fragen, Menschenkind."
+  ],
+  [
+   "charly",
+   "Und wenn ich sie beantworte?"
+  ],
+  [
+   "skarn",
+   "Dann erzähle ich dir, wohin er deinen Funken gebracht hat."
+  ]
+ ],
+ "q20_fragen_abbruch": [
+  [
+   "skarn",
+   "Denk nach, Menschenkind. Das Lied läuft nicht weg. Ich auch nicht."
+  ]
+ ],
+ "quiz_abbruch": [
+  [
+   "",
+   "Du kannst es später noch einmal versuchen."
+  ]
+ ],
+ "q20_fragen_ok": [
+  [
+   "skarn",
+   "Drei Fragen, drei Antworten. Du kennst das Lied."
+  ],
+  [
+   "skarn",
+   "Dein Funke war hier. Raureif hat ihn gefangen und in seine Krone gesetzt. Dann ist er fort – tiefer in den Winter hinein."
+  ],
+  [
+   "charly",
+   "Und du? Warum hilfst du ihm?"
+  ],
+  [
+   "skarn",
+   "Weil sein Frost in diesen Ketten sitzt. Und in mir. Solange er drin ist, muss ich jeden angreifen, der mich befreien will."
+  ]
+ ],
+ "q20_ketten_start": [
+  [
+   "joern",
+   "Drei Ketten. Und in einer davon steckt Raureifs Frost?"
+  ],
+  [
+   "skarn",
+   "Er wandert, wenn man ihn jagt. Feuer schmilzt ihn – aber nur dort, wo er gerade sitzt."
+  ],
+  [
+   "charly",
+   "Diego – du hast die beste Nase von uns allen."
+  ],
+  [
+   "skarn",
+   "Verzeih mir, was jetzt kommt."
+  ]
+ ],
+ "q20_niederlage": [
+  [
+   "",
+   "Charly kommt in Jörns Armen wieder zu sich. Skarn liegt still da und atmet schwer."
+  ],
+  [
+   "skarn",
+   "Verzeih. Ich kann mich nicht wehren gegen seinen Zwang."
+  ],
+  [
+   "joern",
+   "Hier, trink. Ich hab noch zwei Becher Kakao aufgewärmt. Dann versuchen wir's nochmal."
+  ],
+  [
+   "joern",
+   "Und denk dran: Wenn Diego schnüffelt, schaut Skarn ihm zu. Dann greift er nicht an."
+  ]
+ ],
+ "q20_niederlage_kurz": [
+  [
+   "joern",
+   "Noch mal. Erst Diego schnüffeln lassen, dann Feuer auf die richtige Kette."
+  ]
+ ],
+ "q20_frei_a": [
+  [
+   "",
+   "Die letzte Kette zerspringt. Ein Schauer aus Eissplittern regnet glitzernd zu Boden."
+  ],
+  [
+   "",
+   "Skarn hebt den Kopf. Zum ersten Mal seit dreihundert Wintern ist sein Hals frei. Er streckt die Flügel – sie reichen fast von Wand zu Wand."
+  ]
+ ],
+ "q20_frei_b": [
+  [
+   "skarn",
+   "Frei. Ich bin … frei."
+  ],
+  [
+   "diego",
+   "*bellt und springt um Skarns Krallen herum*"
+  ],
+  [
+   "skarn",
+   "Ja, kleiner Hund. Dir verdanke ich das am meisten."
+  ],
+  [
+   "skarn",
+   "Hört mir zu. Ich habe Raureif einmal einen Schwur geleistet: über diesen Ort zu wachen. Den halte ich. Aber jetzt wache ich für euch."
+  ]
+ ],
+ "q20_frei_c": [
+  [
+   "charly",
+   "Wo ist Raureif jetzt?"
+  ],
+  [
+   "skarn",
+   "Dort, wo der Winter am tiefsten ist. Morgen zeige ich euch mehr. Jetzt bringe ich euch heim. Steigt auf."
+  ],
+  [
+   "joern",
+   "Auf … einen Drachen?"
+  ],
+  [
+   "charly",
+   "Jörn. Steig auf."
+  ]
+ ],
+ "q20_flug": [
+  [
+   "",
+   "Skarn trägt sie durch eine Öffnung in der Decke hinaus in den blauen Schnee. Unter ihnen ziehen die Ruinen, der Raunwald und die Dächer von Schneeweiler vorbei."
+  ],
+  [
+   "",
+   "Diego hat die Ohren im Wind und sieht aus, als hätte er nie etwas Schöneres erlebt."
+  ]
+ ],
+ "q20_landung": [
+  [
+   "",
+   "Sanft setzt Skarn im Innenhof auf. Oskar fällt vor Schreck in seinen Schneemann."
+  ],
+  [
+   "skarn",
+   "Morgen, Menschenkind. Wenn du bereit bist, findest du mich bei den Ruinen."
+  ],
+  [
+   "",
+   "Mit drei Flügelschlägen ist er im Schneetreiben verschwunden."
+  ]
+ ],
+ "q20_skarn_freund": [
+  [
+   "skarn",
+   "Ich wache. Für euch, Menschenkind."
+  ],
+  [
+   "diego",
+   "*legt sich zufrieden zwischen Skarns Krallen*"
+  ]
+ ],
+ "q20_skarn_ruhe": [
+  [
+   "skarn",
+   "…"
+  ]
+ ],
+ "nacht_q20_a": [
+  [
+   "",
+   "Zurück am Kamin. Diego liegt auf dem Rücken und strampelt im Schlaf – er fliegt bestimmt noch immer."
+  ],
+  [
+   "joern",
+   "Ein Drache. Ich bin heute auf einem Drachen geflogen."
+  ]
+ ],
+ "nacht_q20_b": [
+  [
+   "charly",
+   "Er war so traurig, Jörn. Dreihundert Winter angekettet."
+  ],
+  [
+   "joern",
+   "Und jetzt ist er frei. Wegen dir. Und wegen einer Hundenase."
+  ]
+ ],
+ "haken_20_a": [
+  [
+   "",
+   "Mitternacht in den Ruinen. Skarn liegt neben dem leeren Thron, die Flügel um sich gelegt wie eine Decke."
+  ]
+ ],
+ "haken_20_b": [
+  [
+   "",
+   "Die Eiswände beginnen zu leuchten. Darunter regt sich ein Bild: eine kleine Gestalt im Schnee, die eine Krone aus Eiszapfen trägt."
+  ],
+  [
+   "skarn",
+   "Er war nicht immer so, Menschenkind."
+  ],
+  [
+   "skarn",
+   "Frag die Wände."
+  ]
+ ],
+ "glut_nordstollen": [
+  [
+   "",
+   "In einer Ritze zwischen den alten Steinen glimmt ein Glutsplitter."
+  ]
+ ],
+ "geheim_nordstollen": [
+  [
+   "",
+   "In die Wand ist ein winziger Drache geritzt. Darunter: „Hier ging A. B. entlang, im ersten Winter.“"
+  ]
+ ],
+ "glut_ruinenhof": [
+  [
+   "",
+   "Unter einem Mauerrest, geschützt vor dem blauen Schnee, liegt ein warmer Glutsplitter."
+  ]
+ ],
+ "geheim_ruinenhof": [
+  [
+   "",
+   "Im Schnee liegt eine verrostete Kinderschaufel. Sie ist sehr, sehr alt."
+  ]
+ ],
+ "glut_saeulengang": [
+  [
+   "",
+   "Hinter einer Säule glimmt ein Glutsplitter."
+  ]
+ ],
+ "geheim_saeulengang": [
+  [
+   "",
+   "In eine Säule ist eine Rechnung gekratzt: 2 · 3 · 5 · 7 + 1 = 211. Daneben steht: „Auch eine!“"
+  ]
+ ],
+ "glut_thronsaal": [
+  [
+   "",
+   "Ganz hinten im Saal, im Eis eingeschlossen, glimmt ein Glutsplitter. Er taut heraus, als Charly die Hand darauf legt."
+  ]
+ ],
+ "geheim_thronsaal": [
+  [
+   "",
+   "Am Boden hat jemand mit dem Finger ins Eis geschrieben: „Nicht vergessen.“ Die Buchstaben sind krumm, wie von einem Kind."
+  ]
  ]
 }

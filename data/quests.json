@@ -829,5 +829,40 @@
     "text": "Moosbrunn und Mailo warten am Spiegelsee. Schlag Diego im Eisstock!"
    }
   ]
+ },
+ "Q20": {
+  "day": 20,
+  "title": "Die Ruinen des ersten Winters",
+  "steps": [
+   {
+    "flag": "q20_ankunft",
+    "text": "Der Funke ist nach Norden geflogen. Mailo kennt den Weg bis zur Singenden Halle – dahinter führt der alte Nordgang zu den Ruinen."
+   },
+   {
+    "flag": "q20_gabel",
+    "text": "Im Ruinenhof glimmt eine goldene Spur im blauen Schnee. Folge ihr."
+   },
+   {
+    "flag": "q20_runen",
+    "text": "Die Spur teilt sich zu vier eingefrorenen Säulen. Mach sie wieder warm und lies, was darin steht."
+   },
+   {
+    "flag": "q20_tor",
+    "text": "Vier Runen leuchten jetzt in den Säulen. Damit öffnet sich vielleicht das Tor im Norden des Hofs."
+   },
+   {
+    "flag": "q20_platten",
+    "text": "Im Säulengang trägt nicht jede Bodenplatte. Denk an den Vers aus den Säulen."
+   },
+   {
+    "flag": "q20_fragen",
+    "text": "Im Thronsaal liegt ein Eisdrache in Ketten. Er will dir Fragen stellen – die Antworten stehen im Phönixlied."
+   },
+   {
+    "flag": "q20_frei",
+    "text": "Raureifs Frost hält Skarn in drei Eisketten gefangen. Nur Feuer an der richtigen Kette hilft – Diegos Nase weiß, welche."
+   }
+  ],
+  "haken": "haken_20"
  }
 }

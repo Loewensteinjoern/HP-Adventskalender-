@@ -1,0 +1,133 @@
+{
+ "name": "Nordstollen",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.55,
+  "tint": "20,36,84",
+  "particles": "staub"
+ },
+ "tiles": [
+  "XXXXeXXXX",
+  "XXXpppXXX",
+  "XXppIppXX",
+  "XpppXXppX",
+  "XpIXXXppX",
+  "XpppXpIpX",
+  "XXpIppIXX",
+  "XXXpppXXX",
+  "XXppIpXXX",
+  "XpppXppXX",
+  "XpIXXpIpX",
+  "XpppIpppX",
+  "XXXpppXXX",
+  "XXXXIXXXX"
+ ],
+ "objects": [
+  {
+   "type": "eisspur",
+   "x": 4,
+   "y": 11,
+   "if": [
+    "quest:Q20",
+    "!flag:q20_ankunft"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 4,
+   "y": 12,
+   "if": [
+    "quest:Q20",
+    "!flag:q20_ankunft"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 5,
+   "y": 9,
+   "if": [
+    "quest:Q20",
+    "!flag:q20_ankunft"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 3,
+   "y": 7,
+   "if": [
+    "quest:Q20",
+    "!flag:q20_ankunft"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 6,
+   "y": 5,
+   "if": [
+    "quest:Q20",
+    "!flag:q20_ankunft"
+   ]
+  },
+  {
+   "type": "funkenspur",
+   "x": 4,
+   "y": 2,
+   "if": [
+    "quest:Q20",
+    "!flag:q20_ankunft"
+   ]
+  },
+  {
+   "type": "eissaeule",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 7,
+   "y": 9
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_nordstollen",
+   "x": 2,
+   "y": 10,
+   "if": [
+    "day>=20"
+   ],
+   "found": {
+    "dialog": "glut_nordstollen",
+    "sound": "fund",
+    "glut": "nordstollen"
+   }
+  },
+  {
+   "id": "geheim_nordstollen",
+   "x": 7,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_nordstollen",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 13,
+   "to": "singende_halle",
+   "tx": 2,
+   "ty": 2,
+   "dir": "down"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "to": "ruinenhof",
+   "tx": 9,
+   "ty": 12,
+   "dir": "up"
+  }
+ ]
+}

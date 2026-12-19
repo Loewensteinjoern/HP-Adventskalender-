@@ -1,0 +1,307 @@
+{
+ "name": "Säulengang",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.45,
+  "tint": "24,40,96",
+  "particles": "staub"
+ },
+ "tiles": [
+  "XXXXOOXXXX",
+  "XkppppppkX",
+  "XppppppppX",
+  "XkppppppkX",
+  "XppppppppX",
+  "XkppppppkX",
+  "XppppppppX",
+  "XkppppppkX",
+  "XppppppppX",
+  "XkppppppkX",
+  "XppppppppX",
+  "XXXXeeXXXX"
+ ],
+ "objects": [
+  {
+   "type": "plattenboden",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "steintafel",
+   "x": 1,
+   "y": 10,
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_platten"
+     ],
+     "dialog": "q20_platten_start",
+     "minigame": {
+      "type": "platten",
+      "raetsel": "q20_platten"
+     },
+     "win": {
+      "dialog": "q20_platten_sieg",
+      "set": [
+       "q20_platten"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q20_platten_danach"
+    }
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 2,
+   "y": 9,
+   "bump": true,
+   "if": [
+    "day>=20",
+    "!flag:q20_platten"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_platten"
+     ],
+     "dialog": "q20_platten_start",
+     "minigame": {
+      "type": "platten",
+      "raetsel": "q20_platten"
+     },
+     "win": {
+      "dialog": "q20_platten_sieg",
+      "set": [
+       "q20_platten"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q20_platten_danach"
+    }
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 3,
+   "y": 9,
+   "bump": true,
+   "if": [
+    "day>=20",
+    "!flag:q20_platten"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_platten"
+     ],
+     "dialog": "q20_platten_start",
+     "minigame": {
+      "type": "platten",
+      "raetsel": "q20_platten"
+     },
+     "win": {
+      "dialog": "q20_platten_sieg",
+      "set": [
+       "q20_platten"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q20_platten_danach"
+    }
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 4,
+   "y": 9,
+   "bump": true,
+   "if": [
+    "day>=20",
+    "!flag:q20_platten"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_platten"
+     ],
+     "dialog": "q20_platten_start",
+     "minigame": {
+      "type": "platten",
+      "raetsel": "q20_platten"
+     },
+     "win": {
+      "dialog": "q20_platten_sieg",
+      "set": [
+       "q20_platten"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q20_platten_danach"
+    }
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 5,
+   "y": 9,
+   "bump": true,
+   "if": [
+    "day>=20",
+    "!flag:q20_platten"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_platten"
+     ],
+     "dialog": "q20_platten_start",
+     "minigame": {
+      "type": "platten",
+      "raetsel": "q20_platten"
+     },
+     "win": {
+      "dialog": "q20_platten_sieg",
+      "set": [
+       "q20_platten"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q20_platten_danach"
+    }
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 6,
+   "y": 9,
+   "bump": true,
+   "if": [
+    "day>=20",
+    "!flag:q20_platten"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_platten"
+     ],
+     "dialog": "q20_platten_start",
+     "minigame": {
+      "type": "platten",
+      "raetsel": "q20_platten"
+     },
+     "win": {
+      "dialog": "q20_platten_sieg",
+      "set": [
+       "q20_platten"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q20_platten_danach"
+    }
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 7,
+   "y": 9,
+   "bump": true,
+   "if": [
+    "day>=20",
+    "!flag:q20_platten"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q20_platten"
+     ],
+     "dialog": "q20_platten_start",
+     "minigame": {
+      "type": "platten",
+      "raetsel": "q20_platten"
+     },
+     "win": {
+      "dialog": "q20_platten_sieg",
+      "set": [
+       "q20_platten"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q20_platten_danach"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_saeulengang",
+   "x": 8,
+   "y": 10,
+   "if": [
+    "day>=20"
+   ],
+   "found": {
+    "dialog": "glut_saeulengang",
+    "sound": "fund",
+    "glut": "saeulengang"
+   }
+  },
+  {
+   "id": "geheim_saeulengang",
+   "x": 1,
+   "y": 2,
+   "found": {
+    "dialog": "geheim_saeulengang",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 11,
+   "to": "ruinenhof",
+   "tx": 9,
+   "ty": 2,
+   "dir": "down"
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "to": "ruinenhof",
+   "tx": 10,
+   "ty": 2,
+   "dir": "down"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "to": "thronsaal",
+   "tx": 8,
+   "ty": 11,
+   "dir": "up"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "to": "thronsaal",
+   "tx": 9,
+   "ty": 11,
+   "dir": "up"
+  }
+ ]
+}

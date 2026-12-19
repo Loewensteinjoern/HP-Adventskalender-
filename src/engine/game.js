@@ -654,6 +654,16 @@ const G = {
     if (z === t.zauber) { AU.sfx('zauber'); this.castFx = { t0: this.time, z }; this.runTalk(t, true); }
     else { nochmal(); AU.sfx('zauber'); DLG.show([['charly', DATA.zauber[z].name + '!'], ['', DATA.zauber[z].falsch]], () => this.next()); }
   },
+  // Auswahlfragen (Skarn, Q20): Frage als Dialog, Antwort aus einer Liste; falsch = Tipp und dieselbe Frage noch einmal
+  quizFrage(P, i, onWin) {
+    if (i >= P.fragen.length) return onWin();
+    const F = P.fragen[i], wer = P.wer || '';
+    DLG.show([[wer, F.text]], () => this.frageStellen((P.titel || 'Frage') + ' ' + (i + 1) + ' von ' + P.fragen.length, F.opts, r => {
+      if (r < 0 || r >= F.opts.length) return this.say(P.abbruch || 'quiz_abbruch');
+      if (r === F.richtig) { AU.sfx('spur'); DLG.show([[wer, F.ok || 'Richtig.']], () => this.quizFrage(P, i + 1, onWin)); }
+      else { AU.sfx('jaul'); DLG.show([[wer, P.falsch || 'Falsch.'], ['', 'Tipp: ' + F.tipp]], () => this.quizFrage(P, i, onWin)); }
+    }));
+  },
   startMini(cfg, onWin) {
     if (cfg.type === 'uhr') {
       this.mini = { cfg, onWin, type: 'uhr', round: 0, hour: 12, phase: 'frage', t: 0, fragen: DATA.puzzles[cfg.raetsel].fragen };
@@ -672,6 +682,8 @@ const G = {
       this.flugNeu(); this.mode = 'mini'; AU.sfx('wusch'); return;
     }
     if (cfg.type === 'kurven') return this.kurvenStart(cfg, onWin);
+    if (cfg.type === 'platten') return this.plattenStart(cfg, onWin);
+    if (cfg.type === 'quiz') return this.quizFrage(DATA.puzzles[cfg.raetsel], 0, onWin);
     if (cfg.type === 'eisstock') {
       this.mini = { cfg, onWin, type: 'eisstock', raetsel: DATA.puzzles[cfg.raetsel], verloren: 0 };
       this.eisNeuePartie(); this.mode = 'mini'; return;
@@ -719,6 +731,7 @@ const G = {
     if (this.mini.type === 'flug') return this.updateFlug(dt);
     if (this.mini.type === 'eisstock') return this.updateEisstock(dt);
     if (this.mini.type === 'kurven') return this.updateKurven(dt);
+    if (this.mini.type === 'platten') return this.updatePlatten(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
     if (this.mini.type === 'fernrohr') return this.updateFernrohr(dt);
@@ -1338,6 +1351,8 @@ const G = {
       if (this.testDay > 18) ['nordgang_da', 'schlossgang_da', 'q18_tee_eis', 'blauschnee'].forEach(f => { s.flags[f] = true; });
       // Q19: Der Funke ist in der Haken-Nacht nach Norden geflogen, das Nest ist leer
       if (this.testDay > 19) ['q19_feder_gelegt', 'q19_funke_weg', 'q19_flug', 'q19_funke_da', 'q19_funke_fort', 'q19_see', 'q19_kampf_gesehen'].forEach(f => { s.flags[f] = true; });
+      // Q20: Ruinen erkundet, Tor offen, Platten gelöst, Skarn frei
+      if (this.testDay > 20) ['q20_auftakt', 'q20_halle', 'q20_skarn_wach', 'q20_gang', 'q20_schatten_sieg', 'q20_saeule_1', 'q20_saeule_2', 'q20_saeule_3', 'q20_saeule_4'].forEach(f => { s.flags[f] = true; });
     }
     return s;
   },

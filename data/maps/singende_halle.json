@@ -8,7 +8,7 @@
  },
  "tiles": [
   "BBBBBBBBBBBBBBBBBB",
-  "BBBBBBBBBBBBBBBBBB",
+  "BBIBBBBBBBBBBBBBBB",
   "BIIIIIIIIIIIIIIIIB",
   "BIIIIIIIIIIIIIIIIB",
   "BIIIIIIIIIIIIIIIIB",
@@ -92,7 +92,8 @@
    "x": 2,
    "y": 1,
    "if": [
-    "flag:nordgang_da"
+    "flag:nordgang_da",
+    "day<20"
    ],
    "talk": [
     {
@@ -352,6 +353,23 @@
    "if": [
     "flag:q18_orgel"
    ]
+  },
+  {
+   "type": "nordgang_offen",
+   "id": "nordgang_offen",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "day>=20"
+   ]
+  },
+  {
+   "type": "sperre",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "day<20"
+   ]
   }
  ],
  "secrets": [
@@ -383,6 +401,14 @@
    "tx": 12,
    "ty": 3,
    "dir": "left"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "to": "nordstollen",
+   "tx": 4,
+   "ty": 12,
+   "dir": "up"
   }
  ]
 }

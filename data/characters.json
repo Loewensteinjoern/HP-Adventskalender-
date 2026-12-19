@@ -497,5 +497,13 @@
    "…",
    "*zischt*"
   ]
+ },
+ "skarn": {
+  "name": "Skarn",
+  "sprite": "skarn",
+  "blasen": [
+   "*grollt*",
+   "*schnaubt Reif*"
+  ]
  }
 }

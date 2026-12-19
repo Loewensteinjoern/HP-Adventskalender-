@@ -53,7 +53,10 @@
   "funke_gedeckt": "{name} stürzt sich auf den Funken – doch Diego steht im Weg und knurrt ihn an!",
   "funke_blendet": "Hinter Diego flammt der Funke golden auf. {name} weicht geblendet zurück!",
   "funke_treffer": "{name} legt sich wie ein kalter Mantel über den Funken. Er flackert und wird schwächer!",
-  "funke_aus": "Der Funke ist nur noch ein winziges Glimmen … gleich erlischt er!"
+  "funke_aus": "Der Funke ist nur noch ein winziges Glimmen … gleich erlischt er!",
+  "frost_flieht": "Raureifs Frost flieht knisternd in eine andere Kette! Welche, verrät Diegos Nase.",
+  "kuppel_drache": "Eine goldene Kuppel wölbt sich über Charly, Jörn und Diego. Skarns Atem wird darunter nur noch halb so kalt.",
+  "skarn_schaut": "Skarn senkt den Kopf und schaut Diego beim Schnüffeln zu. Für einen Augenblick vergisst er, anzugreifen."
  },
  "gegner": {
   "schneepixie": {
@@ -469,6 +472,100 @@
    "abgeprallt_ball": "Der Schneeball zerstiebt am Eispanzer von {name}. Nicht mal ein Kratzer.",
    "bellen_nix": "Diego bellt, so laut er kann – {name} hört ihn nicht einmal.",
    "zurueck": "{name} brüllt vor Hitze und stampft zurück in die Tiefe des Gewölbes."
+  },
+  "kette_links": {
+   "name": "Linke Kette",
+   "kraft": 1,
+   "angriff": [
+    0
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "kette": true,
+   "angriffe": [
+    "…"
+   ],
+   "treffer": "Flammen fressen sich in die {name} – Raureifs Frost zischt heraus, das Eis wird weich und reißt!",
+   "falsche_kette": "Die Flammen umspielen die {name} – aber hier sitzt Raureifs Frost nicht. Das Eis bleibt steinhart.",
+   "abgeprallt": "Der Zauber prallt an der {name} ab. Uraltes Eis – das braucht Feuer, und zwar an der richtigen Stelle.",
+   "abgeprallt_ball": "Der Schneeball zerstiebt an der {name}. Nicht mal ein Kratzer.",
+   "bellen_nix": "Diego bellt die {name} an. Skarn hebt verwundert den riesigen Kopf.",
+   "aussetzen": "…",
+   "hinweis": "Diego schnüffelt an allen drei Ketten – an der {name} sträubt sich sein Fell: Hier sitzt Raureifs Frost!",
+   "besiegt": "Die {name} zerspringt in tausend glitzernde Splitter.",
+   "ep": 6,
+   "ausgewichen": "Die Kette klirrt."
+  },
+  "kette_mitte": {
+   "name": "Mittlere Kette",
+   "kraft": 1,
+   "angriff": [
+    0
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "kette": true,
+   "angriffe": [
+    "…"
+   ],
+   "treffer": "Flammen fressen sich in die {name} – Raureifs Frost zischt heraus, das Eis wird weich und reißt!",
+   "falsche_kette": "Die Flammen umspielen die {name} – aber hier sitzt Raureifs Frost nicht. Das Eis bleibt steinhart.",
+   "abgeprallt": "Der Zauber prallt an der {name} ab. Uraltes Eis – das braucht Feuer, und zwar an der richtigen Stelle.",
+   "abgeprallt_ball": "Der Schneeball zerstiebt an der {name}. Nicht mal ein Kratzer.",
+   "bellen_nix": "Diego bellt die {name} an. Skarn hebt verwundert den riesigen Kopf.",
+   "aussetzen": "…",
+   "hinweis": "Diego schnüffelt an allen drei Ketten – an der {name} sträubt sich sein Fell: Hier sitzt Raureifs Frost!",
+   "besiegt": "Die {name} zerspringt in tausend glitzernde Splitter.",
+   "ep": 6,
+   "ausgewichen": "Die Kette klirrt."
+  },
+  "kette_rechts": {
+   "name": "Rechte Kette",
+   "kraft": 1,
+   "angriff": [
+    0
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "kette": true,
+   "angriffe": [
+    "…"
+   ],
+   "treffer": "Flammen fressen sich in die {name} – Raureifs Frost zischt heraus, das Eis wird weich und reißt!",
+   "falsche_kette": "Die Flammen umspielen die {name} – aber hier sitzt Raureifs Frost nicht. Das Eis bleibt steinhart.",
+   "abgeprallt": "Der Zauber prallt an der {name} ab. Uraltes Eis – das braucht Feuer, und zwar an der richtigen Stelle.",
+   "abgeprallt_ball": "Der Schneeball zerstiebt an der {name}. Nicht mal ein Kratzer.",
+   "bellen_nix": "Diego bellt die {name} an. Skarn hebt verwundert den riesigen Kopf.",
+   "aussetzen": "…",
+   "hinweis": "Diego schnüffelt an allen drei Ketten – an der {name} sträubt sich sein Fell: Hier sitzt Raureifs Frost!",
+   "besiegt": "Die {name} zerspringt in tausend glitzernde Splitter.",
+   "ep": 6,
+   "ausgewichen": "Die Kette klirrt."
+  },
+  "skarn": {
+   "name": "Skarn",
+   "kraft": 1,
+   "angriff": [
+    1,
+    1,
+    2
+   ],
+   "ausweichen": 0,
+   "schwaeche": "flammula",
+   "custodia": true,
+   "angriffe": [
+    "Skarn bäumt sich auf – Raureifs Frost zwingt ihn, eisigen Atem zu speien!",
+    "Skarns Schwanz fegt über den Boden – Schnee und Eissplitter wirbeln auf Charly zu!",
+    "Skarn brüllt gegen den Zwang an, doch sein Atem trifft Charly trotzdem."
+   ],
+   "frieren": 0.05,
+   "frost": "Skarns Atem streift Charly – sie steckt in Raureif fest!",
+   "aussetzen": "Skarn hält den Atem an.",
+   "hinweis": "…",
+   "besiegt": "…",
+   "ep": 0,
+   "treffer": "…",
+   "ausgewichen": "…"
   }
  },
  "gruppen": {
@@ -651,6 +748,24 @@
    "funke": 3,
    "lauern": 0.75,
    "kulisse": "see"
+  },
+  "q20_skarn": {
+   "gegner": [
+    "kette_links",
+    "kette_mitte",
+    "kette_rechts"
+   ],
+   "flucht": false,
+   "drache": "skarn",
+   "kulisse": "thron"
+  },
+  "q20_schatten": {
+   "gegner": [
+    "frostschatten_stark",
+    "frostschatten_stark"
+   ],
+   "flucht": false,
+   "kulisse": "ruine"
   }
  }
 }

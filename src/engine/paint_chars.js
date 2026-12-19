@@ -364,7 +364,7 @@ function drawFrostschattenStarkWelt(dir, fr) {
   [[11, 3], [14, 2], [17, 1], [20, 3]].forEach(([x, y]) => { p.r(x, y + b, 1, 3, '#9ad0ff'); p.px(x, y + b, '#ffffff'); });
   return c;
 }
-const ANIMALS = { eisgolem: (dir, fr) => drawEisgolem(fr), frostschatten_stark: drawFrostschattenStarkWelt, klirr: drawKlirr, frostschatten: drawFrostschattenWelt, diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
+const ANIMALS = { skarn: (dir, fr) => drawSkarnKopf(fr), eisgolem: (dir, fr) => drawEisgolem(fr), frostschatten_stark: drawFrostschattenStarkWelt, klirr: drawKlirr, frostschatten: drawFrostschattenWelt, diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
 
 // Charly von der Seite für den Blüten-Lauf (läuft nach rechts, Blüte in der Hand), 44×48, Fußsohle auf Zeile 47
 // pose: 'lauf' (fr 0–3), 'sprung', 'duck' (fr 0–1). Trefferbox: stehend ab x 14 (16 breit), geduckt ab x 12 (22 breit)

@@ -7879,5 +7879,514 @@
   {
    "balken": false
   }
+ ],
+ "morgen_20": [
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "fx": {
+    "art": "morgenlicht",
+    "x": 0,
+    "y": 0,
+    "zeit": 7
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "morgen_20_a"
+  },
+  {
+   "sag": "morgen_20_b"
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "kamera": [
+    17,
+    2
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "morgen_20_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_auftakt"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  },
+  {
+   "lotse": true
+  }
+ ],
+ "q20_halle": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    3,
+    2
+   ],
+   "zeit": 1.2
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 2,
+    "y": 1,
+    "w": 2,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q20_halle_a"
+  },
+  {
+   "sag": "q20_halle_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_halle"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q20_ankunft": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    10,
+    6
+   ],
+   "zeit": 1.6
+  },
+  {
+   "sag": "q20_ankunft_a"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 9,
+    "w": 1,
+    "zeit": 1.4,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_ankunft"
+    ]
+   }
+  },
+  {
+   "sag": "q20_ankunft_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q20_tor": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    10,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 3,
+    "y": 2,
+    "w": 1,
+    "zeit": 0.6,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 16,
+    "y": 2,
+    "w": 1,
+    "zeit": 0.6,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 3,
+    "y": 10,
+    "w": 1,
+    "zeit": 0.6,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 16,
+    "y": 10,
+    "w": 1,
+    "zeit": 0.6,
+    "warten": true
+   }
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 9,
+    "y": 1,
+    "w": 2,
+    "zeit": 1.2,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_tor"
+    ]
+   }
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "sag": "q20_tor_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q20_gang": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    4,
+    6
+   ],
+   "zeit": 1.2
+  },
+  {
+   "sag": "q20_gang_a"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_gang"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q20_thronsaal": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    10,
+    4
+   ],
+   "zeit": 1.6
+  },
+  {
+   "sag": "q20_thronsaal_a"
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.2
+   }
+  },
+  {
+   "sag": "q20_thronsaal_b"
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     10,
+     5
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "q20_thronsaal_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_skarn_wach"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q20_niederlage": [
+  {
+   "balken": true
+  },
+  {
+   "sag": "q20_niederlage"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q20_niederlage_kurz": [
+  {
+   "sag": "q20_niederlage_kurz"
+  }
+ ],
+ "q20_frei": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    11,
+    4
+   ],
+   "zeit": 1
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 3,
+    "w": 3,
+    "zeit": 1.6,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q20_frei"
+    ]
+   }
+  },
+  {
+   "sag": "q20_frei_a"
+  },
+  {
+   "sag": "q20_frei_b"
+  },
+  {
+   "sag": "q20_frei_c"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.4
+   }
+  },
+  {
+   "sag": "q20_flug"
+  },
+  {
+   "gehe": {
+    "map": "innenhof",
+    "x": 10,
+    "y": 8,
+    "dir": "down"
+   }
+  },
+  {
+   "sag": "q20_landung"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.2
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "nacht_q20": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     13,
+     4
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "sag": "nacht_q20_a"
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "sag": "nacht_q20_b"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": null
+   }
+  }
+ ],
+ "haken_20": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "thronsaal",
+    "kamera": [
+     9,
+     4
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_20_a"
+  },
+  {
+   "fx": {
+    "art": "flackern",
+    "zeit": 2.2,
+    "warten": true
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 2,
+    "y": 1,
+    "w": 2,
+    "zeit": 0.8
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 12,
+    "y": 1,
+    "w": 2,
+    "zeit": 0.8,
+    "warten": true
+   }
+  },
+  {
+   "sag": "haken_20_b"
+  },
+  {
+   "fx": {
+    "art": "schrift",
+    "text": "Frag die Wände.",
+    "x": 9,
+    "y": 2,
+    "size": 18,
+    "grund": true,
+    "zeit": 3.4,
+    "warten": true
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }
