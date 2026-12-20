@@ -683,6 +683,7 @@ const G = {
     }
     if (cfg.type === 'kurven') return this.kurvenStart(cfg, onWin);
     if (cfg.type === 'platten') return this.plattenStart(cfg, onWin);
+    if (cfg.type === 'erinnerung') return this.erinnerungStart(cfg, onWin);
     if (cfg.type === 'drachenflug') return this.dracheStart(cfg, onWin);
     if (cfg.type === 'quiz') return this.quizFrage(DATA.puzzles[cfg.raetsel], 0, onWin);
     if (cfg.type === 'eisstock') {
@@ -733,6 +734,7 @@ const G = {
     if (this.mini.type === 'eisstock') return this.updateEisstock(dt);
     if (this.mini.type === 'kurven') return this.updateKurven(dt);
     if (this.mini.type === 'platten') return this.updatePlatten(dt);
+    if (this.mini.type === 'erinnerung') return this.updateErinnerung(dt);
     if (this.mini.type === 'drachenflug') return this.updateDrache(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
@@ -1355,6 +1357,8 @@ const G = {
       if (this.testDay > 19) ['q19_feder_gelegt', 'q19_funke_weg', 'q19_flug', 'q19_funke_da', 'q19_funke_fort', 'q19_see', 'q19_kampf_gesehen'].forEach(f => { s.flags[f] = true; });
       // Q20: Ruinen erkundet, Tor offen, Platten gelöst, Skarn frei
       if (this.testDay > 20) ['q20_auftakt', 'q20_halle', 'q20_skarn_wach', 'q20_gang', 'q20_schatten_sieg', 'q20_saeule_1', 'q20_saeule_2', 'q20_saeule_3', 'q20_saeule_4'].forEach(f => { s.flags[f] = true; });
+      // Q21: Skarn hat schon im Innenhof gewartet, die Schatten um den Splitter sind vertrieben
+      if (this.testDay > 21) ['q21_auftakt', 'q21_skarn_da', 'q21_schatten_sieg', 'q21_alle_da'].forEach(f => { s.flags[f] = true; });
     }
     return s;
   },

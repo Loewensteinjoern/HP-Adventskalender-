@@ -766,6 +766,14 @@
    ],
    "flucht": false,
    "kulisse": "ruine"
+  },
+  "q21_schatten": {
+   "gegner": [
+    "frostschatten_stark",
+    "frostschatten"
+   ],
+   "flucht": false,
+   "kulisse": "ruine"
   }
  }
 }

@@ -8397,5 +8397,380 @@
   {
    "balken": false
   }
+ ],
+ "morgen_21": [
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "morgen_21_a"
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "kamera": [
+    17,
+    2
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "morgen_21_b"
+  },
+  {
+   "sag": "morgen_21_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q21_auftakt"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q21_skarn_da": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    6
+   ],
+   "zeit": 1
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "sag": "q21_skarn_da"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q21_skarn_da"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q21_hinflug": [
+  {
+   "balken": true
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "sag": "q21_hinflug_a"
+  },
+  {
+   "gehe": {
+    "map": "thronsaal",
+    "x": 9,
+    "y": 8,
+    "dir": "up"
+   }
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.2
+   }
+  },
+  {
+   "kamera": [
+    9,
+    4
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q21_thron_a"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 5,
+    "y": 8,
+    "w": 1,
+    "zeit": 0.8
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 13,
+    "y": 9,
+    "w": 1,
+    "zeit": 0.8,
+    "warten": true
+   }
+  },
+  {
+   "sag": "q21_thron_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q21_flug_hin"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q21_alle": [
+  {
+   "sag": "q21_alle"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q21_alle_da"
+    ]
+   }
+  }
+ ],
+ "q21_wand_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    9,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 2,
+    "y": 1,
+    "w": 2,
+    "zeit": 0.7
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 5,
+    "y": 1,
+    "w": 2,
+    "zeit": 0.7
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 12,
+    "y": 1,
+    "w": 2,
+    "zeit": 0.7
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 15,
+    "y": 1,
+    "w": 2,
+    "zeit": 0.7,
+    "warten": true
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q21_bilder"
+    ]
+   }
+  },
+  {
+   "sag": "q21_wand_a"
+  },
+  {
+   "sag": "q21_wand_b"
+  },
+  {
+   "ton": "fund"
+  },
+  {
+   "sag": "q21_wand_c"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q21_heimflug": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q21_heim"
+    ]
+   }
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "sag": "q21_heimflug_a"
+  },
+  {
+   "gehe": {
+    "map": "innenhof",
+    "x": 10,
+    "y": 8,
+    "dir": "down"
+   }
+  },
+  {
+   "sag": "q21_landung"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 1.2
+   }
+  },
+  {
+   "balken": false
+  }
+ ],
+ "nacht_q21": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     13,
+     4
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "nacht_q21_a"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "nacht_q21_b"
+  },
+  {
+   "warte": 0.5
+  }
+ ],
+ "haken_21": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "gemeinschaftsraum",
+    "kamera": [
+     13,
+     3
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "haken_21_a"
+  },
+  {
+   "fx": {
+    "art": "schrift",
+    "text": "Nicht vergessen.",
+    "x": 13,
+    "y": 2,
+    "size": 18,
+    "grund": true,
+    "zeit": 3.4,
+    "warten": true
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "ton": "tuer"
+  },
+  {
+   "kamera": [
+    17,
+    2
+   ],
+   "zeit": 0.8
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 17,
+    "y": 1,
+    "w": 1,
+    "zeit": 1.4,
+    "warten": true
+   }
+  },
+  {
+   "sag": "haken_21_b"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

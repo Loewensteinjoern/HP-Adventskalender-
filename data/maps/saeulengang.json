@@ -268,6 +268,44 @@
     "dialog": "geheim_saeulengang",
     "sound": "spur"
    }
+  },
+  {
+   "id": "q21_splitter_erwachen",
+   "x": 2,
+   "y": 5,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_erwachen"
+   ],
+   "found": {
+    "dialog": "q21_fund_erwachen",
+    "set": [
+     "q21_s_erwachen"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q21_splitter_abschied",
+   "x": 6,
+   "y": 3,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_abschied"
+   ],
+   "found": {
+    "dialog": "q21_fund_abschied",
+    "set": [
+     "q21_s_abschied"
+    ],
+    "sound": "spur"
+   }
   }
  ],
  "doors": [

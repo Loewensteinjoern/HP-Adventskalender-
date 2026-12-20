@@ -1,5 +1,5 @@
 {
- "version": "0.24 · Woche 3 (Tag 20)",
+ "version": "0.25 · Woche 3 (Tag 21)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -311,6 +311,30 @@
     "quest:Q20",
     "!flag:q20_skarn_wach"
    ]
+  },
+  {
+   "szene": "q21_skarn_da",
+   "if": [
+    "map:innenhof",
+    "quest:Q21",
+    "flag:q21_auftakt",
+    "!flag:q21_skarn_da"
+   ]
+  },
+  {
+   "szene": "q21_alle",
+   "if": [
+    "quest:Q21",
+    "flag:q21_s_erwachen",
+    "flag:q21_s_tanz",
+    "flag:q21_s_fruehling",
+    "flag:q21_s_vergessen",
+    "flag:q21_s_kind",
+    "flag:q21_s_abschied",
+    "flag:q21_s_tuer",
+    "flag:q21_s_thron",
+    "!flag:q21_alle_da"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -336,7 +360,8 @@
   "haken_17": "Türchen 17 · Der vierte Gang",
   "haken_18": "Türchen 18 · Der gefrorene Tee",
   "haken_19": "Türchen 19 · Der Funke fliegt nach Norden",
-  "haken_20": "Türchen 20 · Frag die Wände"
+  "haken_20": "Türchen 20 · Frag die Wände",
+  "haken_21": "Türchen 21 · Nicht vergessen"
  },
  "lotsen": [
   {
@@ -395,6 +420,13 @@
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q21",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q21_heim"
+   ]
+  },
   {
    "szene": "nacht_q20",
    "if": [

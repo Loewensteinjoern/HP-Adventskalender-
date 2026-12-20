@@ -868,5 +868,37 @@
    }
   ],
   "haken": "haken_20"
+ },
+ "Q21": {
+  "day": 21,
+  "title": "Die Krone des Winterkönigs",
+  "steps": [
+   {
+    "flag": "q21_flug_hin",
+    "text": "Skarn wartet im Innenhof. Er bringt euch zu den Ruinen."
+   },
+   {
+    "flags": [
+     "q21_s_erwachen",
+     "q21_s_tanz",
+     "q21_s_fruehling",
+     "q21_s_vergessen",
+     "q21_s_kind",
+     "q21_s_abschied",
+     "q21_s_tuer",
+     "q21_s_thron"
+    ],
+    "text": "Raureifs Schatten haben die Eiswände im Thronsaal zerschlagen. Sammle die acht Erinnerungssplitter – im Thronsaal, im Säulengang, im Ruinenhof und unten im Nordstollen."
+   },
+   {
+    "flag": "q21_bilder",
+    "text": "Setz die Splitter in der Eiswand des Thronsaals wieder zusammen. Die Wand sagt: „Leg mich, wie ich gelebt habe.“"
+   },
+   {
+    "flag": "q21_heim",
+    "text": "Die Wände haben gesprochen. Skarn bringt euch heim – heute ist die längste Nacht."
+   }
+  ],
+  "haken": "haken_21"
  }
 }

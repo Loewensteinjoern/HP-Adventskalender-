@@ -110,6 +110,25 @@
     "dialog": "geheim_nordstollen",
     "sound": "spur"
    }
+  },
+  {
+   "id": "q21_splitter_fruehling",
+   "x": 5,
+   "y": 6,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_fruehling"
+   ],
+   "found": {
+    "dialog": "q21_fund_fruehling",
+    "set": [
+     "q21_s_fruehling"
+    ],
+    "sound": "spur"
+   }
   }
  ],
  "doors": [

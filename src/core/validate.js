@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -254,6 +254,17 @@ function validateData() {
         const prim = A.felder.reduce((n, r, y) => n + r.filter((t, x) => plattenTraegt(A, x, y)).length, 0);
         if (prim !== weg.length) E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ': tragende Platten abseits des Wegs');
       });
+      return;
+    }
+    if (P.type === 'erinnerung') {
+      // Raureifs Erinnerungswand (Q21): mindestens sechs Splitter, jede Inschrift lesbar, alle Werte verschieden,
+      // nach den Zahlen geordnet ergibt sich genau die erzählte Reihenfolge der Daten (die Geschichte passt zur Rechnung)
+      if (!Array.isArray(P.teile) || P.teile.length < 6 || !P.titel || !P.vers || !P.hinweis || !P.fertigText) return E('Rätsel ' + id + ': Splitter, Titel, Vers oder Hinweis fehlen');
+      P.teile.forEach((T, i) => { if (!T.id || !T.text || !isFinite(erinnerungWert(T.inschrift))) E('Rätsel ' + id + ' Splitter ' + (i + 1) + ': Angaben ungültig'); });
+      const werte = P.teile.map(T => erinnerungWert(T.inschrift));
+      if (new Set(werte).size !== werte.length) E('Rätsel ' + id + ': zwei Splitter haben denselben Wert');
+      if (erinnerungOrdnung(P).join() !== P.teile.map(T => T.id).join()) E('Rätsel ' + id + ': Reihenfolge der Zahlen passt nicht zur Geschichte');
+      if (P.anzeige && (P.anzeige.length !== P.teile.length || P.anzeige.slice().sort().join() !== P.teile.map(T => T.id).sort().join())) E('Rätsel ' + id + ': Anzeige-Reihenfolge passt nicht zu den Splittern');
       return;
     }
     if (P.type === 'quiz') {

@@ -671,6 +671,52 @@
     "warnung": "q20_schatten_warnung",
     "warnFlag": "q20_schatten_gesehen"
    }
+  },
+  {
+   "char": "frostschatten_stark",
+   "x": 15,
+   "y": 7,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q21_schatten",
+    "win": {
+     "dialog": "q21_schatten_sieg",
+     "set": [
+      "q21_schatten_sieg"
+     ]
+    },
+    "warnung": "q21_schatten_warnung",
+    "warnFlag": "q21_schatten_gesehen"
+   }
+  },
+  {
+   "char": "frostschatten",
+   "x": 17,
+   "y": 8,
+   "dir": "up",
+   "verfolgt": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q21_schatten",
+    "win": {
+     "dialog": "q21_schatten_sieg",
+     "set": [
+      "q21_schatten_sieg"
+     ]
+    },
+    "warnung": "q21_schatten_warnung",
+    "warnFlag": "q21_schatten_gesehen"
+   }
   }
  ],
  "secrets": [
@@ -712,6 +758,64 @@
    "y": 6,
    "found": {
     "dialog": "geheim_ruinenhof",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q21_splitter_tanz",
+   "x": 6,
+   "y": 4,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_tanz"
+   ],
+   "found": {
+    "dialog": "q21_fund_tanz",
+    "set": [
+     "q21_s_tanz"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q21_splitter_tuer",
+   "x": 13,
+   "y": 6,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_tuer"
+   ],
+   "found": {
+    "dialog": "q21_fund_tuer",
+    "set": [
+     "q21_s_tuer"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q21_splitter_kind",
+   "x": 17,
+   "y": 7,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_kind",
+    "flag:q21_schatten_sieg"
+   ],
+   "found": {
+    "dialog": "q21_fund_kind",
+    "set": [
+     "q21_s_kind"
+    ],
     "sound": "spur"
    }
   }

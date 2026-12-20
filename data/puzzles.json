@@ -2443,5 +2443,65 @@
     ]
    }
   ]
+ },
+ "q21_erinnerung": {
+  "type": "erinnerung",
+  "titel": "Raureifs Erinnerungen",
+  "vers": "„Leg mich, wie ich gelebt habe.“",
+  "hinweis": "Jeder Splitter trägt eine Inschrift.",
+  "abbruch": "q21_wand_abbruch",
+  "fertigText": "Die Wand ist ganz. Alle acht Bilder leuchten – Raureifs ganzes Leben, vom ersten Schnee bis zum Thron.",
+  "anzeige": [
+   "kind",
+   "thron",
+   "tanz",
+   "abschied",
+   "vergessen",
+   "erwachen",
+   "tuer",
+   "fruehling"
+  ],
+  "teile": [
+   {
+    "id": "erwachen",
+    "inschrift": "vor 4⁵ Wintern",
+    "text": "Im ersten Schnee erwacht ein kleiner Wintergeist. Er malt Eisblumen an die Fenster des Schlosses, damit die Kinder morgens staunen."
+   },
+   {
+    "id": "tanz",
+    "inschrift": "vor 2³·5³ Wintern",
+    "text": "Er tanzt mit den Flocken über dem Spiegelsee. Die Kinder auf dem Eis lachen – aber keines sieht ihn."
+   },
+   {
+    "id": "fruehling",
+    "inschrift": "vor 1+2+…+44 Wintern",
+    "text": "Dann kommt der Frühling. Die Sonne wird warm, und der kleine Geist schmilzt zu einer Pfütze. Es tut nicht weh. Es wird nur still."
+   },
+   {
+    "id": "vergessen",
+    "inschrift": "vor 31² Wintern",
+    "text": "Im nächsten Winter erwacht er wieder – und weiß nichts mehr. Niemand erinnert sich an ihn. So geht es Winter um Winter."
+   },
+   {
+    "id": "kind",
+    "inschrift": "vor 3⁶+6³ Wintern",
+    "text": "Eines Winters baut ein Kind einen kleinen Schneemann und setzt ihm eine Krone aus Eiszapfen auf. „Das bist du, Winterkönig“, sagt es. Zum ersten Mal sieht ihn jemand."
+   },
+   {
+    "id": "abschied",
+    "inschrift": "vor 6!+14² Wintern",
+    "text": "Doch auch in diesem Jahr kommt der Frühling. Der Schneemann schmilzt, das Kind wird groß und kommt nicht wieder. Und er vergisst es – beinahe."
+   },
+   {
+    "id": "tuer",
+    "inschrift": "vor 2⁷·7 Wintern",
+    "text": "Ein Baumeister hört ihn im Wind weinen. Aus Mitleid baut er ihm eine schmale Tür ins Schloss, damit er nicht immer draußen in der Kälte stehen muss."
+   },
+   {
+    "id": "thron",
+    "inschrift": "vor 1+2+…+24 Wintern",
+    "text": "Er setzt sich eine Krone aus Eis auf, sperrt das Feuer des Phönix ein und schwört: „Ewig soll Winter sein. Dann schmelze ich nie mehr – und niemand vergisst mich.“"
+   }
+  ]
  }
 }

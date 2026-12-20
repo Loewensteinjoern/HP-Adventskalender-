@@ -9767,5 +9767,445 @@
    "",
    "Skarn landet sanft im Schnee vor dem Thron. „Ruh dich aus. Sprich mich an, wenn wir es noch einmal wagen.“"
   ]
+ ],
+ "q21_fund_erwachen": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: ein winziger Geist aus Schnee, der an ein Fenster Eisblumen malt."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 4⁵ Wintern“."
+  ],
+  [
+   "charly",
+   "So klein war er mal?"
+  ]
+ ],
+ "q21_fund_tanz": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: Flocken, die über einem zugefrorenen See tanzen – und mittendrin eine kleine, helle Gestalt."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 2³·5³ Wintern“."
+  ],
+  [
+   "joern",
+   "Das ist der Spiegelsee. Ganz sicher."
+  ]
+ ],
+ "q21_fund_fruehling": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: Sonne, grünes Gras und eine Pfütze, die aussieht, als hätte sie Augen."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 1+2+…+44 Wintern“."
+  ],
+  [
+   "charly",
+   "Eine Pfütze mit Augen … Er ist geschmolzen."
+  ]
+ ],
+ "q21_fund_vergessen": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: ein kleiner Geist im Schnee, und um ihn herum Menschen, die einfach durch ihn hindurchschauen."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 31² Wintern“."
+  ],
+  [
+   "joern",
+   "Keiner sieht ihn an. Nicht ein Einziger."
+  ]
+ ],
+ "q21_fund_kind": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: ein Kind in roter Jacke vor einem Schneemann mit einer Krone aus Eiszapfen."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 3⁶+6³ Wintern“."
+  ],
+  [
+   "charly",
+   "Eine Krone aus Eiszapfen. Genau wie seine."
+  ]
+ ],
+ "q21_fund_abschied": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: ein geschmolzener Schneemann im Gras. Ein Kind geht davon und dreht sich nicht mehr um."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 6!+14² Wintern“."
+  ],
+  [
+   "diego",
+   "*winselt leise*"
+  ]
+ ],
+ "q21_fund_tuer": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: ein Mann mit grauem Bart, der eine schmale blaue Tür in eine Mauer setzt."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 2⁷·7 Wintern“."
+  ],
+  [
+   "charly",
+   "Bogenstein! Seine Tür – die, von der er erzählt hat."
+  ]
+ ],
+ "q21_fund_thron": [
+  [
+   "",
+   "Ein Erinnerungssplitter! Darin flackert ein Bild: ein Thron aus Eis, und darauf eine kleine Gestalt mit einer Krone aus Eiszapfen."
+  ],
+  [
+   "",
+   "Darunter ist ins Eis geritzt: „vor 1+2+…+24 Wintern“."
+  ],
+  [
+   "joern",
+   "Das ist dieser Saal. Und das ist … er."
+  ]
+ ],
+ "morgen_21_a": [
+  [
+   "",
+   "{tag}. Dezember. Draußen ist es noch stockdunkel, obwohl der Morgen längst da sein müsste. Heute ist die längste Nacht des Jahres."
+  ],
+  [
+   "joern",
+   "Die Sonne lässt sich heute kaum blicken. Sternwald sagt, in dieser Nacht ist Raureif am stärksten."
+  ],
+  [
+   "charly",
+   "Und Skarn wollte bei den Ruinen auf uns warten."
+  ]
+ ],
+ "morgen_21_b": [
+  [
+   "",
+   "Pimpernell landet auf dem Fenstersims. Diesmal trägt sie einen winzigen Brief, kaum größer als eine Briefmarke, mit Krümeln am Rand."
+  ],
+  [
+   "",
+   "„Liebes Kind, Wintereis vergisst nichts. Was Raureif selbst vergessen hat, haben die Wände um seinen Thron behalten. Sie zeigen es dem, der ihre Bilder in die richtige Ordnung bringt."
+  ],
+  [
+   "",
+   "Und merk dir: Seine Krone öffnet man nicht mit Gewalt und nicht mit Feuer. Sie öffnet sich nur für den, der ihn nicht vergisst. – G.“"
+  ]
+ ],
+ "morgen_21_c": [
+  [
+   "charly",
+   "G.? Gandalf? Der alte Hamster aus der Bibliothek schreibt Briefe?"
+  ],
+  [
+   "joern",
+   "Pimpernell hat ihm bestimmt die Feder gehalten. Für Tinte sind Hamsterpfoten zu klein."
+  ],
+  [
+   "diego",
+   "*schnüffelt am Brief und niest – Sonnenblumenkerne*"
+  ],
+  [
+   "",
+   "Draußen im Innenhof schnaubt etwas Großes. Eiskristalle wirbeln am Fenster vorbei."
+  ],
+  [
+   "joern",
+   "Ich glaube, Skarn wartet nicht bei den Ruinen. Er ist schon hier."
+  ]
+ ],
+ "q21_skarn_da": [
+  [
+   "",
+   "Mitten im Innenhof liegt Skarn im Schnee, den Kopf auf den Pfoten. Oskar und Mats stehen in sicherem Abstand und staunen."
+  ],
+  [
+   "skarn",
+   "Die Wände haben heute Nacht zu mir gesprochen, Menschenkind. Bild um Bild."
+  ],
+  [
+   "skarn",
+   "Dann kamen seine Schatten. Steig auf – ich zeige es dir."
+  ]
+ ],
+ "q21_aufsteigen": [
+  [
+   "charly",
+   "Halt dich fest, Diego."
+  ],
+  [
+   "diego",
+   "*springt mit einem Satz auf Skarns Rücken*"
+  ],
+  [
+   "joern",
+   "Ich gewöhne mich nie daran."
+  ]
+ ],
+ "q21_skarn_innenhof": [
+  [
+   "skarn",
+   "Ich warte, Menschenkind."
+  ]
+ ],
+ "q21_hinflug_a": [
+  [
+   "",
+   "Skarn steigt in den dunklen Himmel. Unter ihnen blinken die Lichter von Schneeweiler, dann nur noch Wald und blauer Schnee."
+  ],
+  [
+   "",
+   "Diesmal jagt sie niemand. Es ist nur still – so still, als hielte die ganze Welt den Atem an."
+  ]
+ ],
+ "q21_thron_a": [
+  [
+   "",
+   "Im Thronsaal sind die Eiswände gesprungen. Wo gestern Bilder schimmerten, klaffen dunkle Löcher, und der Boden glitzert."
+  ],
+  [
+   "skarn",
+   "Die ganze Nacht haben die Wände geleuchtet. Ich habe zugesehen."
+  ],
+  [
+   "skarn",
+   "Bei Morgengrauen kamen seine Schatten und schlugen alles in Stücke. Er will nicht, dass jemand sieht, was darin ist."
+  ]
+ ],
+ "q21_thron_b": [
+  [
+   "joern",
+   "Die Splitter glitzern blau. Wie Glutsplitter, nur kalt."
+  ],
+  [
+   "skarn",
+   "Die Schatten haben sie fortgetragen. In den Gang, in den Hof, bis hinunter in den Stollen. Acht Stück sind es."
+  ],
+  [
+   "charly",
+   "Dann sammeln wir sie ein. Alle acht."
+  ],
+  [
+   "diego",
+   "*hat die Nase schon am Boden*"
+  ]
+ ],
+ "q21_alle": [
+  [
+   "",
+   "Charly hält den achten Splitter in der Hand. Alle acht klirren leise gegeneinander, als wollten sie zurück."
+  ],
+  [
+   "joern",
+   "Das sind alle. Zurück in den Thronsaal – zur Wand."
+  ]
+ ],
+ "q21_schatten_warnung": [
+  [
+   "diego",
+   "*knurrt tief, das Fell gesträubt*"
+  ],
+  [
+   "joern",
+   "Da hinten, Charly! Zwei Schatten, und sie kreisen um etwas, das glitzert."
+  ]
+ ],
+ "q21_schatten_bewacht": [
+  [
+   "",
+   "Frostschatten kreisen um die Stelle und lassen niemanden heran."
+  ],
+  [
+   "diego",
+   "*knurrt*"
+  ]
+ ],
+ "q21_schatten_sieg": [
+  [
+   "",
+   "Die Schatten reißen im Licht auseinander. Dort, wo sie gekreist sind, glitzert ein Splitter im Schnee."
+  ],
+  [
+   "joern",
+   "Den wollten sie unbedingt behalten. Der muss wichtig sein."
+  ]
+ ],
+ "q21_wand_leer": [
+  [
+   "",
+   "Die Eiswand ist gesprungen. Wo das Bild war, klafft ein dunkles Loch."
+  ],
+  [
+   "joern",
+   "Erst brauchen wir alle acht Splitter. Mit einem halben Bild erzählt die Wand nichts."
+  ]
+ ],
+ "q21_wand_start": [
+  [
+   "",
+   "Charly hält den ersten Splitter an die Wand. Das Eis wird weich wie Wasser, und darin erscheint eine Schrift:"
+  ],
+  [
+   "",
+   "„Leg mich, wie ich gelebt habe.“"
+  ],
+  [
+   "joern",
+   "Wie er gelebt hat … Wo fängt so ein Leben wohl an?"
+  ]
+ ],
+ "q21_wand_abbruch": [
+  [
+   "",
+   "Charly tritt einen Schritt zurück. Die Splitter bleiben, wo sie sind – die Wand wartet auf sie."
+  ]
+ ],
+ "q21_wand_a": [
+  [
+   "",
+   "Die Wand leuchtet auf. Bild um Bild wandert durch das Eis, vom ersten Schnee bis zum Thron – ganz langsam, wie ein Atemzug."
+  ],
+  [
+   "skarn",
+   "Dreihundert Winter lag ich neben ihm und habe nie gefragt, warum er so friert."
+  ]
+ ],
+ "q21_wand_b": [
+  [
+   "charly",
+   "Er hat keine Angst vor dem Frühling, Jörn. Er hat Angst, wieder vergessen zu werden."
+  ],
+  [
+   "joern",
+   "Darum soll es ewig Winter sein. Wer nie schmilzt, den vergisst man nicht."
+  ]
+ ],
+ "q21_wand_c": [
+  [
+   "",
+   "Da löst sich ein einzelner Splitter aus der Wand – das Bild mit dem Kind und dem Schneemann – und fällt Charly genau in die Hand."
+  ],
+  [
+   "",
+   "Er ist kalt, aber er schmilzt nicht."
+  ],
+  [
+   "charly",
+   "„Sie öffnet sich nur für den, der ihn nicht vergisst“ … Das hat Gandalf gemeint."
+  ],
+  [
+   "skarn",
+   "Heute ist die längste Nacht, Menschenkind. Er wird sie nutzen. Ich bringe euch heim."
+  ]
+ ],
+ "q21_wand_bild_a": [
+  [
+   "",
+   "Im Eis tanzt ein kleiner Geist mit den Flocken über dem Spiegelsee. Kein Kind sieht ihn."
+  ]
+ ],
+ "q21_wand_bild_b": [
+  [
+   "",
+   "Eine Pfütze in der Frühlingssonne. Dann wieder Schnee, und ein kleiner Geist, der nichts mehr weiß."
+  ]
+ ],
+ "q21_wand_bild_c": [
+  [
+   "",
+   "Ein Schneemann mit einer Krone aus Eiszapfen. An dieser Stelle hat die Wand eine Lücke – der Splitter liegt in Charlys Tasche."
+  ]
+ ],
+ "q21_wand_bild_d": [
+  [
+   "",
+   "Ein Baumeister setzt eine schmale Tür in die Mauer. Daneben: ein Thron aus Eis und eine kleine Gestalt mit Krone."
+  ]
+ ],
+ "q21_heim_start": [
+  [
+   "skarn",
+   "Steig auf, Menschenkind. Heute ruht niemand in den Ruinen."
+  ]
+ ],
+ "q21_heimflug_a": [
+  [
+   "",
+   "Skarn fliegt tief und langsam. Charly hält den Splitter fest in der Faust."
+  ],
+  [
+   "",
+   "Unter ihnen liegt das Schloss, und für einen Augenblick sieht es so aus, als hätte jemand an jedes Fenster eine Eisblume gemalt."
+  ]
+ ],
+ "q21_landung": [
+  [
+   "",
+   "Leise setzt Skarn im Innenhof auf. Oskar winkt ihm zu, als wären sie alte Bekannte."
+  ],
+  [
+   "skarn",
+   "Haltet das Feuer warm. Und vergesst nicht, was ihr gesehen habt."
+  ]
+ ],
+ "nacht_q21_a": [
+  [
+   "",
+   "Zurück am Kamin. Draußen ist es so dunkel wie nie. Charly dreht den kleinen Splitter mit dem Schneemann zwischen den Fingern."
+  ],
+  [
+   "joern",
+   "Er schmilzt nicht. Nicht einmal hier am Feuer."
+  ],
+  [
+   "charly",
+   "Vielleicht, weil jemand ihn nicht vergessen will."
+  ]
+ ],
+ "nacht_q21_b": [
+  [
+   "joern",
+   "Weißt du, was ich glaube? Raureif ist gar nicht böse. Er war nur sehr, sehr lange allein."
+  ],
+  [
+   "diego",
+   "*legt den Kopf auf Charlys Knie und seufzt*"
+  ]
+ ],
+ "haken_21_a": [
+  [
+   "",
+   "Mitternacht. Die längste Nacht. Alle schlafen – nur Charly nicht. Der Splitter in ihrer Hand schimmert schwach."
+  ],
+  [
+   "",
+   "Sie dreht ihn um. Auf der Rückseite steht etwas, in krummen Buchstaben, wie von einem Kind geschrieben:"
+  ]
+ ],
+ "haken_21_b": [
+  [
+   "",
+   "Draußen klopft es leise ans Fenster. Als Charly hinsieht, ist da niemand."
+  ],
+  [
+   "",
+   "Nur eine frische Eisblume auf der Scheibe. Und in ihrer Mitte: eine winzige Krone."
+  ]
  ]
 }

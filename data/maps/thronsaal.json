@@ -46,6 +46,59 @@
     {
      "dialog": "q20_wand"
     }
+   ],
+   "if": [
+    "!flag:q21_flug_hin"
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "leer",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "flag:q21_flug_hin",
+    "!flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q21",
+      "flag:q21_s_erwachen",
+      "flag:q21_s_tanz",
+      "flag:q21_s_fruehling",
+      "flag:q21_s_vergessen",
+      "flag:q21_s_kind",
+      "flag:q21_s_abschied",
+      "flag:q21_s_tuer",
+      "flag:q21_s_thron"
+     ],
+     "dialog": "q21_wand_start",
+     "minigame": {
+      "type": "erinnerung",
+      "raetsel": "q21_erinnerung"
+     },
+     "win": {
+      "szene": "q21_wand_szene"
+     }
+    },
+    {
+     "dialog": "q21_wand_leer"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "bild",
+   "x": 2,
+   "y": 1,
+   "if": [
+    "flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "dialog": "q21_wand_bild_a"
+    }
    ]
   },
   {
@@ -55,6 +108,59 @@
    "talk": [
     {
      "dialog": "q20_wand"
+    }
+   ],
+   "if": [
+    "!flag:q21_flug_hin"
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "leer",
+   "x": 5,
+   "y": 1,
+   "if": [
+    "flag:q21_flug_hin",
+    "!flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q21",
+      "flag:q21_s_erwachen",
+      "flag:q21_s_tanz",
+      "flag:q21_s_fruehling",
+      "flag:q21_s_vergessen",
+      "flag:q21_s_kind",
+      "flag:q21_s_abschied",
+      "flag:q21_s_tuer",
+      "flag:q21_s_thron"
+     ],
+     "dialog": "q21_wand_start",
+     "minigame": {
+      "type": "erinnerung",
+      "raetsel": "q21_erinnerung"
+     },
+     "win": {
+      "szene": "q21_wand_szene"
+     }
+    },
+    {
+     "dialog": "q21_wand_leer"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "bild",
+   "x": 5,
+   "y": 1,
+   "if": [
+    "flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "dialog": "q21_wand_bild_b"
     }
    ]
   },
@@ -66,6 +172,59 @@
     {
      "dialog": "q20_wand"
     }
+   ],
+   "if": [
+    "!flag:q21_flug_hin"
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "leer",
+   "x": 12,
+   "y": 1,
+   "if": [
+    "flag:q21_flug_hin",
+    "!flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q21",
+      "flag:q21_s_erwachen",
+      "flag:q21_s_tanz",
+      "flag:q21_s_fruehling",
+      "flag:q21_s_vergessen",
+      "flag:q21_s_kind",
+      "flag:q21_s_abschied",
+      "flag:q21_s_tuer",
+      "flag:q21_s_thron"
+     ],
+     "dialog": "q21_wand_start",
+     "minigame": {
+      "type": "erinnerung",
+      "raetsel": "q21_erinnerung"
+     },
+     "win": {
+      "szene": "q21_wand_szene"
+     }
+    },
+    {
+     "dialog": "q21_wand_leer"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "bild",
+   "x": 12,
+   "y": 1,
+   "if": [
+    "flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "dialog": "q21_wand_bild_c"
+    }
    ]
   },
   {
@@ -75,6 +234,59 @@
    "talk": [
     {
      "dialog": "q20_wand"
+    }
+   ],
+   "if": [
+    "!flag:q21_flug_hin"
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "leer",
+   "x": 15,
+   "y": 1,
+   "if": [
+    "flag:q21_flug_hin",
+    "!flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q21",
+      "flag:q21_s_erwachen",
+      "flag:q21_s_tanz",
+      "flag:q21_s_fruehling",
+      "flag:q21_s_vergessen",
+      "flag:q21_s_kind",
+      "flag:q21_s_abschied",
+      "flag:q21_s_tuer",
+      "flag:q21_s_thron"
+     ],
+     "dialog": "q21_wand_start",
+     "minigame": {
+      "type": "erinnerung",
+      "raetsel": "q21_erinnerung"
+     },
+     "win": {
+      "szene": "q21_wand_szene"
+     }
+    },
+    {
+     "dialog": "q21_wand_leer"
+    }
+   ]
+  },
+  {
+   "type": "eisbild",
+   "v": "bild",
+   "x": 15,
+   "y": 1,
+   "if": [
+    "flag:q21_bilder"
+   ],
+   "talk": [
+    {
+     "dialog": "q21_wand_bild_d"
     }
    ]
   },
@@ -144,6 +356,15 @@
    "talk": [
     {
      "if": [
+      "quest:Q21",
+      "flag:q21_bilder",
+      "!flag:q21_heim"
+     ],
+     "dialog": "q21_heim_start",
+     "szene": "q21_heimflug"
+    },
+    {
+     "if": [
       "quest:Q20",
       "!flag:q20_heim"
      ],
@@ -202,6 +423,44 @@
    "y": 11,
    "found": {
     "dialog": "geheim_thronsaal",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q21_splitter_vergessen",
+   "x": 5,
+   "y": 8,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_vergessen"
+   ],
+   "found": {
+    "dialog": "q21_fund_vergessen",
+    "set": [
+     "q21_s_vergessen"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q21_splitter_thron",
+   "x": 13,
+   "y": 9,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q21",
+    "flag:q21_flug_hin",
+    "!flag:q21_s_thron"
+   ],
+   "found": {
+    "dialog": "q21_fund_thron",
+    "set": [
+     "q21_s_thron"
+    ],
     "sound": "spur"
    }
   }

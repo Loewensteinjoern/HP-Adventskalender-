@@ -608,9 +608,37 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   const v0 = LS.vorsprung; let lEv = []; for (let i = 0; i < 1 / X.DT; i++) lEv = lEv.concat(C.dracheSchritt(LS, X.DT, {}));
   ok(lEv.some(e => e.art === 'entdeckt') && LS.vorsprung < v0 - X.ENTDECKT + 1, 'Q20 Heimflug: im Lichtkegel wird Charly entdeckt');
   ok(C.dracheHilfe(0) === 1 && C.dracheHilfe(3) < 1 && C.dracheHilfe(20) >= 0.76, 'Q20 Heimflug: Hilfe nach mehreren Fehlversuchen');
-  const sk = D.maps.thronsaal.objects.find(o => o.type === 'skarn' && o.v === 'frei'), heimRegel = sk && sk.talk[0];
+  const sk = D.maps.thronsaal.objects.find(o => o.type === 'skarn' && o.v === 'frei'), heimRegel = sk && sk.talk.find(t => t.minigame && t.minigame.type === 'drachenflug');
   ok(heimRegel && heimRegel.minigame && heimRegel.minigame.type === 'drachenflug' && D.szenen[heimRegel.win.szene].some(s => s.aktion && s.aktion.set.indexOf('q20_heim') >= 0) && D.quests.Q20.steps.some(s => s.flag === 'q20_heim'), 'Q20: Heimflug ist Minispiel und letzter Quest-Schritt');
-  ok(D.welt.naechte[0].szene === 'nacht_q20' && D.szenen.haken_20 && D.welt.rueckblicke.haken_20, 'Q20: Nachtszene vorn, Haken mit Rückblick');
+  ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q20') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q19') && D.szenen.haken_20 && D.welt.rueckblicke.haken_20, 'Q20: Nachtszene vorn, Haken mit Rückblick');
+}
+// --- Q21 Die Krone des Winterkönigs ---
+{ const P = D.puzzles.q21_erinnerung, Q = D.quests.Q21;
+  // jede Inschrift unabhängig nachgerechnet (ohne den Rechner des Spiels)
+  const fak = n => (n <= 1 ? 1 : n * fak(n - 1)), gauss = n => n * (n + 1) / 2;
+  const soll = { erwachen: Math.pow(4, 5), tanz: Math.pow(2, 3) * Math.pow(5, 3), fruehling: gauss(44), vergessen: 31 * 31, kind: Math.pow(3, 6) + Math.pow(6, 3), abschied: fak(6) + 14 * 14, tuer: Math.pow(2, 7) * 7, thron: gauss(24) };
+  ok(soll.erwachen === 1024 && soll.tanz === 1000 && soll.fruehling === 990 && soll.vergessen === 961 && soll.kind === 945 && soll.abschied === 916 && soll.tuer === 896 && soll.thron === 300, 'Q21 Erinnerungen: Sollwerte von Hand');
+  ok(P.teile.length === 8 && P.teile.every(T => C.erinnerungWert(T.inschrift) === soll[T.id]), 'Q21 Erinnerungen: jede Inschrift stimmt mit der eigenen Rechnung überein');
+  ok(C.erinnerungOrdnung(P).join() === P.teile.map(T => T.id).join() && P.teile.map(T => soll[T.id]).every((v, i, a) => i === 0 || a[i - 1] > v), 'Q21 Erinnerungen: das Älteste zuerst ergibt genau die erzählte Geschichte');
+  ok(P.anzeige.join() !== P.teile.map(T => T.id).join() && P.anzeige.slice().sort().join() === P.teile.map(T => T.id).sort().join(), 'Q21 Erinnerungen: Splitter auf dem Bildschirm gemischt');
+  ok(C.erinnerungWert('1+2+…+10') === 55 && isNaN(C.erinnerungWert('1+3+…+10')) && C.erinnerungRechnung('vor 4⁵ Wintern') === '4⁵', 'Q21 Erinnerungen: Summen mit Auslassungspunkten');
+  const S = C.erinnerungNeu();
+  ok(C.erinnerungLege(P, S, 'thron') === 'falsch' && S.gelegt.length === 0 && S.fehl === 1, 'Q21 Erinnerungen: falscher Splitter, Reihe zerfällt');
+  ok(C.erinnerungLege(P, S, 'erwachen') === 'ok' && C.erinnerungLege(P, S, 'erwachen') === 'schon' && C.erinnerungLege(P, S, 'vergessen') === 'falsch' && S.gelegt.length === 0 && S.fehl === 2, 'Q21 Erinnerungen: Fehler mitten in der Reihe – von vorn');
+  ok(C.erinnerungSpur(P, S) === 'erwachen', 'Q21 Erinnerungen: Diegos Pfote zeigt den nächsten Splitter');
+  let r; P.teile.forEach(T => { r = C.erinnerungLege(P, S, T.id); });
+  ok(r === 'fertig', 'Q21 Erinnerungen: richtige Reihenfolge setzt die Wand zusammen');
+  // Splitter: acht Stück, verteilt auf vier Räume, alle Fundstellen funkeln, einer bewacht
+  const sp = []; Object.keys(D.maps).forEach(m => (D.maps[m].secrets || []).forEach(s => { if (/^q21_splitter_/.test(s.id)) sp.push(Object.assign({ map: m }, s)); }));
+  ok(sp.length === 8 && new Set(sp.map(s => s.map)).size === 4 && sp.every(s => s.offen && s.count === false), 'Q21: acht funkelnde Splitter in vier Räumen');
+  ok(Q.steps[1].flags.length === 8 && Q.steps[1].flags.every(f => sp.some(s => s.found.set.indexOf(f) >= 0)), 'Q21: jeder Splitter setzt einen Quest-Schritt');
+  const bew = sp.find(s => s.if.indexOf('flag:q21_schatten_sieg') >= 0);
+  ok(bew && D.maps[bew.map].npcs.filter(n => n.kampf && n.kampf.gruppe === 'q21_schatten').length >= 2 && D.kampf.gegner.frostschatten.schwaeche === 'luxa' && D.zauber.luxa.tag < 21, 'Q21: ein Splitter wird von Frostschatten bewacht (Schwäche Luxa, schon bekannt)');
+  // Die Wand startet das Rätsel erst mit allen acht Splittern
+  const wand = D.maps.thronsaal.objects.filter(o => o.type === 'eisbild' && o.v === 'leer');
+  ok(wand.length === 4 && wand.every(o => o.talk[0].minigame.type === 'erinnerung' && Q.steps[1].flags.every(f => o.talk[0].if.indexOf('flag:' + f) >= 0)), 'Q21: Rätsel an der Wand erst mit allen acht Splittern');
+  ok(D.szenen.q21_wand_szene.some(s => s.aktion && s.aktion.set.indexOf('q21_bilder') >= 0) && D.szenen.q21_heimflug.some(s => s.aktion && s.aktion.set.indexOf('q21_heim') >= 0), 'Q21: Wand und Heimflug setzen ihre Schritte');
+  ok(D.welt.naechte[0].szene === 'nacht_q21' && D.szenen.haken_21 && D.welt.rueckblicke.haken_21 && Q.haken === 'haken_21' && /Ewig sollte Winter sein/.test(D.lied.zeilen[20]), 'Q21: Nachtszene vorn, Haken mit Rückblick, Liedzeile 21');
 }
 
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));

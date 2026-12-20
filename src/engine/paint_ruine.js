@@ -94,7 +94,20 @@ Object.assign(PAINT_OBJ, {
     p.r(22, H - 38, 20, 3, 'rgba(230,246,255,0.7)');
   },
   // Eiswand mit verschwommenem Bild darunter (Q21: Erinnerungen)
-  eisbild(p, f, R, W, H) {
+  // v = 'leer': gesprungen, dunkles Loch (Q21, bis die Splitter zurück sind); v = 'bild': die Erinnerung leuchtet warm
+  eisbild(p, f, R, W, H, v) {
+    if (v === 'leer') {
+      p.r(0, 0, 64, 32, '#4a6a94'); p.r(4, 2, 56, 28, '#0a1224');
+      for (const [x, y, w] of [[6, 4, 10], [40, 6, 14], [14, 22, 12], [44, 24, 10]]) p.r(x, y, w, 2, '#5a86b4');
+      p.line(20, 2, 30, 30, '#7ab0dc'); p.line(46, 2, 36, 30, '#7ab0dc');
+      return;
+    }
+    if (v === 'bild') {
+      p.r(0, 0, 64, 32, '#7aa4cc'); p.r(4, 2, 56, 28, '#2a4a7a'); p.r(4, 2, 56, 2, '#cfeaff');
+      p.ell(32, 17, 18, 10, f ? 'rgba(255,214,120,0.45)' : 'rgba(255,214,120,0.3)');
+      p.ell(26, 20, 4, 5, '#e8f6ff'); p.r(23, 13, 7, 2, '#bfe6ff'); p.ell(38, 19, 3, 3, '#f0c090'); p.r(35, 22, 7, 7, '#c83a3a');
+      return;
+    }
     p.r(0, 0, 64, 32, '#5a86b4'); p.r(4, 2, 56, 28, '#7ab0dc'); p.r(4, 2, 56, 2, '#cfeaff');
     p.ell(32, 17, 16, 9, f ? 'rgba(220,240,255,0.35)' : 'rgba(220,240,255,0.2)');
     p.r(28, 12, 8, 12, 'rgba(240,250,255,0.35)'); p.r(27, 9, 10, 3, 'rgba(240,250,255,0.4)');

@@ -349,6 +349,30 @@
     "flag:n12_auftrag",
     "!flag:n12_stoecke"
    ]
+  },
+  {
+   "type": "skarn",
+   "v": "frei",
+   "x": 12,
+   "y": 6,
+   "if": [
+    "quest:Q21",
+    "flag:q21_auftakt",
+    "!flag:q21_flug_hin"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q21",
+      "!flag:q21_flug_hin"
+     ],
+     "dialog": "q21_aufsteigen",
+     "szene": "q21_hinflug"
+    },
+    {
+     "dialog": "q21_skarn_innenhof"
+    }
+   ]
   }
  ],
  "secrets": [
