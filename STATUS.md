@@ -7,7 +7,7 @@
 - **Tests:** 339 Kern-Tests (+3 zum Kampf-Fix) (jede Inschrift unabhängig nachgerechnet, Reihenfolge = Geschichte, gemischte Anzeige, Fehler/Neustart, Diegos Pfote, acht Splitter in vier Räumen, bewachter Splitter, Wand erst mit allen acht, Nacht/Haken/Liedzeile). Datenprüfung prüft Werte, Eindeutigkeit und Anzeige. Neuer Rauchtest `tests/smoke_woche4b.js` spielt Q21 zu Fuß (leere Wand, alle Splitter, Kampf, falscher Splitter + Abbruch, dann alle acht per Tasten, Heimflug, Haken 21).
 - **Testsprung:** ab `testtag>21` Skarn-Auftakt, Schatten besiegt.
 - **Fehler behoben (Kampf, alle Tage):** Ohne Diego (z. B. Q16) konnte der Kampf hängen bleiben: Charly eingefroren, Lotte/Jörn kocht gerade, kein Zurückziehen → keine Aktion möglich. Jetzt erscheint genau dann „Eis abschütteln“ (Charly taut auf, Gegner sind dran). Fiel als gelegentlich roter Rauchtest Q16 auf. 342 Kern-Tests.
-- **Noch nicht von Jörn gespielt. Liegt auf dem Arbeitszweig, noch nicht auf `main`.**
+- **Auf `main` (Freigabe Jörn, 20.12.).** Noch nicht von Jörn gespielt.
 - **Offen:** Nebenaufgabe Woche 4 („Weihnachtsgeschenke verteilen“) gibt es noch nicht. Q22–Q24 fehlen (Fahrplan U6 war bis 20.12. geplant – Zeit wird knapp).
 - **Nächster Schritt:** Q22 „Der letzte Geheimgang“ (alle Zauber, Sternwald lehrt Phoenix Hiemis).
 
