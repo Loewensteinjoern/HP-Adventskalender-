@@ -4,9 +4,19 @@
 const DV = { F: 150, Z0: 0.5 };
 
 Object.assign(G, {
+  // Vor dem Start fragt Skarn (lenkFrage im Rätsel): selbst lenken = Flugspiel, nicht lenken = Skarn fliegt allein heim (zählt als geschafft)
   dracheStart(cfg, onWin) {
-    this.mini = { cfg, onWin, type: 'drachenflug', raetsel: DATA.puzzles[cfg.raetsel], abschnitt: 0, fehl: 0, versuch: 0 };
-    this.dracheNeuAbschnitt(); this.mode = 'mini'; AU.sfx('wusch');
+    const P = DATA.puzzles[cfg.raetsel], F = P.lenkFrage;
+    const los = () => {
+      this.mini = { cfg, onWin, type: 'drachenflug', raetsel: P, abschnitt: 0, fehl: 0, versuch: 0 };
+      this.dracheNeuAbschnitt(); this.mode = 'mini'; AU.sfx('wusch');
+    };
+    if (!F) return los();
+    this.frageStellen(F.titel, F.opts, r => {
+      if (r === 0) return los();
+      if (r === 1) { AU.sfx('wusch'); return DLG.show(this.lines(F.allein), () => onWin()); }
+      this.say('drache_abbruch');
+    });
   },
   dracheNeuAbschnitt() {
     const M = this.mini, h = dracheHilfe(M.fehl);

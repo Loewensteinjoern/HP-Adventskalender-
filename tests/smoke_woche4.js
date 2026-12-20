@@ -268,9 +268,18 @@ const SHOTS = process.argv[2] || null;
   if (!schnueffelZahl) errors.push('Q20: Diego hat im Kettenkampf nie geschnüffelt');
   await expectNot('q20_heim', 'Q20: Heimflug schon vor dem Aufsteigen gesetzt');
   // Heimflug auf Skarn: aufsteigen, kurz von Hand lenken, abbrechen, dann alle drei Abschnitte
-  const aufsteigen = async () => {
+  // Skarn fragt vor dem Start, ob Charly selbst lenkt: wahl 0 = Ja (Flugspiel), 1 = Nein (Skarn fliegt allein), -1 = zurück
+  let lenkFrage = false;
+  const aufsteigen = async (wahl = 0) => {
     await walk(11, 5); await key('ArrowUp', 1, 300); await key('Enter', 1, 250);
-    for (let i = 0; i < 60 && (await st()).mode !== 'mini'; i++) { if ((await st()).dialog) await key('Enter', 1, 150); else await wait(150); }
+    for (let i = 0; i < 60 && (await st()).mode !== 'mini'; i++) {
+      if ((await st()).mode === 'frage') {
+        lenkFrage = true;
+        if (wahl < 0) { await key('Escape', 1, 300); return; }
+        if (wahl === 1) await key('ArrowDown', 1, 200);
+        await key('Enter', 1, 250); if (wahl === 1) return;
+      } else if ((await st()).dialog) await key('Enter', 1, 150); else await wait(150);
+    }
   };
   await aufsteigen();
   if ((await st()).mode !== 'mini' || (await page.evaluate(() => window.__mini())).type !== 'drachenflug') errors.push('Q20: Heimflug startet nicht');
@@ -284,7 +293,14 @@ const SHOTS = process.argv[2] || null;
     await key('Escape', 1, 400); await drain();
     if ((await st()).mode === 'mini') errors.push('Q20: Heimflug lässt sich nicht abbrechen');
     await expectNot('q20_heim', 'Q20: Abbruch zählt als Heimflug');
-    await aufsteigen();
+    if (!lenkFrage) errors.push('Q20: Skarn fragt nicht, ob Charly selbst lenken will');
+    // Frage mit „zurück“ verlassen: kein Flug, kein Heimflug
+    await aufsteigen(-1); await drain();
+    if ((await st()).mode === 'mini') errors.push('Q20: Zurück bei der Lenk-Frage startet trotzdem den Flug');
+    await expectNot('q20_heim', 'Q20: Zurück bei der Lenk-Frage zählt als Heimflug');
+    // Selbst lenken: den ganzen Flug über alle drei Abschnitte (ohne Szene danach, nur das Minispiel prüfen)
+    await page.evaluate(() => window.__probeMini({ type: 'drachenflug', raetsel: 'q20_heimflug' }));
+    for (let i = 0; i < 20 && (await st()).mode !== 'mini'; i++) { if ((await st()).mode === 'frage') await key('Enter', 1, 250); else await wait(150); }
     await page.evaluate(() => window.__miniBot(true));
     const seenD = new Set(); let lichtShot = false;
     for (let i = 0; i < 900 && (await st()).mode === 'mini'; i++) {
@@ -294,6 +310,11 @@ const SHOTS = process.argv[2] || null;
     }
     await page.evaluate(() => window.__miniBot(false));
     if (!seenD.has(2)) errors.push('Q20: Heimflug erreicht den dritten Abschnitt nicht');
+    if (!(await page.evaluate(() => window.__heimOk))) errors.push('Q20: Heimflug (selbst gelenkt) endet nicht als geschafft');
+    await drain(); await expectNot('q20_heim', 'Q20: Probeflug hat den Heimflug gesetzt');
+    // Nicht lenken: Skarn fliegt allein heim – zählt als geschafft
+    await aufsteigen(1);
+    if ((await st()).mode === 'mini') errors.push('Q20: „Nein“ bei der Lenk-Frage startet trotzdem das Flugspiel');
     await drain(); await wait(400); await drain();
   }
   await expect('q20_heim', 'Q20: Heimflug nicht geschafft');

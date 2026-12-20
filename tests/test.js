@@ -614,6 +614,8 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(C.dracheHilfe(0) === 1 && C.dracheHilfe(3) < 1 && C.dracheHilfe(20) >= 0.76, 'Q20 Heimflug: Hilfe nach mehreren Fehlversuchen');
   const sk = D.maps.thronsaal.objects.find(o => o.type === 'skarn' && o.v === 'frei'), heimRegel = sk && sk.talk.find(t => t.minigame && t.minigame.type === 'drachenflug');
   ok(heimRegel && heimRegel.minigame && heimRegel.minigame.type === 'drachenflug' && D.szenen[heimRegel.win.szene].some(s => s.aktion && s.aktion.set.indexOf('q20_heim') >= 0) && D.quests.Q20.steps.some(s => s.flag === 'q20_heim'), 'Q20: Heimflug ist Minispiel und letzter Quest-Schritt');
+  const LF = D.puzzles.q20_heimflug.lenkFrage;
+  ok(LF && LF.opts.length === 2 && /Ja/.test(LF.opts[0]) && /Nein/.test(LF.opts[1]) && D.dialogs[LF.allein], 'Q20: Vor dem Heimflug fragt Skarn, ob Charly selbst lenkt (Nein = Skarn fliegt allein)');
   ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q20') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q19') && D.szenen.haken_20 && D.welt.rueckblicke.haken_20, 'Q20: Nachtszene vorn, Haken mit Rückblick');
 }
 // --- Q21 Die Krone des Winterkönigs ---
