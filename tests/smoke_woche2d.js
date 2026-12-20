@@ -95,6 +95,7 @@ const SHOTS = process.argv[2] || null;
       const t = k.gegner.findIndex(g => g.kraft > 0), z = k.schwaeche[t];
       let art = 'schneeball';
       if (k.waerme <= 4 && ok('kakao')) art = 'kakao';
+      else if (ok('abschuetteln')) art = 'abschuetteln';
       else if (k.eingefroren) art = 'bellen';
       else if (ok('zaubern') && k.zauber.indexOf(z) >= 0) art = 'zaubern';
       else if (ok('kakao') && k.energie < 2) art = 'kakao';

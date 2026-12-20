@@ -78,6 +78,7 @@ const SHOTS = process.argv[2] || null;
       else if (k.waerme <= 4 && ok('kakao')) art = 'kakao';
       else if (k.custodia && !k.kuppel && ok('zaubern') && k.zauber.indexOf('custodia') >= 0 && !k.eingefroren) { art = 'zaubern'; zz = 'custodia'; }
       else if (k.kakao === 0 && ok('kochen')) art = 'kochen';
+      else if (ok('abschuetteln')) art = 'abschuetteln';
       else if (k.eingefroren) art = 'bellen';
       else if (ok('zaubern') && k.weit && k.weit[t]) { art = 'zaubern'; zz = 'advoco'; }
       else if (ok('zaubern') && k.zauber.indexOf(z) >= 0) art = 'zaubern';

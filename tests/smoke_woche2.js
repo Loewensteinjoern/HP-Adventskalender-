@@ -272,6 +272,7 @@ const SHOTS = process.argv[2] || null;
       const t = k.gegner.findIndex(g => g.kraft > 0), z = k.schwaeche[t];
       let art = 'schneeball';
       if (k.waerme <= 4 && ok('kakao')) art = 'kakao';
+      else if (ok('abschuetteln')) art = 'abschuetteln';
       else if (k.eingefroren) art = 'bellen';
       else if (ok('zaubern') && k.zauber.indexOf(z) >= 0) art = 'zaubern';
       for (let n = 0; n < 12; n++) { const kk = await kb(), i = kk.aktionen.indexOf(art); if (kk.sel === i) break; if ((kk.sel ^ 1) === i) await key('ArrowRight', 1, 90); else await key('ArrowDown', 1, 90); }

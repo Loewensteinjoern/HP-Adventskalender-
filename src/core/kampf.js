@@ -73,6 +73,8 @@ function kampfAktionen(F) {
   // Beim Phönixfunken (Q19) gibt es kein Zurück – statt „Zurückziehen“ deckt Diego den Funken
   if (F.funkeMax) a.push({ art: 'decken', label: 'Funken decken', wer: 'diego', ok: F.diego && F.funke > 0, warum: T.warum_decken || '' });
   else a.push({ art: 'flucht', label: 'Zurückziehen', wer: 'charly', ok: F.flucht, warum: T.keine_flucht });
+  // Keine Sackgasse: Ist Charly eingefroren und kann sonst niemand handeln (kein Diego, Helfer kocht), schüttelt sie das Eis ab
+  if (F.eingefroren && !a.some(x => x.ok)) a.unshift({ art: 'abschuetteln', label: 'Eis abschütteln', wer: 'charly', ok: true });
   return a;
 }
 // Braucht die Aktion ein Ziel?
@@ -179,6 +181,7 @@ function kampfZug(F, akt, rnd) {
       break;
     }
     case 'decken': F.gedeckt = true; ev.push({ wer: 'diego', text: K.texte.decken, fx: 'decken' }); break;
+    case 'abschuetteln': ev.push({ wer: 'charly', text: K.texte.abschuetteln || 'Brrr! Charly schüttelt das Eis ab.' }); break;
     case 'flucht': F.ende = 'flucht'; ev.push({ wer: '', text: kampfText(F, 'flucht'), fx: 'flucht' }); return ev;
     default: return ev;
   }
