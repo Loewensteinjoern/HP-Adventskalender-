@@ -1,5 +1,10 @@
 # STATUS
 
+## Stand (21.12.2026) – Fehler N13: Pits Seite in der Bibliothek nicht einsammelbar
+- **Meldung Jörn (21.12.):** Im Lesesessel der Bibliothek (17,11) lag auch das alte Geheimnis `leseseite`. Das Spiel wählte an einer Stelle immer die erste passende Variante – auch wenn sie schon gefunden war –, darum kam immer wieder „lose Buchseite“ statt Pits Seite.
+- **Fix:** `secretHere` in `src/engine/game.js` überspringt schon gefundene (zählende) Geheimnisse. Andere doppelte Fundstellen (Q01-Wörter, Q17-Kartenstücke, Brunnen) zählen nicht und sind unverändert.
+- **Test:** `smoke_woche3d.js` sammelt die Bibliotheksseite jetzt von Hand (A-Taste) statt per Testabkürzung; mit altem Code rot, mit Fix grün.
+
 ## Stand (20.12.2026, später) – Q20: Drachenflug abkürzbar (Wunsch Jörn)
 - **Wunsch Jörn (20.12.):** Vor dem Heimflug auf Skarn (Tag 20) fragt das Spiel „Willst du Skarn selbst lenken?“ → **Ja, ich lenke selbst** = Flugspiel wie bisher; **Nein, Skarn fliegt allein** = kurze Szene (`drache_allein`), dann Landung im Innenhof, zählt als geschafft (`q20_heim`, Q20 fertig). Zurück (B) = Skarn landet wieder, nichts passiert.
 - Daten: `lenkFrage` im Rätsel `q20_heimflug`; Code: `dracheStart` in `src/engine/drachenspiel.js`. Testhaken `__probeMini` (nur Testmodus).

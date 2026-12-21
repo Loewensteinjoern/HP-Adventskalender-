@@ -509,7 +509,7 @@ const G = {
     if (f) { f.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[p.dir]; return this.runTalk(pickTalk(DATA.characters[f.char].talk, ctx)); }
     const n = npcAt(m, tx, ty, ctx);
     if (n) { if (n.pose !== 'schlaf') n.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[p.dir]; return this.runTalk(pickTalk(n.talk, ctx)); }
-    const sec = secretAt(m, tx, ty, ctx);
+    const sec = this.secretHere(tx, ty);
     if (sec && (DATA.maps[this.mapId].secrets || []).some(s => (this.revealed[s.id] || s.offen) && s.x === sec.x && s.y === sec.y)) return this.findSecret(sec);
     const nah = this.revealedNear(); if (nah) return this.findSecret(nah);
     // Liegen mehrere Dinge übereinander (z. B. schwebende Kerzen über dem Buffet), zählt das, was etwas zu sagen hat
@@ -1287,7 +1287,13 @@ const G = {
       return Math.max(x0 - p.x, 0, p.x - x1) + Math.max(y0 - p.y, 0, p.y - y1) <= 1; };
     const r = (m.secrets || []).find(s => (this.revealed[s.id] || s.offen) && condsOk(s.if, ctx) && !(s.count !== false && this.save.secrets.indexOf(s.id) >= 0) && nah(s));
     // an derselben Stelle gilt die erste Variante, deren Bedingung jetzt stimmt (z. B. das letzte von drei Wörtern)
-    return r ? secretAt(m, r.x, r.y, ctx) || r : null;
+    return r ? this.secretHere(r.x, r.y) || r : null;
+  },
+  // Geheimnis an einer Stelle: die erste Variante, deren Bedingung stimmt und die nicht schon gefunden ist
+  // (sonst verdeckt ein altes Geheimnis eine neue Fundstelle am selben Ort, z. B. Pits Seite im Lesesessel der Bibliothek)
+  secretHere(x, y) {
+    const m = DATA.maps[this.mapId], ctx = this.ctx();
+    return (m.secrets || []).find(s => s.x === x && s.y === y && condsOk(s.if, ctx) && !(s.count !== false && this.save.secrets.indexOf(s.id) >= 0)) || null;
   },
   findSecret(sec) {
     (DATA.maps[this.mapId].secrets || []).forEach(s => { if (s.x === sec.x && s.y === sec.y) delete this.revealed[s.id]; });

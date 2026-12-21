@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Die Reise zum Winterphönix</title>
-<!-- Version 0.25 · Woche 3 (Tag 21) · gebaut 2026-12-20 21:48 UTC · Entwickelt und erstellt von Jörn Löwenstein mit Hilfe von künstlicher Intelligenz (Claude) -->
+<!-- Version 0.25 · Woche 3 (Tag 21) · gebaut 2026-12-21 07:02 UTC · Entwickelt und erstellt von Jörn Löwenstein mit Hilfe von künstlicher Intelligenz (Claude) -->
 <style>
 html,body{margin:0;height:100%;background:#120c1c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{position:fixed;inset:0;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -8664,7 +8664,7 @@ const G = {
     if (f) { f.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[p.dir]; return this.runTalk(pickTalk(DATA.characters[f.char].talk, ctx)); }
     const n = npcAt(m, tx, ty, ctx);
     if (n) { if (n.pose !== 'schlaf') n.dir = { up: 'down', down: 'up', left: 'right', right: 'left' }[p.dir]; return this.runTalk(pickTalk(n.talk, ctx)); }
-    const sec = secretAt(m, tx, ty, ctx);
+    const sec = this.secretHere(tx, ty);
     if (sec && (DATA.maps[this.mapId].secrets || []).some(s => (this.revealed[s.id] || s.offen) && s.x === sec.x && s.y === sec.y)) return this.findSecret(sec);
     const nah = this.revealedNear(); if (nah) return this.findSecret(nah);
     // Liegen mehrere Dinge übereinander (z. B. schwebende Kerzen über dem Buffet), zählt das, was etwas zu sagen hat
@@ -9442,7 +9442,13 @@ const G = {
       return Math.max(x0 - p.x, 0, p.x - x1) + Math.max(y0 - p.y, 0, p.y - y1) <= 1; };
     const r = (m.secrets || []).find(s => (this.revealed[s.id] || s.offen) && condsOk(s.if, ctx) && !(s.count !== false && this.save.secrets.indexOf(s.id) >= 0) && nah(s));
     // an derselben Stelle gilt die erste Variante, deren Bedingung jetzt stimmt (z. B. das letzte von drei Wörtern)
-    return r ? secretAt(m, r.x, r.y, ctx) || r : null;
+    return r ? this.secretHere(r.x, r.y) || r : null;
+  },
+  // Geheimnis an einer Stelle: die erste Variante, deren Bedingung stimmt und die nicht schon gefunden ist
+  // (sonst verdeckt ein altes Geheimnis eine neue Fundstelle am selben Ort, z. B. Pits Seite im Lesesessel der Bibliothek)
+  secretHere(x, y) {
+    const m = DATA.maps[this.mapId], ctx = this.ctx();
+    return (m.secrets || []).find(s => s.x === x && s.y === y && condsOk(s.if, ctx) && !(s.count !== false && this.save.secrets.indexOf(s.id) >= 0)) || null;
   },
   findSecret(sec) {
     (DATA.maps[this.mapId].secrets || []).forEach(s => { if (s.x === sec.x && s.y === sec.y) delete this.revealed[s.id]; });
