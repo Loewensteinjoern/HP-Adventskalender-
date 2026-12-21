@@ -164,8 +164,17 @@ const SHOTS = process.argv[2] || null;
   await hole('tanz', 6, 5);
   if (await page.evaluate(() => window.__secret('q21_splitter_kind'))) errors.push('Q21: bewachter Splitter vor dem Kampf findbar');
   await drain();
-  await walk(14, 7);
-  await wartenAufKampf('Q21 Schatten am Splitter');
+  // Die Schatten wandern umher: zu mehreren Stellen bei ihnen gehen, bis einer angreift.
+  // Kampf ist ~90 % gewinnbar; nach einer Niederlage geht es kurz davor weiter – dann wie eine Spielerin noch einmal.
+  for (let versuch = 0; versuch < 3 && !(await st()).flags.q21_schatten_sieg; versuch++) {
+    for (const [x, y] of [[14, 7], [15, 8], [16, 6], [14, 8], [17, 7]]) {
+      if ((await st()).mode === 'kampf') break;
+      await walk(x, y);
+      for (let i = 0; i < 20 && (await st()).mode !== 'kampf'; i++) { if ((await st()).dialog) await drain(); else await wait(150); }
+    }
+    await wartenAufKampf('Q21 Schatten am Splitter');
+    await drain();
+  }
   await expect('q21_schatten_sieg', 'Q21: Kampf gegen die Schatten nicht gewonnen');
   await hole('kind', 16, 7);
   await hole('tuer', 13, 7);

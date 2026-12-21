@@ -2384,6 +2384,14 @@
  "q20_heimflug": {
   "type": "drachenflug",
   "titel": "Heimflug auf Skarn",
+  "lenkFrage": {
+   "titel": "Willst du Skarn selbst lenken?",
+   "opts": [
+    "Ja, ich lenke selbst",
+    "Nein, Skarn fliegt allein"
+   ],
+   "allein": "drache_allein"
+  },
   "seed": 20,
   "abschnitte": [
    {

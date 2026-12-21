@@ -1,5 +1,16 @@
 # STATUS
 
+## Stand (21.12.2026) – Fehler N13: Pits Seite in der Bibliothek nicht einsammelbar
+- **Meldung Jörn (21.12.):** Im Lesesessel der Bibliothek (17,11) lag auch das alte Geheimnis `leseseite`. Das Spiel wählte an einer Stelle immer die erste passende Variante – auch wenn sie schon gefunden war –, darum kam immer wieder „lose Buchseite“ statt Pits Seite.
+- **Fix:** `secretHere` in `src/engine/game.js` überspringt schon gefundene (zählende) Geheimnisse. Andere doppelte Fundstellen (Q01-Wörter, Q17-Kartenstücke, Brunnen) zählen nicht und sind unverändert.
+- **Test:** `smoke_woche3d.js` sammelt die Bibliotheksseite jetzt von Hand (A-Taste) statt per Testabkürzung; mit altem Code rot, mit Fix grün.
+
+## Stand (20.12.2026, später) – Q20: Drachenflug abkürzbar (Wunsch Jörn)
+- **Wunsch Jörn (20.12.):** Vor dem Heimflug auf Skarn (Tag 20) fragt das Spiel „Willst du Skarn selbst lenken?“ → **Ja, ich lenke selbst** = Flugspiel wie bisher; **Nein, Skarn fliegt allein** = kurze Szene (`drache_allein`), dann Landung im Innenhof, zählt als geschafft (`q20_heim`, Q20 fertig). Zurück (B) = Skarn landet wieder, nichts passiert.
+- Daten: `lenkFrage` im Rätsel `q20_heimflug`; Code: `dracheStart` in `src/engine/drachenspiel.js`. Testhaken `__probeMini` (nur Testmodus).
+- **Auf `main` (Freigabe Jörn, 21.12.).**
+- **Tests:** 343 Kern-Tests; Rauchtest `smoke_woche4.js` prüft Frage, Zurück, selbst gelenkten Flug über alle drei Abschnitte und den Weg „Nein“ bis zur Landung.
+
 ## Stand (20.12.2026) – Q21 „Die Krone des Winterkönigs“ gebaut
 - **Q21 (Tag 21) fertig, Version 0.25.** Gebaut ohne Hilfs-Agenten (Vorgabe Jörn: keine Agenten ohne Rückfrage), Grundlage Story-Bibel V1/V2 (Erinnerungsbilder ordnen, Gandalfs Brief, Haken „Schneemann mit Krone“).
 - **Ablauf:** Morgenfilm `morgen_21` (längste Nacht, Pimpernell bringt **Gandalfs Brief**: Wintereis vergisst nichts; die Krone öffnet sich nur für den, der Raureif nicht vergisst – Vorbereitung für Q23 Phase 4) → **Skarn wartet im Innenhof** (Auto-Szene `q21_skarn_da`, Objekt `skarn` frei bei 12,6) → Flug zum Thronsaal (`q21_hinflug`): Raureifs Schatten haben die Eiswände zerschlagen → **acht Erinnerungssplitter** (funkelnde Fundstellen, Fund durch Danebenstehen, jede mit Bild und Inschrift): Thronsaal 2, Säulengang 2, Ruinenhof 3, Nordstollen 1. Der Splitter mit dem Kind wird von **zwei Frostschatten** bewacht (Gruppe `q21_schatten`: stark + normal, Schwäche Luxa; drei Schatten wären auf Stufe 1 nur 2/400 gewinnbar gewesen). → **Erinnerungswand** (neues Minispiel) → Szene `q21_wand_szene`: Raureif war ein Wintergeist, der jedes Frühjahr schmolz und vergessen wurde; der Schneemann-Splitter fällt Charly in die Hand → Skarn fliegt heim (`q21_heimflug`, Innenhof). Nachtszene `nacht_q21` (vorn in `welt.naechte`), **Haken 21** „Nicht vergessen“: Auf der Rückseite des Splitters steht in Kinderschrift „Nicht vergessen.“ (wie das Geheimnis im Thronsaal), am Fenster eine frische Eisblume mit winziger Krone.

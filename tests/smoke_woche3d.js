@@ -218,7 +218,11 @@ const SHOTS = process.argv[2] || null;
   await npc('pit'); await expect('n13_auftrag', 'N13: Pit gibt keinen Auftrag');
   await walk(3, 11); await drain();
   await expect('n13_seite_1', 'N13: Seite im Gemeinschaftsraum nicht gefunden');
-  for (const [m, x, y, id] of [['bibliothek', 16, 11, 'n13_seite_2'], ['treppenhaus', 12, 11, 'n13_seite_3'], ['grosse_halle', 7, 13, 'n13_seite_4']]) {
+  // Bibliothek von Hand: Im Lesesessel liegt auch das alte Geheimnis „lose Buchseite“ – es darf Pits Seite nicht verdecken
+  await go('bibliothek', 16, 11, 'right'); await wait(600); await drain();
+  for (let i = 0; i < 4 && !(await st()).flags.n13_seite_2; i++) { await key('Enter', 1, 300); await drain(); }
+  await expect('n13_seite_2', 'N13: Seite im Lesesessel der Bibliothek lässt sich nicht einsammeln');
+  for (const [m, x, y, id] of [['treppenhaus', 12, 11, 'n13_seite_3'], ['grosse_halle', 7, 13, 'n13_seite_4']]) {
     await go(m, x, y, 'up'); await wait(600); await drain(); await secret(id);
     await expect(id, 'N13: ' + id + ' nicht gefunden');
   }
