@@ -8745,17 +8745,24 @@
   },
   {
    "kamera": [
-    17,
+    7,
     2
    ],
-   "zeit": 0.8
+   "zeit": 1.0
+  },
+  {
+   "aktion": {
+    "set": [
+     "q21_eiskrone"
+    ]
+   }
   },
   {
    "fx": {
     "art": "funken",
-    "x": 17,
+    "x": 6,
     "y": 1,
-    "w": 1,
+    "w": 2,
     "zeit": 1.4,
     "warten": true
    }

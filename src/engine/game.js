@@ -1358,7 +1358,7 @@ const G = {
       // Q20: Ruinen erkundet, Tor offen, Platten gelöst, Skarn frei
       if (this.testDay > 20) ['q20_auftakt', 'q20_halle', 'q20_skarn_wach', 'q20_gang', 'q20_schatten_sieg', 'q20_saeule_1', 'q20_saeule_2', 'q20_saeule_3', 'q20_saeule_4'].forEach(f => { s.flags[f] = true; });
       // Q21: Skarn hat schon im Innenhof gewartet, die Schatten um den Splitter sind vertrieben
-      if (this.testDay > 21) ['q21_auftakt', 'q21_skarn_da', 'q21_schatten_sieg', 'q21_alle_da'].forEach(f => { s.flags[f] = true; });
+      if (this.testDay > 21) ['q21_auftakt', 'q21_skarn_da', 'q21_schatten_sieg', 'q21_alle_da', 'q21_eiskrone'].forEach(f => { s.flags[f] = true; });
     }
     return s;
   },

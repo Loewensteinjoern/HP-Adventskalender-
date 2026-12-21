@@ -1569,5 +1569,21 @@
   "solid": false,
   "frames": 2,
   "fps": 2
+ },
+ "eiskrone": {
+  "paint": "eiskrone",
+  "w": 2,
+  "h": 1,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "frames": 5,
+  "fps": 3,
+  "light": {
+   "x": 32,
+   "y": 14,
+   "r": 64,
+   "col": "255,225,140"
+  }
  }
 }

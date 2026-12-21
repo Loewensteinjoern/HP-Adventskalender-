@@ -631,6 +631,14 @@
      "sound": "fund"
     }
    ]
+  },
+  {
+   "type": "eiskrone",
+   "x": 6,
+   "y": 1,
+   "if": [
+    "flag:q21_eiskrone"
+   ]
   }
  ],
  "npcs": [

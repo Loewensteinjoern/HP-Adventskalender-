@@ -643,6 +643,9 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(wand.length === 4 && wand.every(o => o.talk[0].minigame.type === 'erinnerung' && Q.steps[1].flags.every(f => o.talk[0].if.indexOf('flag:' + f) >= 0)), 'Q21: Rätsel an der Wand erst mit allen acht Splittern');
   ok(D.szenen.q21_wand_szene.some(s => s.aktion && s.aktion.set.indexOf('q21_bilder') >= 0) && D.szenen.q21_heimflug.some(s => s.aktion && s.aktion.set.indexOf('q21_heim') >= 0), 'Q21: Wand und Heimflug setzen ihre Schritte');
   ok(D.welt.naechte[0].szene === 'nacht_q21' && D.szenen.haken_21 && D.welt.rueckblicke.haken_21 && Q.haken === 'haken_21' && /Ewig sollte Winter sein/.test(D.lied.zeilen[20]), 'Q21: Nachtszene vorn, Haken mit Rückblick, Liedzeile 21');
+  { const hk = D.szenen.haken_21, iS = hk.findIndex(x => x.aktion && x.aktion.set && x.aktion.set.indexOf('q21_eiskrone') >= 0), iK = hk.findIndex(x => x.kamera && x.kamera[0] === 7 && x.kamera[1] === 2);
+    const ek = D.maps.gemeinschaftsraum.objects.find(o => o.type === 'eiskrone');
+    ok(iK >= 0 && iS > iK && ek && ek.x === 6 && ek.y === 1 && ek.if.indexOf('flag:q21_eiskrone') >= 0 && D.objects.eiskrone, 'Haken 21: Kamera zum Fenster, Eisblume mit Krone erscheint dort sichtbar (und bleibt)'); }
 }
 
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));

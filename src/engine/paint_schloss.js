@@ -683,6 +683,27 @@ Object.assign(PAINT_OBJ, {
     ranke(xs[0], 5, 1, 1, 10); ranke(xs[0], 6, 1, 0, 8); ranke(xs[1], 5, -1, 1, 10); ranke(xs[1], 20, -1, -1, 9); ranke(xs[0], 20, 1, -1, 8);
     for (let i = 0; i < 8; i++) p.px(6 + ((i * 29) % (W - 12)), 6 + ((i * 17) % 16), '#ffffff');
   },
+  // Haken 21: frische Eisblume mitten auf der Scheibe, in ihrer Mitte eine winzige Krone aus Eis (glitzert)
+  eiskrone(p, f, R, W) {
+    const C = 'rgba(232,246,255,0.95)', D = 'rgba(170,215,255,0.8)', cx = 32, cy = 15;
+    // sechs Frostarme mit Seitenzweigen
+    [[1, 0], [-1, 0], [0.5, 0.87], [-0.5, 0.87], [0.5, -0.87], [-0.5, -0.87]].forEach(([dx, dy]) => {
+      for (let k = 5; k < 13; k++) {
+        const x = Math.round(cx + dx * k), y = Math.round(cy + dy * k * 0.8);
+        p.px(x, y, C);
+        if (k === 8 || k === 11) { p.px(Math.round(x - dy * 2), Math.round(y + dx * 1.6), D); p.px(Math.round(x + dy * 2), Math.round(y - dx * 1.6), D); }
+      }
+    });
+    // Krone: Reif, fünf Zacken mit Kugeln, kleine Steine (groß genug, dass man sie im Raum erkennt)
+    const G = '#ffd968', H = '#fff8dc', S = '#c89a30', B = '#8fd0ff';
+    p.r(cx - 8, cy + 1, 17, 5, G); p.r(cx - 8, cy + 1, 17, 1, H); p.r(cx - 8, cy + 5, 17, 1, S);
+    [[-8, 6], [-4, 4], [0, 9], [4, 4], [8, 6]].forEach(([dx, h]) => { p.r(cx + dx - (h > 5 ? 1 : 0), cy + 1 - h, h > 5 ? 2 : 1, h, G); p.r(cx + dx - 1, cy - h, 2, 2, H); });
+    p.r(cx - 5, cy + 3, 2, 2, B); p.r(cx - 1, cy + 2, 2, 3, '#ff7f9e'); p.r(cx + 4, cy + 3, 2, 2, B);
+    // Glitzern (wandert mit dem Bild)
+    const pts = [[cx, cy - 7], [cx - 11, cy - 4], [cx + 12, cy + 3], [cx - 6, cy + 9], [cx + 7, cy - 9]];
+    const a = pts[f % pts.length], b = pts[(f + 2) % pts.length];
+    [a, b].forEach(([x, y]) => { p.px(x, y, '#ffffff'); p.px(x - 1, y, D); p.px(x + 1, y, D); p.px(x, y - 1, D); p.px(x, y + 1, D); });
+  },
   // Weihnachtsbaum am Eingang der Großen Halle (64×156): voll und hoch, nur Lichter – der Schmuck kommt Tag für Tag dazu
   schmuckbaum(p, f) {
     p.ell(32, 150, 30, 5, 'rgba(0,0,0,0.25)');

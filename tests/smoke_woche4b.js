@@ -219,6 +219,7 @@ const SHOTS = process.argv[2] || null;
   await reise('gemeinschaftsraum'); await drain();
   await tagEnde('haken_21');
   await expect('gesehen_haken_21', 'Haken 21 nicht als gesehen gemerkt');
+  await expect('q21_eiskrone', 'Haken 21: Eisblume mit Krone am Fenster fehlt');
   await shot('q21i_haken');
 
   await browser.close();
