@@ -775,6 +775,14 @@
    ],
    "flucht": false,
    "kulisse": "ruine"
+  },
+  "q22_schatten": {
+   "gegner": [
+    "frostschatten_stark",
+    "frostschatten"
+   ],
+   "flucht": false,
+   "kulisse": "ruine"
   }
  }
 }

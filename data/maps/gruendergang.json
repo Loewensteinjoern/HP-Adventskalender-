@@ -1,0 +1,885 @@
+{
+ "name": "Gang der Gründer",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.62,
+  "tint": "40,26,20",
+  "particles": "staub"
+ },
+ "tiles": [
+  "XXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXXpppppXXXXX",
+  "XXXXXXXpXXXXXXX",
+  "XXpppppppppppXX",
+  "XpppppppppppppX",
+  "XpppppppppppppX",
+  "XpppppppppppppX",
+  "XpppppppppppppX",
+  "XpppppppppppppX",
+  "XXpppppppppppXX",
+  "XXXXXXXpXXXXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXXXXpXXXXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXXXXpXXXXXXX",
+  "XXXpppppppppXXX",
+  "XXX____p____XXX",
+  "XXX____p____XXX",
+  "XXXpppppppppXXX",
+  "XXXXXXXpXXXXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXXXXpXXXXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXpppppppXXXX",
+  "XXXXXpppppXXXXX",
+  "XXXXXXXpXXXXXXX",
+  "XXXXXpppppXXXXX",
+  "XXXXXpppppXXXXX",
+  "XXXXXXpppXXXXXX",
+  "XXXXXXXeXXXXXXX"
+ ],
+ "objects": [
+  {
+   "type": "heiligtumstor",
+   "x": 6,
+   "y": 0,
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_siegel"
+     ],
+     "szene": "q22_tor"
+    },
+    {
+     "dialog": "q22_tor_still"
+    }
+   ]
+  },
+  {
+   "type": "gruendersiegel",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "!flag:q22_siegel"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_phoenix"
+     ],
+     "dialog": "q22_siegel_start",
+     "minigame": {
+      "type": "zahlenschloss",
+      "raetsel": "q22_siegel"
+     },
+     "win": {
+      "dialog": "q22_siegel_auf",
+      "set": [
+       "q22_siegel"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q22_siegel_zu"
+    }
+   ]
+  },
+  {
+   "type": "gruendersiegel_offen",
+   "v": "offen",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "flag:q22_siegel"
+   ]
+  },
+  {
+   "type": "phoenixtafel",
+   "x": 7,
+   "y": 7,
+   "if": [
+    "!flag:q22_tafel"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "!flag:q22_schatten_sieg"
+     ],
+     "dialog": "q22_tafel_bewacht"
+    },
+    {
+     "if": [
+      "quest:Q22"
+     ],
+     "dialog": "q22_tafel_fund",
+     "szene": "q22_sternwald_kommt"
+    },
+    {
+     "dialog": "q22_tafel_alt"
+    }
+   ]
+  },
+  {
+   "type": "phoenixtafel",
+   "v": "leer",
+   "x": 7,
+   "y": 7,
+   "if": [
+    "flag:q22_tafel"
+   ],
+   "talk": [
+    {
+     "dialog": "q22_tafel_leer"
+    }
+   ]
+  },
+  {
+   "type": "glutschale",
+   "v": "1",
+   "x": 3,
+   "y": 9,
+   "seq": "q22_phoenix",
+   "seqVal": 1,
+   "talk": [
+    {
+     "if": [
+      "flag:q22_phoenix"
+     ],
+     "seq": "q22_phoenix",
+     "val": 1
+    },
+    {
+     "if": [
+      "flag:q22_lehre_bereit"
+     ],
+     "seq": "q22_phoenix",
+     "val": 1
+    },
+    {
+     "dialog": "q22_schale_still"
+    }
+   ]
+  },
+  {
+   "type": "glutschale",
+   "v": "2",
+   "x": 5,
+   "y": 9,
+   "seq": "q22_phoenix",
+   "seqVal": 2,
+   "talk": [
+    {
+     "if": [
+      "flag:q22_phoenix"
+     ],
+     "seq": "q22_phoenix",
+     "val": 2
+    },
+    {
+     "if": [
+      "flag:q22_lehre_bereit"
+     ],
+     "seq": "q22_phoenix",
+     "val": 2
+    },
+    {
+     "dialog": "q22_schale_still"
+    }
+   ]
+  },
+  {
+   "type": "glutschale",
+   "v": "3",
+   "x": 7,
+   "y": 9,
+   "seq": "q22_phoenix",
+   "seqVal": 3,
+   "talk": [
+    {
+     "if": [
+      "flag:q22_phoenix"
+     ],
+     "seq": "q22_phoenix",
+     "val": 3
+    },
+    {
+     "if": [
+      "flag:q22_lehre_bereit"
+     ],
+     "seq": "q22_phoenix",
+     "val": 3
+    },
+    {
+     "dialog": "q22_schale_still"
+    }
+   ]
+  },
+  {
+   "type": "glutschale",
+   "v": "4",
+   "x": 9,
+   "y": 9,
+   "seq": "q22_phoenix",
+   "seqVal": 4,
+   "talk": [
+    {
+     "if": [
+      "flag:q22_phoenix"
+     ],
+     "seq": "q22_phoenix",
+     "val": 4
+    },
+    {
+     "if": [
+      "flag:q22_lehre_bereit"
+     ],
+     "seq": "q22_phoenix",
+     "val": 4
+    },
+    {
+     "dialog": "q22_schale_still"
+    }
+   ]
+  },
+  {
+   "type": "glutschale",
+   "v": "5",
+   "x": 11,
+   "y": 9,
+   "seq": "q22_phoenix",
+   "seqVal": 5,
+   "talk": [
+    {
+     "if": [
+      "flag:q22_phoenix"
+     ],
+     "seq": "q22_phoenix",
+     "val": 5
+    },
+    {
+     "if": [
+      "flag:q22_lehre_bereit"
+     ],
+     "seq": "q22_phoenix",
+     "val": 5
+    },
+    {
+     "dialog": "q22_schale_still"
+    }
+   ]
+  },
+  {
+   "type": "eiswind",
+   "x": 7,
+   "y": 13,
+   "if": [
+    "!flag:q22_z_custodia"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_offen"
+     ],
+     "zauber": "custodia",
+     "hinweis": "q22_h_custodia",
+     "dialog": "q22_z_custodia",
+     "set": [
+      "q22_z_custodia"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q22_h_custodia"
+    }
+   ]
+  },
+  {
+   "type": "fallgitter",
+   "x": 7,
+   "y": 16,
+   "if": [
+    "!flag:q22_z_advoco"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_offen"
+     ],
+     "zauber": "advoco",
+     "hinweis": "q22_h_advoco",
+     "dialog": "q22_z_advoco",
+     "set": [
+      "q22_z_advoco"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q22_h_advoco"
+    }
+   ]
+  },
+  {
+   "type": "felsblock",
+   "x": 7,
+   "y": 19,
+   "if": [
+    "!flag:q22_z_levitas"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_offen"
+     ],
+     "zauber": "levitas",
+     "hinweis": "q22_h_levitas",
+     "dialog": "q22_z_levitas",
+     "set": [
+      "q22_z_levitas"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q22_h_levitas"
+    }
+   ]
+  },
+  {
+   "type": "bruecke_kaputt",
+   "x": 7,
+   "y": 21,
+   "if": [
+    "!flag:q22_z_restauro"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_offen"
+     ],
+     "zauber": "restauro",
+     "hinweis": "q22_h_restauro",
+     "dialog": "q22_z_restauro",
+     "set": [
+      "q22_z_restauro"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q22_h_restauro"
+    }
+   ],
+   "v": "kaputt"
+  },
+  {
+   "type": "bruecke",
+   "x": 7,
+   "y": 21,
+   "if": [
+    "flag:q22_z_restauro"
+   ]
+  },
+  {
+   "type": "gittertor",
+   "x": 7,
+   "y": 24,
+   "if": [
+    "!flag:q22_z_clavis"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_offen"
+     ],
+     "zauber": "clavis",
+     "hinweis": "q22_h_clavis",
+     "dialog": "q22_z_clavis",
+     "set": [
+      "q22_z_clavis"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q22_h_clavis"
+    }
+   ]
+  },
+  {
+   "type": "eisklotz",
+   "x": 7,
+   "y": 27,
+   "if": [
+    "!flag:q22_z_flammula"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_offen"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q22_h_flammula",
+     "dialog": "q22_z_flammula",
+     "set": [
+      "q22_z_flammula"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q22_h_flammula"
+    }
+   ]
+  },
+  {
+   "type": "finsternis",
+   "x": 7,
+   "y": 31,
+   "if": [
+    "!flag:q22_z_luxa"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_offen"
+     ],
+     "zauber": "luxa",
+     "hinweis": "q22_h_luxa",
+     "dialog": "q22_z_luxa",
+     "set": [
+      "q22_z_luxa"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q22_h_luxa"
+    }
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 5,
+   "y": 31,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 5,
+   "y": 31,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 9,
+   "y": 31,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 9,
+   "y": 31,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 5,
+   "y": 27,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 5,
+   "y": 27,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 9,
+   "y": 27,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 9,
+   "y": 27,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 5,
+   "y": 24,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 5,
+   "y": 24,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 9,
+   "y": 24,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 9,
+   "y": 24,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 5,
+   "y": 19,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 5,
+   "y": 19,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 9,
+   "y": 19,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 9,
+   "y": 19,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 5,
+   "y": 16,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 5,
+   "y": 16,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 9,
+   "y": 16,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 9,
+   "y": 16,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 5,
+   "y": 13,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 5,
+   "y": 13,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 9,
+   "y": 13,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 9,
+   "y": 13,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 3,
+   "y": 5,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 3,
+   "y": 5,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 11,
+   "y": 5,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 11,
+   "y": 5,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 5,
+   "y": 1,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 5,
+   "y": 1,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 9,
+   "y": 1,
+   "if": [
+    "flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "gruenderfackel_aus",
+   "v": "aus",
+   "x": 9,
+   "y": 1,
+   "if": [
+    "!flag:q22_z_luxa"
+   ]
+  },
+  {
+   "type": "statue",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "statue",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "statue",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "statue",
+   "x": 13,
+   "y": 11
+  }
+ ],
+ "npcs": [
+  {
+   "char": "frostschatten_stark",
+   "x": 4,
+   "y": 8,
+   "dir": "right",
+   "verfolgt": true,
+   "if": [
+    "quest:Q22",
+    "!flag:q22_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q22_schatten",
+    "win": {
+     "dialog": "q22_schatten_sieg",
+     "set": [
+      "q22_schatten_sieg"
+     ]
+    },
+    "warnung": "q22_schatten_warnung",
+    "warnFlag": "q22_schatten_gesehen"
+   }
+  },
+  {
+   "char": "frostschatten",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "verfolgt": true,
+   "if": [
+    "quest:Q22",
+    "!flag:q22_schatten_sieg"
+   ],
+   "kampf": {
+    "gruppe": "q22_schatten",
+    "win": {
+     "dialog": "q22_schatten_sieg",
+     "set": [
+      "q22_schatten_sieg"
+     ]
+    },
+    "warnung": "q22_schatten_warnung",
+    "warnFlag": "q22_schatten_gesehen"
+   }
+  },
+  {
+   "char": "sternwald",
+   "x": 8,
+   "y": 8,
+   "dir": "down",
+   "turn": true,
+   "if": [
+    "flag:q22_tafel",
+    "!flag:q22_heim"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q22_phoenix",
+      "!flag:q22_lehre_bereit"
+     ],
+     "dialog": "q22_lehre",
+     "set": [
+      "q22_lehre_bereit"
+     ],
+     "demo": "q22_phoenix"
+    },
+    {
+     "if": [
+      "!flag:q22_phoenix"
+     ],
+     "dialog": "q22_lehre_nochmal",
+     "demo": "q22_phoenix"
+    },
+    {
+     "if": [
+      "!flag:q22_siegel"
+     ],
+     "dialog": "q22_sw_siegel"
+    },
+    {
+     "dialog": "q22_sw_tor"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_gruendergang",
+   "x": 11,
+   "y": 20,
+   "if": [
+    "day>=22"
+   ],
+   "found": {
+    "dialog": "glut_gruendergang",
+    "sound": "fund",
+    "glut": "gruendergang"
+   }
+  },
+  {
+   "id": "geheim_gruendergang",
+   "x": 2,
+   "y": 10,
+   "found": {
+    "dialog": "geheim_gruendergang",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 7,
+   "y": 35,
+   "to": "phoenixstiege",
+   "tx": 4,
+   "ty": 10,
+   "dir": "down"
+  }
+ ]
+}

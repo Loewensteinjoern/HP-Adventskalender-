@@ -900,5 +900,61 @@
    }
   ],
   "haken": "haken_21"
+ },
+ "Q22": {
+  "day": 22,
+  "title": "Der letzte Geheimgang",
+  "steps": [
+   {
+    "flag": "q22_halle",
+    "text": "Direktorin Sternwald wartet in der Großen Halle."
+   },
+   {
+    "flag": "q22_gabel",
+    "text": "Irgendwo unter der Großen Halle liegt der Weg zum Heiligtum. Lass Diego schnüffeln."
+   },
+   {
+    "flags": [
+     "q22_st_fuchs",
+     "q22_st_vogel",
+     "q22_st_hirsch",
+     "q22_st_baer"
+    ],
+    "text": "Diegos Pfotenspuren führen zu den vier Statuen der Gründer. Was hüten sie?"
+   },
+   {
+    "flag": "q22_offen",
+    "text": "Vier Runensteine und ein Vers der Gründer. Wo geht der Weg nach unten?"
+   },
+   {
+    "flags": [
+     "q22_z_luxa",
+     "q22_z_flammula",
+     "q22_z_clavis",
+     "q22_z_restauro",
+     "q22_z_levitas",
+     "q22_z_advoco",
+     "q22_z_custodia"
+    ],
+    "text": "Der Gang der Gründer ist siebenfach versperrt. Alle Zauber lassen ein."
+   },
+   {
+    "flag": "q22_tafel",
+    "text": "In der Kammer der Hüterinnen liegt eine Steintafel – und Raureifs Schatten sind schon da."
+   },
+   {
+    "flag": "q22_phoenix",
+    "text": "Sternwald lehrt dich Phoenix Hiemis. Hör den Glutschalen zu und spiel nach."
+   },
+   {
+    "flag": "q22_siegel",
+    "text": "Das Siegel der Gründer hat sechs Ringe. Jeder will eine Zahl."
+   },
+   {
+    "flag": "q22_heim",
+    "text": "Hinter dem Siegel endet der Gang an einem großen Tor."
+   }
+  ],
+  "haken": "haken_22"
  }
 }

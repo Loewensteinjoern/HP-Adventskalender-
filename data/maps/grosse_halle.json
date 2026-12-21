@@ -1431,6 +1431,58 @@
     "flag:n11_auftrag",
     "!flag:n11_zimt"
    ]
+  },
+  {
+   "type": "phoenixplatte",
+   "v": "schlicht",
+   "x": 10,
+   "y": 10,
+   "if": [
+    "day<22"
+   ],
+   "talk": [
+    {
+     "dialog": "q22_platte_alt"
+    }
+   ]
+  },
+  {
+   "type": "phoenixplatte",
+   "x": 10,
+   "y": 10,
+   "if": [
+    "day>=22",
+    "!flag:q22_offen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_vers"
+     ],
+     "dialog": "q22_platte_runen",
+     "szene": "q22_platte_auf"
+    },
+    {
+     "if": [
+      "quest:Q22",
+      "flag:q22_gabel"
+     ],
+     "dialog": "q22_platte_ahnung"
+    },
+    {
+     "dialog": "q22_platte_alt"
+    }
+   ]
+  },
+  {
+   "type": "phoenixplatte_offen",
+   "v": "offen",
+   "x": 10,
+   "y": 10,
+   "if": [
+    "flag:q22_offen"
+   ]
   }
  ],
  "npcs": [
@@ -1701,6 +1753,37 @@
      }
     }
    ]
+  },
+  {
+   "char": "sternwald",
+   "x": 12,
+   "y": 5,
+   "dir": "down",
+   "turn": true,
+   "if": [
+    "quest:Q22",
+    "!flag:q22_offen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q22_halle"
+     ],
+     "dialog": "q22_sternwald_a",
+     "set": [
+      "q22_halle"
+     ]
+    },
+    {
+     "if": [
+      "!flag:q22_vers"
+     ],
+     "dialog": "q22_sternwald_tipp"
+    },
+    {
+     "dialog": "q22_sternwald_vers"
+    }
+   ]
   }
  ],
  "doors": [
@@ -1727,6 +1810,15 @@
    "tx": 7,
    "ty": 4,
    "dir": "up",
+   "geheim": true
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "to": "phoenixstiege",
+   "tx": 4,
+   "ty": 1,
+   "dir": "down",
    "geheim": true
   }
  ],
@@ -1819,6 +1911,99 @@
      "n11_zimt"
     ],
     "sound": "fund"
+   }
+  },
+  {
+   "id": "q22_spur",
+   "x": 11,
+   "y": 8,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q22",
+    "flag:q22_halle",
+    "!flag:q22_gabel"
+   ],
+   "found": {
+    "dialog": "q22_spur_fund",
+    "szene": "q22_pfoten",
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q22_statue_fuchs",
+   "x": 1,
+   "y": 6,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q22",
+    "flag:q22_gabel",
+    "!flag:q22_st_fuchs"
+   ],
+   "found": {
+    "dialog": "q22_statue_fuchs",
+    "set": [
+     "q22_st_fuchs"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q22_statue_vogel",
+   "x": 22,
+   "y": 6,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q22",
+    "flag:q22_gabel",
+    "!flag:q22_st_vogel"
+   ],
+   "found": {
+    "dialog": "q22_statue_vogel",
+    "set": [
+     "q22_st_vogel"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q22_statue_hirsch",
+   "x": 22,
+   "y": 10,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q22",
+    "flag:q22_gabel",
+    "!flag:q22_st_hirsch"
+   ],
+   "found": {
+    "dialog": "q22_statue_hirsch",
+    "set": [
+     "q22_st_hirsch"
+    ],
+    "sound": "spur"
+   }
+  },
+  {
+   "id": "q22_statue_baer",
+   "x": 1,
+   "y": 10,
+   "count": false,
+   "offen": true,
+   "if": [
+    "quest:Q22",
+    "flag:q22_gabel",
+    "!flag:q22_st_baer"
+   ],
+   "found": {
+    "dialog": "q22_statue_baer",
+    "set": [
+     "q22_st_baer"
+    ],
+    "sound": "spur"
    }
   }
  ]

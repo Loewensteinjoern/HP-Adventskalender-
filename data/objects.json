@@ -1585,5 +1585,175 @@
    "r": 64,
    "col": "255,225,140"
   }
+ },
+ "phoenixplatte": {
+  "paint": "phoenixplatte",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true,
+  "frames": 2,
+  "fps": 2
+ },
+ "phoenixplatte_offen": {
+  "paint": "phoenixplatte",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": false,
+  "frames": 2,
+  "fps": 3,
+  "light": {
+   "x": 16,
+   "y": 26,
+   "r": 50,
+   "col": "255,190,90",
+   "flicker": true
+  }
+ },
+ "gittertor": {
+  "paint": "gittertor",
+  "w": 1,
+  "h": 1,
+  "up": 24,
+  "solid": true
+ },
+ "bruecke_kaputt": {
+  "paint": "bruecke",
+  "w": 1,
+  "h": 2,
+  "up": 0,
+  "solid": true
+ },
+ "bruecke": {
+  "paint": "bruecke",
+  "w": 1,
+  "h": 2,
+  "up": 0,
+  "solid": false,
+  "decal": true
+ },
+ "felsblock": {
+  "paint": "felsblock",
+  "w": 1,
+  "h": 1,
+  "up": 20,
+  "solid": true
+ },
+ "fallgitter": {
+  "paint": "fallgitter",
+  "w": 1,
+  "h": 1,
+  "up": 28,
+  "solid": true
+ },
+ "eiswind": {
+  "paint": "eiswind",
+  "w": 1,
+  "h": 1,
+  "up": 32,
+  "solid": true,
+  "frames": 4,
+  "fps": 8,
+  "light": {
+   "x": 16,
+   "y": 20,
+   "r": 40,
+   "col": "170,210,255"
+  }
+ },
+ "phoenixtafel": {
+  "paint": "phoenixtafel",
+  "w": 1,
+  "h": 1,
+  "up": 30,
+  "solid": true,
+  "frames": 2,
+  "fps": 2,
+  "light": {
+   "x": 16,
+   "y": 4,
+   "r": 56,
+   "col": "255,210,120"
+  },
+  "lightV": {
+   "leer": {
+    "x": 16,
+    "y": 20,
+    "r": 1,
+    "col": "0,0,0"
+   }
+  }
+ },
+ "glutschale": {
+  "paint": "glutschale",
+  "w": 1,
+  "h": 1,
+  "up": 20,
+  "solid": true,
+  "frames": 2,
+  "fps": 5,
+  "light": {
+   "x": 16,
+   "y": -2,
+   "r": 52,
+   "col": "255,170,70",
+   "flicker": true
+  }
+ },
+ "gruendersiegel": {
+  "paint": "gruendersiegel",
+  "w": 1,
+  "h": 1,
+  "up": 16,
+  "solid": true,
+  "frames": 3,
+  "fps": 2
+ },
+ "gruendersiegel_offen": {
+  "paint": "gruendersiegel",
+  "w": 1,
+  "h": 1,
+  "up": 16,
+  "solid": false
+ },
+ "heiligtumstor": {
+  "paint": "heiligtumstor",
+  "w": 3,
+  "h": 2,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "light": {
+   "x": 48,
+   "y": 40,
+   "r": 60,
+   "col": "200,220,255"
+  }
+ },
+ "gruenderfackel": {
+  "paint": "gruenderfackel",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "frames": 2,
+  "fps": 6,
+  "light": {
+   "x": 16,
+   "y": 10,
+   "r": 80,
+   "col": "255,180,90",
+   "flicker": true
+  }
+ },
+ "gruenderfackel_aus": {
+  "paint": "gruenderfackel",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true,
+  "wall": true
  }
 }

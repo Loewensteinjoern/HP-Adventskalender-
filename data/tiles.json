@@ -1,156 +1,160 @@
 {
-  "T": {
-    "paint": "decke",
-    "solid": true
-  },
-  "W": {
-    "paint": "wand_putz",
-    "solid": true
-  },
-  ".": {
-    "paint": "dielen"
-  },
-  "g": {
-    "paint": "galerie"
-  },
-  "F": {
-    "paint": "galerie_front",
-    "solid": true
-  },
-  "f": {
-    "paint": "galerie_seite",
-    "solid": true
-  },
-  "s": {
-    "paint": "treppe"
-  },
-  "D": {
-    "paint": "wand_putz"
-  },
-  "X": {
-    "paint": "wand_stein",
-    "solid": true
-  },
-  "p": {
-    "paint": "steinboden"
-  },
-  "d": {
-    "paint": "ausgang_unten"
-  },
-  "M": {
-    "paint": "marmor"
-  },
-  "K": {
-    "paint": "wand_schloss",
-    "solid": true
-  },
-  "R": {
-    "paint": "laeufer"
-  },
-  "O": {
-    "paint": "torbogen"
-  },
-  "<": {
-    "paint": "ausgang_links"
-  },
-  ">": {
-    "paint": "ausgang_rechts"
-  },
-  "y": {
-    "paint": "treppe_runter"
-  },
-  "n": {
-    "paint": "schnee"
-  },
-  "w": {
-    "paint": "weg_schnee"
-  },
-  "Y": {
-    "paint": "aussenmauer",
-    "solid": true
-  },
-  "z": {
-    "paint": "stroh"
-  },
-  "h": {
-    "paint": "geheimgang"
-  },
-  "b": {
-    "paint": "gelaender",
-    "solid": true
-  },
-  "e": {
-    "paint": "steinstufe"
-  },
-  "k": {
-    "paint": "saeule_rund",
-    "solid": true
-  },
-  "A": {
-    "paint": "arkade",
-    "solid": true
-  },
-  "E": {
-    "paint": "schneestufe"
-  },
-  "N": {
-    "paint": "tiefschnee",
-    "kampf": true
-  },
-  "I": {
-    "paint": "eis"
-  },
-  "V": {
-    "paint": "tannenwald",
-    "solid": true
-  },
-  "U": {
-    "paint": "unterholz",
-    "kampf": true
-  },
-  "j": {
-    "paint": "waldweg"
-  },
-  "Z": {
-    "paint": "sterndach",
-    "solid": true
-  },
-  "q": {
-    "paint": "holzstiege"
-  },
-  "Q": {
-    "paint": "sternboden"
-  },
-  "L": {
-    "paint": "zinne",
-    "solid": true
-  },
-  "G": {
-    "paint": "wand_schloss"
-  },
-  "H": {
-    "paint": "wand_stein"
-  },
-  "J": {
-    "paint": "aussenmauer"
-  },
-  "u": {
-    "paint": "dach",
-    "solid": true
-  },
-  "c": {
-    "paint": "fachwerk",
-    "solid": true
-  },
-  "o": {
-    "paint": "haustuer"
-  },
-  "B": {
-    "paint": "eiswand",
-    "solid": true
-  },
-  "a": {
-    "paint": "haustuer",
-    "solid": true
-  }
+ "T": {
+  "paint": "decke",
+  "solid": true
+ },
+ "W": {
+  "paint": "wand_putz",
+  "solid": true
+ },
+ ".": {
+  "paint": "dielen"
+ },
+ "g": {
+  "paint": "galerie"
+ },
+ "F": {
+  "paint": "galerie_front",
+  "solid": true
+ },
+ "f": {
+  "paint": "galerie_seite",
+  "solid": true
+ },
+ "s": {
+  "paint": "treppe"
+ },
+ "D": {
+  "paint": "wand_putz"
+ },
+ "X": {
+  "paint": "wand_stein",
+  "solid": true
+ },
+ "p": {
+  "paint": "steinboden"
+ },
+ "d": {
+  "paint": "ausgang_unten"
+ },
+ "M": {
+  "paint": "marmor"
+ },
+ "K": {
+  "paint": "wand_schloss",
+  "solid": true
+ },
+ "R": {
+  "paint": "laeufer"
+ },
+ "O": {
+  "paint": "torbogen"
+ },
+ "<": {
+  "paint": "ausgang_links"
+ },
+ ">": {
+  "paint": "ausgang_rechts"
+ },
+ "y": {
+  "paint": "treppe_runter"
+ },
+ "n": {
+  "paint": "schnee"
+ },
+ "w": {
+  "paint": "weg_schnee"
+ },
+ "Y": {
+  "paint": "aussenmauer",
+  "solid": true
+ },
+ "z": {
+  "paint": "stroh"
+ },
+ "h": {
+  "paint": "geheimgang"
+ },
+ "b": {
+  "paint": "gelaender",
+  "solid": true
+ },
+ "e": {
+  "paint": "steinstufe"
+ },
+ "k": {
+  "paint": "saeule_rund",
+  "solid": true
+ },
+ "A": {
+  "paint": "arkade",
+  "solid": true
+ },
+ "E": {
+  "paint": "schneestufe"
+ },
+ "N": {
+  "paint": "tiefschnee",
+  "kampf": true
+ },
+ "I": {
+  "paint": "eis"
+ },
+ "V": {
+  "paint": "tannenwald",
+  "solid": true
+ },
+ "U": {
+  "paint": "unterholz",
+  "kampf": true
+ },
+ "j": {
+  "paint": "waldweg"
+ },
+ "Z": {
+  "paint": "sterndach",
+  "solid": true
+ },
+ "q": {
+  "paint": "holzstiege"
+ },
+ "Q": {
+  "paint": "sternboden"
+ },
+ "L": {
+  "paint": "zinne",
+  "solid": true
+ },
+ "G": {
+  "paint": "wand_schloss"
+ },
+ "H": {
+  "paint": "wand_stein"
+ },
+ "J": {
+  "paint": "aussenmauer"
+ },
+ "u": {
+  "paint": "dach",
+  "solid": true
+ },
+ "c": {
+  "paint": "fachwerk",
+  "solid": true
+ },
+ "o": {
+  "paint": "haustuer"
+ },
+ "B": {
+  "paint": "eiswand",
+  "solid": true
+ },
+ "a": {
+  "paint": "haustuer",
+  "solid": true
+ },
+ "_": {
+  "paint": "abgrund",
+  "solid": true
+ }
 }

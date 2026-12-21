@@ -1,0 +1,82 @@
+{
+ "name": "Phönixstiege",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.5,
+  "tint": "60,36,20",
+  "particles": "staub"
+ },
+ "tiles": [
+  "XXXXeXXXX",
+  "XXXeeeXXX",
+  "XXeeeeeXX",
+  "XXeeXeeXX",
+  "XeeXXXeeX",
+  "XeeXXXeeX",
+  "XeeXXXeeX",
+  "XXeeXeeXX",
+  "XXeeeeeXX",
+  "XXXeeeXXX",
+  "XXXeeeXXX",
+  "XXXXeXXXX"
+ ],
+ "objects": [
+  {
+   "type": "wandkerze",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "wandkerze",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "gruenderfackel",
+   "x": 4,
+   "y": 7
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_phoenixstiege",
+   "x": 1,
+   "y": 5,
+   "if": [
+    "day>=22"
+   ],
+   "found": {
+    "dialog": "glut_phoenixstiege",
+    "sound": "fund",
+    "glut": "phoenixstiege"
+   }
+  },
+  {
+   "id": "geheim_phoenixstiege",
+   "x": 7,
+   "y": 6,
+   "found": {
+    "dialog": "geheim_phoenixstiege",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 0,
+   "to": "grosse_halle",
+   "tx": 10,
+   "ty": 11,
+   "dir": "up"
+  },
+  {
+   "x": 4,
+   "y": 11,
+   "to": "gruendergang",
+   "tx": 7,
+   "ty": 34,
+   "dir": "down"
+  }
+ ]
+}

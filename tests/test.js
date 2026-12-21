@@ -644,10 +644,66 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   const wand = D.maps.thronsaal.objects.filter(o => o.type === 'eisbild' && o.v === 'leer');
   ok(wand.length === 4 && wand.every(o => o.talk[0].minigame.type === 'erinnerung' && Q.steps[1].flags.every(f => o.talk[0].if.indexOf('flag:' + f) >= 0)), 'Q21: Rätsel an der Wand erst mit allen acht Splittern');
   ok(D.szenen.q21_wand_szene.some(s => s.aktion && s.aktion.set.indexOf('q21_bilder') >= 0) && D.szenen.q21_heimflug.some(s => s.aktion && s.aktion.set.indexOf('q21_heim') >= 0), 'Q21: Wand und Heimflug setzen ihre Schritte');
-  ok(D.welt.naechte[0].szene === 'nacht_q21' && D.szenen.haken_21 && D.welt.rueckblicke.haken_21 && Q.haken === 'haken_21' && /Ewig sollte Winter sein/.test(D.lied.zeilen[20]), 'Q21: Nachtszene vorn, Haken mit Rückblick, Liedzeile 21');
+  ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q21') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q20') && D.szenen.haken_21 && D.welt.rueckblicke.haken_21 && Q.haken === 'haken_21' && /Ewig sollte Winter sein/.test(D.lied.zeilen[20]), 'Q21: Nachtszene vorn, Haken mit Rückblick, Liedzeile 21');
   { const hk = D.szenen.haken_21, iS = hk.findIndex(x => x.aktion && x.aktion.set && x.aktion.set.indexOf('q21_eiskrone') >= 0), iK = hk.findIndex(x => x.kamera && x.kamera[0] === 7 && x.kamera[1] === 2);
     const ek = D.maps.gemeinschaftsraum.objects.find(o => o.type === 'eiskrone');
     ok(iK >= 0 && iS > iK && ek && ek.x === 6 && ek.y === 1 && ek.if.indexOf('flag:q21_eiskrone') >= 0 && D.objects.eiskrone, 'Haken 21: Kamera zum Fenster, Eisblume mit Krone erscheint dort sichtbar (und bleibt)'); }
+}
+
+// --- Q22 Der letzte Geheimgang ---
+{ const Q = D.quests.Q22, G = D.maps.gruendergang, H = D.maps.grosse_halle;
+  // Siegel der Gründer: jede Lösung unabhängig nachgerechnet
+  const P = D.puzzles.q22_siegel, c = P.schloesser.map(x => x.code);
+  const binom = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+  let teiler = 0; for (let i = 1; i <= 360; i++) if (360 % i === 0) teiler++;
+  let xs = []; for (let x = 0; x < 100; x++) if (Math.pow(4, x) * 8 === Math.pow(2, x + 21)) xs.push(x);
+  let hmax = -Infinity; for (let t = 0; t <= 12; t += 0.001) hmax = Math.max(hmax, -t * t + 12 * t);
+  let fl = 0; const N = 4000; for (let i = 0; i < N; i++) { const x = (i + 0.5) * 4 / N; fl += 3 * x * x * 4 / N; }
+  let n = 0, hell = 1; while (hell >= 0.5) { hell *= 0.9; n++; }
+  const soll = [binom(7, 3), teiler, xs.length === 1 ? xs[0] : NaN, Math.round(hmax), Math.round(fl), n];
+  ok(soll.join() === '35,24,18,36,64,7', 'Q22 Siegel: eigene Rechnung ' + soll.join());
+  ok(c.join() === soll.join(), 'Q22 Siegel: alle sechs Codes stimmen mit der eigenen Rechnung überein');
+  ok(Math.abs(hmax - 36) < 1e-6 && Math.abs(fl - 64) < 0.01 && Math.pow(0.9, 6) >= 0.5 && Math.pow(0.9, 7) < 0.5, 'Q22 Siegel: Maximum, Integral und Halbierung genau');
+  ok(P.type === 'zahlenschloss' && P.schloesser.length >= 6 && P.schloesser.every(x => x.tipp && x.text && x.code >= 0 && x.code < 100) && new Set(c).size === c.length, 'Q22 Siegel: sechs Aufgaben, je mit Tipp, Codes zweistellig und verschieden');
+  // Spurensuche in der Großen Halle: Spur, Gabelung zu vier Statuen (keine Finten), Vers, Platte braucht die Runen
+  const st = H.secrets.filter(s => /^q22_statue_/.test(s.id));
+  ok(st.length === 4 && st.every(s => s.offen && s.count === false && s.if.indexOf('flag:q22_gabel') >= 0 && H.objects.some(o => o.type === 'statue' && o.x === s.x && o.y === s.y)), 'Q22: vier funkelnde Fundstellen an den vier Statuen, erst nach Diegos Spur');
+  ok(Q.steps[2].flags.length === 4 && Q.steps[2].flags.every(f => st.some(s => s.found.set.indexOf(f) >= 0)), 'Q22: jede Statue setzt einen Quest-Schritt');
+  ok(st.every(s => /„(I|II|III|IV)\. /.test(D.dialogs[s.found.dialog].map(l => l[1]).join(' '))), 'Q22: jede Statue gibt eine nummerierte Verszeile');
+  const vers = D.dialogs.q22_vers_a.map(l => l[1]).join(' '), jFrage = D.dialogs.q22_vers_a.filter(l => l[0] === 'joern').pop();
+  ok(/Flamme nie verweht/.test(vers) && /\?$/.test(jFrage[1]), 'Q22: Vers deutet auf die Kerze, Jörn stellt nur eine Frage');
+  const platte = H.objects.find(o => o.type === 'phoenixplatte' && !o.v), tuer = H.doors.find(d => d.to === 'phoenixstiege');
+  ok(platte && tuer && platte.x === tuer.x && platte.y === tuer.y && tuer.geheim && platte.talk[0].if.indexOf('flag:q22_vers') >= 0 && D.szenen[platte.talk[0].szene].some(x => x.aktion && x.aktion.set.indexOf('q22_offen') >= 0), 'Q22: Platte über der Treppe öffnet sich erst mit dem Vers (Runensteine)');
+  ok(H.objects.some(o => o.type === 'kerzen_schwebend' && o.y === tuer.y && tuer.x >= o.x && tuer.x < o.x + 2 && (o.if || []).every(f => !/kerze6/.test(f) || /^!/.test(f))), 'Q22: Die Platte liegt unter der Kerze, die nie ausgeht');
+  // Kein Tag davor verändert: vor Tag 22 ist die Treppe zu (schlichte Platte)
+  const vor = { flags: {}, day: 21, done: [], followers: [], glut: 0, map: 'grosse_halle' };
+  ok(C.blockedAt(H, tuer.x, tuer.y, vor) && C.blockedAt(H, tuer.x, tuer.y, Object.assign({}, vor, { day: 22 })) && !C.blockedAt(H, tuer.x, tuer.y, Object.assign({}, vor, { day: 22, flags: { q22_offen: true } })), 'Q22: Treppe vor dem Öffnen immer versperrt, danach frei');
+  // Sieben Sperren im Gang, jede mit einem anderen Zauber, alle schon bekannt; ohne den Zauber kein Durchkommen
+  const sp = G.objects.filter(o => o.talk && o.talk.some(t => t.zauber));
+  const zs = sp.map(o => o.talk.find(t => t.zauber).zauber);
+  ok(zs.length === 7 && new Set(zs).size === 7 && Object.keys(D.zauber).filter(z => z !== 'phoenix').every(z => zs.indexOf(z) >= 0) && zs.every(z => D.zauber[z].tag < 22), 'Q22: sieben Sperren, jeder bekannte Zauber genau einmal');
+  ok(Q.steps[4].flags.length === 7 && sp.every(o => o.talk[0].hinweis && D.dialogs[o.talk[0].hinweis] && !new RegExp(D.zauber[o.talk[0].zauber].name, 'i').test(D.dialogs[o.talk[0].hinweis].map(l => l[1]).join(' '))), 'Q22: jede Sperre beschreibt nur, der Spruch wird nicht verraten');
+  const alle = {}; ['q22_offen'].concat(Q.steps[4].flags).forEach(f => { alle[f] = true; });
+  const cx = f => ({ flags: f, day: 22, done: ['Q21'], followers: [], glut: 0, map: 'gruendergang' });
+  const start = { x: 7, y: 34 }, kammer = { x: 7, y: 11 };
+  ok(C.findPath(G, start, kammer, cx(alle), 200), 'Q22: mit allen sieben Zaubern führt der Gang bis in die Kammer');
+  ok(Q.steps[4].flags.every(f => { const o = Object.assign({}, alle); delete o[f]; return !C.findPath(G, start, kammer, cx(o), 200); }), 'Q22: fehlt ein einziger Zauber, ist der Gang versperrt');
+  // Bewachte Tafel: zwei Frostschatten, Schwäche Luxa (schon bekannt)
+  const taf = G.objects.find(o => o.type === 'phoenixtafel' && !o.v);
+  ok(taf.talk[0].if.indexOf('!flag:q22_schatten_sieg') >= 0 && G.npcs.filter(x => x.kampf && x.kampf.gruppe === 'q22_schatten').length >= 2 && D.kampf.gruppen.q22_schatten.gegner.every(g => D.kampf.gegner[g].schwaeche === 'luxa'), 'Q22: die Tafel wird von Frostschatten bewacht (Schwäche Luxa)');
+  // Phoenix Hiemis: fünf Glutschalen, Durchgänge 4/5/6/8, Sieg lehrt den Zauber
+  const PH = D.puzzles.q22_phoenix, L = PH.runden.map(r => r.length);
+  ok(PH.notes.length === 5 && L.join() === '4,5,6,8' && PH.runden.every(r => r.every(v => v >= 1 && v <= 5)) && PH.runden.some(r => new Set(r).size < r.length), 'Q22 Phönixfeuer: fünf Schalen, Durchgänge 4/5/6/8, Töne wiederholen sich');
+  ok(G.objects.filter(o => o.seq === 'q22_phoenix').map(o => o.seqVal).sort().join() === '1,2,3,4,5' && PH.win.set.indexOf('zauber_phoenix') >= 0 && D.zauber.phoenix.tag === 22, 'Q22 Phönixfeuer: alle Schalen in der Kammer, Sieg lehrt Phoenix Hiemis');
+  const sw = G.npcs.find(x => x.char === 'sternwald');
+  ok(sw.talk[0].demo === 'q22_phoenix' && sw.talk[0].set.indexOf('q22_lehre_bereit') >= 0, 'Q22: Sternwald spielt vor, bevor die Schalen antworten');
+  // Siegel erst nach dem Zauber, Tor schickt heim, Nacht und Haken
+  const sg = G.objects.find(o => o.type === 'gruendersiegel');
+  ok(sg.talk[0].if.indexOf('flag:q22_phoenix') >= 0 && sg.talk[0].minigame.raetsel === 'q22_siegel', 'Q22: Siegel erst nach Phoenix Hiemis');
+  ok(D.szenen.q22_tor.some(x => x.aktion && x.aktion.set.indexOf('q22_heim') >= 0) && D.szenen.q22_tor.some(x => x.gehe && x.gehe.map === 'gemeinschaftsraum'), 'Q22: Am Tor geht es heim');
+  ok(D.welt.naechte[0].szene === 'nacht_q22' && D.szenen.haken_22 && D.welt.rueckblicke.haken_22 && Q.haken === 'haken_22' && /alle Zauber lassen ein/.test(D.lied.zeilen[21]), 'Q22: Nachtszene vorn, Haken mit Rückblick, Liedzeile 22');
+  ok(C.naechsterRaum('gruendergang', 'gemeinschaftsraum') && !C.naechsterRaum('gemeinschaftsraum', 'gruendergang'), 'Q22: aus dem Gang findet man heim, ein Lotse nimmt die geheime Treppe nie');
+  ['phoenixstiege', 'gruendergang'].forEach(m => ok(D.maps[m].secrets.filter(s => s.count !== false).length >= 2 && D.maps[m].secrets.some(s => s.found.glut), 'Q22: ' + m + ' hat Glutsplitter und Geheimnis'));
 }
 
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));

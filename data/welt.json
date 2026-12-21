@@ -1,5 +1,5 @@
 {
- "version": "0.25 · Woche 3 (Tag 21)",
+ "version": "0.26 · Woche 4 (Tag 22)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -335,6 +335,25 @@
     "flag:q21_s_thron",
     "!flag:q21_alle_da"
    ]
+  },
+  {
+   "szene": "q22_vers_szene",
+   "if": [
+    "quest:Q22",
+    "flag:q22_st_fuchs",
+    "flag:q22_st_vogel",
+    "flag:q22_st_hirsch",
+    "flag:q22_st_baer",
+    "!flag:q22_vers"
+   ]
+  },
+  {
+   "szene": "q22_gang",
+   "if": [
+    "map:gruendergang",
+    "quest:Q22",
+    "!flag:q22_gang_gesehen"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -361,7 +380,8 @@
   "haken_18": "Türchen 18 · Der gefrorene Tee",
   "haken_19": "Türchen 19 · Der Funke fliegt nach Norden",
   "haken_20": "Türchen 20 · Frag die Wände",
-  "haken_21": "Türchen 21 · Nicht vergessen"
+  "haken_21": "Türchen 21 · Nicht vergessen",
+  "haken_22": "Türchen 22 · Vollkommen still"
  },
  "lotsen": [
   {
@@ -420,6 +440,13 @@
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q22",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q22_heim"
+   ]
+  },
   {
    "szene": "nacht_q21",
    "if": [

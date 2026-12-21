@@ -284,6 +284,18 @@
    "x": 256,
    "y": 58,
    "kurz": "Thronsaal"
+  },
+  "phoenixstiege": {
+   "x": 212,
+   "y": 100,
+   "kurz": "Phönixstiege",
+   "icon": "kamin"
+  },
+  "gruendergang": {
+   "x": 222,
+   "y": 98,
+   "kurz": "Gang der Gründer",
+   "icon": "halle"
   }
  }
 }

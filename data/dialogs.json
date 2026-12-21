@@ -10217,5 +10217,645 @@
    "",
    "Nur eine frische Eisblume auf der Scheibe. Und in ihrer Mitte: eine winzige Krone."
   ]
+ ],
+ "morgen_22_a": [
+  [
+   "",
+   "{tag}. Dezember. Die längste Nacht ist vorbei – aber richtig hell wird es trotzdem nicht. An den Fenstern wachsen Eisblumen, schneller, als man zusehen kann."
+  ],
+  [
+   "joern",
+   "Guten Morgen, ihr zwei. Seht mal: Ich stehe wieder, ganz ohne Wackeln."
+  ],
+  [
+   "charly",
+   "Du bist ja schon angezogen!"
+  ],
+  [
+   "joern",
+   "Heute gehe ich überall mit. Keine Widerrede."
+  ]
+ ],
+ "morgen_22_b": [
+  [
+   "",
+   "Pimpernell schlüpft durch den Fensterspalt, Schnee auf den Federn, und lässt einen Zettel in Sternwalds geschwungener Schrift fallen."
+  ],
+  [
+   "",
+   "„Kommt in die Große Halle. Bringt Diego mit. Heute suchen wir einen Weg, den seit den Gründern niemand mehr gegangen ist. – A. S.“"
+  ]
+ ],
+ "morgen_22_c": [
+  [
+   "diego",
+   "*wedelt so heftig, dass sein ganzes Hinterteil mitwackelt*"
+  ],
+  [
+   "joern",
+   "Wenn jemand einen verschollenen Weg findet, dann er."
+  ]
+ ],
+ "q22_sternwald_a": [
+  [
+   "sternwald",
+   "Gut, dass ihr da seid. Heute Nacht hat Raureif keinen einzigen Schatten ins Schloss geschickt. Das gefällt mir gar nicht."
+  ],
+  [
+   "sternwald",
+   "Er wartet. Er weiß jetzt, was die Wände wissen – und er will dorthin, wo der Phönix einst neu geboren wurde: ins Heiligtum."
+  ],
+  [
+   "charly",
+   "Und wo ist das Heiligtum?"
+  ],
+  [
+   "sternwald",
+   "Unter unseren Füßen. Tief unter der Großen Halle. Die Gründer haben den Weg hinunter versiegelt, als sie Raureif verbannten – mit jedem Zauber, den sie kannten."
+  ],
+  [
+   "sternwald",
+   "„Alle Zauber lassen ein“, heißt es im Lied. Wo der Eingang liegt, hat man vergessen. Nur dass die vier Statuen hier ihn bewachen sollen."
+  ],
+  [
+   "joern",
+   "Vergessen? Diego, was meinst du?"
+  ],
+  [
+   "diego",
+   "*hebt die Nase und zittert vor Aufregung*"
+  ]
+ ],
+ "q22_sternwald_tipp": [
+  [
+   "sternwald",
+   "Lass Diego schnüffeln, Kind. Eine Hundenase vergisst weniger als ein ganzes Lehrerkollegium."
+  ]
+ ],
+ "q22_sternwald_vers": [
+  [
+   "sternwald",
+   "Die Gründer liebten Rätsel. Lies ihren Vers noch einmal ganz in Ruhe."
+  ]
+ ],
+ "q22_spur_fund": [
+  [
+   "",
+   "Mitten auf dem Läufer bleibt Diego wie angewurzelt stehen. Er drückt die Nase auf den Marmor, niest – und fängt an zu zittern."
+  ],
+  [
+   "joern",
+   "Was ist, mein Großer? Riechst du was?"
+  ]
+ ],
+ "q22_pfoten_a": [
+  [
+   "",
+   "Diego bellt einmal, so laut, dass es von der Decke widerhallt. Dann flitzt er los."
+  ]
+ ],
+ "q22_pfoten_b": [
+  [
+   "",
+   "Überall, wo Diego gewesen ist, funkelt es jetzt golden – an allen vier Statuen."
+  ],
+  [
+   "sternwald",
+   "Vier Spuren auf einmal! Das hat in vierzig Jahren niemand geschafft."
+  ],
+  [
+   "charly",
+   "Gut gemacht, Diego! Dann schauen wir uns die Statuen mal an."
+  ]
+ ],
+ "q22_statue_fuchs": [
+  [
+   "",
+   "Die Statue einer Frau mit einem Fuchs auf der Schulter – die Gründerin von Bernfuchs. Diego kratzt mit der Pfote am Sockel, und ein kleiner Runenstein fällt heraus."
+  ],
+  [
+   "",
+   "Darunter ist ganz klein eingemeißelt: „I. Nicht wo die Feuer prasseln laut,“"
+  ],
+  [
+   "charly",
+   "Ein Runenstein und eine Zeile! Gut gemacht, Diego."
+  ]
+ ],
+ "q22_statue_vogel": [
+  [
+   "",
+   "Ein Mann mit einem Eisvogel auf der ausgestreckten Hand – der Gründer von Eisvogel. Zwischen seinen Fingern klemmt ein Runenstein."
+  ],
+  [
+   "",
+   "Eingemeißelt: „II. nicht wo man Tisch und Tafel baut –“"
+  ],
+  [
+   "joern",
+   "Diego, du bist unglaublich."
+  ]
+ ],
+ "q22_statue_hirsch": [
+  [
+   "",
+   "Eine Gründerin mit einem Geweih als Krone – Tannenhirsch. Im Moos auf ihrem Sockel liegt ein Runenstein, der sich warm anfühlt."
+  ],
+  [
+   "",
+   "Eingemeißelt: „III. wo eine Flamme nie verweht,“"
+  ],
+  [
+   "charly",
+   "Noch eine Zeile!"
+  ]
+ ],
+ "q22_statue_baer": [
+  [
+   "",
+   "Ein Gründer mit einem Bären an seiner Seite, die Pranke voller Sterne – Sternbär. In der Pranke liegt ein Runenstein."
+  ],
+  [
+   "",
+   "Eingemeißelt: „IV. dort, wo der Weg nach unten geht.“"
+  ],
+  [
+   "diego",
+   "*setzt sich stolz hin und wartet auf ein Leckerli*"
+  ]
+ ],
+ "q22_vers_a": [
+  [
+   "",
+   "Charly legt die vier Runensteine nebeneinander in ihre Hand. Sie summen leise, als wollten sie irgendwohin."
+  ],
+  [
+   "joern",
+   "Lies mal alles zusammen vor."
+  ],
+  [
+   "charly",
+   "„Nicht wo die Feuer prasseln laut, nicht wo man Tisch und Tafel baut – wo eine Flamme nie verweht, dort, wo der Weg nach unten geht.“"
+  ],
+  [
+   "joern",
+   "Hm. Welches Licht in dieser Halle hat denn noch nie geflackert?"
+  ]
+ ],
+ "q22_platte_alt": [
+  [
+   "",
+   "Eine Marmorplatte, etwas heller als die anderen. Darüber schwebt eine Kerze."
+  ]
+ ],
+ "q22_platte_ahnung": [
+  [
+   "",
+   "Eine helle Marmorplatte. Ganz fein ist ein Phönix hineingeritzt, und in den Ecken sind vier kleine Mulden."
+  ],
+  [
+   "charly",
+   "Vier Mulden … da fehlt noch etwas."
+  ]
+ ],
+ "q22_platte_runen": [
+  [
+   "",
+   "Charly kniet sich vor die helle Platte, genau unter die Kerze, deren Flamme sich nie bewegt. Die vier Runensteine werden in ihrer Hand warm."
+  ],
+  [
+   "charly",
+   "Hier. Hier muss es sein."
+  ]
+ ],
+ "q22_platte_a": [
+  [
+   "",
+   "Die Runensteine springen ihr aus der Hand und rollen von selbst in die vier Mulden. Der eingeritzte Phönix leuchtet golden auf."
+  ]
+ ],
+ "q22_platte_b": [
+  [
+   "",
+   "Mit einem tiefen Knirschen sinkt die Platte nach unten und wird zu einer Treppe. Warme Luft steigt herauf – und von ganz tief unten das leise Knistern von Feuer."
+  ],
+  [
+   "sternwald",
+   "Der Weg der Gründer. Geht voraus. Ich verschließe die Halle hinter uns, damit uns niemand folgt – dann komme ich nach."
+  ],
+  [
+   "joern",
+   "Bleib dicht bei mir, Diego."
+  ]
+ ],
+ "glut_phoenixstiege": [
+  [
+   "",
+   "Auf einer Stufe liegt ein Glutsplitter, als hätte ihn jemand vor langer Zeit hier verloren."
+  ]
+ ],
+ "geheim_phoenixstiege": [
+  [
+   "",
+   "In eine Stufe ist eine kleine Nachricht geritzt: „Zählt nicht die Stufen. Es sind genau so viele, wie man braucht. – A. B.“"
+  ],
+  [
+   "charly",
+   "Bogenstein. Natürlich."
+  ]
+ ],
+ "q22_gang_a": [
+  [
+   "",
+   "Unten ist es stockdunkel und eiskalt. Charly kann kaum die eigene Hand sehen."
+  ],
+  [
+   "joern",
+   "Da vorn wabert etwas Schwarzes. Das ist keine gewöhnliche Dunkelheit."
+  ],
+  [
+   "charly",
+   "„Alle Zauber lassen ein“ … Ich glaube, hier fängt es an."
+  ]
+ ],
+ "q22_h_luxa": [
+  [
+   "",
+   "Eine Wand aus Finsternis füllt den Durchgang und schluckt jedes Licht. In den Stein daneben ist ein Satz geritzt: „Wer das Dunkel fürchtet, bringe den Tag mit.“"
+  ]
+ ],
+ "q22_z_luxa": [
+  [
+   "",
+   "Licht flutet den Gang. Die Finsternis reißt wie ein alter Vorhang – und an den Wänden flammen die Fackeln der Gründer auf, eine nach der anderen."
+  ],
+  [
+   "joern",
+   "Na also. Schon viel gemütlicher."
+  ]
+ ],
+ "q22_h_flammula": [
+  [
+   "",
+   "Ein Block aus blauem Eis verstopft den Durchgang. Darüber steht: „Was der Winter festhält, gibt nur die Glut wieder her.“"
+  ]
+ ],
+ "q22_z_flammula": [
+  [
+   "",
+   "Das Eis zischt, dampft und fällt in sich zusammen. Nur eine Pfütze bleibt – Diego trinkt einen Schluck."
+  ]
+ ],
+ "q22_h_clavis": [
+  [
+   "",
+   "Ein Gittertor mit einem schweren, goldenen Schloss. Ins Schloss ist geritzt: „Kein Schlüssel war je hier. Du brauchst auch keinen.“"
+  ]
+ ],
+ "q22_z_clavis": [
+  [
+   "",
+   "Klick – klick – KLACK. Das Schloss springt auf, und das Gitter schwingt quietschend zur Seite."
+  ]
+ ],
+ "q22_h_restauro": [
+  [
+   "",
+   "Ein schmaler Steg führt über einen Spalt ohne Boden. In der Mitte fehlen die Bretter, die Seile hängen lose herab."
+  ],
+  [
+   "",
+   "Auf dem ersten Brett steht: „Was zerbrochen ist, war einmal ganz. Erinnere es daran.“"
+  ]
+ ],
+ "q22_z_restauro": [
+  [
+   "",
+   "Aus der Tiefe flattern Bretter herauf wie Vögel und setzen sich eines nach dem anderen an ihren Platz. Die Seile spannen sich."
+  ],
+  [
+   "joern",
+   "Ich geh zuerst. Nein – Diego geht zuerst. Er ist leichter."
+  ]
+ ],
+ "q22_h_levitas": [
+  [
+   "",
+   "Ein riesiger Felsblock ist aus der Decke gebrochen und versperrt den Weg. Auf seiner Unterseite steht: „Zu schwer für zehn Arme. Für einen Zauber leicht wie eine Feder.“"
+  ]
+ ],
+ "q22_z_levitas": [
+  [
+   "",
+   "Der Felsblock zittert, hebt sich wie eine Seifenblase und schwebt zur Seite, wo er sanft gegen die Wand rollt."
+  ]
+ ],
+ "q22_h_advoco": [
+  [
+   "",
+   "Ein Fallgitter, ganz heruntergelassen. Die Kurbel, mit der man es hochzieht, liegt weit hinten auf der anderen Seite. Am Gitter hängt ein Schild: „Was du nicht erreichst, ruf zu dir.“"
+  ]
+ ],
+ "q22_z_advoco": [
+  [
+   "",
+   "Die Kurbel springt vom Boden auf und saust durch die Gitterstäbe direkt in Charlys Hand. Ein paar Umdrehungen – rrrrrt – und das Fallgitter rasselt nach oben."
+  ]
+ ],
+ "q22_h_custodia": [
+  [
+   "",
+   "Aus einem Spalt in der Wand heult ein eisiger Wind, so stark, dass niemand hindurchkommt. Darüber steht: „Gegen den Sturm geh nicht schneller. Geh geschützt.“"
+  ]
+ ],
+ "q22_z_custodia": [
+  [
+   "",
+   "Ein goldener Schild legt sich um Charly, Jörn und Diego. Der Eiswind prallt daran ab und wird leiser, immer leiser – bis er ganz verstummt."
+  ],
+  [
+   "charly",
+   "Sieben Sperren. Sieben Zauber. „Alle Zauber lassen ein.“"
+  ]
+ ],
+ "q22_schatten_warnung": [
+  [
+   "diego",
+   "*knurrt tief, das Fell gesträubt*"
+  ],
+  [
+   "joern",
+   "Raureifs Schatten! Sie sind schon vor uns hier unten."
+  ],
+  [
+   "charly",
+   "Sie kreisen um die Steintafel da vorn!"
+  ]
+ ],
+ "q22_schatten_sieg": [
+  [
+   "",
+   "Die Schatten zerfasern im Licht. Zurück bleibt nur ein Hauch von Raureif auf dem Steinboden."
+  ],
+  [
+   "joern",
+   "Er weiß, dass wir hier sind."
+  ]
+ ],
+ "q22_tafel_bewacht": [
+  [
+   "",
+   "Auf einem Sockel liegt eine Steintafel mit goldenen Zeichen. Aber Raureifs Frostschatten lassen niemanden heran."
+  ]
+ ],
+ "q22_tafel_fund": [
+  [
+   "",
+   "Auf dem Sockel liegt eine Steintafel. Goldene Zeichen: ein Phönix, darunter fünf Schalen mit Flammen, jede mit einer anderen Zahl von Kerben."
+  ],
+  [
+   "",
+   "Am Rand steht: „Dieser Zauber wird nicht gesprochen. Er wird gespielt – auf dem Feuer.“"
+  ],
+  [
+   "charly",
+   "Die Tafel der Hüterinnen …"
+  ]
+ ],
+ "q22_tafel_alt": [
+  [
+   "",
+   "Eine Steintafel mit goldenen Zeichen."
+  ]
+ ],
+ "q22_tafel_leer": [
+  [
+   "",
+   "Der Sockel, auf dem die Tafel der Hüterinnen lag. Ein warmer Abdruck ist geblieben."
+  ]
+ ],
+ "q22_sw_kommt_a": [
+  [
+   "",
+   "Schritte auf der Treppe. Direktorin Sternwald kommt den Gang herauf, Reif im grauen Haar."
+  ]
+ ],
+ "q22_sw_kommt_b": [
+  [
+   "sternwald",
+   "Die Halle ist verschlossen. Ah – ihr habt die Tafel gefunden!"
+  ],
+  [
+   "sternwald",
+   "Dann kann ich dir jetzt etwas beibringen, wofür ich vierzig Jahre lang keine Schülerin hatte. Komm zu mir, Charly."
+  ]
+ ],
+ "q22_lehre": [
+  [
+   "sternwald",
+   "Phoenix Hiemis. Das Feuer des Winterphönix. Es ist kein Zauber, der etwas zerstört – er weckt etwas auf."
+  ],
+  [
+   "sternwald",
+   "Die Hüterinnen haben ihn auf diesen fünf Glutschalen gespielt. Hör gut zu, ich spiele dir die Folge vor. Dann spielst du sie nach, Schale für Schale."
+  ],
+  [
+   "sternwald",
+   "Jedes Mal wird sie ein wenig länger. Verspielst du dich, beginnt nur dieser Durchgang von vorn."
+  ]
+ ],
+ "q22_lehre_nochmal": [
+  [
+   "sternwald",
+   "Noch einmal, Kind. Hör genau hin."
+  ]
+ ],
+ "q22_schale_still": [
+  [
+   "",
+   "Eine Glutschale auf drei Füßen. Die Flamme knistert leise vor sich hin."
+  ]
+ ],
+ "q22_phoenix_falsch": [
+  [
+   "",
+   "Die Flammen zischen und ducken sich."
+  ],
+  [
+   "sternwald",
+   "Fast. Ich spiele es dir noch einmal vor."
+  ]
+ ],
+ "q22_phoenix_weiter": [
+  [
+   "sternwald",
+   "Sehr gut! Die nächste Folge ist länger."
+  ]
+ ],
+ "q22_phoenix_geschafft": [
+  [
+   "",
+   "Als die letzte Schale erklingt, schlagen alle fünf Flammen gleichzeitig hoch – golden statt orange."
+  ]
+ ],
+ "q22_phoenix_a": [
+  [
+   "",
+   "Die goldene Flamme springt aus den Schalen, wirbelt um Charly herum und verschwindet in ihrem Zauberstab. Er wird ganz warm."
+  ],
+  [
+   "",
+   "Charly hat den Zauber Phoenix Hiemis gelernt!"
+  ],
+  [
+   "sternwald",
+   "Benutze ihn erst, wenn die Zeit gekommen ist. Du wirst es spüren."
+  ],
+  [
+   "joern",
+   "Ich hab Gänsehaut. Und zwar nicht vor Kälte."
+  ]
+ ],
+ "q22_sw_siegel": [
+  [
+   "sternwald",
+   "Dort vorn liegt das Siegel der Gründer. Bogenstein hat es berechnet – er war der Beste von allen, wenn es um Zahlen ging."
+  ]
+ ],
+ "q22_sw_tor": [
+  [
+   "sternwald",
+   "Das Tor zum Heiligtum. Wir sind so weit gekommen wie seit vierzig Jahren niemand."
+  ]
+ ],
+ "q22_siegel_zu": [
+  [
+   "",
+   "Eine runde Steintür mit sechs Zahlenringen. Die Ringe sitzen fest, als warteten sie auf etwas."
+  ],
+  [
+   "charly",
+   "Vielleicht auf das, was auf der Tafel steht?"
+  ]
+ ],
+ "q22_siegel_start": [
+  [
+   "",
+   "Das Siegel der Gründer. Als Charly näher tritt, knirschen die sechs Ringe – jetzt lassen sie sich drehen."
+  ],
+  [
+   "sternwald",
+   "Die Gründer waren gute Rechner, Kind."
+  ]
+ ],
+ "q22_siegel_auf": [
+  [
+   "",
+   "Der letzte Ring rastet ein. Mit einem dumpfen Grollen rollt das Siegel zur Seite."
+  ],
+  [
+   "joern",
+   "Dahinter geht es weiter. Und da vorn … ist das ein Tor?"
+  ]
+ ],
+ "q22_tor_still": [
+  [
+   "",
+   "Das Tor zum Heiligtum. Dahinter ist es vollkommen still."
+  ]
+ ],
+ "q22_tor_a": [
+  [
+   "",
+   "Vor ihnen ragt ein Tor aus dunklem Gold auf, mit einem Phönix über beiden Flügeln. Reif bedeckt es wie feiner Staub."
+  ],
+  [
+   "",
+   "Charly legt ein Ohr an das Metall."
+  ],
+  [
+   "",
+   "Nichts. Kein Knistern, kein Wind, kein Atem. Dahinter ist es vollkommen still."
+  ]
+ ],
+ "q22_tor_b": [
+  [
+   "diego",
+   "*winselt leise und drückt sich an Charlys Bein*"
+  ],
+  [
+   "sternwald",
+   "Das Heiligtum schläft. Morgen werden wir es wecken müssen – und Raureif wird da sein. Ganz sicher."
+  ],
+  [
+   "sternwald",
+   "Geht schlafen, ihr drei. Morgen braucht ihr jedes bisschen Wärme, das ihr habt."
+  ]
+ ],
+ "q22_heim_a": [
+  [
+   "",
+   "Zurück im Bernfuchs-Gemeinschaftsraum. Das Feuer im Kamin brennt hoch, als hätte es auf sie gewartet."
+  ]
+ ],
+ "nacht_q22_a": [
+  [
+   "",
+   "Jörn hat die Beine hochgelegt – zum ersten Mal seit Tagen ohne Decke über den Knien."
+  ],
+  [
+   "joern",
+   "Phoenix Hiemis. Du kannst jetzt einen Zauber, den seit vierzig Jahren keiner mehr konnte."
+  ],
+  [
+   "charly",
+   "Ich hab ein bisschen Angst davor."
+  ],
+  [
+   "joern",
+   "Gut. Wer keine Angst hat, passt nicht auf."
+  ]
+ ],
+ "nacht_q22_b": [
+  [
+   "diego",
+   "*schläft schon und zuckt mit den Pfoten – im Traum rennt er durch die Große Halle*"
+  ]
+ ],
+ "haken_22_a": [
+  [
+   "",
+   "Tief unter der Großen Halle. Der Gang ist leer, die Fackeln der Gründer sind heruntergebrannt."
+  ],
+  [
+   "",
+   "Vor dem Tor zum Heiligtum ist es vollkommen still."
+  ]
+ ],
+ "haken_22_b": [
+  [
+   "",
+   "Dann, ganz leise, ein einzelner Ton – wie eine Eisblume, die an einer Scheibe wächst."
+  ],
+  [
+   "",
+   "Auf dem goldenen Tor erscheint, Linie für Linie, ein Abdruck aus Reif: eine schmale Hand mit langen Fingern. Und darunter ein Wort."
+  ]
+ ],
+ "glut_gruendergang": [
+  [
+   "",
+   "Zwischen zwei Steinen am Rand des Spalts glimmt ein Glutsplitter."
+  ]
+ ],
+ "geheim_gruendergang": [
+  [
+   "",
+   "In die Wand der Kammer sind vier winzige Zeichen geritzt: ein Fuchs, ein Vogel, ein Hirsch, ein Bär. Und daneben, kleiner und schief, ein Hammer."
+  ],
+  [
+   "joern",
+   "Die vier Gründer – und Bogenstein. Er hat sich einfach dazugeschrieben."
+  ]
  ]
 }
