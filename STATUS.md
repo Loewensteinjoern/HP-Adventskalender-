@@ -7,7 +7,7 @@
 - **Achtung, alte Tage:** In der Großen Halle liegt auf (10,10) jetzt an allen Tagen eine helle Marmorplatte (vor Tag 22 schlicht, ohne Phönix). Sie ist fest, damit niemand vor Q22 auf die Treppe gerät (Türen kennen keine Bedingungen). Der Weg durch die Halle bleibt frei (Kern-Test prüft Sperre vor/nach dem Öffnen).
 - **Tests:** 371 Kern-Tests (Siegel nachgerechnet, Spurensuche, Platte, sieben Zauber, ohne einen Zauber kein Durchkommen, bewachte Tafel, Phönixfeuer, Kampf `q22_schatten` ≥ 90 %, Nacht/Haken/Liedzeile). Neuer Rauchtest `tests/smoke_woche4c.js` spielt Q22 komplett zu Fuß (Platte vorher zu, Pfotenlauf, vier Statuen, Stiege, falscher Zauber, sieben Sperren, Kampf, vier Durchgänge mit Fehler, Siegel mit falschem Code, Tor, Heimweg, Haken 22). Gesamtlauf `npm run check`: alle Rauchtests grün; Q19 und Q21 wackelten einmal (Zufall im Kampf/Timing), bei Wiederholung grün, mit dem Stand vor Q22 ebenso.
 - **Testsprung:** ab `testtag>22` Q22 als gespielt (inkl. Phoenix Hiemis).
-- **Noch nicht auf `main`** – wartet auf Jörns Freigabe. Türchen 22 öffnet am 22.12. um 0:00.
+- **Auf `main` (Freigabe Jörn, 21.12.).** Türchen 22 öffnet am 22.12. um 0:00.
 - **Offen:** Nebenaufgabe Woche 4 („Weihnachtsgeschenke verteilen“) fehlt noch. Q23–Q24 fehlen.
 - **Nächster Schritt:** Q23 „Das Herz des Winters“ (Vorhof des Heiligtums, Boss Raureif in vier Phasen, Jörns Spieluhr; eigene Nachtszene vor `nacht_q22` in `welt.naechte`).
 
