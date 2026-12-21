@@ -3,6 +3,7 @@
 ## Stand (20.12.2026, später) – Q20: Drachenflug abkürzbar (Wunsch Jörn)
 - **Wunsch Jörn (20.12.):** Vor dem Heimflug auf Skarn (Tag 20) fragt das Spiel „Willst du Skarn selbst lenken?“ → **Ja, ich lenke selbst** = Flugspiel wie bisher; **Nein, Skarn fliegt allein** = kurze Szene (`drache_allein`), dann Landung im Innenhof, zählt als geschafft (`q20_heim`, Q20 fertig). Zurück (B) = Skarn landet wieder, nichts passiert.
 - Daten: `lenkFrage` im Rätsel `q20_heimflug`; Code: `dracheStart` in `src/engine/drachenspiel.js`. Testhaken `__probeMini` (nur Testmodus).
+- **Auf `main` (Freigabe Jörn, 21.12.).**
 - **Tests:** 343 Kern-Tests; Rauchtest `smoke_woche4.js` prüft Frage, Zurück, selbst gelenkten Flug über alle drei Abschnitte und den Weg „Nein“ bis zur Landung.
 
 ## Stand (20.12.2026) – Q21 „Die Krone des Winterkönigs“ gebaut
