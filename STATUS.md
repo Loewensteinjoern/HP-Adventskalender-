@@ -14,7 +14,7 @@
 - **Tests:** 405 Kern-Tests. Neuer Rauchtest `tests/smoke_woche4d.js` spielt Q23 komplett zu Fuß (falscher Zauber, falsche Verteilung, Abbruch und Fehler am Herz, Niederlage + Neuversuch, verlorener Sturm-Abschnitt, falsches Wort, falsche Antwort). Alle 21 Rauchtests grün.
 - **Testsprung:** ab `testtag>23` Q23 als gespielt.
 - **Offen:** Q24 fehlt (öffnet am 24.12. um 0:00!), dafür fehlt Jörns Satz für die Spieluhr-Gravur. Nebenaufgabe Woche 4 („Weihnachtsgeschenke verteilen“) fehlt.
-- **Noch nicht auf `main`** (wartet auf Jörns Freigabe).
+- **Auf `main` veröffentlicht** (22.12., Freigabe Jörn).
 - **Nächster Schritt:** Q24 „Die Reise zum Winterphönix“ (Liedzeilen ordnen, Phoenix Hiemis im hellsten Moment, Weihnachtsfest, Gravur, Abspann mit Wasserzeichen; Raureif und Oskar bauen einen Schneemann).
 
 ## Stand (21.12.2026) – Q22 „Der letzte Geheimgang“ gebaut
