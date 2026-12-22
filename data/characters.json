@@ -505,5 +505,16 @@
    "*grollt*",
    "*schnaubt Reif*"
   ]
+ },
+ "raureif_frei": {
+  "name": "Raureif",
+  "sprite": "raureif_frei"
+ },
+ "mailo_reiter": {
+  "name": "Mailo",
+  "sprite": "mailo_reiter",
+  "blasen": [
+   "Wuff!"
+  ]
  }
 }

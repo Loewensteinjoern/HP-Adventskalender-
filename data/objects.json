@@ -1755,5 +1755,91 @@
   "up": 0,
   "solid": true,
   "wall": true
+ },
+ "feuerschale": {
+  "paint": "feuerschale",
+  "w": 1,
+  "h": 1,
+  "up": 20,
+  "solid": true,
+  "frames": 2,
+  "fps": 2
+ },
+ "feuerschale_an": {
+  "paint": "feuerschale",
+  "w": 1,
+  "h": 1,
+  "up": 20,
+  "solid": true,
+  "frames": 2,
+  "fps": 5,
+  "light": {
+   "x": 16,
+   "y": -4,
+   "r": 84,
+   "col": "255,180,80",
+   "flicker": true
+  }
+ },
+ "winterherz": {
+  "paint": "winterherz",
+  "w": 3,
+  "h": 1,
+  "up": 56,
+  "solid": true,
+  "frames": 4,
+  "fps": 3,
+  "light": {
+   "x": 48,
+   "y": -30,
+   "r": 86,
+   "col": "120,190,255"
+  },
+  "lightV": {
+   "warm": {
+    "x": 48,
+    "y": -30,
+    "r": 110,
+    "col": "255,205,120"
+   }
+  }
+ },
+ "heiligtumstor_offen": {
+  "paint": "heiligtumstor_offen",
+  "w": 3,
+  "h": 2,
+  "up": 0,
+  "solid": false,
+  "wall": true,
+  "light": {
+   "x": 48,
+   "y": 44,
+   "r": 70,
+   "col": "150,200,255"
+  }
+ },
+ "winterkrone": {
+  "paint": "winterkrone",
+  "w": 1,
+  "h": 1,
+  "up": 16,
+  "solid": true,
+  "frames": 2,
+  "fps": 4,
+  "light": {
+   "x": 16,
+   "y": 6,
+   "r": 40,
+   "col": "255,190,90",
+   "flicker": true
+  },
+  "lightV": {
+   "gross": {
+    "x": 16,
+    "y": 0,
+    "r": 100,
+    "col": "255,200,100"
+   }
+  }
  }
 }

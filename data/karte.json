@@ -296,6 +296,12 @@
    "y": 98,
    "kurz": "Gang der Gründer",
    "icon": "halle"
+  },
+  "heiligtumsvorhof": {
+   "x": 240,
+   "y": 98,
+   "kurz": "Vorhof des Heiligtums",
+   "icon": "halle"
   }
  }
 }

@@ -783,6 +783,14 @@
    ],
    "flucht": false,
    "kulisse": "ruine"
+  },
+  "q23_schatten": {
+   "gegner": [
+    "frostschatten_stark",
+    "frostschatten_stark"
+   ],
+   "flucht": false,
+   "kulisse": "vorhof"
   }
  }
 }

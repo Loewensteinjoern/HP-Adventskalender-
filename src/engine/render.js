@@ -213,10 +213,12 @@ const R = {
       this.parts.push({ x: o.x * TILE + 36 + Math.random() * 24, y: o.y * TILE + 60, vx: (Math.random() - 0.5) * 8, vy: -18 - Math.random() * 14, life: 1.2 + Math.random(), t: 0, col: Math.random() < 0.5 ? '#ffd36a' : '#ff8a2a', mid: G.mapId });
     });
     // Ab Haken 18 fällt draußen blauer Schnee (Raureifs Winter rückt näher)
-    const blau = !!(G.save && G.save.flags.blauschnee);
-    // Blauer Schnee (Haken 18) ist sofort überall im Bild, nicht erst von oben
-    if (kind === 'schnee' && blau && !this.parts.some(p => p.mid === G.mapId && p.blau)) for (let i = 0; i < 160; i++) this.parts.push({ x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y + Math.random() * VIEW_H, vx: -3 + Math.random() * 6, vy: 26 + Math.random() * 22, life: 6 + Math.random() * 6, t: Math.random() * 3, col: Math.random() < 0.6 ? '#9cc8ff' : '#cfe4ff', mid: G.mapId, big: Math.random() < 0.4, blau: true });
-    if (kind === 'schnee') for (let i = 0; i < (blau ? 4 : 2); i++) if (Math.random() < 0.6) this.parts.push({ blau, x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y - 4, vx: -3 + Math.random() * 6, vy: 30 + Math.random() * 22, life: 12, t: 0, col: blau ? (Math.random() < 0.6 ? '#9cc8ff' : '#cfe4ff') : '#eef4ff', mid: G.mapId, big: Math.random() < 0.3 });
+    // Seit Raureif die Krone abgelegt hat (Q23), ist der Schnee golden
+    const gold = !!(G.save && G.save.flags.goldschnee), blau = !gold && !!(G.save && G.save.flags.blauschnee), bunt = gold ? 'gold' : blau ? 'blau' : '';
+    const farbe = () => gold ? pickOne(['#ffb82a', '#ffcf5a', '#ffe9a0']) : blau ? (Math.random() < 0.6 ? '#9cc8ff' : '#cfe4ff') : '#eef4ff';
+    // Bunter Schnee ist sofort überall im Bild, nicht erst von oben
+    if (kind === 'schnee' && bunt && !this.parts.some(p => p.mid === G.mapId && p.bunt === bunt)) for (let i = 0; i < 160; i++) this.parts.push({ x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y + Math.random() * VIEW_H, vx: -3 + Math.random() * 6, vy: 26 + Math.random() * 22, life: 6 + Math.random() * 6, t: Math.random() * 3, col: farbe(), mid: G.mapId, big: Math.random() < 0.4, bunt });
+    if (kind === 'schnee') for (let i = 0; i < (bunt ? 4 : 2); i++) if (Math.random() < 0.6) this.parts.push({ bunt, x: this.cam.x + Math.random() * (VIEW_W + 60) - 30, y: this.cam.y - 4, vx: -3 + Math.random() * 6, vy: 30 + Math.random() * 22, life: 12, t: 0, col: farbe(), mid: G.mapId, big: Math.random() < 0.3 });
     if (G.frostnacht() && Math.random() < 0.18) this.parts.push({ x: this.cam.x + Math.random() * VIEW_W, y: this.cam.y + Math.random() * VIEW_H * 0.6, vx: (Math.random() - 0.5) * 6, vy: 4 + Math.random() * 6, life: 3.5, t: 0, col: Math.random() < 0.5 ? '#cfeaff' : '#eef8ff', mid: G.mapId, soft: 1 });
     if (kind === 'staub' && Math.random() < 0.06) this.parts.push({ x: this.cam.x + Math.random() * VIEW_W, y: this.cam.y + Math.random() * VIEW_H, vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 3, life: 4, t: 0, col: '#d8d0e8', mid: G.mapId, soft: 1 });
     const dt = 1 / 60;
@@ -225,7 +227,9 @@ const R = {
       p.x += p.vx * dt; p.y += p.vy * dt; p.vx += (Math.random() - 0.5) * 2;
       c.globalAlpha = (1 - p.t / p.life) * (p.soft ? 0.5 : 1); c.fillStyle = p.col;
       if (p.streak) return;
-      c.fillRect(Math.round(p.x - this.cam.x), Math.round(p.y - this.cam.y), p.big ? 2 : 1, p.big ? 2 : 1);
+      const gr = p.bunt === 'gold' ? (p.big ? 3 : 2) : p.big ? 2 : 1;
+      if (gr === 3) { const a = c.globalAlpha; c.globalAlpha = a * 0.35; c.fillRect(Math.round(p.x - this.cam.x) - 2, Math.round(p.y - this.cam.y) - 2, 7, 7); c.globalAlpha = a; }
+      c.fillRect(Math.round(p.x - this.cam.x), Math.round(p.y - this.cam.y), gr, gr);
     });
     c.globalAlpha = 1;
   },

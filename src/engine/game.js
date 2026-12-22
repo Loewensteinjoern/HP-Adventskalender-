@@ -536,7 +536,7 @@ const G = {
   hatAufgabe(n, offen) {
     const t = pickTalk(n.talk, this.ctx()); if (!t || t.zauber && !this.spells().length) return false;
     const P = t.ordnen && DATA.puzzles[t.ordnen];
-    const Z = t.szene && DATA.szenen[t.szene] || [];
+    const Z = (t.szene && DATA.szenen[t.szene] || []).concat(t.win && t.win.szene && DATA.szenen[t.win.szene] || []);
     const sets = (t.set || []).concat(t.win && t.win.set || [], P && P.win && P.win.set || [], ...Z.map(st => st.aktion && st.aktion.set || []));
     return sets.some(f => offen[f]);
   },
@@ -684,6 +684,9 @@ const G = {
     if (cfg.type === 'kurven') return this.kurvenStart(cfg, onWin);
     if (cfg.type === 'platten') return this.plattenStart(cfg, onWin);
     if (cfg.type === 'erinnerung') return this.erinnerungStart(cfg, onWin);
+    if (cfg.type === 'herz') return this.herzStart(cfg, onWin);
+    if (cfg.type === 'sturm') return this.sturmStart(cfg, onWin);
+    if (cfg.type === 'liedtau') return this.liedtauStart(cfg, onWin);
     if (cfg.type === 'drachenflug') return this.dracheStart(cfg, onWin);
     if (cfg.type === 'quiz') return this.quizFrage(DATA.puzzles[cfg.raetsel], 0, onWin);
     if (cfg.type === 'eisstock') {
@@ -735,6 +738,9 @@ const G = {
     if (this.mini.type === 'kurven') return this.updateKurven(dt);
     if (this.mini.type === 'platten') return this.updatePlatten(dt);
     if (this.mini.type === 'erinnerung') return this.updateErinnerung(dt);
+    if (this.mini.type === 'herz') return this.updateHerz(dt);
+    if (this.mini.type === 'sturm') return this.updateSturm(dt);
+    if (this.mini.type === 'liedtau') return this.updateLiedtau(dt);
     if (this.mini.type === 'drachenflug') return this.updateDrache(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);
@@ -1367,6 +1373,8 @@ const G = {
       if (this.testDay > 21) ['q21_auftakt', 'q21_skarn_da', 'q21_schatten_sieg', 'q21_alle_da', 'q21_eiskrone'].forEach(f => { s.flags[f] = true; });
       // Q22: Statuen gelesen, Gang betreten, Schatten vertrieben, Sternwalds Lehre begonnen
       if (this.testDay > 22) ['q22_auftakt', 'q22_vers', 'q22_gang_gesehen', 'q22_schatten_gesehen', 'q22_schatten_sieg', 'q22_lehre_bereit'].forEach(f => { s.flags[f] = true; });
+      // Q23: Tor zum Vorhof offen, Raureif erlöst, seitdem fällt goldener Schnee
+      if (this.testDay > 23) ['q23_auftakt', 'q23_tor', 'q23_mailo', 'q23_lied_eis', 'q23_spieluhr', 'q23_frei', 'goldschnee', 'funke23_da'].forEach(f => { s.flags[f] = true; });
     }
     return s;
   },

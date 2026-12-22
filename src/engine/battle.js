@@ -387,6 +387,13 @@ const KB = {
   },
 
   // --- Zeichnen ---
+  // Eine Kulisse als Bild, ohne Kampf (Eiswind in Q23)
+  kulissen: {},
+  kulisseBild(k) {
+    if (this.kulissen[k]) return this.kulissen[k];
+    const k0 = this.kulisse, b0 = this.bg; this.kulisse = k; this.bg = null;
+    const bild = this.kulissen[k] = this.backdrop(); this.kulisse = k0; this.bg = b0; return bild;
+  },
   backdrop() {
     if (this.bg) return this.bg;
     const c = mkCanvas(VIEW_W, VIEW_H), g = c.getContext('2d'), p = Pen(g), Rn = srand(77);
@@ -440,6 +447,21 @@ const KB = {
       for (let x = -10; x < VIEW_W; x += 40) p.ell(x + Rn() * 20, 198 + Rn() * 6, 30, 7, thron ? '#a8d0f0' : '#c4d4f0');
       for (let i = 0; i < 90; i++) p.px(Rn() * VIEW_W, 210 + Rn() * 60, Rn() < 0.5 ? '#7aa8d4' : '#eef6ff');
       p.ell(130, 252, 110, 10, thron ? '#7aa8d0' : '#9cb0d8'); p.ell(385, 250, 110, 10, thron ? '#7aa8d0' : '#9cb0d8');
+      return (this.bg = c);
+    }
+    if (this.kulisse === 'vorhof') {
+      // Q23: Vorhof des Heiligtums – Eishöhle, in der Mitte das goldene Tor, links und rechts brennende Schalen
+      p.vgrad(0, 0, VIEW_W, 200, '#081030', '#22407a', 7);
+      for (let x = 0; x < VIEW_W; x += 18) { const h = 14 + Rn() * 34; for (let k = 0; k < h; k += 2) p.r(x + k / 8, k, Math.max(1, 12 * (1 - k / h)), 2, k % 6 ? '#4a7ab4' : '#8abce8'); }
+      for (let x = -10; x < VIEW_W; x += 46) if (x < 150 || x > 320) { const h = 60 + Rn() * 70; p.r(x, 196 - h, 34, h, '#2e5288'); p.r(x, 196 - h, 6, h, '#5a8ac0'); p.r(x, 196 - h, 34, 2, '#bfe0f6'); }
+      p.r(186, 64, 140, 132, '#3a2a1a'); p.ell(256, 66, 70, 26, '#3a2a1a'); p.r(196, 70, 57, 126, '#7a5a2a'); p.r(259, 70, 57, 126, '#7a5a2a');
+      const au = '#e8c050'; p.line(256, 76, 256, 150, au); p.line(256, 96, 210, 78, au); p.line(256, 96, 302, 78, au); p.line(210, 78, 224, 120, au); p.line(302, 78, 288, 120, au);
+      for (let i = 0; i < 90; i++) p.px(190 + Rn() * 132, 60 + Rn() * 134, '#cfe8ff');
+      [70, 440].forEach(x => { p.r(x - 7, 158, 14, 38, '#5a5a70'); p.ell(x, 156, 18, 6, '#c8a050'); p.ell(x, 142, 9, 14, '#ff8a2a'); p.ell(x, 145, 6, 10, '#ffd36a'); p.ell(x, 149, 3, 5, '#fff2c0'); });
+      p.r(0, 196, VIEW_W, VIEW_H - 196, '#a4c0e6');
+      for (let x = -10; x < VIEW_W; x += 40) p.ell(x + Rn() * 20, 198 + Rn() * 6, 30, 7, '#c4daf4');
+      for (let i = 0; i < 110; i++) p.px(Rn() * VIEW_W, 210 + Rn() * 160, Rn() < 0.5 ? '#7aa0d0' : '#eef6ff');
+      p.ell(130, 252, 110, 10, '#8cb0dc'); p.ell(385, 250, 110, 10, '#8cb0dc');
       return (this.bg = c);
     }
     if (this.kulisse === 'wald') {
@@ -537,6 +559,8 @@ const KB = {
     }
     if (F.funkeMax) this.funkeMalen(time);
     if (F.drache) this.drachenMalen(time);
+    // Q23: Raureif steht vor dem Tor und lässt seine Schatten kämpfen
+    if (this.kulisse === 'vorhof') c.drawImage(SPR.get('raureif', 'down', 0), 216, 92 + Math.round(Math.sin(time * 1.6) * 2), 80, 100);
     // Gegner
     F.gegner.forEach((g, i) => {
       const v = this.vis[i]; if (v.gone) return;

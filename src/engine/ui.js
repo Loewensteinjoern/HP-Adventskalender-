@@ -198,7 +198,8 @@ const UI = {
     // lange Listen: Fenster mit höchstens 10 Einträgen um die Auswahl
     const all = opts, von = all.length > 10 ? clamp(this.sel - 4, 0, all.length - 10) : 0;
     opts = all.slice(von, von + 10);
-    const c = R.ctx, w = 300, h = 40 + opts.length * 26, x = (VIEW_W - w) / 2, y = (VIEW_H - h) / 2;
+    const c = R.ctx; c.font = '700 14px ' + R.FONT; // lange Antworten: Fenster wird breiter (Q23)
+    const w = clamp(Math.ceil(Math.max(...opts.map(o => c.measureText('▸ ' + o.label).width))) + 44, 300, VIEW_W - 16), h = 40 + opts.length * 26, x = (VIEW_W - w) / 2, y = (VIEW_H - h) / 2;
     c.fillStyle = 'rgba(8,4,12,0.5)'; c.fillRect(0, 0, VIEW_W, VIEW_H);
     R.panel(x, y, w, h);
     R.text(title, VIEW_W / 2, y + 24, { size: 15, weight: 700, align: 'center', color: '#ffd36a', serif: true });
@@ -293,11 +294,13 @@ const UI = {
   },
   // Phönixlied: sechs Strophen, fehlende Zeilen als Eiskristalle, neue Zeile taut golden auf
   lied(G, time) {
-    const c = R.ctx, L = G.liedNeu, has = d => { const id = questIds().find(q => DATA.quests[q].day === d && !DATA.quests[q].neben); return !!id && G.save.fragments.indexOf(id) >= 0; };
+    // Q23, Phase 3: Raureif hat das ganze Lied eingefroren, bis die Spieluhr es wieder auftaut
+    const gefroren = !!G.save.flags.q23_lied_eis && !G.save.flags.q23_lied;
+    const c = R.ctx, L = G.liedNeu, has = d => { if (gefroren) return false; const id = questIds().find(q => DATA.quests[q].day === d && !DATA.quests[q].neben); return !!id && G.save.fragments.indexOf(id) >= 0; };
     R.panel(16, 14, VIEW_W - 32, VIEW_H - 28);
     R.text(L ? 'Heute neu im Phönixlied' : DATA.lied.titel, 34, 42, { size: 20, weight: 700, serif: true, color: '#ffd36a' });
     const n = [...Array(24)].filter((_, i) => has(i + 1)).length;
-    R.text(n + ' von 24 Zeilen', VIEW_W - 34, 40, { size: 12, align: 'right', color: '#c8b898' });
+    R.text(gefroren ? 'Eingefroren!' : n + ' von 24 Zeilen', VIEW_W - 34, 40, { size: 12, align: 'right', color: '#c8b898' });
     const lt = L ? time - L.t0 : 99, tau = clamp((lt - 0.4) / 2.6, 0, 1);
     // nach dem Auftauen: Reimpaar und ganze Strophe leuchten kurz
     if (L && lt > 3.1 && !L.reim) { L.reim = true; const p = L.tag % 2 ? L.tag + 1 : L.tag - 1; if (has(p)) { AU.sfx('reim'); L.reimT = time; } }
@@ -347,6 +350,9 @@ const UI = {
     if (M.type === 'kurven') return this.kurven(G, M, time);
     if (M.type === 'platten') return this.platten(G, M, time);
     if (M.type === 'erinnerung') return this.erinnerung(G, M, time);
+    if (M.type === 'herz') return this.herz(G, M, time);
+    if (M.type === 'sturm') return this.sturm(G, M, time);
+    if (M.type === 'liedtau') return this.liedtau(G, M, time);
     if (M.type === 'drachenflug') return this.drachenflug(G, M, time);
     if (M.type === 'schollen') return this.schollen(G, M, time);
     if (M.type === 'schneeball') return this.schneeball(G, M, time);

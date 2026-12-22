@@ -246,7 +246,8 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   // Egal durch welche Tür Charly einen Raum betritt: Mailo findet von dort den Weg zur richtigen Tür
   // geheimgang_uhr: Der lose Stein im Uhrenturm ist seit Q04 offen (sonst kommt man nicht ans Zahnrad)
   // q11_nebel: Die Hüterlichtung ist erst erreichbar, wenn der Nebel im Raunwald weg ist
-  { const f = { q07_kampf: true, q07_mailo: true, q07_such_offen: true, diego_dabei: true, q08_auftakt: true, prolog_fertig: true, prolog_tor: true, prolog_tour: true, q09_fallen_weg: true, q09_wasserbecken: true, q11_nebel: true, geheimgang_uhr: true }, kein = [];
+  // q22_siegel: Den Vorhof des Heiligtums (Q23) erreicht man erst, wenn die sieben Sperren und das Siegel der Gründer offen sind
+  { const f = { q07_kampf: true, q07_mailo: true, q07_such_offen: true, diego_dabei: true, q08_auftakt: true, prolog_fertig: true, prolog_tor: true, prolog_tour: true, q09_fallen_weg: true, q09_wasserbecken: true, q11_nebel: true, geheimgang_uhr: true, q22_siegel: true, q22_z_luxa: true, q22_z_flammula: true, q22_z_clavis: true, q22_z_restauro: true, q22_z_levitas: true, q22_z_advoco: true, q22_z_custodia: true }, kein = [];
     Object.keys(D.maps).filter(mid => mid !== 'gewaechshaus').forEach(mid => {
       const ziele = (D.maps[mid].doors || []).filter(d => d.to === C.naechsterRaum(mid, 'gewaechshaus')), cx = { flags: f, day: 8, done: ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07'], followers: ['joern', 'diego'], glut: 0, map: mid };
       Object.keys(D.maps).forEach(o => (D.maps[o].doors || []).filter(d => d.to === mid).forEach(d => { if (!ziele.some(z => C.findPath(D.maps[mid], { x: d.tx, y: d.ty }, z, cx, 120))) kein.push(mid + ' von ' + o); }));
@@ -701,9 +702,65 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   const sg = G.objects.find(o => o.type === 'gruendersiegel');
   ok(sg.talk[0].if.indexOf('flag:q22_phoenix') >= 0 && sg.talk[0].minigame.raetsel === 'q22_siegel', 'Q22: Siegel erst nach Phoenix Hiemis');
   ok(D.szenen.q22_tor.some(x => x.aktion && x.aktion.set.indexOf('q22_heim') >= 0) && D.szenen.q22_tor.some(x => x.gehe && x.gehe.map === 'gemeinschaftsraum'), 'Q22: Am Tor geht es heim');
-  ok(D.welt.naechte[0].szene === 'nacht_q22' && D.szenen.haken_22 && D.welt.rueckblicke.haken_22 && Q.haken === 'haken_22' && /alle Zauber lassen ein/.test(D.lied.zeilen[21]), 'Q22: Nachtszene vorn, Haken mit Rückblick, Liedzeile 22');
+  ok(D.welt.naechte.findIndex(n => n.szene === 'nacht_q22') < D.welt.naechte.findIndex(n => n.szene === 'nacht_q21') && D.szenen.haken_22 && D.welt.rueckblicke.haken_22 && Q.haken === 'haken_22' && /alle Zauber lassen ein/.test(D.lied.zeilen[21]), 'Q22: Nachtszene vorn, Haken mit Rückblick, Liedzeile 22');
   ok(C.naechsterRaum('gruendergang', 'gemeinschaftsraum') && !C.naechsterRaum('gemeinschaftsraum', 'gruendergang'), 'Q22: aus dem Gang findet man heim, ein Lotse nimmt die geheime Treppe nie');
   ['phoenixstiege', 'gruendergang'].forEach(m => ok(D.maps[m].secrets.filter(s => s.count !== false).length >= 2 && D.maps[m].secrets.some(s => s.found.glut), 'Q22: ' + m + ' hat Glutsplitter und Geheimnis'));
+}
+
+// --- Q23 Das Herz des Winters ---
+{ const Q = D.quests.Q23, V = D.maps.heiligtumsvorhof, G = D.maps.gruendergang, H = D.maps.grosse_halle, P = D.puzzles;
+  // Schalen: alle 24 Verteilungen durchprobiert, genau eine erfüllt die vier Inschriften
+  const perm = a => a.length < 2 ? [a] : a.flatMap((x, i) => perm(a.slice(0, i).concat(a.slice(i + 1))).map(r => [x].concat(r)));
+  const gut = perm(['bernfuchs', 'eisvogel', 'tannenhirsch', 'sternbaer']).filter(a => a[0] !== 'eisvogel' && a.indexOf('bernfuchs') < 1 && a.indexOf('eisvogel') < 2 && a[3] !== 'tannenhirsch' && a[3] !== 'bernfuchs');
+  ok(gut.length === 1 && gut[0].join() === P.q23_schalen.order.join(), 'Q23 Schalen: genau eine Verteilung passt zu allen Inschriften (' + gut.map(x => x.join('/')).join(' | ') + ')');
+  const ins = i => D.dialogs['q23_schale_' + i].map(l => l[1]).join(' ');
+  ok(/kein Vogel/.test(ins(1)) && /Fuchses ist schwächer/.test(ins(2)) && /Eisvogels ist schwächer/.test(ins(3)) && /Weder Hirsch noch Fuchs/.test(ins(4)), 'Q23 Schalen: Inschriften entsprechen der geprüften Logik');
+  // Herz: jedes Ziel mit eigener Rechnung, jede Stellung der Flammen eindeutig
+  const zahl = {}; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) for (const c of [-1, 0, 1]) for (const e of [-1, 0, 1]) { const s = a + 3 * b + 9 * c + 27 * e; (zahl[s] = zahl[s] || []).push([a, b, c, e].join()); }
+  ok(Object.keys(zahl).length === 81 && Object.values(zahl).every(x => x.length === 1), 'Q23 Herz: 81 Stellungen, 81 verschiedene Summen');
+  let integral = 0; for (let i = 0; i < 3000; i++) { const x = (i + 0.5) / 1000; integral += (x * x + 2 * x) / 1000; }
+  let hoch = -1e9; for (let x = -20; x <= 20; x += 0.01) hoch = Math.max(hoch, -x * x + 10 * x - 2);
+  let diag = 0; for (let i = 0; i < 10; i++) for (let j = i + 2; j < 10; j++) if (!(i === 0 && j === 9)) diag++;
+  let mod = 1; for (let i = 0; i < 2026; i++) mod = mod * 3 % 100;
+  const soll = [7, 20, Math.log2(2048) + 6, Math.round(integral), Math.round(hoch), diag, mod], ist = P.q23_herz.aufgaben.map(a => a.ziel);
+  ok(ist.join() === soll.join() && Math.abs(integral - 18) < 1e-4 && Math.abs(hoch - 23) < 1e-3, 'Q23 Herz: alle Ziele unabhängig nachgerechnet (' + soll.join() + ')');
+  ok(ist.length >= 6 && ist.every(z => zahl[z][0] === C.herzLoesung(z).join() && C.herzSumme(C.herzLoesung(z)) === z) && P.q23_herz.aufgaben.every(a => a.tipp), 'Q23 Herz: jede Aufgabe lösbar, Tipp vorhanden');
+  let p20 = 1; for (let i = 0; i < 20; i++) p20 = p20 * 3 % 100; ok(p20 === 1, 'Q23 Herz: Tipp stimmt (3^20 endet auf 01)');
+  // Eiswind: klug fast immer, nichts tun oder immer halten verliert
+  const n = 200, quote = (A, bot, h) => { let s = 0; for (let i = 0; i < n; i++) if (C.sturmSimuliere(A, bot, 1000 + i * 7919, h).fertig === 'sieg') s++; return s / n; };
+  P.q23_sturm.abschnitte.forEach((A, i) => {
+    const klug = quote(A, C.sturmBot(0.15)), spaet = quote(A, C.sturmBot(0.4)), nix = quote(A, () => ({ dir: null, halt: false })), immer = quote(A, S => ({ dir: C.sturmBot(0)(S).dir, halt: true }));
+    ok(klug >= 0.95 && spaet >= 0.9 && nix === 0, 'Q23 Eiswind ' + (i + 1) + ': klug ' + klug + ', spät reagierend ' + spaet + ', untätig ' + nix);
+    ok(immer <= 0.05, 'Q23 Eiswind ' + (i + 1) + ': Schild immer halten verliert (' + immer + ')');
+  });
+  ok(C.sturmHilfe(0) === 1 && C.sturmHilfe(1) === 1 && C.sturmHilfe(2) > 1 && C.sturmHilfe(9) <= 1.3, 'Q23 Eiswind: Hilfe nach dem zweiten Fehlversuch, begrenzt');
+  // Lied: falsches Wort zählt nicht, zwölf Lücken in sechs Strophen, Zeile 23 bleibt geheim
+  const L = P.q23_lied, LS = C.liedtauNeu();
+  ok(C.liedtauWahl(L, LS, 'Quatsch') === 'falsch' && LS.i === 0 && L.luecken.map(x => C.liedtauWahl(L, LS, x.wort)).pop() === 'fertig', 'Q23 Lied: falsches Wort bleibt Eis, alle richtigen tauen auf');
+  ok(L.luecken.length === 12 && new Set(L.luecken.map(x => Math.floor((x.zeile - 1) / 4))).size === 6 && L.luecken.every(x => x.zeile < 23), 'Q23 Lied: zwölf Wörter in allen sechs Strophen');
+  ok(new Set(L.luecken.map(x => x.opts.indexOf(x.wort))).size >= 3 && new Set(P.q23_fragen.fragen.map(x => x.richtig)).size === 4, 'Q23: richtige Antworten stehen nicht immer an derselben Stelle');
+  const F4 = P.q23_fragen.fragen[3]; ok(F4.opts[F4.richtig] === 'Wir vergessen dich nicht.', 'Q23 Gespräch: letzte Antwort aus den Erinnerungsbildern');
+  // Tor: vor Q23 zu, danach offen; vom Gang in den Vorhof und zurück
+  const cx = (day, flags) => ({ flags, day, done: ['Q22'], followers: [], glut: 0, map: 'gruendergang' }), alle = { q22_siegel: true };
+  ok(C.blockedAt(G, 7, 1, cx(22, alle)) && C.blockedAt(G, 7, 1, cx(23, alle)) && !C.blockedAt(G, 7, 1, cx(23, { q22_siegel: true, q23_tor: true })), 'Q23: Heiligtumstor bleibt zu, bis Charly die Hand auflegt');
+  ok(G.objects.find(o => o.type === 'heiligtumstor').talk[0].if.indexOf('flag:q23_laterne') >= 0, 'Q23: Tor öffnet nur mit der Laterne');
+  ok(V.secrets.length >= 2 && V.secrets.some(s => s.found.glut), 'Q23: Vorhof hat Glutsplitter und Geheimnis');
+  const eis = V.objects.filter(o => o.type === 'feuerschale' && /eis/.test(o.v));
+  ok(eis.length === 4 && eis.every(o => o.talk[0].zauber === 'flammula' && !/flammula/i.test(D.dialogs[o.talk[0].hinweis].map(l => l[1]).join(' '))), 'Q23: vier vereiste Schalen, der Spruch wird nicht verraten');
+  // Boss: vier Phasen nacheinander, jede einzeln gespeichert, unterbrochene Szenen laufen weiter
+  const R4 = V.npcs.find(x => x.char === 'raureif'), wahl = f => C.pickTalk(R4.talk, { flags: f, day: 23, done: [], followers: [], glut: 0, map: 'heiligtumsvorhof' });
+  const f = { q23_herz: true, q23_mailo: true };
+  ok(wahl(f).kampf === 'q23_schatten' && D.kampf.gruppen.q23_schatten.gegner.every(g => D.kampf.gegner[g].schwaeche === 'luxa'), 'Q23 Phase 1: Schatten, Schwäche Luxa');
+  f.q23_p1 = true; ok(wahl(f).minigame.type === 'sturm', 'Q23 Phase 2: Eiswind');
+  f.q23_p2 = true; ok(wahl(f).szene === 'q23_lied_szene', 'Q23 Phase 3: Lied friert ein (auch nach einer Unterbrechung)');
+  f.q23_lied_eis = true; ok(wahl(f).szene === 'q23_lied_szene', 'Q23 Phase 3: ohne Spieluhr läuft die Szene noch einmal');
+  f.q23_spieluhr = true; ok(!wahl(f).minigame && V.objects.some(o => o.type === 'spieluhr' && o.talk[0].minigame.type === 'liedtau'), 'Q23 Phase 3: jetzt hilft nur die Spieluhr');
+  f.q23_lied = true; ok(wahl(f).minigame.type === 'quiz' && wahl(f).win.szene === 'q23_frei', 'Q23 Phase 4: Gespräch, dann legt Raureif die Krone ab');
+  const auto = f => (D.welt.auto.find(a => C.condsOk(a.if, { flags: f, day: 23, done: [], followers: [], glut: 0, map: 'heiligtumsvorhof' }) && /^q23/.test(a.szene)) || {}).szene;
+  ok(auto({ q23_vorhof: true, q23_herz: true }) === 'q23_herz_szene' && auto({ q23_vorhof: true, q23_herz: true, q23_mailo: true, q23_frei: true }) === 'q23_frei_rest', 'Q23: unterbrochene Szenen (App geschlossen) werden nachgeholt');
+  ['q23_frei', 'q23_frei_rest'].forEach(z => ok(D.szenen[z].some(x => x.aktion && x.aktion.set.indexOf('goldschnee') >= 0) && D.szenen[z].some(x => x.aktion && x.aktion.set.indexOf('q23_heim') >= 0), 'Q23 ' + z + ': goldener Schnee, dann heim'));
+  ok(H.objects.filter(o => o.type === 'hausflamme' && o.if && o.if.indexOf('flag:q23_laterne') >= 0).length === 4, 'Q23: Die vier Flammen fehlen danach in der Großen Halle');
+  ok(D.welt.naechte.findIndex(x => x.szene === 'nacht_q23') < D.welt.naechte.findIndex(x => x.szene === 'nacht_q22') && D.szenen.haken_23 && D.welt.rueckblicke.haken_23 && Q.haken === 'haken_23' && /vergessen wird er nicht/.test(D.lied.zeilen[22]), 'Q23: Nachtszene vorn, Haken mit Rückblick, Liedzeile 23');
 }
 
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));

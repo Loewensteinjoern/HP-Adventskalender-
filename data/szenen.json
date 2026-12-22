@@ -9300,5 +9300,771 @@
   {
    "balken": false
   }
+ ],
+ "morgen_23": [
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "morgen_23_a"
+  },
+  {
+   "ton": "schuhu"
+  },
+  {
+   "sag": "morgen_23_b"
+  },
+  {
+   "kamera": [
+    17,
+    2
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "morgen_23_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_auftakt"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_flammen_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    12,
+    8
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q23_flammen_a"
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 11,
+    "y": 10,
+    "x2": 12,
+    "y2": 5,
+    "hoch": 1.5,
+    "zeit": 2
+   }
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 12,
+    "y": 10,
+    "x2": 12,
+    "y2": 5,
+    "hoch": 1,
+    "zeit": 2.2
+   }
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 11,
+    "y": 6,
+    "x2": 12,
+    "y2": 5,
+    "hoch": 1.5,
+    "zeit": 1.8
+   }
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 12,
+    "y": 6,
+    "x2": 12,
+    "y2": 5,
+    "hoch": 1,
+    "zeit": 2.4
+   }
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_laterne"
+    ]
+   }
+  },
+  {
+   "warte": 2.2
+  },
+  {
+   "ton": "fund"
+  },
+  {
+   "sag": "q23_flammen_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_tor_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    7,
+    2
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q23_tor_a"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 1,
+    "w": 2,
+    "zeit": 1
+   }
+  },
+  {
+   "fx": {
+    "art": "tropfen",
+    "x": 7,
+    "y": 1,
+    "w": 3,
+    "zeit": 2.4
+   }
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_tor"
+    ]
+   }
+  },
+  {
+   "fx": {
+    "art": "schnee",
+    "x": 7,
+    "y": 1,
+    "w": 3,
+    "zeit": 1.2
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "q23_tor_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_ankunft": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    7
+   ],
+   "zeit": 1.4
+  },
+  {
+   "sag": "q23_ankunft_a"
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "kamera": [
+    8,
+    3
+   ],
+   "zeit": 1.4
+  },
+  {
+   "sag": "q23_ankunft_b"
+  },
+  {
+   "kamera": [
+    4,
+    6
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q23_ankunft_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_vorhof"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_alle_schalen": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    7
+   ],
+   "zeit": 1
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 8,
+    "y": 8,
+    "w": 4,
+    "zeit": 1
+   }
+  },
+  {
+   "ton": "spur"
+  },
+  {
+   "sag": "q23_schalen_alle"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_schalen_alle"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_herz_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    5
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q23_herz_ok"
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": -1,
+    "y": 5,
+    "x2": 5,
+    "y2": 4,
+    "zeit": 1.6
+   }
+  },
+  {
+   "fx": {
+    "art": "schatten",
+    "x": 17,
+    "y": 5,
+    "x2": 11,
+    "y2": 4,
+    "zeit": 1.6
+   }
+  },
+  {
+   "sag": "q23_wut"
+  },
+  {
+   "kamera": [
+    8,
+    11
+   ],
+   "zeit": 1
+  },
+  {
+   "ton": "wuff"
+  },
+  {
+   "sag": "q23_mailo_a"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_mailo"
+    ]
+   }
+  },
+  {
+   "ton": "wuff"
+  },
+  {
+   "fx": {
+    "art": "schnee",
+    "x": 10,
+    "y": 11,
+    "w": 2,
+    "zeit": 0.8
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q23_mailo_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_niederlage": [
+  {
+   "balken": true
+  },
+  {
+   "sag": "q23_niederlage"
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_niederlage_kurz": [
+  {
+   "sag": "q23_niederlage_kurz"
+  }
+ ],
+ "q23_lied_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    4
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q23_lied_a"
+  },
+  {
+   "ton": "eiswind"
+  },
+  {
+   "fx": {
+    "art": "eiswind",
+    "zeit": 2.4
+   }
+  },
+  {
+   "fx": {
+    "art": "frost",
+    "x": 8,
+    "y": 5,
+    "w": 8,
+    "zeit": 2.4
+   }
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_lied_eis"
+    ]
+   }
+  },
+  {
+   "ton": "kalt"
+  },
+  {
+   "sag": "q23_lied_b"
+  },
+  {
+   "sag": "q23_lied_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_spieluhr"
+    ]
+   }
+  },
+  {
+   "ton": "fund"
+  },
+  {
+   "kamera": [
+    10,
+    5
+   ],
+   "zeit": 0.8
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 5,
+    "w": 1,
+    "zeit": 1
+   }
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_frei": [
+  {
+   "balken": true
+  },
+  {
+   "gehe": {
+    "map": "heiligtumsvorhof",
+    "x": 8,
+    "y": 5,
+    "dir": "up"
+   }
+  },
+  {
+   "kamera": [
+    8,
+    4
+   ],
+   "zeit": 1
+  },
+  {
+   "musik": "kamin"
+  },
+  {
+   "sag": "q23_frei_a"
+  },
+  {
+   "sag": "q23_frei_b"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q23_frei"
+    ]
+   }
+  },
+  {
+   "sag": "q23_frei_c"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "aktion": {
+    "set": [
+     "goldschnee"
+    ]
+   }
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "sag": "q23_frei_d"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "q23_frei_e"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_heim"
+    ]
+   }
+  },
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 5,
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "q23_heim_a"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "nacht_q23": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    13,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     13,
+     4
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "nacht_q23_a"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "sag": "nacht_q23_b"
+  },
+  {
+   "warte": 0.5
+  }
+ ],
+ "haken_23": [
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "heiligtumsvorhof",
+    "kamera": [
+     8,
+     5
+    ],
+    "nacht": true
+   }
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "sag": "haken_23_a"
+  },
+  {
+   "kamera": [
+    7,
+    4
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "haken_23_b"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 3,
+    "w": 1,
+    "zeit": 2
+   }
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "einblenden": "funke23",
+   "zeit": 2.4
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 7,
+    "y": 3,
+    "zeit": 2.2
+   }
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "haken_23_c"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q23_frei_rest": [
+  {
+   "balken": true
+  },
+  {
+   "gehe": {
+    "map": "heiligtumsvorhof",
+    "x": 8,
+    "y": 5,
+    "dir": "up"
+   }
+  },
+  {
+   "kamera": [
+    8,
+    4
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q23_frei_c"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "aktion": {
+    "set": [
+     "goldschnee"
+    ]
+   }
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "sag": "q23_frei_d"
+  },
+  {
+   "warte": 1.2
+  },
+  {
+   "sag": "q23_frei_e"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "aktion": {
+    "set": [
+     "q23_heim"
+    ]
+   }
+  },
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 5,
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "q23_heim_a"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

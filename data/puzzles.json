@@ -2612,5 +2612,342 @@
     "tipp": "Gesucht ist das kleinste n mit 0,9 hoch n < 0,5. Logarithmieren (n > ln 0,5 / ln 0,9) oder einfach Stunde für Stunde mit 0,9 malnehmen."
    }
   ]
+ },
+ "q23_schalen": {
+  "teile": [
+   {
+    "id": "sternbaer",
+    "label": "die Flamme des Sternbären"
+   },
+   {
+    "id": "eisvogel",
+    "label": "die Flamme des Eisvogels"
+   },
+   {
+    "id": "tannenhirsch",
+    "label": "die Flamme des Tannenhirsches"
+   },
+   {
+    "id": "bernfuchs",
+    "label": "die Flamme des Bernfuchses"
+   }
+  ],
+  "order": [
+   "bernfuchs",
+   "eisvogel",
+   "tannenhirsch",
+   "sternbaer"
+  ],
+  "fertig": "q23_flammen",
+  "frage": "Welche Flamme kommt in Schale I? (Danach II, III, IV)",
+  "win": {
+   "dialog": "q23_ordnen_ok",
+   "set": [
+    "q23_flammen"
+   ],
+   "sound": "fund"
+  },
+  "fail": {
+   "dialog": "q23_ordnen_falsch"
+  },
+  "failSound": "jaul"
+ },
+ "q23_herz": {
+  "type": "herz",
+  "titel": "Das Herz des Winters",
+  "abbruch": "q23_herz_abbruch",
+  "hinweis": "Die Summe der Flammen muss genau stimmen. ◀▶ Flamme wählen · ▲▼ wärmen, ruhen, kühlen · A prüfen · Menü: später",
+  "aufgaben": [
+   {
+    "ziel": 7,
+    "text": "„Mir fehlen 7 Grad.“",
+    "tipp": "Neun ist ein bisschen zu viel. Welche Flamme nimmt etwas weg, und welche gleicht aus?"
+   },
+   {
+    "ziel": 20,
+    "text": "„Mir fehlen 20 Grad.“",
+    "tipp": "Beginne mit der größten Flamme und kühle dann. 27 ist um 7 zu viel."
+   },
+   {
+    "ziel": 17,
+    "text": "„Mir fehlen log₂(2048) + 3! Grad.“",
+    "tipp": "2 hoch wie viel ist 2048? Und 3! = 1 · 2 · 3."
+   },
+   {
+    "ziel": 18,
+    "text": "„Mir fehlt das Integral von x² + 2x, von 0 bis 3.“",
+    "tipp": "Eine Stammfunktion ist x³/3 + x²."
+   },
+   {
+    "ziel": 23,
+    "text": "„Mir fehlt der höchste Wert von f(x) = −x² + 10x − 2.“",
+    "tipp": "Der Scheitel liegt dort, wo f′(x) = −2x + 10 null wird."
+   },
+   {
+    "ziel": 35,
+    "text": "„Mir fehlen so viele Grad, wie ein Zehneck Diagonalen hat.“",
+    "tipp": "Von jeder der 10 Ecken gehen 7 Diagonalen aus – und jede zählt man dabei doppelt."
+   },
+   {
+    "ziel": 29,
+    "text": "„Mir fehlen die letzten beiden Ziffern von 3²⁰²⁶.“",
+    "tipp": "3²⁰ endet auf 01. Dann zählt nur der Rest von 2026 beim Teilen durch 20."
+   }
+  ]
+ },
+ "q23_sturm": {
+  "type": "sturm",
+  "titel": "Raureifs Eiswind",
+  "abbruch": "q23_p2_abbruch",
+  "hinweis": "◀▲▶ Schild drehen, sobald ein Pfeil erscheint · A halten, solange es weht · loslassen, damit die Kraft zurückkommt",
+  "tipp": "Tipp: Erst nur drehen, A erst drücken, wenn der Ring um den Pfeil voll ist. Immer halten macht den Schild leer.",
+  "abschnitte": [
+   {
+    "name": "Nordwind",
+    "n": 9,
+    "warn": 1.3,
+    "pause": [
+     1.2,
+     1.8
+    ],
+    "dauer": [
+     0.8,
+     1.1
+    ],
+    "text": "Böen kommen von links, oben und rechts. Dreh den Schild hin und halte A, solange es weht.",
+    "ok": "Der Nordwind bricht am Schild!"
+   },
+   {
+    "name": "Schneesturm",
+    "n": 13,
+    "warn": 1.05,
+    "pause": [
+     0.9,
+     1.5
+    ],
+    "dauer": [
+     0.8,
+     1.2
+    ],
+    "doppelt": 4,
+    "text": "Manche Böen kommen jetzt zu zweit, aus verschiedenen Richtungen.",
+    "ok": "Der Schneesturm verweht!"
+   },
+   {
+    "name": "Der erste Winter",
+    "n": 17,
+    "warn": 0.85,
+    "pause": [
+     0.8,
+     1.35
+    ],
+    "dauer": [
+     0.8,
+     1.2
+    ],
+    "doppelt": 3,
+    "text": "Jetzt ruft Raureif alles, was er hat. Teil dir deine Kraft gut ein!",
+    "ok": "Stille. Der Wind hat aufgegeben."
+   }
+  ]
+ },
+ "q23_lied": {
+  "type": "liedtau",
+  "titel": "Das eingefrorene Phönixlied",
+  "abbruch": "q23_spieluhr_abbruch",
+  "bis": 23,
+  "hinweis": "Welches Wort fehlt? ▲▼ wählen · A singen · Menü: später",
+  "fertigText": "Alle Wörter sind aufgetaut! Nur eine Zeile fehlt noch – die hat noch nie jemand gesungen.",
+  "luecken": [
+   {
+    "zeile": 2,
+    "wort": "Kerzen",
+    "opts": [
+     "Glocken",
+     "Kerzen",
+     "Lieder",
+     "Geigen"
+    ],
+    "tipp": "In der ersten Woche haben sie in der Großen Halle gesungen."
+   },
+   {
+    "zeile": 4,
+    "wort": "Stunde",
+    "opts": [
+     "Wunde",
+     "Sekunde",
+     "Stunde",
+     "Runde"
+    ],
+    "tipp": "Prof. Pendel wüsste es sofort."
+   },
+   {
+    "zeile": 5,
+    "wort": "Wiederkehr",
+    "opts": [
+     "Wiederkehr",
+     "Gegenwehr",
+     "Heimatmeer",
+     "Feuerheer"
+    ],
+    "tipp": "Der Phönix ist fort. Was sagen die Sterne voraus?"
+   },
+   {
+    "zeile": 8,
+    "wort": "Glutrose",
+    "opts": [
+     "Schneerose",
+     "Glutschale",
+     "Glutrose",
+     "Eisblume"
+    ],
+    "tipp": "Sie wächst dort, wo es warm bleibt, und hat Dornen."
+   },
+   {
+    "zeile": 10,
+    "wort": "Ruf",
+    "opts": [
+     "Brief",
+     "Ruf",
+     "Traum",
+     "Stern"
+    ],
+    "tipp": "Er kommt nur, wenn ihn jemand hören lässt."
+   },
+   {
+    "zeile": 11,
+    "wort": "Wald",
+    "opts": [
+     "Wind",
+     "Turm",
+     "Dorf",
+     "Wald"
+    ],
+    "tipp": "Dort, wo der Raunwind durch die Tannen geht."
+   },
+   {
+    "zeile": 13,
+    "wort": "Feuer",
+    "opts": [
+     "Herze",
+     "Feuer",
+     "Schweigen",
+     "Winter"
+    ],
+    "tipp": "Es brannte in vier Flammen weiter."
+   },
+   {
+    "zeile": 15,
+    "wort": "Frostnacht",
+    "opts": [
+     "Weihnacht",
+     "Neumondnacht",
+     "Mitternacht",
+     "Frostnacht"
+    ],
+    "tipp": "Die Nacht, in der alle Kamine ausgingen."
+   },
+   {
+    "zeile": 17,
+    "wort": "Dorf",
+    "opts": [
+     "Schloss",
+     "See",
+     "Dorf",
+     "Turm"
+    ],
+    "tipp": "Der Gang begann bei Gretes Teestube."
+   },
+   {
+    "zeile": 18,
+    "wort": "Winter",
+    "opts": [
+     "Winter",
+     "Phönix",
+     "König",
+     "Norden"
+    ],
+    "tipp": "Dorthin, wo der Thron aus Eis steht. Wer sang da?"
+   },
+   {
+    "zeile": 21,
+    "wort": "Ewig",
+    "opts": [
+     "Ruhig",
+     "Ewig",
+     "Eisig",
+     "Niemals"
+    ],
+    "tipp": "Wie lange sollte es nach Raureifs Willen kalt bleiben?"
+   },
+   {
+    "zeile": 22,
+    "wort": "Zauber",
+    "opts": [
+     "Türen",
+     "Gründer",
+     "Freunde",
+     "Zauber"
+    ],
+    "tipp": "Sieben brauchtest du im Gang der Gründer."
+   }
+  ]
+ },
+ "q23_fragen": {
+  "type": "quiz",
+  "titel": "Raureif fragt",
+  "wer": "raureif",
+  "abbruch": "q23_p4_abbruch",
+  "falsch": "Nein. So habe ich es nicht in die Wände geschrieben.",
+  "fragen": [
+   {
+    "text": "Was war ich, bevor ich eine Krone trug?",
+    "opts": [
+     "Ein König aus dem Norden",
+     "Einer der vier Gründer",
+     "Ein Wintergeist, der Eisblumen malte",
+     "Der Schatten des Phönix"
+    ],
+    "richtig": 2,
+    "ok": "Eisblumen … Ja. An jedes Fenster eine andere.",
+    "tipp": "Denk an das älteste Bild in der Eiswand: Er tanzte mit den Flocken über dem Spiegelsee."
+   },
+   {
+    "text": "Und warum habe ich das Feuer des Phönix eingesperrt?",
+    "opts": [
+     "Damit du nie mehr schmilzt und niemand dich vergisst",
+     "Damit das Schloss dir gehört",
+     "Damit der Phönix dir dient",
+     "Damit alle Menschen frieren"
+    ],
+    "richtig": 0,
+    "ok": "Du bist die Erste, die das nicht böse nennt.",
+    "tipp": "Jedes Frühjahr geschah dasselbe mit ihm. Und jedes Mal wusste danach niemand mehr von ihm."
+   },
+   {
+    "text": "Ein einziges Mal hat mir jemand etwas geschenkt. Was war es?",
+    "opts": [
+     "Ein Thron aus Eis",
+     "Eine goldene Feder",
+     "Eine Spieluhr",
+     "Ein Schneemann mit einer Krone aus Eiszapfen"
+    ],
+    "richtig": 3,
+    "ok": "„Das bist du, Winterkönig“, hat es gesagt. Es hatte eine rote Jacke an.",
+    "tipp": "Ein Kind in roter Jacke hat es gebaut. Ein Stück davon liegt in Charlys Tasche."
+   },
+   {
+    "text": "Nimmt man mir die Krone, kommt der Frühling. Dann schmelze ich. Und dann?",
+    "opts": [
+     "Dann ist der Winter endlich besiegt.",
+     "Wir vergessen dich nicht.",
+     "Dann sperren wir dich ein, wo es kalt bleibt.",
+     "Dann wird alles, wie es immer war."
+    ],
+    "richtig": 1,
+    "ok": "… Sag das noch einmal.",
+    "tipp": "Er hat keine Angst vor dem Frühling. Was fürchtet er wirklich? Es steht auch auf dem Splitter."
+   }
+  ]
  }
 }

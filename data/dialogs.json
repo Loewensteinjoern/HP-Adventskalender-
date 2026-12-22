@@ -10857,5 +10857,669 @@
    "joern",
    "Die vier Gründer – und Bogenstein. Er hat sich einfach dazugeschrieben."
   ]
+ ],
+ "morgen_23_a": [
+  [
+   "",
+   "{tag}. Dezember. Draußen ist es so still, als hielte der ganze Winter die Luft an."
+  ],
+  [
+   "joern",
+   "Guten Morgen. Ich hab Kakao gemacht. Den starken."
+  ],
+  [
+   "",
+   "Jörn steckt etwas in seine Jackentasche. Eine goldene Schleife blitzt kurz auf."
+  ],
+  [
+   "charly",
+   "Ist das … das Päckchen?"
+  ],
+  [
+   "joern",
+   "Vielleicht. Noch nicht aufmachen. Aber heute lasse ich es nicht hier liegen."
+  ]
+ ],
+ "morgen_23_b": [
+  [
+   "",
+   "Pimpernell landet auf der Stuhllehne. Auf dem Zettel stehen nur zwei Sätze."
+  ],
+  [
+   "",
+   "„Er ist da. Kommt in die Große Halle, wir müssen die Flammen holen. – A. S.“"
+  ]
+ ],
+ "morgen_23_c": [
+  [
+   "diego",
+   "*stellt sich vor die Tür und schaut sich nach Charly um*"
+  ],
+  [
+   "joern",
+   "Er hat recht. Gehen wir."
+  ]
+ ],
+ "q23_sternwald_a": [
+  [
+   "sternwald",
+   "Heute Nacht hat jemand das Tor zum Heiligtum berührt. Von innen."
+  ],
+  [
+   "charly",
+   "Raureif."
+  ],
+  [
+   "sternwald",
+   "Er steht im Vorhof. Dort schlägt das Herz des Winters – so kalt, dass bald nichts mehr auftaut. Kein See, kein Feld, kein Mensch."
+  ],
+  [
+   "sternwald",
+   "„Vier Flammen müssen es befrein.“ Die vier Hausflammen hat er blau gefroren. Aber aus sind sie nicht."
+  ],
+  [
+   "sternwald",
+   "Nimm diese Laterne. Sie trägt, was man ihr anvertraut."
+  ]
+ ],
+ "q23_flammen_a": [
+  [
+   "",
+   "Charly hebt die Laterne. Eine nach der anderen lösen sich die vier Flammen aus ihren Schalen …"
+  ]
+ ],
+ "q23_flammen_b": [
+  [
+   "",
+   "… und schlüpfen hinein. Hinter dem Glas tauen sie auf: erst blau, dann golden."
+  ],
+  [
+   "sternwald",
+   "Ich bleibe hier und halte die Türen. Geht hinunter, durch den Gang der Gründer, bis ans Tor."
+  ],
+  [
+   "sternwald",
+   "Und Charly – der stärkste Zauber ist nicht immer der lauteste. Phoenix Hiemis heb dir auf, bis die Zeit gekommen ist."
+  ],
+  [
+   "joern",
+   "Ich bin direkt hinter dir."
+  ]
+ ],
+ "q23_sternwald_b": [
+  [
+   "sternwald",
+   "Durch die Platte, die Stiege hinab, den Gang entlang. Das Tor wird dich kennen – du trägst alle vier Flammen."
+  ]
+ ],
+ "q23_tor_kalt": [
+  [
+   "",
+   "Auf dem Tor glitzert der Abdruck einer schmalen Hand. Das Metall ist so kalt, dass Charly zurückzuckt."
+  ],
+  [
+   "joern",
+   "Ohne etwas Warmes geht das nicht auf. Wollte Sternwald uns nicht etwas mitgeben?"
+  ]
+ ],
+ "q23_tor_a": [
+  [
+   "",
+   "Der Reif auf dem Tor hat die Form einer Hand: schmal, mit langen Fingern. Darunter steht noch das eine Wort: „Morgen.“"
+  ],
+  [
+   "charly",
+   "Morgen ist heute."
+  ],
+  [
+   "",
+   "Sie hebt die Laterne und legt ihre Hand genau auf die Hand aus Reif."
+  ]
+ ],
+ "q23_tor_b": [
+  [
+   "",
+   "Der Reif schmilzt unter ihren Fingern. Mit einem tiefen Seufzen schwingen beide Flügel auf."
+  ],
+  [
+   "joern",
+   "Kalt da drin. Bleib nah bei mir."
+  ]
+ ],
+ "q23_ankunft_a": [
+  [
+   "",
+   "Eine Höhle aus Eis, höher als der Uhrenturm. Durch einen Spalt weit oben rieselt blauer Schnee."
+  ],
+  [
+   "",
+   "In der Mitte schwebt ein Herz aus Eis. Es schlägt. Langsam. Schwer."
+  ]
+ ],
+ "q23_ankunft_b": [
+  [
+   "raureif",
+   "Du bist pünktlich, Kind mit der Laterne."
+  ],
+  [
+   "raureif",
+   "Hier wurde der Phönix geboren, jedes Jahr aufs Neue. Und jedes Jahr war das mein Ende."
+  ],
+  [
+   "raureif",
+   "Diesmal nicht. Heute Nacht schlägt das Herz zum letzten Mal. Dann bleibt der Winter. Dann bleibe ich."
+  ]
+ ],
+ "q23_ankunft_c": [
+  [
+   "joern",
+   "Vier Schalen stehen um das Herz. Alle zugefroren."
+  ],
+  [
+   "diego",
+   "*niest und zeigt mit der Schnauze auf die nächste Schale*"
+  ]
+ ],
+ "q23_raureif_wartet": [
+  [
+   "raureif",
+   "Versuch es nur. Das Herz hört auf niemanden mehr. Nicht einmal auf mich."
+  ]
+ ],
+ "q23_schale_eis": [
+  [
+   "",
+   "Eine Feuerschale, dick mit Eis überzogen. Tief darunter schimmert goldene Schrift."
+  ]
+ ],
+ "q23_schale_1": [
+  [
+   "",
+   "Schale mit einer Kerbe. Im Rand steht: „In mir brennt kein Vogel.“"
+  ]
+ ],
+ "q23_schale_2": [
+  [
+   "",
+   "Schale mit zwei Kerben. Im Rand steht: „Die Flamme des Fuchses ist schwächer als meine.“"
+  ]
+ ],
+ "q23_schale_3": [
+  [
+   "",
+   "Schale mit drei Kerben. Im Rand steht: „Die Flamme des Eisvogels ist schwächer als meine.“"
+  ]
+ ],
+ "q23_schale_4": [
+  [
+   "",
+   "Schale mit vier Kerben. Im Rand steht: „Weder Hirsch noch Fuchs brennt in mir.“"
+  ]
+ ],
+ "q23_schalen_alle": [
+  [
+   "",
+   "Unter den vier Inschriften läuft ein goldenes Band um das Herz: „Mit jeder Kerbe brennt die Flamme dreimal so stark. Eins ist der Anfang.“"
+  ],
+  [
+   "joern",
+   "Vier Flammen, vier Schalen. Eine falsche Flamme, und wir dürfen von vorn anfangen, oder?"
+  ],
+  [
+   "joern",
+   "Was weißt du ganz sicher – und was folgt daraus?"
+  ]
+ ],
+ "q23_ordnen": [
+  [
+   "",
+   "I: „In mir brennt kein Vogel.“   II: „Die Flamme des Fuchses ist schwächer als meine.“"
+  ],
+  [
+   "",
+   "III: „Die Flamme des Eisvogels ist schwächer als meine.“   IV: „Weder Hirsch noch Fuchs brennt in mir.“"
+  ],
+  [
+   "",
+   "Mehr Kerben, stärkere Flamme. Die vier Flammen in der Laterne drängen sich ans Glas."
+  ]
+ ],
+ "q23_ordnen_falsch": [
+  [
+   "",
+   "Die Schalen fauchen, und alle vier Flammen flüchten zurück in die Laterne."
+  ],
+  [
+   "",
+   "Tipp: Fang mit der Schale mit vier Kerben an. Zwei Häuser scheiden aus – und eines davon passt nicht zu dem, was in Schale III steht."
+  ]
+ ],
+ "q23_ordnen_ok": [
+  [
+   "",
+   "Fuchs, Eisvogel, Hirsch, Sternbär: Jede Flamme springt in ihre Schale und brennt hoch auf – mit der Kraft 1, 3, 9 und 27."
+  ],
+  [
+   "",
+   "Das Herz in der Mitte zuckt. Zum ersten Mal schlägt es schneller."
+  ],
+  [
+   "joern",
+   "Es spürt die Wärme! Aber zu viel auf einmal lässt Eis springen …"
+  ]
+ ],
+ "q23_schale_brennt": [
+  [
+   "",
+   "Die Hausflamme brennt ruhig. Aus der Schale steigt ein Duft nach Tannenharz und Honig."
+  ]
+ ],
+ "q23_herz_kalt": [
+  [
+   "",
+   "Das Herz des Winters. Bei jedem Schlag knirscht das Eis. Solange die Schalen kalt sind, hört es nicht zu."
+  ]
+ ],
+ "q23_herz_start": [
+  [
+   "",
+   "Charly tritt an das Herz. Bei jedem Schlag flüstert es eine Zahl – so viel Wärme fehlt ihm."
+  ],
+  [
+   "",
+   "Zu wenig hilft nicht, zu viel lässt es springen. Und jede Flamme kann wärmen, ruhen … oder kühlen."
+  ]
+ ],
+ "q23_herz_abbruch": [
+  [
+   "",
+   "Charly tritt zurück. Das Herz schlägt langsam weiter und wartet."
+  ]
+ ],
+ "q23_herz_ok": [
+  [
+   "",
+   "Ein Riss aus goldenem Licht läuft durch das Eis – und schließt sich wieder. Das Herz schlägt ruhig, warm und gleichmäßig."
+  ]
+ ],
+ "q23_herz_warm": [
+  [
+   "",
+   "Das Herz schlägt ruhig. Wenn man die Hand danebenhält, fühlt es sich an wie ein Kaminfeuer."
+  ]
+ ],
+ "q23_wut": [
+  [
+   "raureif",
+   "Was hast du getan? Es … es taut!"
+  ],
+  [
+   "raureif",
+   "Schatten! Alle, die mir noch geblieben sind – zu mir!"
+  ]
+ ],
+ "q23_mailo_a": [
+  [
+   "",
+   "Da poltert es im Gang. Bellen, Krallen auf Stein – und dann eine sehr hohe, sehr entschlossene Stimme."
+  ],
+  [
+   "mailo",
+   "WUFF!"
+  ]
+ ],
+ "q23_mailo_b": [
+  [
+   "",
+   "Mailo schlittert durch das Tor. In seinem Nackenfell klammern sich zwei Hamster fest: Frieda und Gandalf."
+  ],
+  [
+   "gandalf",
+   "Verzeih die Verspätung. Der junge Mann hier wollte unbedingt jede Treppe zweimal nehmen."
+  ],
+  [
+   "frieda",
+   "*quiekt und zeigt auf die Schatten*"
+  ],
+  [
+   "gandalf",
+   "Frieda und Mailo übernehmen die linken. Diego die rechten. Die zwei in der Mitte sind deine, Charly."
+  ]
+ ],
+ "q23_p1_start": [
+  [
+   "raureif",
+   "Dann eben im Dunkeln. Schatten schützen mich, seit ich diese Krone trage!"
+  ]
+ ],
+ "q23_p1_sieg": [
+  [
+   "",
+   "Die letzten Schatten zerreißen im Licht. Mailo bellt ihnen nach, Diego schüttelt sich zufrieden."
+  ],
+  [
+   "raureif",
+   "Licht. Immer dieses Licht. Mal sehen, ob es auch gegen den Wind hilft."
+  ]
+ ],
+ "q23_niederlage": [
+  [
+   "",
+   "Charly sitzt an der warmen Schale des Bernfuchses, Jörns Jacke um die Schultern. Gandalf reicht ihr eine Nuss."
+  ],
+  [
+   "joern",
+   "Kurz verschnaufen. Hier, Kakao. Gegen die dichten Schatten hilft erst die Kuppel, dann Licht."
+  ]
+ ],
+ "q23_niederlage_kurz": [
+  [
+   "joern",
+   "Alles gut. Trink einen Schluck, dann noch einmal."
+  ]
+ ],
+ "q23_p2_start": [
+  [
+   "raureif",
+   "Ich habe Wälder umgeweht und Seen zu Stein gemacht. Was willst du mir entgegenhalten?"
+  ],
+  [
+   "charly",
+   "Custodia."
+  ],
+  [
+   "joern",
+   "Halt den Schild nur, wenn es wirklich weht! Sonst geht dir die Kraft aus."
+  ]
+ ],
+ "q23_p2_abbruch": [
+  [
+   "",
+   "Charly geht hinter Jörn in Deckung. Der Wind lässt nach. Raureif wartet."
+  ]
+ ],
+ "q23_p2_sieg": [
+  [
+   "",
+   "Der letzte Stoß bricht am goldenen Schild. Dann ist es still. Raureif atmet schwer."
+  ],
+  [
+   "raureif",
+   "Warum stehst du noch?"
+  ],
+  [
+   "charly",
+   "Weil ich nicht allein stehe."
+  ]
+ ],
+ "q23_lied_a": [
+  [
+   "raureif",
+   "Nicht allein … Ich weiß, was dich trägt. Dieses Lied. Zeile um Zeile hast du es zurückgeholt."
+  ],
+  [
+   "raureif",
+   "Dann nehme ich es dir!"
+  ]
+ ],
+ "q23_lied_b": [
+  [
+   "",
+   "Reif schießt über den Boden, an Charly hinauf – und in ihrem Kopf wird es still. Die Zeilen sind noch da, aber jedes zweite Wort ist nur noch Eis."
+  ],
+  [
+   "charly",
+   "Naht die längste Nacht heran, stimmt der Phönix … stimmt der … Jörn, ich weiß es nicht mehr!"
+  ]
+ ],
+ "q23_lied_c": [
+  [
+   "joern",
+   "Dann ist jetzt der Moment."
+  ],
+  [
+   "",
+   "Jörn zieht das Päckchen aus der Jacke und löst die goldene Schleife. Darin liegt eine kleine Spieluhr aus Birkenholz."
+  ],
+  [
+   "joern",
+   "Ich hab sie dir gebaut. Den ganzen Dezember lang. Eigentlich erst für morgen."
+  ],
+  [
+   "charly",
+   "Darum warst du dauernd in der Hütte …"
+  ],
+  [
+   "joern",
+   "Im Deckel steht was. Lesen kannst du es morgen. Jetzt hör zu. Sie hat das Lied nicht vergessen."
+  ]
+ ],
+ "q23_spieluhr_start": [
+  [
+   "",
+   "Charly dreht die Kurbel. Eine zarte Melodie steigt auf, und das Eis in ihrem Kopf beginnt zu knacken."
+  ]
+ ],
+ "q23_spieluhr_abbruch": [
+  [
+   "",
+   "Die Spieluhr verklingt. Jörn hält sie bereit – dreh sie auf, wenn du weitersingen willst."
+  ]
+ ],
+ "q23_p3_sieg": [
+  [
+   "",
+   "Das ganze Lied steht wieder da. Fast. Die vorletzte Zeile fehlt noch – aber sie war nie eingefroren. Niemand hat sie bisher gesungen."
+  ],
+  [
+   "raureif",
+   "Diese Zeile … was steht dort?"
+  ],
+  [
+   "charly",
+   "Das weiß ich noch nicht. Ich glaube, das hängt von dir ab."
+  ]
+ ],
+ "q23_raureif_eislied": [
+  [
+   "raureif",
+   "Still ist es jetzt in dir. So still ist es in mir seit dreihundert Wintern."
+  ]
+ ],
+ "q23_p4_start": [
+  [
+   "",
+   "Raureif steht ganz nah. Er hebt nicht mehr die Hände. Er sieht nur müde aus."
+  ],
+  [
+   "raureif",
+   "Du hast in meinen Wänden gelesen. Dann sag mir, was du gesehen hast. Aber lüg mich nicht an."
+  ]
+ ],
+ "q23_p4_abbruch": [
+  [
+   "raureif",
+   "Geh ruhig. Das tun alle."
+  ]
+ ],
+ "q23_frei_a": [
+  [
+   "",
+   "Raureif sagt lange nichts. Eine Schneeflocke setzt sich auf seine Hand und schmilzt nicht."
+  ],
+  [
+   "raureif",
+   "Das hat das Kind auch gesagt. Und dann kam der Frühling."
+  ],
+  [
+   "",
+   "Charly öffnet die Faust. Darin liegt der Splitter aus der Eiswand: ein kleiner Schneemann mit einer Krone aus Eiszapfen."
+  ],
+  [
+   "charly",
+   "Es hat Wort gehalten. Es hat dich gebaut. Jeden Winter wieder, solange es konnte."
+  ]
+ ],
+ "q23_frei_b": [
+  [
+   "charly",
+   "Und ich halte auch Wort. Dein Name kommt ins Phönixlied. Dann singt man dich jedes Jahr, wenn der erste Schnee fällt."
+  ],
+  [
+   "raureif",
+   "Auch wenn ich schmelze?"
+  ],
+  [
+   "charly",
+   "Gerade dann."
+  ],
+  [
+   "gandalf",
+   "Ich schreibe es heute noch auf. Mit Tinte, die nicht verblasst."
+  ]
+ ],
+ "q23_frei_c": [
+  [
+   "",
+   "Ganz langsam greift Raureif nach oben. Seine Finger zittern. Dann nimmt er die Krone ab und legt sie in den Schnee."
+  ],
+  [
+   "raureif",
+   "Sie war so schwer."
+  ]
+ ],
+ "q23_frei_d": [
+  [
+   "",
+   "Der Schnee hört auf zu fallen. Einen Atemzug lang ist die Luft leer. Dann schwebt eine einzelne Flocke herab – und sie ist golden."
+  ],
+  [
+   "joern",
+   "Charly … schau nach oben."
+  ]
+ ],
+ "q23_frei_e": [
+  [
+   "",
+   "In der Krone, zwischen den Eiszacken, glimmt der Funke des Phönix."
+  ],
+  [
+   "raureif",
+   "Er ist schwach. Ich habe ihn zu lange festgehalten. Morgen, in der Heiligen Nacht, entscheidet es sich."
+  ],
+  [
+   "raureif",
+   "Geht schlafen. Ich passe auf ihn auf. Diesmal wirklich."
+  ],
+  [
+   "diego",
+   "*setzt sich neben Raureif und lehnt sich kurz an sein Bein*"
+  ]
+ ],
+ "q23_heim_a": [
+  [
+   "",
+   "Als sie wieder oben sind, rieselt es golden an den Fenstern vorbei. Im ganzen Schloss stehen die Leute auf den Gängen und schauen hinaus."
+  ],
+  [
+   "joern",
+   "Ich glaube, das reicht für einen Tag."
+  ]
+ ],
+ "q23_raureif_frei": [
+  [
+   "raureif",
+   "Die Flocken sind warm. Wusstest du, dass Schnee warm sein kann? Ich nicht."
+  ]
+ ],
+ "q23_krone": [
+  [
+   "",
+   "Die Krone liegt im Schnee. In ihrer Mitte glimmt der Funke des Phönix."
+  ]
+ ],
+ "q23_spieluhr_steht": [
+  [
+   "",
+   "Jörns Spieluhr. In den Deckel ist etwas eingraviert. „Morgen“, sagt Jörn und legt schnell die Hand darauf."
+  ]
+ ],
+ "q23_innentor": [
+  [
+   "",
+   "Das innere Tor. Dahinter liegt das Phönixheiligtum selbst. Es ist fest verschlossen und ein kleines bisschen warm."
+  ]
+ ],
+ "q23_mailo": [
+  [
+   "mailo",
+   "*wedelt, als hätte er die Schatten ganz allein verjagt*"
+  ],
+  [
+   "gandalf",
+   "Lass dir Zeit, Kind. Alte Winter haben es nie eilig."
+  ]
+ ],
+ "nacht_q23_a": [
+  [
+   "",
+   "Vor dem Fenster fällt goldener Schnee. Charly und Jörn sitzen dicht am Kamin, Diego quer über beiden."
+  ],
+  [
+   "charly",
+   "Du hast den ganzen Dezember daran gebaut."
+  ],
+  [
+   "joern",
+   "Mit Moosbrunns Werkbank und Zahnrädern von Professor Pendel. Und mit einem sehr neugierigen Hund, der dauernd die Schrauben gefunden hat."
+  ]
+ ],
+ "nacht_q23_b": [
+  [
+   "charly",
+   "Was steht im Deckel?"
+  ],
+  [
+   "joern",
+   "Morgen, Charly."
+  ],
+  [
+   "diego",
+   "*seufzt im Schlaf*"
+  ]
+ ],
+ "haken_23_a": [
+  [
+   "",
+   "Tief unter dem Schloss. Das Herz des Winters schlägt ruhig und warm."
+  ],
+  [
+   "",
+   "Raureif sitzt im Schnee, die Hände um die Knie. Ohne Krone sieht er jung aus. Und er friert ein bisschen – zum ersten Mal."
+  ]
+ ],
+ "haken_23_b": [
+  [
+   "raureif",
+   "Halt durch, kleines Feuer. Nur noch eine Nacht."
+  ]
+ ],
+ "haken_23_c": [
+  [
+   "",
+   "Der Funke flackert. Und dann, als hätte er ihn verstanden, wird er größer."
+  ]
+ ],
+ "glut_heiligtumsvorhof": [
+  [
+   "",
+   "Zwischen zwei Eiszapfen klemmt etwas Warmes – ein Glutsplitter!"
+  ]
+ ],
+ "geheim_heiligtumsvorhof": [
+  [
+   "",
+   "Ganz unten in die Eiswand hat jemand mit kleinen Fingern einen Schneemann geritzt. Daneben steht, fast verblasst: „Bis nächsten Winter.“"
+  ]
  ]
 }

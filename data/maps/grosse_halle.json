@@ -1193,7 +1193,8 @@
    "y": 6,
    "v": "bernfuchs:blau",
    "if": [
-    "flag:q14_blau"
+    "flag:q14_blau",
+    "!flag:q23_laterne"
    ]
   },
   {
@@ -1221,7 +1222,8 @@
    "y": 6,
    "v": "eisvogel:blau",
    "if": [
-    "flag:q14_blau"
+    "flag:q14_blau",
+    "!flag:q23_laterne"
    ]
   },
   {
@@ -1249,7 +1251,8 @@
    "y": 10,
    "v": "tannenhirsch:blau",
    "if": [
-    "flag:q14_blau"
+    "flag:q14_blau",
+    "!flag:q23_laterne"
    ]
   },
   {
@@ -1277,7 +1280,8 @@
    "y": 10,
    "v": "sternbaer:blau",
    "if": [
-    "flag:q14_blau"
+    "flag:q14_blau",
+    "!flag:q23_laterne"
    ]
   },
   {
@@ -1482,6 +1486,42 @@
    "y": 10,
    "if": [
     "flag:q22_offen"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 6,
+   "v": "bernfuchs:aus",
+   "if": [
+    "flag:q23_laterne"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 6,
+   "v": "eisvogel:aus",
+   "if": [
+    "flag:q23_laterne"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 10,
+   "v": "tannenhirsch:aus",
+   "if": [
+    "flag:q23_laterne"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 10,
+   "v": "sternbaer:aus",
+   "if": [
+    "flag:q23_laterne"
    ]
   }
  ],
@@ -1782,6 +1822,28 @@
     },
     {
      "dialog": "q22_sternwald_vers"
+    }
+   ]
+  },
+  {
+   "char": "sternwald",
+   "x": 12,
+   "y": 5,
+   "dir": "down",
+   "turn": true,
+   "if": [
+    "quest:Q23"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q23_laterne"
+     ],
+     "dialog": "q23_sternwald_a",
+     "szene": "q23_flammen_szene"
+    },
+    {
+     "dialog": "q23_sternwald_b"
     }
    ]
   }

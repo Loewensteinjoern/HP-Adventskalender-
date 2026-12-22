@@ -1,5 +1,5 @@
 {
- "version": "0.26 · Woche 4 (Tag 22)",
+ "version": "0.27 · Woche 4 (Tag 23)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -354,6 +354,43 @@
     "quest:Q22",
     "!flag:q22_gang_gesehen"
    ]
+  },
+  {
+   "szene": "q23_ankunft",
+   "if": [
+    "map:heiligtumsvorhof",
+    "quest:Q23",
+    "!flag:q23_vorhof"
+   ]
+  },
+  {
+   "szene": "q23_alle_schalen",
+   "if": [
+    "quest:Q23",
+    "flag:q23_schale_1",
+    "flag:q23_schale_2",
+    "flag:q23_schale_3",
+    "flag:q23_schale_4",
+    "!flag:q23_schalen_alle"
+   ]
+  },
+  {
+   "szene": "q23_herz_szene",
+   "if": [
+    "map:heiligtumsvorhof",
+    "quest:Q23",
+    "flag:q23_herz",
+    "!flag:q23_mailo"
+   ]
+  },
+  {
+   "szene": "q23_frei_rest",
+   "if": [
+    "map:heiligtumsvorhof",
+    "quest:Q23",
+    "flag:q23_frei",
+    "!flag:q23_heim"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -381,7 +418,8 @@
   "haken_19": "Türchen 19 · Der Funke fliegt nach Norden",
   "haken_20": "Türchen 20 · Frag die Wände",
   "haken_21": "Türchen 21 · Nicht vergessen",
-  "haken_22": "Türchen 22 · Vollkommen still"
+  "haken_22": "Türchen 22 · Vollkommen still",
+  "haken_23": "Türchen 23 · Goldener Schnee"
  },
  "lotsen": [
   {
@@ -440,6 +478,13 @@
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q23",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q23_heim"
+   ]
+  },
   {
    "szene": "nacht_q22",
    "if": [

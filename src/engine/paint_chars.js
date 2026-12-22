@@ -36,6 +36,9 @@ const LOOKS = {
   // Raureif, der Winterkönig: blass, silberweißes Haar, Eiskrone, nachtblauer Umhang mit Frostsaum, lange Finger
   raureif: { hair: '#e4ecf8', hairD: '#a8b8d4', hairL: '#ffffff', long: true, skin: '#c8d8ec', skinD: '#9cb0cc',
     robe: '#1a2448', robeD: '#0e1430', robeL: '#2c3a6a', trim: '#9ad0ff', eye: '#5ab8ff', krone: true, krallen: true, kalt: true },
+  // Raureif ohne Krone (nach Q23): dieselbe Gestalt, die Augen wärmer, keine Krallen mehr
+  raureif_frei: { hair: '#e4ecf8', hairD: '#a8b8d4', hairL: '#ffffff', long: true, skin: '#d8dcec', skinD: '#b0b8d0',
+    robe: '#2a3a6a', robeD: '#1c284c', robeL: '#405490', trim: '#ffe0a0', eye: '#4a6a9a' },
   lotte: { hair: '#3a2418', hairD: '#24140c', hairL: '#5a3a26', long: true, curls: true, skin: '#f2cdb0', skinD: '#dca888',
     robe: '#22747a', robeD: '#16545a', robeL: '#3a9aa0', trim: '#eef0f4', eye: '#3a2a1e' },
   // Schwester Linde, die Krankenschwester im Krankenflügel: hellgraues Haar zum Knoten, helle Pflegerobe
@@ -364,7 +367,14 @@ function drawFrostschattenStarkWelt(dir, fr) {
   [[11, 3], [14, 2], [17, 1], [20, 3]].forEach(([x, y]) => { p.r(x, y + b, 1, 3, '#9ad0ff'); p.px(x, y + b, '#ffffff'); });
   return c;
 }
-const ANIMALS = { skarn: (dir, fr) => drawSkarnKopf(fr), eisgolem: (dir, fr) => drawEisgolem(fr), frostschatten_stark: drawFrostschattenStarkWelt, klirr: drawKlirr, frostschatten: drawFrostschattenWelt, diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
+// Mailo mit den Hamstern Frieda (dreifarbig) und Gandalf (braun-weiß) auf dem Rücken (Q23)
+function drawMailoReiter(dir, fr, pose) {
+  const c = mkCanvas(32, 40), g = c.getContext('2d'); g.drawImage(drawDog(dir, fr, pose, MAILO), 0, 8); const p = Pen(g);
+  const ham = (x, y, a, b) => { p.ell(x, y, 4, 4, a); p.ell(x, y + 1, 3, 2, '#fff6ea'); p.px(x - 3, y - 4, a); p.px(x + 2, y - 4, a); p.r(x - 3, y - 2, 2, 2, b); p.px(x - 2, y - 1, '#1a1a1a'); p.px(x + 1, y - 1, '#1a1a1a'); p.px(x, y, '#e08a8a'); };
+  ham(11, 14, '#ffffff', '#2a2020'); ham(20, 13, '#b87a42', '#8a5a2e');
+  return c;
+}
+const ANIMALS = { skarn: (dir, fr) => drawSkarnKopf(fr), eisgolem: (dir, fr) => drawEisgolem(fr), frostschatten_stark: drawFrostschattenStarkWelt, klirr: drawKlirr, frostschatten: drawFrostschattenWelt, diego: drawDog, mailo: (dir, fr, pose) => drawDog(dir, fr, pose, MAILO), mailo_reiter: drawMailoReiter, pimpernell: drawOwl, kater: drawCat, rotkehlchen: drawRobin, ruestung: drawArmor, ruestung_stark: (dir, fr) => drawArmor(dir, fr, true), frostwicht_wache: drawWichtWache, pixie_wache: (dir, fr) => drawPixie(fr), beissendes_buch: (dir, fr) => drawBuch(fr), fliegendes_tintenfass: (dir, fr) => drawTintenfass(fr) };
 
 // Charly von der Seite für den Blüten-Lauf (läuft nach rechts, Blüte in der Hand), 44×48, Fußsohle auf Zeile 47
 // pose: 'lauf' (fr 0–3), 'sprung', 'duck' (fr 0–1). Trefferbox: stehend ab x 14 (16 breit), geduckt ab x 12 (22 breit)

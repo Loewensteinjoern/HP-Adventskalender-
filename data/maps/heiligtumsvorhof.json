@@ -1,0 +1,594 @@
+{
+ "name": "Vorhof des Heiligtums",
+ "music": "frost",
+ "ambient": {
+  "dark": 0.5,
+  "tint": "10,20,56",
+  "particles": "schnee"
+ },
+ "kulisse": "vorhof",
+ "tiles": [
+  "BBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBB",
+  "BBnnnnnnwnnnnnnBB",
+  "BnnnnnnnwnnnnnnnB",
+  "BnnnnnnnwnnnnnnnB",
+  "BnnnnnnnwnnnnnnnB",
+  "BnnnnnwwwwwnnnnnB",
+  "BnnnnwwIIIwwnnnnB",
+  "BnnnnwIIIIIwnnnnB",
+  "BnnnnwwIIIwwnnnnB",
+  "BnnnnnwwwwwnnnnnB",
+  "BnnnnnnnwnnnnnnnB",
+  "BBnnnnnnwnnnnnnBB",
+  "BBBBnnnnwnnnnBBBB",
+  "BBBBBBBBeBBBBBBBB"
+ ],
+ "objects": [
+  {
+   "type": "heiligtumstor",
+   "x": 7,
+   "y": 0,
+   "talk": [
+    {
+     "dialog": "q23_innentor"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "I:eis",
+   "x": 3,
+   "y": 6,
+   "if": [
+    "!flag:q23_schale_1"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q23_schale_eis",
+     "dialog": "q23_schale_1",
+     "set": [
+      "q23_schale_1"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q23_schale_eis"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "I:leer",
+   "x": 3,
+   "y": 6,
+   "if": [
+    "flag:q23_schale_1",
+    "!flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_schalen_alle"
+     ],
+     "dialog": "q23_ordnen",
+     "ordnen": "q23_schalen"
+    },
+    {
+     "dialog": "q23_schale_1"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale_an",
+   "v": "I:bernfuchs",
+   "x": 3,
+   "y": 6,
+   "if": [
+    "flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_schale_brennt"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "II:eis",
+   "x": 13,
+   "y": 6,
+   "if": [
+    "!flag:q23_schale_2"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q23_schale_eis",
+     "dialog": "q23_schale_2",
+     "set": [
+      "q23_schale_2"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q23_schale_eis"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "II:leer",
+   "x": 13,
+   "y": 6,
+   "if": [
+    "flag:q23_schale_2",
+    "!flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_schalen_alle"
+     ],
+     "dialog": "q23_ordnen",
+     "ordnen": "q23_schalen"
+    },
+    {
+     "dialog": "q23_schale_2"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale_an",
+   "v": "II:eisvogel",
+   "x": 13,
+   "y": 6,
+   "if": [
+    "flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_schale_brennt"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "III:eis",
+   "x": 3,
+   "y": 11,
+   "if": [
+    "!flag:q23_schale_3"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q23_schale_eis",
+     "dialog": "q23_schale_3",
+     "set": [
+      "q23_schale_3"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q23_schale_eis"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "III:leer",
+   "x": 3,
+   "y": 11,
+   "if": [
+    "flag:q23_schale_3",
+    "!flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_schalen_alle"
+     ],
+     "dialog": "q23_ordnen",
+     "ordnen": "q23_schalen"
+    },
+    {
+     "dialog": "q23_schale_3"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale_an",
+   "v": "III:tannenhirsch",
+   "x": 3,
+   "y": 11,
+   "if": [
+    "flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_schale_brennt"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "IV:eis",
+   "x": 13,
+   "y": 11,
+   "if": [
+    "!flag:q23_schale_4"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23"
+     ],
+     "zauber": "flammula",
+     "hinweis": "q23_schale_eis",
+     "dialog": "q23_schale_4",
+     "set": [
+      "q23_schale_4"
+     ],
+     "sound": "fund"
+    },
+    {
+     "dialog": "q23_schale_eis"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale",
+   "v": "IV:leer",
+   "x": 13,
+   "y": 11,
+   "if": [
+    "flag:q23_schale_4",
+    "!flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_schalen_alle"
+     ],
+     "dialog": "q23_ordnen",
+     "ordnen": "q23_schalen"
+    },
+    {
+     "dialog": "q23_schale_4"
+    }
+   ]
+  },
+  {
+   "type": "feuerschale_an",
+   "v": "IV:sternbaer",
+   "x": 13,
+   "y": 11,
+   "if": [
+    "flag:q23_flammen"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_schale_brennt"
+    }
+   ]
+  },
+  {
+   "type": "winterherz",
+   "v": "kalt",
+   "x": 7,
+   "y": 8,
+   "if": [
+    "!flag:q23_herz"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_flammen"
+     ],
+     "dialog": "q23_herz_start",
+     "minigame": {
+      "type": "herz",
+      "raetsel": "q23_herz"
+     },
+     "win": {
+      "set": [
+       "q23_herz"
+      ],
+      "szene": "q23_herz_szene",
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q23_herz_kalt"
+    }
+   ]
+  },
+  {
+   "type": "winterherz",
+   "v": "warm",
+   "x": 7,
+   "y": 8,
+   "if": [
+    "flag:q23_herz"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_herz_warm"
+    }
+   ]
+  },
+  {
+   "type": "spieluhr",
+   "x": 10,
+   "y": 5,
+   "if": [
+    "flag:q23_spieluhr",
+    "!flag:q23_heim"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q23",
+      "!flag:q23_lied"
+     ],
+     "dialog": "q23_spieluhr_start",
+     "minigame": {
+      "type": "liedtau",
+      "raetsel": "q23_lied"
+     },
+     "win": {
+      "dialog": "q23_p3_sieg",
+      "set": [
+       "q23_lied"
+      ],
+      "sound": "akkord"
+     }
+    },
+    {
+     "dialog": "q23_spieluhr_steht"
+    }
+   ]
+  },
+  {
+   "type": "winterkrone",
+   "v": "klein",
+   "x": 7,
+   "y": 3,
+   "if": [
+    "flag:q23_frei",
+    "!flag:funke23_da"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_krone"
+    }
+   ]
+  },
+  {
+   "type": "winterkrone",
+   "v": "gross",
+   "id": "funke23",
+   "x": 7,
+   "y": 3,
+   "if": [
+    "flag:funke23_da"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_krone"
+    }
+   ]
+  },
+  {
+   "type": "eissaeule",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "eissaeule",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "eissaeule",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "eissaeule",
+   "x": 12,
+   "y": 3
+  }
+ ],
+ "npcs": [
+  {
+   "char": "raureif",
+   "x": 8,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "!flag:q23_frei"
+   ],
+   "talk": [
+    {
+     "if": [
+      "!flag:q23_herz"
+     ],
+     "dialog": "q23_raureif_wartet"
+    },
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_mailo",
+      "!flag:q23_p1"
+     ],
+     "dialog": "q23_p1_start",
+     "kampf": "q23_schatten",
+     "win": {
+      "dialog": "q23_p1_sieg",
+      "set": [
+       "q23_p1"
+      ]
+     },
+     "niederlage": {
+      "ort": {
+       "map": "heiligtumsvorhof",
+       "x": 4,
+       "y": 7,
+       "dir": "up"
+      },
+      "kakao": 2,
+      "flag": "q23_niederlage",
+      "szene": "q23_niederlage",
+      "szeneKurz": "q23_niederlage_kurz"
+     }
+    },
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_p1",
+      "!flag:q23_p2"
+     ],
+     "dialog": "q23_p2_start",
+     "minigame": {
+      "type": "sturm",
+      "raetsel": "q23_sturm"
+     },
+     "win": {
+      "dialog": "q23_p2_sieg",
+      "set": [
+       "q23_p2"
+      ],
+      "szene": "q23_lied_szene"
+     }
+    },
+    {
+     "if": [
+      "quest:Q23",
+      "flag:q23_p2",
+      "!flag:q23_spieluhr"
+     ],
+     "szene": "q23_lied_szene"
+    },
+    {
+     "if": [
+      "!flag:q23_lied"
+     ],
+     "dialog": "q23_raureif_eislied"
+    },
+    {
+     "if": [
+      "quest:Q23"
+     ],
+     "dialog": "q23_p4_start",
+     "minigame": {
+      "type": "quiz",
+      "raetsel": "q23_fragen"
+     },
+     "win": {
+      "szene": "q23_frei"
+     }
+    },
+    {
+     "dialog": "q23_raureif_wartet"
+    }
+   ]
+  },
+  {
+   "char": "raureif_frei",
+   "x": 8,
+   "y": 3,
+   "dir": "down",
+   "if": [
+    "flag:q23_frei"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_raureif_frei"
+    }
+   ]
+  },
+  {
+   "char": "mailo_reiter",
+   "x": 11,
+   "y": 11,
+   "dir": "left",
+   "if": [
+    "flag:q23_mailo",
+    "!flag:q23_heim"
+   ],
+   "talk": [
+    {
+     "dialog": "q23_mailo"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_heiligtumsvorhof",
+   "x": 1,
+   "y": 11,
+   "if": [
+    "day>=23"
+   ],
+   "found": {
+    "dialog": "glut_heiligtumsvorhof",
+    "sound": "fund",
+    "glut": "heiligtumsvorhof"
+   }
+  },
+  {
+   "id": "geheim_heiligtumsvorhof",
+   "x": 15,
+   "y": 5,
+   "found": {
+    "dialog": "geheim_heiligtumsvorhof",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 8,
+   "y": 14,
+   "to": "gruendergang",
+   "tx": 7,
+   "ty": 2,
+   "dir": "down"
+  }
+ ],
+ "ambientNacht": {
+  "if": [
+   "flag:goldschnee"
+  ],
+  "dark": 0.55,
+  "tint": "58,30,16"
+ }
+}

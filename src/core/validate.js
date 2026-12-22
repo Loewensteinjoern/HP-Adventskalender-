@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung', 'herz', 'sturm', 'liedtau'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung', 'herz', 'sturm', 'liedtau'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -265,6 +265,33 @@ function validateData() {
       if (new Set(werte).size !== werte.length) E('Rätsel ' + id + ': zwei Splitter haben denselben Wert');
       if (erinnerungOrdnung(P).join() !== P.teile.map(T => T.id).join()) E('Rätsel ' + id + ': Reihenfolge der Zahlen passt nicht zur Geschichte');
       if (P.anzeige && (P.anzeige.length !== P.teile.length || P.anzeige.slice().sort().join() !== P.teile.map(T => T.id).sort().join())) E('Rätsel ' + id + ': Anzeige-Reihenfolge passt nicht zu den Splittern');
+      return;
+    }
+    if (P.type === 'herz') {
+      // Herz des Winters (Q23): mindestens sechs Aufgaben, jedes Ziel 1..40 und verschieden, Tipp vorhanden
+      if (!Array.isArray(P.aufgaben) || P.aufgaben.length < 6 || !P.titel || !P.hinweis) return E('Rätsel ' + id + ': mindestens sechs Aufgaben, Titel, Hinweis');
+      P.aufgaben.forEach((A, i) => { if (!A.text || !A.tipp || !(A.ziel >= 1 && A.ziel <= 40) || !herzLoesung(A.ziel) || herzSumme(herzLoesung(A.ziel)) !== A.ziel) E('Rätsel ' + id + ' Aufgabe ' + (i + 1) + ': Angaben ungültig'); });
+      if (new Set(P.aufgaben.map(A => A.ziel)).size !== P.aufgaben.length) E('Rätsel ' + id + ': zwei Aufgaben haben dasselbe Ziel');
+      return;
+    }
+    if (P.type === 'sturm') {
+      // Raureifs Eiswind (Q23): drei wachsende Abschnitte, mit dem Test-Mitspieler schaffbar
+      if (!Array.isArray(P.abschnitte) || P.abschnitte.length < 3 || !P.hinweis || !P.tipp) return E('Rätsel ' + id + ': mindestens drei Abschnitte, Hinweis, Tipp');
+      P.abschnitte.forEach((A, i) => {
+        if (!A.name || !A.text || !A.ok || !(A.n >= 4) || !(A.warn >= 0.6) || !(A.pause[1] >= A.pause[0] && A.pause[0] > 0) || !(A.dauer[1] >= A.dauer[0] && A.dauer[0] > STURM.GNADE)) return E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ': Werte ungültig');
+        if (i && A.n <= P.abschnitte[i - 1].n) E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ' muss länger sein');
+        if (sturmSimuliere(A, sturmBot(0.1), 1).fertig !== 'sieg') E('Rätsel ' + id + ' Abschnitt ' + (i + 1) + ': mit dem Test-Mitspieler nicht schaffbar');
+      });
+      return;
+    }
+    if (P.type === 'liedtau') {
+      // Eingefrorenes Lied (Q23): jedes Wort steht genau einmal in seiner Zeile, Zeilen aufsteigend, keine Lücke in noch unbekannten Zeilen
+      if (!Array.isArray(P.luecken) || P.luecken.length < 6 || !(P.bis > 0)) return E('Rätsel ' + id + ': zu wenige Lücken');
+      P.luecken.forEach((L, i) => {
+        const z = DATA.lied.zeilen[L.zeile - 1] || '';
+        if (z.split(L.wort).length !== 2 || !L.tipp || !Array.isArray(L.opts) || L.opts.filter(o => o === L.wort).length !== 1 || new Set(L.opts).size !== L.opts.length || L.opts.length < 3) E('Rätsel ' + id + ' Lücke ' + (i + 1) + ': Angaben ungültig');
+        if (L.zeile >= P.bis || (i && L.zeile <= P.luecken[i - 1].zeile)) E('Rätsel ' + id + ' Lücke ' + (i + 1) + ': Zeile in falscher Reihenfolge');
+      });
       return;
     }
     if (P.type === 'quiz') {

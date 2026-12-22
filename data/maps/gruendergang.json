@@ -8,7 +8,7 @@
  },
  "tiles": [
   "XXXXXXXXXXXXXXX",
-  "XXXXXXXXXXXXXXX",
+  "XXXXXXXHXXXXXXX",
   "XXXXpppppppXXXX",
   "XXXXpppppppXXXX",
   "XXXXXpppppXXXXX",
@@ -52,6 +52,19 @@
    "talk": [
     {
      "if": [
+      "quest:Q23",
+      "flag:q23_laterne"
+     ],
+     "szene": "q23_tor_szene"
+    },
+    {
+     "if": [
+      "quest:Q23"
+     ],
+     "dialog": "q23_tor_kalt"
+    },
+    {
+     "if": [
       "quest:Q22",
       "flag:q22_siegel"
      ],
@@ -60,6 +73,17 @@
     {
      "dialog": "q22_tor_still"
     }
+   ],
+   "if": [
+    "!flag:q23_tor"
+   ]
+  },
+  {
+   "type": "heiligtumstor_offen",
+   "x": 6,
+   "y": 0,
+   "if": [
+    "flag:q23_tor"
    ]
   },
   {
@@ -880,6 +904,15 @@
    "tx": 4,
    "ty": 10,
    "dir": "down"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "to": "heiligtumsvorhof",
+   "tx": 8,
+   "ty": 13,
+   "dir": "up",
+   "geheim": true
   }
  ]
 }

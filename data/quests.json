@@ -956,5 +956,53 @@
    }
   ],
   "haken": "haken_22"
+ },
+ "Q23": {
+  "day": 23,
+  "title": "Das Herz des Winters",
+  "steps": [
+   {
+    "flag": "q23_laterne",
+    "text": "Direktorin Sternwald ruft in die Große Halle."
+   },
+   {
+    "flag": "q23_vorhof",
+    "text": "Trag die vier Hausflammen hinunter: durch die Platte, die Phönixstiege und den Gang der Gründer bis ans Tor."
+   },
+   {
+    "flags": [
+     "q23_schale_1",
+     "q23_schale_2",
+     "q23_schale_3",
+     "q23_schale_4"
+    ],
+    "text": "Vier vereiste Feuerschalen stehen um das Herz des Winters. Was steht darin geschrieben?"
+   },
+   {
+    "flag": "q23_flammen",
+    "text": "Vier Inschriften, vier Flammen. Welche gehört in welche Schale? (An einer Schale ausprobieren)"
+   },
+   {
+    "flag": "q23_herz",
+    "text": "Das Herz des Winters nennt dir, wie viel Wärme ihm fehlt. Bring die Flammen ins Gleichgewicht."
+   },
+   {
+    "flag": "q23_p1",
+    "text": "Raureif schickt seine letzten Schatten. Sprich ihn an."
+   },
+   {
+    "flag": "q23_p2",
+    "text": "Raureif ruft den Eiswind. Stell dich ihm entgegen."
+   },
+   {
+    "flag": "q23_lied",
+    "text": "Raureif hat das Phönixlied eingefroren. Jörns Spieluhr hat es bewahrt."
+   },
+   {
+    "flag": "q23_heim",
+    "text": "Raureif hat Fragen an dich. Die Antworten standen in seinen Wänden."
+   }
+  ],
+  "haken": "haken_23"
  }
 }
