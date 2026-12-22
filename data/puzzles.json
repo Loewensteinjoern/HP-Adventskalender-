@@ -3133,10 +3133,10 @@
   "titel": "Päckchen ohne Schildchen",
   "abbruch": "n14_abbruch",
   "hinweise": [
-   "Ida: Die Quadratwurzel des Gewichts ist eine ganze Zahl.",
-   "Moosbrunn: Die dritte Wurzel des Gewichts ist eine ganze Zahl.",
-   "Oskars und Pendels Päckchen wiegen zusammen genau so viel wie Gretes.",
-   "Pendel: Das Gewicht lässt sich als 1 + 2 + 3 + … + n schreiben.",
+   "Ida: Die Quadratwurzel vom Gewicht ist ganzzahlig.",
+   "Moosbrunn: Die dritte Wurzel vom Gewicht ist ganzzahlig.",
+   "Oskar und Pendel: zusammen genau so schwer wie Grete.",
+   "Pendel: Das Gewicht ist eine Summe 1 + 2 + 3 + … + n.",
    "Knarz: (Hier klebt Marmelade.)"
   ],
   "tipp": "Fang mit Grete an. Welche zwei Päckchen ergeben zusammen ein drittes?",

@@ -3,7 +3,8 @@
 ## Stand (22.12.2026, abends) – Nebenaufgabe N14 „Weihnachtsgeschenke für alle“ (ab Tag 23)
 - **N14 fertig, Version 0.29** (Wunsch Jörn: für den 23.). Kater Zimt hat Finns Namensschildchen zerkaut → **Päckchen-Rätsel** (`n14_pakete`, neues Minispiel `pakete`: Kern `src/core/pakete.js`, Engine `src/engine/paketspiel.js`): sechs Gewichte, vier Hinweise, genau eine von 720 Verteilungen passt, Tipp erst nach einem Fehler → **sechs Päckchen verteilen**: Ida (Bibliothek), Knarz (Schlosskern), Oskar (Innenhof), Pendel (Uhrenturm), Grete (Teestube), Moosbrunn (Wildhüterhütte, ab Tag 24 auch im Innenhof) → zurück zu Finn: das **siebte Päckchen** ist für Charly (Schal, an dem alle gestrickt haben), Glutsplitter `geschenke`, Baumschmuck `paeckchen`.
 - Bleibt auch an Tag 24 und nach dem Fest spielbar. Damit sind alle Nebenaufgaben aus dem Fahrplan gebaut (N05 hat weiter nur 4 von 12 Körnern).
-- **Tests:** 450 Kern-Tests, neuer Rauchtest `tests/smoke_n14.js` (Rätsel leer/falsch/Abbruch/richtig, sechs Wege zu Fuß, Belohnung).
+- **Tests:** 451 Kern-Tests, neuer Rauchtest `tests/smoke_n14.js` (Rätsel leer/falsch/Abbruch/richtig, sechs Wege zu Fuß, Belohnung).
+- **Auf `main` veröffentlicht** (22.12., Auftrag Jörn).
 - **Offen:** Jörns Satz für die Spieluhr (`data/welt.json`, `gravur.text`).
 
 ## Stand (22.12.2026, später) – Q24 „Die Reise zum Winterphönix“ gebaut

@@ -835,6 +835,7 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   const alle = perm(lot).map(p => ({ ida: p[0], knarz: p[1], oskar: p[2], pendel: p[3], grete: p[4], moosbrunn: p[5] })), loes = R => alle.filter(g => R.every(r => r(g)));
   const L = loes(regeln); ok(alle.length === 720 && L.length === 1 && P.pakete.every(x => L[0][x.fuer] === x.lot), 'N14 Päckchen: genau eine von 720 Verteilungen passt zu Finns Zettel');
   ok(regeln.every((r, i) => loes(regeln.filter((x, k) => k !== i)).length > 1), 'N14 Päckchen: jeder Hinweis wird gebraucht');
+  ok(P.hinweise.length <= 5 && P.hinweise.every(z => z.length <= 58), 'N14 Päckchen: jeder Hinweis passt in eine Zeile auf Finns Zettel');
   const ziel = P.pakete.map(x => P.personen.findIndex(q => q.id === x.fuer)), w = C.paketNeu(P); ok(C.paketPruefen(P, w) === 'offen' && C.paketPruefen(P, ziel) === 'richtig' && C.paketPruefen(P, [ziel[1], ziel[0]].concat(ziel.slice(2))) === 'falsch' && C.paketPruefen(P, ziel.map(() => 0)) === 'offen', 'N14 Päckchen: leer, doppelt, falsch und richtig werden unterschieden');
   C.paketDreh(P, w, 0, 1); const e = w[0]; for (let i = 0; i < 7; i++) C.paketDreh(P, w, 0, 1); ok(e === 0 && w[0] === 0 && C.paketDreh(P, [-1], 0, -1)[0] === 5, 'N14 Päckchen: Namen drehen im Kreis, „?“ gehört dazu');
   const fertig = Object.keys(D.quests).filter(q => D.quests[q].day < 23), cx = (day, flags, map, done) => ({ flags, day, done: done || fertig, followers: [], glut: 0, map });

@@ -33,7 +33,7 @@ Object.assign(UI, {
     R.text(P.titel, W / 2, 28, { size: 18, weight: 700, align: 'center', serif: true, color: '#ffd36a' });
     // Finns bekleckerter Notizzettel
     p.r(38, 40, 436, 142, '#1a1016'); p.r(40, 42, 432, 138, '#f0e4c4'); p.r(40, 42, 432, 3, '#fff6dc'); p.circ(444, 160, 9, '#d8bc88'); p.circ(444, 160, 6, '#e6d2a6'); p.circ(428, 170, 3, '#d8bc88');
-    let y = 62; P.hinweise.forEach(z => { R.wrap(z, 384, 13, 600).forEach((l, i) => { R.text((i ? '' : '•'), 54, y, { size: 13, weight: 700, color: '#8a3a1c', shadow: false }); R.text(l, 66, y, { size: 13, weight: 600, color: '#3a2414', shadow: false }); y += 17; }); y += 4; });
+    let y = 66; P.hinweise.forEach(z => { R.wrap(z, 384, 13, 600).forEach((l, i) => { R.text((i ? '' : '•'), 54, y, { size: 13, weight: 700, color: '#8a3a1c', shadow: false }); R.text(l, 66, y, { size: 13, weight: 600, color: '#3a2414', shadow: false }); y += 17; }); y += 7; });
     // Sechs Päckchen auf dem Tisch
     p.r(0, 286, W, 98, '#5a3820'); p.r(0, 286, W, 3, '#8a5a34'); for (let i = 0; i < 6; i++) p.r(0, 300 + i * 15, W, 1, '#4a2c18');
     F.forEach((f, i) => {
