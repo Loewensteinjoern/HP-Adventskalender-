@@ -2949,5 +2949,183 @@
     "tipp": "Er hat keine Angst vor dem Frühling. Was fürchtet er wirklich? Es steht auch auf dem Splitter."
    }
   ]
+ },
+ "q24_glutball": {
+  "type": "glutball",
+  "titel": "Glutball",
+  "abbruch": "q24_spiel_abbruch",
+  "lenkFrage": {
+   "titel": "Fliegst du selbst für Bernfuchs?",
+   "opts": [
+    "Ja, ich fliege mit!",
+    "Nein, ich schaue zu",
+    "Noch nicht"
+   ],
+   "allein": "q24_spiel_allein"
+  },
+  "regeln": [
+   "Du fliegst Charly (goldener Pfeil). Glutbälle fängst du durch Berühren.",
+   "Mit Ball:  A = Wurf auf den blauen Feuerring rechts.",
+   "   Dabei ▲ oder ▼ halten: Wurf in die obere oder untere Ecke.",
+   "   B = Pass zu Jörn oder Finn.",
+   "Ohne Ball:  A = nahem Gegner den Ball abluchsen, B = „Hier!“ rufen.",
+   "Drei Drittel. Verloren? Dann nur dieses Drittel noch einmal."
+  ],
+  "drittel": [
+   {
+    "name": "ein Ball",
+    "ansage": "Erstes Drittel: ein Glutball",
+    "dauer": 45,
+    "baelle": 1,
+    "gegner": 0.82,
+    "griff": 1.1
+   },
+   {
+    "name": "zwei Bälle",
+    "ansage": "Zweites Drittel: zwei Glutbälle gleichzeitig!",
+    "dauer": 45,
+    "baelle": 2,
+    "gegner": 0.84,
+    "griff": 1.0
+   },
+   {
+    "name": "mit Goldball",
+    "ansage": "Letztes Drittel: Der goldene Ball zählt doppelt!",
+    "dauer": 50,
+    "baelle": 2,
+    "gold": true,
+    "gegner": 0.88,
+    "griff": 0.9
+   }
+  ]
+ },
+ "q24_tor": {
+  "type": "zahlenschloss",
+  "titel": "Das Tor zum Heiligtum",
+  "einheit": "Rad",
+  "stellen": 3,
+  "abbruch": "q24_tor_abbruch",
+  "schloesser": [
+   {
+    "text": "Vier Häuser, vier Flammen, vier Schalen. Auf wie viele Arten lassen sich die Flammen so verteilen, dass keine einzige in der Schale ihres eigenen Hauses brennt?",
+    "code": 9,
+    "tipp": "Fang mit einer Flamme an: Der Fuchs hat drei fremde Schalen zur Wahl. Zähl für einen dieser Fälle alle Möglichkeiten durch."
+   },
+   {
+    "text": "Eine Schneeflocke ist ein regelmäßiges Sechseck. Wie viele Drehungen und Spiegelungen bilden sie auf sich selbst ab? (Die Drehung um 0° zählt mit.)",
+    "code": 12,
+    "tipp": "Sechs Drehungen um Vielfache von 60°. Und wie viele Spiegelachsen hat ein Sechseck?"
+   },
+   {
+    "text": "Der Torbogen folgt der Kurve f(x) = 12 − 3x². Wie groß ist die Fläche zwischen Bogen und x-Achse?",
+    "code": 32,
+    "tipp": "Nullstellen: x = −2 und x = 2. Dann integrieren, Stammfunktion 12x − x³."
+   },
+   {
+    "text": "Der Funke verdoppelt seine Kraft alle drei Stunden. Nach wie vielen Stunden ist er 1024-mal so stark wie am Anfang?",
+    "code": 30,
+    "tipp": "1024 ist eine Zweierpotenz. Wie oft muss er sich verdoppeln?"
+   },
+   {
+    "text": "Am 1. Tag ein Geschenk, am 2. Tag 1 + 2 Geschenke, am 3. Tag 1 + 2 + 3 und so weiter bis zum 12. Tag. Wie viele Geschenke sind es insgesamt?",
+    "code": 364,
+    "tipp": "Am k-ten Tag sind es k·(k+1)/2 Geschenke. Die Summe davon ist n·(n+1)·(n+2)/6."
+   },
+   {
+    "text": "Beim Fest stößt jeder Gast mit jedem anderen genau einmal an. Es klirrt genau 276-mal. Wie viele Gäste sind es?",
+    "code": 24,
+    "tipp": "Bei n Gästen klirrt es n·(n − 1)/2-mal. Also ist n² − n = 552."
+   }
+  ]
+ },
+ "q24_lied": {
+  "type": "finallied",
+  "titel": "Das ganze Phönixlied",
+  "abbruch": "q24_lied_abbruch",
+  "fremde": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   3
+  ],
+  "hinweis": "Welche Zeile kommt als Nächstes? ▲▼ wählen · A singen · Menü: später",
+  "hinweisEnde": "Diese Zeile hat noch niemand gehört. Welche gehört ans Ende des Liedes?",
+  "schluesse": [
+   "und der Phönix fliegt davon.",
+   "und die längste Nacht vergeht.",
+   "und die längste Nacht wird Licht.",
+   "und das Lied ist nun vorbei.",
+   "und der Winter hat ein Ende."
+  ],
+  "tipps": [
+   "Im Phönixlied reimen sich immer zwei Zeilen hintereinander. Es begann mit den Kerzen.",
+   "Türchen 5 bis 8: erst die Sterne, dann der See.",
+   "Türchen 9 bis 12: erst das Verbot, dann der Wald.",
+   "Türchen 13 bis 16: erst Raureifs Tat, dann die Frostnacht.",
+   "Türchen 17 bis 20: erst der Gang unter dem Dorf, dann der Drache.",
+   "Das Phönixlied reimt sich immer in Paaren. Was reimt sich auf „nicht“?"
+  ],
+  "stimmen": [
+   "Charly singt.",
+   "Jörn stimmt mit ein.",
+   "Raureif summt mit.",
+   "Diego jault erstaunlich richtig.",
+   "Von oben, durch den Stein, singt das Schloss.",
+   "Alle singen."
+  ]
+ },
+ "q24_phoenix": {
+  "type": "phoenixruf",
+  "titel": "Phoenix Hiemis",
+  "abbruch": "q24_ruf_abbruch",
+  "hinweis": "Die Flamme atmet. Drück A genau im hellsten Moment.",
+  "tipp": "Tipp: Nicht jeder Atemzug wird ganz hell. Warte, bis der Ring golden aufleuchtet.",
+  "runden": [
+   {
+    "takt": 2.6,
+    "muster": [
+     1
+    ]
+   },
+   {
+    "takt": 2.1,
+    "muster": [
+     1
+    ]
+   },
+   {
+    "takt": 2.1,
+    "muster": [
+     0.6,
+     1
+    ]
+   },
+   {
+    "takt": 1.9,
+    "muster": [
+     0.7,
+     0.5,
+     1
+    ]
+   },
+   {
+    "takt": 1.7,
+    "muster": [
+     0.75,
+     1,
+     0.6,
+     0.75
+    ]
+   }
+  ],
+  "worte": [
+   "Für den Morgen.",
+   "Für alle, die gesungen haben.",
+   "Für alle, die gefehlt haben.",
+   "Für den Winter.",
+   "Phoenix Hiemis!"
+  ]
  }
 }

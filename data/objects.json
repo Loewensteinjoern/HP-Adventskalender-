@@ -1816,6 +1816,14 @@
    "y": 44,
    "r": 70,
    "col": "150,200,255"
+  },
+  "lightV": {
+   "gold": {
+    "x": 48,
+    "y": 44,
+    "r": 90,
+    "col": "255,205,120"
+   }
   }
  },
  "winterkrone": {
@@ -1839,7 +1847,109 @@
     "y": 0,
     "r": 100,
     "col": "255,200,100"
+   },
+   "leer": {
+    "x": 16,
+    "y": 0,
+    "r": 1,
+    "col": "0,0,0"
    }
+  }
+ },
+ "heiligtumsnest": {
+  "paint": "heiligtumsnest",
+  "w": 3,
+  "h": 1,
+  "up": 52,
+  "solid": true,
+  "frames": 2,
+  "fps": 3,
+  "light": {
+   "x": 48,
+   "y": 10,
+   "r": 110,
+   "col": "255,190,100",
+   "flicker": true
+  },
+  "lightV": {
+   "kalt": {
+    "x": 48,
+    "y": 14,
+    "r": 60,
+    "col": "255,220,170"
+   },
+   "leer": {
+    "x": 48,
+    "y": 10,
+    "r": 70,
+    "col": "255,190,110"
+   },
+   "hell": {
+    "x": 48,
+    "y": 4,
+    "r": 150,
+    "col": "255,200,110",
+    "stark": true
+   },
+   "phoenix": {
+    "x": 48,
+    "y": -8,
+    "r": 200,
+    "col": "255,215,130",
+    "stark": true
+   }
+  }
+ },
+ "phoenixbild": {
+  "paint": "phoenixbild",
+  "w": 5,
+  "h": 1,
+  "up": 32,
+  "solid": true,
+  "wall": true,
+  "light": {
+   "x": 80,
+   "y": 0,
+   "r": 70,
+   "col": "255,200,120"
+  }
+ },
+ "goldsaeule": {
+  "paint": "goldsaeule",
+  "w": 1,
+  "h": 1,
+  "up": 48,
+  "solid": true,
+  "frames": 2,
+  "fps": 4,
+  "light": {
+   "x": 16,
+   "y": -34,
+   "r": 70,
+   "col": "255,180,90",
+   "flicker": true
+  }
+ },
+ "schneemann_krone": {
+  "paint": "schneemann_krone",
+  "w": 1,
+  "h": 1,
+  "up": 20,
+  "solid": true
+ },
+ "phoenix_spitze": {
+  "paint": "phoenix_spitze",
+  "w": 2,
+  "h": 2,
+  "up": 128,
+  "solid": false,
+  "frames": 2,
+  "fps": 2,
+  "light": {
+   "x": 32,
+   "y": -88,
+   "r": 130,
+   "col": "255,210,120"
   }
  }
 }

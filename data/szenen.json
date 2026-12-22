@@ -10066,5 +10066,738 @@
   {
    "balken": false
   }
+ ],
+ "morgen_24": [
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 4,
+    "dir": "left"
+   }
+  },
+  {
+   "balken": true
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "sag": "morgen_24_a"
+  },
+  {
+   "ton": "schuhu"
+  },
+  {
+   "sag": "morgen_24_b"
+  },
+  {
+   "sag": "morgen_24_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_auftakt"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_innenhof_szene": [
+  {
+   "balken": true
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "kamera": [
+    11,
+    6
+   ],
+   "zeit": 1.4
+  },
+  {
+   "sag": "q24_hof_a"
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 7,
+    "w": 3,
+    "zeit": 2
+   }
+  },
+  {
+   "sag": "q24_hof_b"
+  },
+  {
+   "kamera": [
+    12,
+    8
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q24_hof_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_innenhof"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_sieg": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_glutball"
+    ]
+   }
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "ton": "sieg"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 10,
+    "y": 7,
+    "w": 8,
+    "zeit": 4
+   }
+  },
+  {
+   "sag": "q24_sieg_a"
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 10,
+    "y": 7,
+    "zeit": 1.4
+   }
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "sag": "q24_sieg_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_vorhof_szene": [
+  {
+   "balken": true
+  },
+  {
+   "spieler": [
+    9,
+    7
+   ],
+   "dir": "up"
+  },
+  {
+   "kamera": [
+    8,
+    4
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q24_vorhof_a"
+  },
+  {
+   "sag": "q24_vorhof_b"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 7,
+    "y": 3,
+    "w": 1,
+    "zeit": 2
+   }
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 8,
+    "y": 1,
+    "zeit": 1.6
+   }
+  },
+  {
+   "sag": "q24_vorhof_c"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_vorhof"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_tor_auf": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    2
+   ],
+   "zeit": 0.6
+  },
+  {
+   "ton": "zahnrad"
+  },
+  {
+   "warte": 0.8
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q24_innentor"
+    ]
+   }
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 8,
+    "y": 1,
+    "zeit": 2
+   }
+  },
+  {
+   "sag": "q24_tor_offen"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_nest_szene": [
+  {
+   "balken": true
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "kamera": [
+    8,
+    5
+   ],
+   "zeit": 1.4
+  },
+  {
+   "sag": "q24_nest_a"
+  },
+  {
+   "sag": "q24_nest_b"
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q24_funke_nest"
+    ]
+   }
+  },
+  {
+   "ton": "fund"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 8,
+    "y": 5,
+    "w": 3,
+    "zeit": 2.5
+   }
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "sag": "q24_nest_c"
+  },
+  {
+   "sag": "q24_nest_d"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_nest"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_lied_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    5
+   ],
+   "zeit": 0.8
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 8,
+    "y": 4,
+    "w": 3,
+    "zeit": 3
+   }
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "sag": "q24_lied_a"
+  },
+  {
+   "sag": "q24_lied_b"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_phoenix_szene": [
+  {
+   "balken": true
+  },
+  {
+   "kamera": [
+    8,
+    5
+   ],
+   "zeit": 0.6
+  },
+  {
+   "sag": "q24_phoenix_a"
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q24_phoenix"
+    ]
+   }
+  },
+  {
+   "ton": "sieg"
+  },
+  {
+   "fx": {
+    "art": "licht",
+    "x": 8,
+    "y": 4,
+    "zeit": 3
+   }
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 8,
+    "y": 4,
+    "w": 5,
+    "zeit": 5
+   }
+  },
+  {
+   "musik": "finale"
+  },
+  {
+   "warte": 1.6
+  },
+  {
+   "sag": "q24_phoenix_b"
+  },
+  {
+   "kamera": [
+    7,
+    5
+   ],
+   "zeit": 0.8
+  },
+  {
+   "sag": "q24_phoenix_c"
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "sag": "q24_phoenix_d"
+  },
+  {
+   "ton": "wusch"
+  },
+  {
+   "fx": {
+    "art": "funkenflug",
+    "x": 8,
+    "y": 4,
+    "x2": 8,
+    "y2": -3,
+    "zeit": 2
+   }
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q24_nest_leer"
+    ]
+   }
+  },
+  {
+   "sag": "q24_phoenix_e"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_fest_szene": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_fest",
+     "q24_nest_leer"
+    ]
+   }
+  },
+  {
+   "gehe": {
+    "map": "grosse_halle",
+    "x": 11,
+    "y": 13,
+    "dir": "up"
+   }
+  },
+  {
+   "musik": "finale"
+  },
+  {
+   "warte": 0.6
+  },
+  {
+   "kamera": [
+    12,
+    9
+   ],
+   "zeit": 1.8
+  },
+  {
+   "ton": "akkord"
+  },
+  {
+   "fx": {
+    "art": "funken",
+    "x": 12,
+    "y": 9,
+    "w": 10,
+    "zeit": 4
+   }
+  },
+  {
+   "sag": "q24_fest_a"
+  },
+  {
+   "kamera": [
+    11,
+    13
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q24_fest_b"
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_fest_da"
+    ]
+   }
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_spieluhr_szene": [
+  {
+   "balken": true
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q24_abend"
+    ]
+   }
+  },
+  {
+   "sag": "q24_uhr_a"
+  },
+  {
+   "spieler": [
+    12,
+    14
+   ],
+   "dir": "up"
+  },
+  {
+   "kamera": [
+    13,
+    12
+   ],
+   "zeit": 1
+  },
+  {
+   "sag": "q24_uhr_b"
+  },
+  {
+   "gravur": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_gravur"
+    ]
+   }
+  },
+  {
+   "warte": 0.4
+  },
+  {
+   "sag": "q24_uhr_c"
+  },
+  {
+   "warte": 1
+  },
+  {
+   "schwarz": {
+    "set": [
+     "q24_heim"
+    ],
+    "unset": [
+     "q24_fest"
+    ]
+   }
+  },
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 5,
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "q24_heim_a"
+  },
+  {
+   "kamera": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_heim_rest": [
+  {
+   "aktion": {
+    "set": [
+     "q24_heim"
+    ],
+    "unset": [
+     "q24_fest"
+    ]
+   }
+  },
+  {
+   "gehe": {
+    "map": "gemeinschaftsraum",
+    "x": 13,
+    "y": 5,
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "q24_heim_a"
+  }
+ ],
+ "nacht_q24": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "set": [
+     "q24_ende"
+    ]
+   }
+  },
+  {
+   "kamera": [
+    13,
+    3
+   ],
+   "zeit": 1
+  },
+  {
+   "figur": {
+    "char": "diego",
+    "nach": [
+     13,
+     4
+    ],
+    "dir": "up"
+   }
+  },
+  {
+   "sag": "nacht_q24_a"
+  },
+  {
+   "pose": {
+    "char": "diego",
+    "pose": "schlaf"
+   }
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "sag": "nacht_q24_b"
+  },
+  {
+   "warte": 1
+  }
+ ],
+ "haken_24": [
+  {
+   "abspann": true
+  },
+  {
+   "balken": true
+  },
+  {
+   "ort": {
+    "map": "innenhof",
+    "kamera": [
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "musik": "hof"
+  },
+  {
+   "warte": 1
+  },
+  {
+   "sag": "haken_24_a"
+  },
+  {
+   "sag": "haken_24_b"
+  },
+  {
+   "warte": 0.5
+  },
+  {
+   "ton": "zauber"
+  },
+  {
+   "einblenden": "schnee24",
+   "zeit": 2
+  },
+  {
+   "fx": {
+    "art": "schnee",
+    "x": 9,
+    "y": 10,
+    "w": 3,
+    "zeit": 2
+   }
+  },
+  {
+   "ton": "fund"
+  },
+  {
+   "sag": "haken_24_c"
+  },
+  {
+   "warte": 1.4
+  },
+  {
+   "ort": null
+  },
+  {
+   "balken": false
+  }
  ]
 }

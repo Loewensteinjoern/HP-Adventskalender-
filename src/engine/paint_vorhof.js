@@ -36,12 +36,13 @@ Object.assign(PAINT_OBJ, {
     herzForm(p, m, y, art);
   },
   // Heiligtumstor mit offenen Flügeln: dahinter blaues Licht
-  heiligtumstor_offen(p, f, R, W, H) {
+  heiligtumstor_offen(p, f, R, W, H, v) {
+    const G = v === 'gold';
     p.r(0, 0, W, H, '#1a1620'); p.r(4, 4, W - 8, H - 4, '#3a2a1a'); p.ell(W / 2, 14, W / 2 - 6, 12, '#3a2a1a');
-    p.r(16, 10, W - 32, H - 10, '#0c1c40'); p.r(26, 14, W - 52, H - 14, '#1c3c78'); p.r(36, 20, W - 72, H - 20, '#3a6ab0');
+    p.r(16, 10, W - 32, H - 10, G ? '#5a2a14' : '#0c1c40'); p.r(26, 14, W - 52, H - 14, G ? '#b8682a' : '#1c3c78'); p.r(36, 20, W - 72, H - 20, G ? '#ffd07a' : '#3a6ab0');
     [[8, 1], [W - 18, 0]].forEach(([x, l]) => { p.r(x, 10, 10, H - 10, l ? '#7a5a2a' : '#5a4020'); p.r(l ? x : x + 9, 10, 1, H - 10, '#e8c050'); for (let y = 16; y < H; y += 12) p.r(x + 1, y, 8, 1, '#3a2a14'); });
-    for (let i = 0; i < 12; i++) p.px(28 + ((R() * 40) | 0), 18 + ((R() * 40) | 0), '#cfe8ff');
-    p.r(4, 2, W - 8, 3, '#cfeaff');
+    for (let i = 0; i < 12; i++) p.px(28 + ((R() * 40) | 0), 18 + ((R() * 40) | 0), G ? '#fff2b0' : '#cfe8ff');
+    p.r(4, 2, W - 8, 3, G ? '#ffe6a0' : '#cfeaff');
   },
   // Raureifs Krone, abgelegt im Schnee; in der Mitte der Funke. v = 'gross': er ist gewachsen
   winterkrone(p, f, R, W, H, v) {
@@ -49,6 +50,7 @@ Object.assign(PAINT_OBJ, {
     p.ell(16, H - 4, 15, 4, 'rgba(255,255,255,0.75)');
     [[4, 12], [10, 18], [16, 22], [22, 18], [28, 12]].forEach(([x, h]) => { for (let k = 0; k < h; k++) p.r(x - Math.round((h - k) / h * 2), b - k, 1 + Math.round((h - k) / h * 3), 1, k % 5 ? '#a8d4f4' : '#e8f8ff'); });
     p.r(2, b - 3, 28, 6, '#8ac0ea'); p.r(2, b - 3, 28, 1, '#ffffff');
+    if (v === 'leer') { p.r(8, b + 4, 2, 2, '#9ad0ff'); return; }
     if (g) { p.ell(16, b - 16 - s, 7, 10, '#ff8a2a'); p.ell(16, b - 14 - s, 5, 7, '#ffd36a'); p.ell(16, b - 12, 2, 4, '#fff6c8'); p.line(15, b - 24, 9, b - 30 - s, '#ffb03a'); p.line(17, b - 24, 23, b - 30 - s, '#ffb03a'); }
     else { p.ell(16, b - 9, 3, 4 + s, '#ff9a3a'); p.ell(16, b - 8, 1, 2, '#fff2b0'); }
   },

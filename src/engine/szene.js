@@ -25,6 +25,8 @@
 //   gehe: {map, x, y, dir, nurWennWoanders}   Charly wechselt die Karte (mit Abblende)
 //   schwarz: {set, unset}     kurz abblenden, dabei Flags ändern
 //   tour: 'start'             Führung beginnt
+//   gravur: true              Jörns Spieluhr groß, mit der Gravur aus welt.json (weiter mit A)
+//   abspann: true             Abspann (welt.json "abspann"), A gehalten = schneller, am Ende weiter mit A
 //   lotse: [x,y] | true       ein Lotse aus welt.json "lotsen" (Bedingungen müssen schon erfüllt sein) übernimmt ab x,y die Führung
 const SZ = {
   a: null, balken: 0, balkenZiel: 0, kamera: null, fxList: [], schnell: false,
@@ -49,7 +51,7 @@ const SZ = {
   ende() {
     const a = this.a; this.a = null;
     this.fxList = this.fxList.filter(f => f.art !== 'lichter_aus');
-    this.balkenZiel = 0; this.kamera = null; G.autoPath = null; this.fern = null; this.bau = null;
+    this.balkenZiel = 0; this.kamera = null; G.autoPath = null; this.fern = null; this.bau = null; this.vollbild = null;
     if (G.ortAlt) this.ortZurueck();
     G.mode = 'play';
     if (a && a.cb) a.cb(); else G.next();
@@ -128,14 +130,17 @@ const SZ = {
       }
       this.warten('zeit', { dauer, fertig: o.an === false ? () => { this.bau = null; } : null });
     }
+    else if (st.gravur) { this.vollbild = { art: 'gravur', t: 0 }; this.warten('voll'); }
+    else if (st.abspann) { this.vollbild = { art: 'abspann', t: 0, y: 0 }; AU.playMusic('finale'); this.warten('voll'); }
     else if (st.tour) G.tourStart();
     else if (st.lotse) G.guideSpawn(Array.isArray(st.lotse) ? { x: st.lotse[0], y: st.lotse[1] } : null);
   },
 
   update(dt) {
     const a = this.a; if (!a) return;
-    if (!DLG.open && (IN.take('a') || IN.take('b'))) this.schnell = true;
+    if (!DLG.open && !(a.wait && a.wait.art === 'voll') && (IN.take('a') || IN.take('b'))) this.schnell = true;
     const w = a.wait; if (!w) return;
+    if (w.art === 'voll') { if (this.vollbildSchritt(dt)) { this.vollbild = null; a.wait = null; this.weiter(); } return; }
     const k = this.schnell ? 4 : 1;
     w.t += dt * k;
     let fertig = false;
@@ -293,6 +298,7 @@ const SZ = {
     const h = Math.round(this.balken * 34);
     if (h > 0) { c.fillStyle = '#000'; c.fillRect(0, 0, VIEW_W, h); c.fillRect(0, VIEW_H - h, VIEW_W, h); }
     this.bauZeichnen(c, time); // Karte liegt über den Kinobalken
+    this.vollbildZeichnen(c, time);
   },
 
   // Schatten des Winterkönigs: dieselbe Pixelfigur wie Raureif, dunkel eingefärbt, nur die Eiskrone glänzt.

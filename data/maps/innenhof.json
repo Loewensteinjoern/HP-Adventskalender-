@@ -373,6 +373,108 @@
      "dialog": "q21_skarn_innenhof"
     }
    ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "bernfuchs",
+   "x": 6,
+   "y": 5,
+   "seed": 3,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "eisvogel",
+   "x": 7,
+   "y": 5,
+   "seed": 9,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "bernfuchs",
+   "x": 6,
+   "y": 9,
+   "seed": 14,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "tannenhirsch",
+   "x": 7,
+   "y": 10,
+   "seed": 22,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "sternbaer",
+   "x": 14,
+   "y": 5,
+   "seed": 31,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "eisvogel",
+   "x": 15,
+   "y": 5,
+   "seed": 37,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "tannenhirsch",
+   "x": 16,
+   "y": 6,
+   "seed": 41,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "zuschauer",
+   "v": "sternbaer",
+   "x": 15,
+   "y": 10,
+   "seed": 45,
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "schneemann_krone",
+   "id": "schnee24",
+   "x": 8,
+   "y": 12,
+   "if": [
+    "flag:schnee24_da"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_schneemann"
+    }
+   ]
   }
  ],
  "secrets": [
@@ -629,6 +731,9 @@
       "oskar_2"
      ]
     }
+   ],
+   "if": [
+    "!flag:q24_fest"
    ]
   },
   {
@@ -697,6 +802,9 @@
       "mats_2"
      ]
     }
+   ],
+   "if": [
+    "!quest:Q24"
    ]
   },
   {
@@ -720,6 +828,123 @@
    "talk": [
     {
      "dialog": "rotkehlchen"
+    }
+   ]
+  },
+  {
+   "char": "moosbrunn",
+   "x": 9,
+   "y": 7,
+   "dir": "down",
+   "if": [
+    "day>=24",
+    "!flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_glutball"
+     ],
+     "dialog": "q24_moosbrunn",
+     "minigame": {
+      "type": "glutball",
+      "raetsel": "q24_glutball"
+     },
+     "win": {
+      "szene": "q24_sieg"
+     }
+    },
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_vorhof"
+     ],
+     "dialog": "q24_moosbrunn_ball"
+    },
+    {
+     "dialog": "q24_moosbrunn_nochmal",
+     "minigame": {
+      "type": "glutball",
+      "raetsel": "q24_glutball"
+     },
+     "win": {
+      "sound": "fund"
+     }
+    }
+   ]
+  },
+  {
+   "char": "lotte",
+   "x": 12,
+   "y": 7,
+   "dir": "left",
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_lotte_hof"
+    }
+   ]
+  },
+  {
+   "char": "mats",
+   "x": 13,
+   "y": 8,
+   "dir": "left",
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_mats_hof"
+    }
+   ]
+  },
+  {
+   "char": "juna",
+   "x": 12,
+   "y": 9,
+   "dir": "left",
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_juna_hof"
+    }
+   ]
+  },
+  {
+   "char": "finn",
+   "x": 8,
+   "y": 8,
+   "dir": "right",
+   "if": [
+    "quest:Q24",
+    "!flag:q24_phoenix"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_finn_hof"
+    }
+   ]
+  },
+  {
+   "char": "raureif_frei",
+   "x": 9,
+   "y": 12,
+   "dir": "left",
+   "if": [
+    "flag:q24_ende"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_raureif_hof"
     }
    ]
   }

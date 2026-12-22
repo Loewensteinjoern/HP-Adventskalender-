@@ -1,5 +1,5 @@
 {
- "version": "0.27 · Woche 4 (Tag 23)",
+ "version": "0.28 · Woche 4 (Tag 24)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -391,6 +391,60 @@
     "flag:q23_frei",
     "!flag:q23_heim"
    ]
+  },
+  {
+   "szene": "q24_innenhof_szene",
+   "if": [
+    "map:innenhof",
+    "quest:Q24",
+    "!flag:q24_innenhof"
+   ]
+  },
+  {
+   "szene": "q24_vorhof_szene",
+   "if": [
+    "map:heiligtumsvorhof",
+    "quest:Q24",
+    "flag:q24_glutball",
+    "!flag:q24_vorhof"
+   ]
+  },
+  {
+   "szene": "q24_nest_szene",
+   "if": [
+    "map:heiligtum",
+    "quest:Q24",
+    "!flag:q24_nest"
+   ]
+  },
+  {
+   "szene": "q24_fest_szene",
+   "if": [
+    "quest:Q24",
+    "flag:q24_phoenix",
+    "!flag:q24_fest_da"
+   ]
+  },
+  {
+   "szene": "q24_spieluhr_szene",
+   "if": [
+    "map:grosse_halle",
+    "quest:Q24",
+    "flag:q24_f_pit",
+    "flag:q24_f_grete",
+    "flag:q24_f_mailo",
+    "flag:q24_f_lotte",
+    "flag:q24_f_raureif",
+    "!flag:q24_gravur"
+   ]
+  },
+  {
+   "szene": "q24_heim_rest",
+   "if": [
+    "quest:Q24",
+    "flag:q24_gravur",
+    "!flag:q24_heim"
+   ]
   }
  ],
  "haken0": "haken_0",
@@ -419,7 +473,9 @@
   "haken_20": "Türchen 20 · Frag die Wände",
   "haken_21": "Türchen 21 · Nicht vergessen",
   "haken_22": "Türchen 22 · Vollkommen still",
-  "haken_23": "Türchen 23 · Goldener Schnee"
+  "haken_23": "Türchen 23 · Goldener Schnee",
+  "q24_phoenix_szene": "Türchen 24 · Der Winterphönix",
+  "haken_24": "Türchen 24 · Abspann und Morgen"
  },
  "lotsen": [
   {
@@ -478,6 +534,13 @@
   }
  ],
  "naechte": [
+  {
+   "szene": "nacht_q24",
+   "if": [
+    "map:gemeinschaftsraum",
+    "flag:q24_heim"
+   ]
+  },
   {
    "szene": "nacht_q23",
    "if": [
@@ -574,5 +637,67 @@
    "sternbaer"
   ],
   "licht": "q15_luxa"
- }
+ },
+ "gravur": {
+  "text": "",
+  "leer": "Für Charly\nWeihnachten 2026"
+ },
+ "abspann": [
+  "# Die Reise zum Winterphönix",
+  "ein Adventskalender in 24 Türchen",
+  "",
+  "# Für Charly",
+  "von Jörn",
+  "",
+  "",
+  "# Es spielten mit",
+  "@charly Charly",
+  "@joern Jörn",
+  "@diego Diego",
+  "@mailo_reiter Mailo mit Frieda und Gandalf",
+  "@pit Pit Honigwabe",
+  "@finn Finn Haselnuss",
+  "@lotte Lotte Silberfeder",
+  "@ida Ida Muschelweiß",
+  "@mats Mats Eichenlaub",
+  "@oskar Oskar Rindenmoos",
+  "@juna Juna Nachtblau",
+  "",
+  "# Das Schloss",
+  "@sternwald Direktorin Adelheid Sternwald",
+  "@wurzelgruen Prof. Wilma Wurzelgrün",
+  "@federleicht Prof. Fridolin Federleicht",
+  "@pendel Prof. Kasimir Pendel",
+  "@leisetritt Frau Ottilie Leisetritt",
+  "@linde Schwester Linde",
+  "@knarz Hausmeister Ignaz Knarz",
+  "",
+  "# Draußen",
+  "@moosbrunn Ansgar Moosbrunn",
+  "@grete Grete Zimtstern",
+  "@pimpernell Pimpernell",
+  "@kater Kater Zimt",
+  "@klirr Klirr",
+  "@skarn Skarn",
+  "",
+  "# Und",
+  "@raureif_frei Raureif, der Winter",
+  "",
+  "",
+  "# Charlys Reise",
+  "24 Türchen, 24 Zeilen, ein Lied",
+  "=stufe",
+  "=glut",
+  "=geheim",
+  "=schmuck",
+  "",
+  "",
+  "# Danke fürs Mitreisen",
+  "Alle Bilder, Töne und Lieder",
+  "sind für dieses Spiel gemacht.",
+  "",
+  "~",
+  "",
+  ""
+ ]
 }

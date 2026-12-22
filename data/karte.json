@@ -302,6 +302,12 @@
    "y": 98,
    "kurz": "Vorhof des Heiligtums",
    "icon": "halle"
+  },
+  "heiligtum": {
+   "x": 240,
+   "y": 83,
+   "kurz": "Phönixheiligtum",
+   "icon": "halle"
   }
  }
 }

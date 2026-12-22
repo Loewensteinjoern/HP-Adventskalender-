@@ -1004,5 +1004,54 @@
    }
   ],
   "haken": "haken_23"
+ },
+ "Q24": {
+  "day": 24,
+  "title": "Die Reise zum Winterphönix",
+  "steps": [
+   {
+    "flag": "q24_innenhof",
+    "text": "Dem Funken fehlt Wärme, die man nicht anzünden kann. Moosbrunn wartet im Innenhof."
+   },
+   {
+    "flag": "q24_glutball",
+    "text": "Glutball am Heiligabend: drei gegen drei. Sprich mit Moosbrunn und hol den Jubel des ganzen Schlosses."
+   },
+   {
+    "flag": "q24_vorhof",
+    "text": "Trag den warmen Ball hinunter: Große Halle, Phönixstiege, Gang der Gründer, Vorhof des Heiligtums."
+   },
+   {
+    "flag": "q24_innentor",
+    "text": "Das innere Tor hat drei Zahlenräder und sechs Fragen."
+   },
+   {
+    "flag": "q24_nest",
+    "text": "Das Tor steht offen. Tritt ein."
+   },
+   {
+    "flag": "q24_lied",
+    "text": "Der Funke braucht das ganze Phönixlied, Zeile für Zeile in der richtigen Reihenfolge. (Am Nest)"
+   },
+   {
+    "flag": "q24_phoenix",
+    "text": "Die Flamme wartet auf einen Ruf. Einen Zauber hast du dir dafür aufgehoben."
+   },
+   {
+    "flags": [
+     "q24_f_pit",
+     "q24_f_grete",
+     "q24_f_mailo",
+     "q24_f_lotte",
+     "q24_f_raureif"
+    ],
+    "text": "Weihnachtsfest in der Großen Halle! Geh herum und feiere mit deinen Freunden."
+   },
+   {
+    "flag": "q24_heim",
+    "text": "Jörn hat noch etwas für dich."
+   }
+  ],
+  "haken": "haken_24"
  }
 }

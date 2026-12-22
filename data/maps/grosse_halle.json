@@ -1494,7 +1494,8 @@
    "y": 6,
    "v": "bernfuchs:aus",
    "if": [
-    "flag:q23_laterne"
+    "flag:q23_laterne",
+    "!flag:q24_phoenix"
    ]
   },
   {
@@ -1503,7 +1504,8 @@
    "y": 6,
    "v": "eisvogel:aus",
    "if": [
-    "flag:q23_laterne"
+    "flag:q23_laterne",
+    "!flag:q24_phoenix"
    ]
   },
   {
@@ -1512,7 +1514,8 @@
    "y": 10,
    "v": "tannenhirsch:aus",
    "if": [
-    "flag:q23_laterne"
+    "flag:q23_laterne",
+    "!flag:q24_phoenix"
    ]
   },
   {
@@ -1521,7 +1524,132 @@
    "y": 10,
    "v": "sternbaer:aus",
    "if": [
-    "flag:q23_laterne"
+    "flag:q23_laterne",
+    "!flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 2,
+   "y": 6,
+   "v": "bernfuchs",
+   "seed": 8,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 15,
+   "y": 6,
+   "v": "eisvogel",
+   "seed": 21,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 2,
+   "y": 10,
+   "v": "tannenhirsch",
+   "seed": 12,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "gaeste_hinten",
+   "x": 15,
+   "y": 10,
+   "v": "sternbaer",
+   "seed": 25,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 2,
+   "y": 8,
+   "v": "bernfuchs:2,3",
+   "seed": 14,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 15,
+   "y": 8,
+   "v": "eisvogel",
+   "seed": 53,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 2,
+   "y": 12,
+   "v": "tannenhirsch",
+   "seed": 18,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "gaeste_vorn",
+   "x": 15,
+   "y": 12,
+   "v": "sternbaer",
+   "seed": 57,
+   "if": [
+    "flag:q24_fest"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 6,
+   "v": "bernfuchs:an",
+   "if": [
+    "flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 6,
+   "v": "eisvogel:an",
+   "if": [
+    "flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 11,
+   "y": 10,
+   "v": "tannenhirsch:an",
+   "if": [
+    "flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "hausflamme",
+   "x": 12,
+   "y": 10,
+   "v": "sternbaer:an",
+   "if": [
+    "flag:q24_phoenix"
+   ]
+  },
+  {
+   "type": "phoenix_spitze",
+   "x": 13,
+   "y": 12,
+   "if": [
+    "flag:q24_fest"
    ]
   }
  ],
@@ -1577,7 +1705,9 @@
    "turn": true,
    "if": [
     "flag:prolog_tour",
-    "!flag:q14_fest"
+    "!flag:q14_fest",
+    "!flag:q24_fest",
+    "!quest:Q24"
    ]
   },
   {
@@ -1645,7 +1775,8 @@
    "turn": true,
    "if": [
     "!quest:Q12",
-    "!flag:q14_fest"
+    "!flag:q14_fest",
+    "!flag:q24_fest"
    ]
   },
   {
@@ -1655,7 +1786,9 @@
    "dir": "up",
    "if": [
     "flag:prolog_tour",
-    "!flag:q14_fest"
+    "!flag:q14_fest",
+    "!flag:q24_fest",
+    "!quest:Q24"
    ],
    "talk": [
     {
@@ -1681,7 +1814,9 @@
    "turn": true,
    "if": [
     "flag:prolog_tour",
-    "!flag:q14_fest"
+    "!flag:q14_fest",
+    "!flag:q24_fest",
+    "!quest:Q24"
    ],
    "talk": [
     {
@@ -1705,7 +1840,8 @@
    ],
    "if": [
     "flag:prolog_tour",
-    "!flag:q14_fest"
+    "!flag:q14_fest",
+    "!flag:q24_fest"
    ]
   },
   {
@@ -1716,7 +1852,9 @@
    "wander": 2,
    "if": [
     "flag:prolog_tour",
-    "!flag:q14_fest"
+    "!flag:q14_fest",
+    "!flag:q24_fest",
+    "!quest:Q24"
    ]
   },
   {
@@ -1727,7 +1865,8 @@
    "turn": true,
    "if": [
     "flag:prolog_tour",
-    "!flag:q14_fest"
+    "!flag:q14_fest",
+    "!flag:q24_fest"
    ]
   },
   {
@@ -1844,6 +1983,251 @@
     },
     {
      "dialog": "q23_sternwald_b"
+    }
+   ]
+  },
+  {
+   "char": "pit",
+   "x": 9,
+   "y": 7,
+   "dir": "down",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_pit"
+     ],
+     "dialog": "q24_f_pit",
+     "set": [
+      "q24_f_pit"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_nochmal"
+    }
+   ]
+  },
+  {
+   "char": "grete",
+   "x": 14,
+   "y": 14,
+   "dir": "right",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_grete"
+     ],
+     "dialog": "q24_f_grete",
+     "set": [
+      "q24_f_grete"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_nochmal"
+    }
+   ]
+  },
+  {
+   "char": "mailo_reiter",
+   "x": 8,
+   "y": 9,
+   "dir": "right",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_mailo"
+     ],
+     "dialog": "q24_f_mailo",
+     "set": [
+      "q24_f_mailo"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_nochmal"
+    }
+   ]
+  },
+  {
+   "char": "lotte",
+   "x": 13,
+   "y": 7,
+   "dir": "left",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_lotte"
+     ],
+     "dialog": "q24_f_lotte",
+     "set": [
+      "q24_f_lotte"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_nochmal"
+    }
+   ]
+  },
+  {
+   "char": "raureif_frei",
+   "x": 9,
+   "y": 14,
+   "dir": "right",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_raureif"
+     ],
+     "dialog": "q24_f_raureif",
+     "set": [
+      "q24_f_raureif"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_nochmal"
+    }
+   ]
+  },
+  {
+   "char": "sternwald",
+   "x": 12,
+   "y": 5,
+   "dir": "down",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_f_sternwald"
+    }
+   ]
+  },
+  {
+   "char": "finn",
+   "x": 16,
+   "y": 14,
+   "dir": "up",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_f_finn"
+    }
+   ]
+  },
+  {
+   "char": "ida",
+   "x": 18,
+   "y": 5,
+   "dir": "down",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_f_ida"
+    }
+   ]
+  },
+  {
+   "char": "juna",
+   "x": 15,
+   "y": 5,
+   "dir": "down",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_f_juna"
+    }
+   ]
+  },
+  {
+   "char": "knarz",
+   "x": 5,
+   "y": 5,
+   "dir": "down",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_f_knarz"
+    }
+   ]
+  },
+  {
+   "char": "oskar",
+   "x": 8,
+   "y": 14,
+   "dir": "right",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_raureif"
+     ],
+     "dialog": "q24_f_raureif",
+     "set": [
+      "q24_f_raureif"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_nochmal"
+    }
+   ]
+  },
+  {
+   "char": "mats",
+   "x": 14,
+   "y": 7,
+   "dir": "left",
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_lotte"
+     ],
+     "dialog": "q24_f_lotte",
+     "set": [
+      "q24_f_lotte"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_nochmal"
     }
    ]
   }
@@ -2068,5 +2452,13 @@
     "sound": "spur"
    }
   }
- ]
+ ],
+ "ambientNacht": {
+  "if": [
+   "flag:q24_abend",
+   "flag:q24_fest"
+  ],
+  "dark": 0.58,
+  "tint": "40,18,30"
+ }
 }

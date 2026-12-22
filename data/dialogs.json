@@ -11521,5 +11521,725 @@
    "",
    "Ganz unten in die Eiswand hat jemand mit kleinen Fingern einen Schneemann geritzt. Daneben steht, fast verblasst: „Bis nächsten Winter.“"
   ]
+ ],
+ "morgen_24_a": [
+  [
+   "",
+   "{tag}. Dezember. Heiligabend. Draußen fällt goldener Schnee, und irgendwo im Schloss singt jemand sehr falsch und sehr glücklich."
+  ],
+  [
+   "joern",
+   "Guten Morgen, Charly. Letztes Türchen."
+  ],
+  [
+   "diego",
+   "*trägt feierlich eine einzelne Socke herbei und legt sie Charly auf den Fuß*"
+  ],
+  [
+   "joern",
+   "Sein Weihnachtsgeschenk. Tu überrascht."
+  ]
+ ],
+ "morgen_24_b": [
+  [
+   "",
+   "Pimpernell landet auf der Stuhllehne, diesmal sogar mit beiden Beinen. Auf dem Zettel steht:"
+  ],
+  [
+   "",
+   "„Der Funke ist heute Nacht gewachsen, aber er friert noch. Ihm fehlt Wärme, die man nicht anzünden kann. Moosbrunn hat eine Idee. In den Innenhof! – A. S.“"
+  ]
+ ],
+ "morgen_24_c": [
+  [
+   "charly",
+   "Wärme, die man nicht anzünden kann?"
+  ],
+  [
+   "joern",
+   "Zieh dich warm an. Und nimm deinen Besen mit – ich glaube, ich weiß, was Moosbrunn vorhat."
+  ]
+ ],
+ "q24_hof_a": [
+  [
+   "",
+   "Der ganze Hof ist voller Leute. Über den Mauern schweben zwei große Feuerringe, und mittendrin steht Moosbrunn mit einer Kiste, aus der es leuchtet."
+  ],
+  [
+   "moosbrunn",
+   "Da seid ihr ja! Heiligabend, Mittag, Innenhof: Seit es dieses Schloss gibt, spielen die Häuser heute Glutball."
+  ]
+ ],
+ "q24_hof_b": [
+  [
+   "moosbrunn",
+   "In der Kiste liegen die Glutbälle. Die sind besonders: Sie saugen Jubel auf. Je lauter der Hof, desto wärmer der Ball."
+  ],
+  [
+   "charly",
+   "Wärme, die man nicht anzünden kann …"
+  ],
+  [
+   "moosbrunn",
+   "Eben. Ein ordentliches Spiel, und du trägst deinem Funken den Jubel eines ganzen Schlosses hinunter."
+  ]
+ ],
+ "q24_hof_c": [
+  [
+   "lotte",
+   "Drei gegen drei! Mats, Juna und ich fliegen für die Schulauswahl. Und wir haben geübt."
+  ],
+  [
+   "finn",
+   "Ich steh bei uns im Tor. Ich hab extra keine Zimtsterne gefrühstückt. Also, nicht viele."
+  ],
+  [
+   "joern",
+   "Dann sind wir Bernfuchs. Du, Finn und ich. Sprich mit Moosbrunn, wenn du bereit bist."
+  ]
+ ],
+ "q24_moosbrunn": [
+  [
+   "moosbrunn",
+   "Zwei Mannschaften, je drei Flieger, und die Bälle müssen durch den Feuerring der anderen. Drei Drittel. Fertig?"
+  ]
+ ],
+ "q24_moosbrunn_nochmal": [
+  [
+   "moosbrunn",
+   "Ob ich noch eine Kiste Glutbälle habe? Mädchen, ich habe einen Schuppen voll."
+  ]
+ ],
+ "q24_moosbrunn_ball": [
+  [
+   "moosbrunn",
+   "Der Ball ist randvoll mit Jubel. Bring ihn hinunter zum Heiligtum, solange er warm ist. Den Weg kennst du: durch die Platte in der Großen Halle."
+  ]
+ ],
+ "q24_spiel_abbruch": [
+  [
+   "moosbrunn",
+   "Kein Problem. Die Glutbälle laufen nicht weg. Also – einer schon, aber den fängt Diego gleich."
+  ]
+ ],
+ "q24_spiel_allein": [
+  [
+   "charly",
+   "Ich schaue euch lieber zu."
+  ],
+  [
+   "joern",
+   "Dann passt du auf den Kakao auf. Ida fliegt für dich mit!"
+  ],
+  [
+   "",
+   "Es wird ein wildes Spiel. Finn hält mit der Nase, Jörn trifft in der letzten Sekunde, und niemand jubelt lauter als Charly."
+  ]
+ ],
+ "q24_sieg_a": [
+  [
+   "",
+   "Der letzte Ball saust durch den Feuerring, und der Hof explodiert. Schals fliegen, Hüte fliegen, Finn fliegt – kurz und nicht ganz freiwillig."
+  ],
+  [
+   "lotte",
+   "Das war das beste Spiel seit Jahren! Nächstes Jahr kriegen wir euch."
+  ],
+  [
+   "mats",
+   "Nächstes Jahr? Heute Nachmittag!"
+  ]
+ ],
+ "q24_sieg_b": [
+  [
+   "",
+   "Der Ball in Charlys Händen summt. Er ist warm wie ein Kakaobecher und leuchtet nicht mehr rot, sondern golden."
+  ],
+  [
+   "moosbrunn",
+   "Da ist alles drin. Jeder Ruf, jeder Lacher. Nun lauf. Durch die Halle, die Platte und den Gang der Gründer, bis hinunter."
+  ],
+  [
+   "diego",
+   "*läuft schon mal vor*"
+  ]
+ ],
+ "q24_lotte_hof": [
+  [
+   "lotte",
+   "Tipp unter Gegnern: Juna ist im Tor nicht die Schnellste. Lock sie nach oben und wirf nach unten. Das hast du nicht von mir."
+  ]
+ ],
+ "q24_mats_hof": [
+  [
+   "mats",
+   "Wenn du „Hier!“ rufst, passt Jörn dir den Ball. Bei mir ruft immer nur meine Oma."
+  ]
+ ],
+ "q24_juna_hof": [
+  [
+   "juna",
+   "Ich habe die Flugbahnen berechnet. Alle. Es nützt mir nur nichts, wenn sich keiner daran hält."
+  ]
+ ],
+ "q24_finn_hof": [
+  [
+   "finn",
+   "Ich halte alles, was auf mich zufliegt. Bälle, Schneebälle, einmal einen Uhu."
+  ]
+ ],
+ "q24_vorhof_a": [
+  [
+   "raureif_frei",
+   "Ihr seid zurück."
+  ],
+  [
+   "",
+   "Raureif sitzt noch genau dort, wo sie ihn gestern verlassen haben. Er hat die Hände schützend um die Krone gelegt."
+  ],
+  [
+   "raureif_frei",
+   "Er ist gewachsen. Ich habe ihm die ganze Nacht erzählt, wie der Frühling riecht. Ich musste raten."
+  ]
+ ],
+ "q24_vorhof_b": [
+  [
+   "charly",
+   "Wir haben ihm etwas mitgebracht."
+  ],
+  [
+   "",
+   "Sie hält ihm den Glutball hin. Raureif zuckt zurück – und legt dann vorsichtig einen Finger darauf."
+  ],
+  [
+   "raureif_frei",
+   "Da ist Lachen drin. Hunderte Stimmen. Und … jemand ruft „Finn, die Nase!“"
+  ],
+  [
+   "joern",
+   "Ja. Das war im zweiten Drittel."
+  ]
+ ],
+ "q24_vorhof_c": [
+  [
+   "",
+   "Der Funke reckt sich dem Ball entgegen, und das innere Tor beginnt zu glühen. Im Metall erscheinen drei goldene Zahlenräder."
+  ],
+  [
+   "raureif_frei",
+   "Dort drinnen steht sein Nest. Seit dreihundert Wintern war niemand mehr hier. Das Tor fragt nur, ob ihr wirklich hineinwollt."
+  ],
+  [
+   "joern",
+   "Mit Rechenaufgaben. Natürlich. An Heiligabend."
+  ]
+ ],
+ "q24_raureif_vorhof": [
+  [
+   "raureif_frei",
+   "Früher standen hier Kinder und haben die Lösungen gerufen. Ich habe hinter der Säule gestanden und mitgerechnet."
+  ]
+ ],
+ "q24_tor_kalt": [
+  [
+   "",
+   "Das innere Tor. Es ist warm geworden. Aber noch rührt sich nichts – hatte Moosbrunn nicht eine Idee?"
+  ]
+ ],
+ "q24_tor_start": [
+  [
+   "",
+   "Das Tor summt unter Charlys Hand. Die drei Zahlenräder warten. Darüber leuchtet die erste Frage auf."
+  ]
+ ],
+ "q24_tor_abbruch": [
+  [
+   "",
+   "Die Zahlenräder drehen sich zurück auf null. Das Tor hat Zeit. Es hat dreihundert Winter gewartet."
+  ]
+ ],
+ "q24_tor_offen": [
+  [
+   "",
+   "Die letzte Zahl rastet ein: vierundzwanzig. Die Flügel schwingen auf, und warme Luft strömt heraus. Sie riecht nach Honig, Harz und Kerzenwachs."
+  ],
+  [
+   "raureif_frei",
+   "Darf ich … darf ich mit hinein?"
+  ],
+  [
+   "charly",
+   "Du musst sogar. Du trägst den Funken."
+  ]
+ ],
+ "q24_tor_steht": [
+  [
+   "",
+   "Das Tor zum Heiligtum steht offen. Goldenes Licht fällt in den Schnee."
+  ]
+ ],
+ "q24_krone_leer": [
+  [
+   "",
+   "Raureifs Krone liegt leer im Schnee. Sie fängt an den Rändern an zu tropfen. Er hat sich nicht noch einmal nach ihr umgedreht."
+  ]
+ ],
+ "q24_nest_a": [
+  [
+   "",
+   "Eine runde Halle, ganz aus hellem Stein. Goldene Säulen, goldene Funken in der Luft. Und in der Mitte ein Nest, größer als ein Tisch."
+  ],
+  [
+   "diego",
+   "*setzt sich hin und macht ganz ausnahmsweise kein Geräusch*"
+  ]
+ ],
+ "q24_nest_b": [
+  [
+   "",
+   "Raureif kniet sich vor das Nest. Seine Hände zittern. Dann lässt er den Funken los."
+  ],
+  [
+   "raureif_frei",
+   "Hier. Er gehört nicht mir. Er hat nie mir gehört."
+  ]
+ ],
+ "q24_nest_c": [
+  [
+   "",
+   "Charly legt dazu, was sie bewahrt hat: die goldene Feder, die Glutrose und den Glutball mit dem Jubel eines ganzen Schlosses."
+  ],
+  [
+   "",
+   "Der Funke leuchtet auf. Er wird rund, er wird hell – und sinkt wieder zusammen."
+  ],
+  [
+   "joern",
+   "Es reicht nicht."
+  ],
+  [
+   "gandalf",
+   "Natürlich nicht. Wen ruft man denn ohne Lied?"
+  ]
+ ],
+ "q24_nest_d": [
+  [
+   "",
+   "Aus Charlys Kapuze schauen zwei kleine Köpfe: Gandalf und Frieda sind mitgekommen."
+  ],
+  [
+   "gandalf",
+   "Das ganze Phönixlied, Kind. Alle Strophen, in der richtigen Reihenfolge. Und die letzte Zeile hat noch nie jemand gehört."
+  ],
+  [
+   "frieda",
+   "*quiekt sehr feierlich*"
+  ]
+ ],
+ "q24_nest_funke": [
+  [
+   "",
+   "Der Funke liegt zwischen Feder und Rose und atmet. Er hört zu."
+  ]
+ ],
+ "q24_lied_start": [
+  [
+   "",
+   "Charly holt Luft. Alle sind still. Sogar Diego."
+  ]
+ ],
+ "q24_lied_abbruch": [
+  [
+   "",
+   "Charly räuspert sich. Der Funke wartet. Im Menü unter „Phönixlied“ stehen alle Zeilen, die sie kennt."
+  ]
+ ],
+ "q24_lied_a": [
+  [
+   "",
+   "Der letzte Ton hängt noch in der Luft. „… und die längste Nacht wird Licht.“ Niemand hat ihr diese Zeile gesagt. Sie hat einfach gestimmt."
+  ],
+  [
+   "raureif_frei",
+   "Mein Name. Ihr habt meinen Namen gesungen."
+  ],
+  [
+   "charly",
+   "Hab ich doch versprochen."
+  ]
+ ],
+ "q24_lied_b": [
+  [
+   "",
+   "Im Nest brennt jetzt eine richtige Flamme. Sie atmet: heller, dunkler, heller."
+  ],
+  [
+   "joern",
+   "Charly … ich glaube, jetzt bist du dran. Was hat Sternwald gesagt, wofür du dir etwas aufheben sollst?"
+  ]
+ ],
+ "q24_nest_hell": [
+  [
+   "",
+   "Die Flamme im Nest atmet auf und ab, als würde sie auf etwas warten. Auf einen ganz bestimmten Ruf."
+  ]
+ ],
+ "q24_ruf_start": [
+  [
+   "",
+   "„Phoenix Hiemis.“ Charly sagt es leise. Die Flamme horcht auf. Nun kommt es auf den richtigen Moment an."
+  ]
+ ],
+ "q24_ruf_abbruch": [
+  [
+   "",
+   "Charly lässt die Hände sinken. Die Flamme atmet ruhig weiter."
+  ]
+ ],
+ "q24_phoenix_a": [
+  [
+   "",
+   "Einen Herzschlag lang ist es vollkommen dunkel."
+  ]
+ ],
+ "q24_phoenix_b": [
+  [
+   "",
+   "Dann schlägt etwas mit den Flügeln."
+  ],
+  [
+   "",
+   "Der Winterphönix sitzt im Nest, nicht größer als eine Eule, und leuchtet, als hätte jemand alle Kerzen der Welt auf einmal angezündet."
+  ],
+  [
+   "diego",
+   "*wedelt so sehr, dass er umfällt*"
+  ]
+ ],
+ "q24_phoenix_c": [
+  [
+   "",
+   "Der Phönix legt den Kopf schief und schaut Raureif an. Lange. Raureif schaut zu Boden."
+  ],
+  [
+   "raureif_frei",
+   "Es tut mir leid. Ich hatte Angst, dass mich alle vergessen, wenn du singst."
+  ],
+  [
+   "",
+   "Da zupft sich der Phönix eine Feder aus der Brust und legt sie in Raureifs offene Hand."
+  ]
+ ],
+ "q24_phoenix_d": [
+  [
+   "raureif_frei",
+   "Sie ist warm. Und ich … ich schmelze gar nicht?"
+  ],
+  [
+   "gandalf",
+   "Du stehst jetzt im Lied. Was gesungen wird, vergeht nicht. Du bist der Winter, Junge. Nach dir kommt der Frühling – und nach ihm kommst wieder du."
+  ],
+  [
+   "raureif_frei",
+   "Jedes Jahr?"
+  ],
+  [
+   "charly",
+   "Jedes Jahr. Und wir warten auf dich."
+  ]
+ ],
+ "q24_phoenix_e": [
+  [
+   "",
+   "Der Phönix breitet die Flügel aus. Mit einem einzigen Schlag schießt er nach oben, durch Stein und Eis und goldenen Schnee, hinauf ins Schloss."
+  ],
+  [
+   "joern",
+   "Hinterher! Da oben gibt es gerade sehr überraschte Leute."
+  ]
+ ],
+ "q24_nest_leer": [
+  [
+   "",
+   "Das Nest ist warm. Eine goldene Daune liegt darin. Er kommt wieder, sagt Gandalf. Jede Heilige Nacht."
+  ]
+ ],
+ "q24_raureif_nest": [
+  [
+   "raureif_frei",
+   "So viel Licht. Früher hätte ich weggesehen."
+  ]
+ ],
+ "q24_bild": [
+  [
+   "",
+   "Ein Wandbild: der erste Phönix über vier Flammen. Ganz unten, zwischen den Häusern, hat jemand einen kleinen Mann aus Schnee gemalt. Er gehörte von Anfang an dazu."
+  ]
+ ],
+ "q24_saeule": [
+  [
+   "",
+   "Eine goldene Säule. In den Stein sind Namen geritzt, Hunderte, von Kindern aus dreihundert Wintern. Ganz oben ist noch Platz."
+  ]
+ ],
+ "glut_heiligtum": [
+  [
+   "",
+   "In einer Fuge zwischen zwei Steinen glimmt es. Ein Glutsplitter, so warm, als käme er frisch aus dem Nest!"
+  ]
+ ],
+ "geheim_heiligtum": [
+  [
+   "",
+   "Hinter der Säule steht in krakeliger Kinderschrift: „Wenn ich groß bin, werde ich Phönix.“ Darunter, in anderer Schrift: „Ich werde Schneemann.“"
+  ]
+ ],
+ "q24_fest_a": [
+  [
+   "",
+   "Als sie oben ankommen, brennen alle vier Hausflammen wieder in ihren eigenen Farben. Der Phönix sitzt auf der Baumspitze und putzt sich zufrieden."
+  ],
+  [
+   "sternwald",
+   "Meine Lieben! Der Winterphönix ist zurück. Und ich habe eine Rede vorbereitet, die ich hiermit wegwerfe. Frohe Weihnachten! Das Buffet ist eröffnet!"
+  ]
+ ],
+ "q24_fest_b": [
+  [
+   "joern",
+   "Schau dir das an. Alle sind da. Geh ruhig herum, ich muss noch … etwas holen."
+  ],
+  [
+   "charly",
+   "Was denn?"
+  ],
+  [
+   "joern",
+   "Nichts. Etwas Kleines. Aus Birkenholz."
+  ]
+ ],
+ "q24_f_pit": [
+  [
+   "pit",
+   "„… und dann ist Charly auf den Drachen gestiegen und hat gesagt: Links!“ Ich lese allen unsere Geschichte vor. Ich hab alles mitgeschrieben!"
+  ],
+  [
+   "charly",
+   "Auch den Teil, wo du dich hinter dem Sofa versteckt hast?"
+  ],
+  [
+   "pit",
+   "Das war Recherche."
+  ]
+ ],
+ "q24_f_grete": [
+  [
+   "grete",
+   "Lebkuchen! Frisch vom Blech. Der mit der schiefen Nase soll ein Phönix sein, der mit der geraden Nase ist leider auch einer."
+  ],
+  [
+   "grete",
+   "Ganz Schneeweiler ist zum Fest gekommen. Nimm zwei, Kind. Einen für jetzt, einen für die Kapuze – da sitzen ja Hamster drin."
+  ]
+ ],
+ "q24_f_mailo": [
+  [
+   "",
+   "Mailo liegt auf dem Rücken. Auf seinem Bauch sitzen Frieda und Gandalf und teilen sich eine Walnuss."
+  ],
+  [
+   "gandalf",
+   "Dreihundert Winter Weltgeschichte, Kind, und am Ende entscheidet ein Lied, ein Hund und eine Partie Glutball. Ich werde das genau so aufschreiben."
+  ],
+  [
+   "diego",
+   "*legt sich dazu, als wäre er schon immer dort gewesen*"
+  ]
+ ],
+ "q24_f_lotte": [
+  [
+   "lotte",
+   "Auf euch! Auch wenn ich immer noch finde, der Ball war gar nicht ganz drin."
+  ],
+  [
+   "mats",
+   "Er war drin. Er hat mir die Mütze angekokelt."
+  ],
+  [
+   "lotte",
+   "Moosbrunn baut nach dem Fest die Ringe noch einmal auf. Morgen, übermorgen, wann du willst: Revanche!"
+  ]
+ ],
+ "q24_f_raureif": [
+  [
+   "",
+   "Raureif steht halb hinter dem Tannenbaum und hält ein Glas Punsch, als könnte es ihn beißen."
+  ],
+  [
+   "raureif_frei",
+   "Sie haben mir einen Stuhl hingestellt. Mit meinem Namen darauf. Ist das … normal?"
+  ],
+  [
+   "oskar",
+   "Bist du nicht der mit dem Schnee? Kannst du Schneemänner?"
+  ],
+  [
+   "raureif_frei",
+   "Ich … war mal einer. Fast."
+  ],
+  [
+   "oskar",
+   "Cool! Zeigst du mir, wie das geht?"
+  ]
+ ],
+ "q24_f_sternwald": [
+  [
+   "sternwald",
+   "Ich war sechs, als meine Großmutter mir vom Phönix erzählte. Verboten war das. Danke, Charly. Ab morgen steht er wieder im Lehrplan."
+  ]
+ ],
+ "q24_f_finn": [
+  [
+   "finn",
+   "Drei Paraden! Und die eine mit der Nase zählt doppelt, hat Moosbrunn gesagt."
+  ]
+ ],
+ "q24_f_ida": [
+  [
+   "ida",
+   "Ich habe nachgeschlagen, ob ein Phönix Lebkuchen essen darf. Er hat nicht auf das Ergebnis gewartet."
+  ]
+ ],
+ "q24_f_juna": [
+  [
+   "juna",
+   "Schau nachher in den Himmel. Der eine Stern, der geschwiegen hat – er leuchtet wieder."
+  ]
+ ],
+ "q24_f_knarz": [
+  [
+   "knarz",
+   "Goldener Schnee. Überall. Wer fegt das? Ich fege das. … Ist aber schon schön. Sag das keinem."
+  ]
+ ],
+ "q24_f_nochmal": [
+  [
+   "",
+   "Lachen, Kerzenlicht, Lebkuchenduft. Genau so soll es sein."
+  ]
+ ],
+ "q24_uhr_a": [
+  [
+   "",
+   "Langsam wird es ruhiger. Jemand löscht die großen Leuchter, und nur der Baum, die Kerzen und der Phönix geben noch Licht."
+  ],
+  [
+   "joern",
+   "Charly? Hast du kurz Zeit?"
+  ]
+ ],
+ "q24_uhr_b": [
+  [
+   "",
+   "Jörn steht am Baum. In der Hand hält er die kleine Spieluhr aus Birkenholz."
+  ],
+  [
+   "joern",
+   "Gestern hat sie uns gerettet. Aber gebaut hab ich sie für heute. Und für dich."
+  ],
+  [
+   "joern",
+   "Im Deckel steht etwas. Jetzt darfst du es lesen."
+  ]
+ ],
+ "q24_uhr_c": [
+  [
+   "",
+   "Charly sagt eine ganze Weile gar nichts. Dann lehnt sie ihren Kopf an seine Schulter. Die Spieluhr spielt leise weiter."
+  ],
+  [
+   "diego",
+   "*quetscht sich dazwischen, weil da eindeutig noch Platz ist*"
+  ]
+ ],
+ "q24_heim_a": [
+  [
+   "",
+   "Spät in der Nacht sitzen sie wieder oben am Kamin. In Charlys Tasche tickt eine kleine Walze aus Messing."
+  ],
+  [
+   "joern",
+   "Bereit fürs letzte „Gute Nacht“ in diesem Kalender?"
+  ]
+ ],
+ "nacht_q24_a": [
+  [
+   "",
+   "Der goldene Schnee fällt noch immer. Weit unten in der Halle singt der Phönix, und diesmal singen alle mit."
+  ],
+  [
+   "charly",
+   "Und morgen?"
+  ],
+  [
+   "joern",
+   "Morgen schlafen wir aus. Dann Kakao. Dann Glutball."
+  ],
+  [
+   "diego",
+   "*träumt mit allen vier Pfoten*"
+  ]
+ ],
+ "nacht_q24_b": [
+  [
+   "charly",
+   "Frohe Weihnachten, Jörn."
+  ],
+  [
+   "joern",
+   "Frohe Weihnachten, Charly."
+  ]
+ ],
+ "haken_24_a": [
+  [
+   "",
+   "Am nächsten Morgen, sehr früh, im Innenhof."
+  ]
+ ],
+ "haken_24_b": [
+  [
+   "oskar",
+   "Der Kopf muss runder. Und Arme! Arme sind wichtig."
+  ],
+  [
+   "raureif_frei",
+   "Und eine Krone?"
+  ],
+  [
+   "oskar",
+   "Klar. Aber eine leichte."
+  ]
+ ],
+ "haken_24_c": [
+  [
+   "",
+   "Raureif setzt die letzte Zacke auf. Dann tritt er einen Schritt zurück und betrachtet sein Werk. Zum ersten Mal seit dreihundert Wintern lacht er."
+  ],
+  [
+   "raureif_frei",
+   "Bis nächsten Winter."
+  ]
+ ],
+ "q24_raureif_hof": [
+  [
+   "raureif_frei",
+   "Er ist ein bisschen schief. Oskar sagt, das muss so. Ich glaube, ich baue noch einen. Und dann noch einen."
+  ]
+ ],
+ "q24_schneemann": [
+  [
+   "",
+   "Ein Schneemann mit einer Krone aus Eiszapfen. Auf dem Schildchen steht: „Gebaut von Raureif. Bitte jedes Jahr wieder.“"
+  ]
  ]
 }

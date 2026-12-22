@@ -32,7 +32,7 @@ function validateData() {
     if (a.glut) setFlags.add('glut_' + a.glut);
     if (a.schmuck) setFlags.add('schmuck_' + a.schmuck);
     if (a.szene && !(DATA.szenen || {})[a.szene]) E(where + ': Szene „' + a.szene + '“ fehlt');
-    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung', 'herz', 'sturm', 'liedtau'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung', 'herz', 'sturm', 'liedtau'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
+    if (a.minigame) { if (!['takt', 'uhr', 'tetris', 'lauf', 'schollen', 'schneeball', 'fernrohr', 'zahlenschloss', 'labyrinth', 'lichtfalle', 'schlange', 'flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung', 'herz', 'sturm', 'liedtau', 'glutball', 'finallied', 'phoenixruf'].includes(a.minigame.type)) E(where + ': unbekanntes Minispiel'); if (['flug', 'eisstock', 'kurven', 'platten', 'quiz', 'drachenflug', 'erinnerung', 'herz', 'sturm', 'liedtau', 'glutball', 'finallied', 'phoenixruf'].includes(a.minigame.type) && (DATA.puzzles[a.minigame.raetsel] || {}).type !== a.minigame.type) E(where + ': Rätsel „' + a.minigame.raetsel + '“ fehlt oder passt nicht'); if (a.minigame.type === 'uhr' && !(DATA.puzzles[a.minigame.raetsel] || {}).fragen) E(where + ': Uhr-Rätsel fehlt'); if (a.minigame.type === 'zahlenschloss' && !(DATA.puzzles[a.minigame.raetsel] || {}).schloesser) E(where + ': Zahlenschloss-Rätsel fehlt'); if (a.minigame.type === 'labyrinth' && !(DATA.puzzles[a.minigame.raetsel] || {}).ebenen) E(where + ': Labyrinth-Rätsel fehlt'); if (a.minigame.type === 'lichtfalle' && !(DATA.puzzles[a.minigame.raetsel] || {}).phasen) E(where + ': Lichtfallen-Rätsel fehlt'); if (a.minigame.type === 'schlange' && (DATA.puzzles[a.minigame.raetsel] || {}).type !== 'schlange') E(where + ': Schlangen-Rätsel fehlt'); checkAction(a.win, where + ' Sieg'); if (!a.win) E(where + ': Minispiel ohne Sieg-Aktion'); }
   }
   // Regel aus dem Fahrplan: Ein Gegner darf erst auftauchen, wenn seine Schwäche als Zauber gelernt werden kann.
   // Belegt durch "day>=N" (N ≥ Lerntag) oder "flag:zauber_x" in den Bedingungen bzw. "ab" bei Zufallskämpfen.
@@ -119,7 +119,7 @@ function validateData() {
 
   // Szenen (data/szenen.json)
   const objIds = new Set(); Object.keys(maps).forEach(mid => (maps[mid].objects || []).forEach(o => { if (o.id) objIds.add(o.id); }));
-  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour', 'lotse', 'pose', 'fernrohr', 'bauplan'];
+  const ARTEN = ['balken', 'kamera', 'ort', 'sag', 'warte', 'ton', 'note', 'musik', 'aktion', 'figur', 'spieler', 'blick', 'blase', 'einblenden', 'ausblenden', 'fx', 'gehe', 'schwarz', 'tour', 'lotse', 'pose', 'fernrohr', 'bauplan', 'gravur', 'abspann'];
   const posOk = (mid, x, y) => maps[mid] && !tileSolid(maps[mid], x, y);
   Object.keys(DATA.szenen || {}).forEach(id => {
     const where = 'Szene ' + id;
@@ -173,6 +173,8 @@ function validateData() {
     if (F.stationen.length && F.stationen[F.stationen.length - 1].map !== F.abkuerzen.map) E('Führung: Abkürzung führt nicht zur letzten Station');
   }
   (DATA.welt.prolog ? DATA.welt.prolog.steps : []).forEach(st => { if (!/^prolog_/.test(st.flag)) E('Prolog-Schritt ' + st.flag + ': Flag muss mit prolog_ beginnen'); });
+  { const g = DATA.welt.gravur || {}; if (typeof g.text !== 'string' || !g.leer || g.text.length > 180) E('Gravur: Text (höchstens 180 Zeichen) oder Ersatztext fehlt'); }
+  (DATA.welt.abspann || []).forEach((z, i) => { if (z[0] === '@' && !(chars[z.slice(1).split(' ')[0]] || {}).sprite) E('Abspann Zeile ' + (i + 1) + ': Figur unbekannt'); if (z[0] === '=' && ['glut', 'geheim', 'schmuck', 'stufe'].indexOf(z.slice(1)) < 0) E('Abspann Zeile ' + (i + 1) + ': Zahl unbekannt'); });
   (DATA.hilfe || []).forEach((h, i) => { if (!h.titel || !h.text) E('Hilfe ' + i + ': Titel oder Text fehlt'); });
 
   // Rätsel (Reihenfolge)
@@ -191,6 +193,21 @@ function validateData() {
         if (vorher && (st.hind.length <= vorher.n || dauer <= vorher.d)) E('Rätsel ' + id + ': Durchgang ' + (i + 1) + ' muss länger sein');
         vorher = { n: st.hind.length, d: dauer };
       });
+      return;
+    }
+    if (P.type === 'glutball') {
+      if (!Array.isArray(P.drittel) || P.drittel.length < 3 || P.drittel.some(d => !(d.dauer > 0) || !(d.baelle >= 1) || !(d.gegner > 0) || !d.name || !d.ansage)) E('Rätsel ' + id + ': Drittel ungültig');
+      if (!P.lenkFrage || !dlg[P.lenkFrage.allein] || !dlg[P.abbruch] || !Array.isArray(P.regeln)) E('Rätsel ' + id + ': Startfrage, Regeln oder Dialoge fehlen');
+      return;
+    }
+    if (P.type === 'finallied') {
+      const Z = DATA.lied.zeilen, S = Z.length / 4;
+      if (!dlg[P.abbruch] || (P.tipps || []).length !== S || (P.stimmen || []).length !== S || (P.fremde || []).length !== S) E('Rätsel ' + id + ': Tipps, Stimmen oder Abbruch fehlen');
+      if (!Array.isArray(P.schluesse) || P.schluesse.filter(z => z === Z[Z.length - 1]).length !== 1 || new Set(P.schluesse).size !== P.schluesse.length) E('Rätsel ' + id + ': Schlüsse müssen die letzte Liedzeile genau einmal enthalten');
+      return;
+    }
+    if (P.type === 'phoenixruf') {
+      if (!dlg[P.abbruch] || !Array.isArray(P.runden) || P.runden.length < 4 || (P.worte || []).length !== P.runden.length || P.runden.some(r => !(rufFenster(r) >= 0.4) || r.muster.filter(h => h === 1).length !== 1 || r.muster.some(h => h !== 1 && h >= RUF.HELL))) E('Rätsel ' + id + ': Runden ungültig (helles Fenster mindestens 0,4 s, genau ein heller Atemzug)');
       return;
     }
     if (P.type === 'schollen') {

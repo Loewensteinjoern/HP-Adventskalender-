@@ -2,9 +2,9 @@
 // ▲/▼ (oder A/B) wechseln die Ebene. Drei Abschnitte, je drei Herzen; sind sie weg, beginnt nur der Abschnitt neu.
 const FLUG_Y0 = 92, FLUG_DY = 52, FLUG_X = 104;
 
-// Charly auf dem Besen, Seitenansicht nach rechts (48×40)
-function drawBesenflug(fr) {
-  const L = LOOKS.charly, c = mkCanvas(52, 42), p = Pen(c.getContext('2d')), w = fr % 2;
+// Eine Figur auf dem Besen, Seitenansicht nach rechts (52×42); ohne Angabe: Charly
+function drawBesenflug(fr, look) {
+  const L = look || LOOKS.charly, c = mkCanvas(52, 42), p = Pen(c.getContext('2d')), w = fr % 2;
   // Besenstiel und Reisig (hinten links)
   p.r(8, 29, 42, 3, '#7a4a26'); p.r(8, 29, 42, 1, '#a06a3a'); p.r(48, 28, 3, 4, '#5a3418');
   for (let i = 0; i < 7; i++) p.r(1 + (i % 2), 25 + i * 1.6, 12, 2, i % 2 ? '#c89a4a' : '#e0b860');
@@ -18,11 +18,11 @@ function drawBesenflug(fr) {
   p.r(24, 15, 9, 13, L.robe); p.r(31, 15, 2, 13, L.robeL);
   p.r(22, 13, 11, 3, L.trim); p.r(12, 13 + w, 10, 2, L.trim); p.r(6, 14 + w * 2, 7, 2, shade(L.trim, -0.15));
   // Kopf mit wehenden Haaren und Brille
-  p.r(16, 5, 6, 3, L.hair); p.r(12, 6 + w, 6, 3, L.hair); p.r(8, 8 + w, 5, 2, L.hairD);
+  if (L.long) { p.r(16, 5, 6, 3, L.hair); p.r(12, 6 + w, 6, 3, L.hair); p.r(8, 8 + w, 5, 2, L.hairD); }
   p.circ(31, 8, 6, L.skin); p.ell(29, 4, 7, 4, L.hair); p.r(22, 3, 7, 8, L.hair); p.r(25, 2, 5, 1, L.hairL);
   p.r(27, 8, 2, 3, L.skinD);
-  const g = L.glasses; p.r(33, 6, 4, 1, g); p.r(33, 9, 4, 1, g); p.r(33, 6, 1, 4, g); p.r(36, 6, 1, 4, g); p.r(29, 7, 4, 1, g);
-  p.r(34, 7, 2, 2, '#2a1a14'); p.px(35, 7, '#ffffff'); p.r(34, 12, 2, 1, '#b86a5a');
+  const g = L.glasses; if (g) { p.r(33, 6, 4, 1, g); p.r(33, 9, 4, 1, g); p.r(33, 6, 1, 4, g); p.r(36, 6, 1, 4, g); p.r(29, 7, 4, 1, g); }
+  p.r(34, 7, 2, 2, '#2a1a14'); if (g) p.px(35, 7, '#ffffff'); p.r(34, 12, 2, 1, '#b86a5a');
   // Arme greifen den Stiel
   p.r(31, 18, 3, 9, L.robeD); p.r(33, 26, 4, 3, L.skin); p.r(38, 26, 3, 3, L.skin);
   outline(c, '#24160f');

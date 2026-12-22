@@ -9,7 +9,7 @@
  "kulisse": "vorhof",
  "tiles": [
   "BBBBBBBBBBBBBBBBB",
-  "BBBBBBBBBBBBBBBBB",
+  "BBBBBBBBHBBBBBBBB",
   "BBnnnnnnwnnnnnnBB",
   "BnnnnnnnwnnnnnnnB",
   "BnnnnnnnwnnnnnnnB",
@@ -31,9 +31,41 @@
    "y": 0,
    "talk": [
     {
+     "if": [
+      "quest:Q24",
+      "flag:q24_vorhof"
+     ],
+     "dialog": "q24_tor_start",
+     "minigame": {
+      "type": "zahlenschloss",
+      "raetsel": "q24_tor"
+     },
+     "win": {
+      "szene": "q24_tor_auf"
+     }
+    },
+    {
+     "if": [
+      "quest:Q24"
+     ],
+     "dialog": "q24_tor_kalt"
+    },
+    {
      "dialog": "q23_innentor"
     }
+   ],
+   "if": [
+    "!flag:q24_innentor"
    ]
+  },
+  {
+   "type": "heiligtumstor_offen",
+   "x": 7,
+   "y": 0,
+   "if": [
+    "flag:q24_innentor"
+   ],
+   "v": "gold"
   },
   {
    "type": "feuerschale",
@@ -387,7 +419,8 @@
    "x": 7,
    "y": 3,
    "if": [
-    "flag:funke23_da"
+    "flag:funke23_da",
+    "!flag:q24_funke_nest"
    ],
    "talk": [
     {
@@ -424,6 +457,20 @@
    "type": "eissaeule",
    "x": 12,
    "y": 3
+  },
+  {
+   "type": "winterkrone",
+   "v": "leer",
+   "x": 7,
+   "y": 3,
+   "if": [
+    "flag:q24_funke_nest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_krone_leer"
+    }
+   ]
   }
  ],
  "npcs": [
@@ -526,9 +573,17 @@
    "y": 3,
    "dir": "down",
    "if": [
-    "flag:q23_frei"
+    "flag:q23_frei",
+    "!flag:q24_innentor"
    ],
    "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "flag:q24_vorhof"
+     ],
+     "dialog": "q24_raureif_vorhof"
+    },
     {
      "dialog": "q23_raureif_frei"
     }
@@ -582,6 +637,14 @@
    "tx": 7,
    "ty": 2,
    "dir": "down"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "to": "heiligtum",
+   "tx": 8,
+   "ty": 12,
+   "dir": "up"
   }
  ],
  "ambientNacht": {

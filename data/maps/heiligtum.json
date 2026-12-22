@@ -1,0 +1,242 @@
+{
+ "name": "Phönixheiligtum",
+ "music": "heiligtum",
+ "ambient": {
+  "dark": 0.38,
+  "tint": "64,34,14",
+  "particles": "funken"
+ },
+ "kulisse": "vorhof",
+ "tiles": [
+  "TTTTTTTTTTTTTTTTT",
+  "TTTTKKKKKKKKKTTTT",
+  "TTKKMMMMMMMMMKKTT",
+  "TTMMMMMMMMMMMMMTT",
+  "TMMMMMMMMMMMMMMMT",
+  "TMMMMMMMMMMMMMMMT",
+  "TMMMMMMMRMMMMMMMT",
+  "TMMMMMMMRMMMMMMMT",
+  "TMMMMMMMRMMMMMMMT",
+  "TMMMMMMMRMMMMMMMT",
+  "TTMMMMMMRMMMMMMTT",
+  "TTTMMMMMRMMMMMTTT",
+  "TTTTTMMMRMMMTTTTT",
+  "TTTTTTTTdTTTTTTTT"
+ ],
+ "objects": [
+  {
+   "type": "phoenixbild",
+   "x": 6,
+   "y": 1,
+   "talk": [
+    {
+     "dialog": "q24_bild"
+    }
+   ]
+  },
+  {
+   "type": "goldsaeule",
+   "x": 3,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "q24_saeule"
+    }
+   ]
+  },
+  {
+   "type": "goldsaeule",
+   "x": 13,
+   "y": 4,
+   "talk": [
+    {
+     "dialog": "q24_saeule"
+    }
+   ]
+  },
+  {
+   "type": "goldsaeule",
+   "x": 3,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "q24_saeule"
+    }
+   ]
+  },
+  {
+   "type": "goldsaeule",
+   "x": 13,
+   "y": 9,
+   "talk": [
+    {
+     "dialog": "q24_saeule"
+    }
+   ]
+  },
+  {
+   "type": "glutschale",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "glutschale",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "glutschale",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "glutschale",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "heiligtumsnest",
+   "v": "kalt",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "!flag:q24_funke_nest"
+   ]
+  },
+  {
+   "type": "heiligtumsnest",
+   "v": "funke",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "flag:q24_funke_nest",
+    "!flag:q24_lied"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "flag:q24_nest"
+     ],
+     "dialog": "q24_lied_start",
+     "minigame": {
+      "type": "finallied",
+      "raetsel": "q24_lied"
+     },
+     "win": {
+      "set": [
+       "q24_lied"
+      ],
+      "szene": "q24_lied_szene",
+      "sound": "fund"
+     }
+    },
+    {
+     "dialog": "q24_nest_funke"
+    }
+   ]
+  },
+  {
+   "type": "heiligtumsnest",
+   "v": "hell",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "flag:q24_lied",
+    "!flag:q24_phoenix"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24"
+     ],
+     "zauber": "phoenix",
+     "hinweis": "q24_nest_hell",
+     "dialog": "q24_ruf_start",
+     "minigame": {
+      "type": "phoenixruf",
+      "raetsel": "q24_phoenix"
+     },
+     "win": {
+      "szene": "q24_phoenix_szene"
+     }
+    },
+    {
+     "dialog": "q24_nest_hell"
+    }
+   ]
+  },
+  {
+   "type": "heiligtumsnest",
+   "v": "phoenix",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "flag:q24_phoenix",
+    "!flag:q24_nest_leer"
+   ]
+  },
+  {
+   "type": "heiligtumsnest",
+   "v": "leer",
+   "x": 7,
+   "y": 5,
+   "if": [
+    "flag:q24_nest_leer"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_nest_leer"
+    }
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "char": "raureif_frei",
+   "x": 6,
+   "y": 7,
+   "dir": "up",
+   "if": [
+    "flag:q24_innentor",
+    "!flag:q24_fest_da"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_raureif_nest"
+    }
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "id": "glut_heiligtum",
+   "x": 14,
+   "y": 5,
+   "found": {
+    "dialog": "glut_heiligtum",
+    "sound": "fund",
+    "glut": "heiligtum"
+   }
+  },
+  {
+   "id": "geheim_heiligtum",
+   "x": 2,
+   "y": 9,
+   "found": {
+    "dialog": "geheim_heiligtum",
+    "sound": "spur"
+   }
+  }
+ ],
+ "doors": [
+  {
+   "x": 8,
+   "y": 13,
+   "to": "heiligtumsvorhof",
+   "tx": 8,
+   "ty": 2,
+   "dir": "down"
+  }
+ ]
+}

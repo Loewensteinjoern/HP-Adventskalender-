@@ -687,6 +687,9 @@ const G = {
     if (cfg.type === 'herz') return this.herzStart(cfg, onWin);
     if (cfg.type === 'sturm') return this.sturmStart(cfg, onWin);
     if (cfg.type === 'liedtau') return this.liedtauStart(cfg, onWin);
+    if (cfg.type === 'glutball') return this.glutballStart(cfg, onWin);
+    if (cfg.type === 'finallied') return this.finalliedStart(cfg, onWin);
+    if (cfg.type === 'phoenixruf') return this.phoenixrufStart(cfg, onWin);
     if (cfg.type === 'drachenflug') return this.dracheStart(cfg, onWin);
     if (cfg.type === 'quiz') return this.quizFrage(DATA.puzzles[cfg.raetsel], 0, onWin);
     if (cfg.type === 'eisstock') {
@@ -741,6 +744,9 @@ const G = {
     if (this.mini.type === 'herz') return this.updateHerz(dt);
     if (this.mini.type === 'sturm') return this.updateSturm(dt);
     if (this.mini.type === 'liedtau') return this.updateLiedtau(dt);
+    if (this.mini.type === 'glutball') return this.updateGlutball(dt);
+    if (this.mini.type === 'finallied') return this.updateFinallied(dt);
+    if (this.mini.type === 'phoenixruf') return this.updatePhoenixruf(dt);
     if (this.mini.type === 'drachenflug') return this.updateDrache(dt);
     if (this.mini.type === 'schollen') return this.updateSchollen(dt);
     if (this.mini.type === 'schneeball') return this.updateSchneeball(dt);

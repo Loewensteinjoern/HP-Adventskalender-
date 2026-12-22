@@ -763,6 +763,70 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   ok(D.welt.naechte.findIndex(x => x.szene === 'nacht_q23') < D.welt.naechte.findIndex(x => x.szene === 'nacht_q22') && D.szenen.haken_23 && D.welt.rueckblicke.haken_23 && Q.haken === 'haken_23' && /vergessen wird er nicht/.test(D.lied.zeilen[22]), 'Q23: Nachtszene vorn, Haken mit Rückblick, Liedzeile 23');
 }
 
+// --- Q24 Die Reise zum Winterphönix ---
+{ const Q = D.quests.Q24, V = D.maps.heiligtumsvorhof, N = D.maps.heiligtum, H = D.maps.grosse_halle, I = D.maps.innenhof, P = D.puzzles;
+  const fertig = Object.keys(D.quests).filter(q => q !== 'Q24'), cx = (flags, map, o) => Object.assign({ flags, day: 24, done: fertig, followers: [], glut: 0, map }, o || {});
+  // Tor: jede Lösung auf anderem Weg nachgerechnet
+  const perm = a => a.length < 2 ? [a] : a.flatMap((x, i) => perm(a.slice(0, i).concat(a.slice(i + 1))).map(r => [x].concat(r)));
+  const fixfrei = perm([0, 1, 2, 3]).filter(p => p.every((x, i) => x !== i)).length;
+  const sechseck = perm([0, 1, 2, 3, 4, 5]).filter(p => p.every((x, i) => { const d = Math.abs(x - p[(i + 1) % 6]); return d === 1 || d === 5; })).length;
+  let fl = 0; for (let i = 0; i < 40000; i++) { const x = -2 + (i + 0.5) / 10000; fl += (12 - 3 * x * x) / 10000; }
+  let std = 0, kraft = 1; while (kraft < 1024) { kraft *= 2; std += 3; }
+  let gesch = 0; for (let t = 1; t <= 12; t++) for (let k = 1; k <= t; k++) gesch += k;
+  const gaeste = []; for (let n = 1; n < 1000; n++) { let k = 0; for (let i = 0; i < n; i++) k += i; if (k === 276) gaeste.push(n); }
+  const soll = [fixfrei, sechseck, Math.round(fl), std, gesch, gaeste[0]], ist = P.q24_tor.schloesser.map(x => x.code);
+  ok(gaeste.length === 1 && Math.abs(fl - 32) < 1e-4 && ist.join() === soll.join(), 'Q24 Tor: alle sechs Lösungen unabhängig nachgerechnet (' + soll.join() + ')');
+  ok(P.q24_tor.stellen === 3 && P.q24_tor.schloesser.every(x => x.tipp && x.code < 1000), 'Q24 Tor: drei Räder, zu jeder Aufgabe ein Tipp');
+  // Glutball: klug fast immer, langsam mit Hilfe, untätig fast nie; jede Partie endet
+  const n = 20, quote = (A, bot, h) => { let s = 0, offen = 0; for (let i = 0; i < n; i++) { const S = C.glutSimuliere(A, bot(), i + 1, h); if (S.fertig === 'sieg') s++; if (!S.fertig) offen++; } return { s: s / n, offen }; };
+  P.q24_glutball.drittel.forEach((A, i) => {
+    const klug = quote(A, () => C.glutBot(0.15), 1), hilfe = quote(A, () => C.glutBot(0.5), C.glutHilfe(3)), nix = quote(A, () => () => ({ x: 0, y: 0 }), 1);
+    ok(klug.s >= 0.9 && hilfe.s >= 0.9 && nix.s <= 0.2, 'Q24 Glutball Drittel ' + (i + 1) + ': klug ' + klug.s + ', langsam mit Hilfe ' + hilfe.s + ', untätig ' + nix.s);
+    ok(klug.offen + hilfe.offen + nix.offen === 0, 'Q24 Glutball Drittel ' + (i + 1) + ': jede Partie wird entschieden');
+  });
+  ok(C.glutHilfe(0) === 1 && C.glutHilfe(1) < 1 && C.glutHilfe(9) >= 0.69, 'Q24 Glutball: Hilfe ab der ersten Niederlage, begrenzt');
+  ok(P.q24_glutball.drittel.map(d => d.baelle).join() === '1,2,2' && P.q24_glutball.drittel[2].gold, 'Q24 Glutball: erst ein Ball, dann zwei, zuletzt mit Goldball');
+  { const S = C.glutNeu(P.q24_glutball.drittel[0], 5); ok(S.spieler.filter(p => p.team === 0).length === 3 && S.spieler.filter(p => p.team === 1).length === 3, 'Q24 Glutball: zwei Mannschaften mit je drei Fliegern');
+    const b = S.baelle[0], T = P.q24_glutball.drittel[2]; b.warte = 0; b.wer = 0; S.spieler[0].x = 380; S.spieler[0].y = 118; S.spieler.forEach((p, i) => { if (i) { p.starr = 9; p.y = 10; p.x = 100; } });
+    C.glutSchritt(S, C.GLUT.DT, { x: 0, y: 1, a: true }); let tor = false; for (let i = 0; i < 90; i++) if (C.glutSchritt(S, C.GLUT.DT, { x: 0, y: 0 }).indexOf('tor0') >= 0) tor = true; ok(tor && S.tore[0] === 1, 'Q24 Glutball: freier Wurf in die untere Ecke zählt als Tor');
+    const G2 = C.glutNeu(T, 3); ok(G2.baelle.map(x => x.wert).join() === '1,2', 'Q24 Glutball: der goldene Ball zählt doppelt'); }
+  // Lied: nur die richtige Reihenfolge zählt, Fehler kostet nur die Strophe, die letzte Zeile reimt sich als einzige
+  const L = D.lied, F = P.q24_lied; let alle = true, zeile24 = false, eindeutig = true;
+  for (let s = 0; s < 6; s++) for (let r = 0; r < 50; r++) { const S = C.finalNeu(L, F, s, Math.random); const W = C.finalWahl(F, S); if (W.indexOf(L.zeilen[23]) >= 0) zeile24 = true; if (new Set(W).size !== W.length || W.length !== (s === 5 ? 3 : 4) + F.fremde[s]) eindeutig = false; for (let k = 0; k < 4; k++) { if (C.finalWahl(F, S).indexOf(S.eigen[k]) < 0) alle = false; const x = C.finalSinge(F, S, S.eigen[k]); if (x !== (k === 3 ? 'strophe' : 'ok')) alle = false; } }
+  ok(alle && eindeutig, 'Q24 Lied: jede Strophe lösbar, keine doppelten Zeilen zur Wahl'); ok(!zeile24, 'Q24 Lied: die 24. Zeile wird vorher nicht verraten');
+  { const S = C.finalNeu(L, F, 2, Math.random); C.finalSinge(F, S, S.eigen[0]); ok(C.finalSinge(F, S, S.eigen[2]) === 'falsch' && S.k === 0 && S.s === 2, 'Q24 Lied: falsche Zeile, nur diese Strophe von vorn'); }
+  ok(F.schluesse.filter(z => /icht\.$/.test(z)).join() === L.zeilen[23] && / nicht,$/.test(L.zeilen[22]), 'Q24 Lied: genau ein Schluss reimt sich auf „nicht“');
+  // Phönixruf: heller Moment lang genug, kleine Atemzüge täuschen nur
+  const R5 = P.q24_phoenix.runden; ok(R5.length >= 5 && R5.every(r => C.rufFenster(r) >= 0.4) && C.rufTrifft(R5[0], R5[0].takt / 2) && !C.rufTrifft(R5[0], 0.1) && !C.rufTrifft(R5[2], R5[2].takt / 2) && C.rufTrifft(R5[2], R5[2].takt * 1.5), 'Q24 Phönixruf: Fenster mindestens 0,4 s, schwache Atemzüge zählen nicht');
+  // Reihenfolge und Verriegelung
+  const talk = (o, f, m) => C.pickTalk(o.talk, cx(f, m)), tor = V.objects.find(o => o.type === 'heiligtumstor');
+  ok(!talk(tor, { q24_glutball: true }, 'heiligtumsvorhof').minigame && talk(tor, { q24_vorhof: true }, 'heiligtumsvorhof').minigame.raetsel === 'q24_tor' && C.pickTalk(tor.talk, cx({}, 'heiligtumsvorhof', { day: 23 })).dialog === 'q23_innentor', 'Q24 Tor: erst mit dem Jubel im Ball, an Tag 23 wie bisher');
+  ok(C.blockedAt(V, 8, 1, cx({ q24_vorhof: true }, 'heiligtumsvorhof')) && !C.blockedAt(V, 8, 1, cx({ q24_innentor: true }, 'heiligtumsvorhof')), 'Q24: Weg ins Heiligtum erst nach dem Tor frei');
+  const nest = f => N.objects.filter(o => o.type === 'heiligtumsnest' && C.condsOk(o.if, cx(f, 'heiligtum')));
+  const f = { q24_innentor: true }; const stufen = [['kalt', {}], ['funke', { q24_funke_nest: true, q24_nest: true }], ['hell', { q24_lied: true }], ['phoenix', { q24_phoenix: true }], ['leer', { q24_nest_leer: true }]];
+  ok(stufen.every(([v, x]) => { Object.assign(f, x); const o = nest(f); return o.length === 1 && o[0].v === v; }), 'Q24 Nest: zu jedem Zeitpunkt genau ein Zustand');
+  const hell = N.objects.find(o => o.v === 'hell').talk[0]; ok(hell.zauber === 'phoenix' && !/hiemis/i.test(D.dialogs[hell.hinweis].map(l => l[1]).join(' ')), 'Q24: nur Phoenix Hiemis wirkt, der Spruch wird nicht verraten');
+  // Unterbrochene Szenen werden nachgeholt
+  const auto = (fl2, m) => (D.welt.auto.find(a => /^q24/.test(a.szene) && C.condsOk(a.if, cx(fl2, m))) || {}).szene, fest = { q24_f_pit: true, q24_f_grete: true, q24_f_mailo: true, q24_f_lotte: true };
+  ok(auto({}, 'innenhof') === 'q24_innenhof_szene' && !auto({ q24_innenhof: true }, 'heiligtumsvorhof') && auto({ q24_glutball: true }, 'heiligtumsvorhof') === 'q24_vorhof_szene' && auto({}, 'heiligtum') === 'q24_nest_szene', 'Q24: Szenen starten am richtigen Ort');
+  ok(auto({ q24_nest: true, q24_phoenix: true }, 'heiligtum') === 'q24_fest_szene' && !auto(Object.assign({ q24_fest_da: true }, fest), 'grosse_halle') && auto(Object.assign({ q24_f_raureif: true, q24_fest_da: true }, fest), 'grosse_halle') === 'q24_spieluhr_szene' && auto({ q24_gravur: true, q24_fest_da: true, q24_phoenix: true }, 'grosse_halle') === 'q24_heim_rest', 'Q24: Phönix → Fest → Spieluhr → heim, auch nach einer Unterbrechung');
+  // Fest: niemand doppelt, vorher und nachher auch nicht
+  const zahl = (M, m, fl2, o) => { const z = {}; M.npcs.filter(x => C.condsOk(x.if, cx(fl2, m, o))).forEach(x => { if (x.char !== 'rotkehlchen') z[x.char] = (z[x.char] || 0) + 1; }); return z; };
+  const basis = { prolog_tour: true, prolog_fest: true, prolog_joern: true, prolog_tor: true, q15_sternwald_weg: true };
+  [['vor dem Fest', {}, {}], ['Fest', { q24_fest: true, q24_phoenix: true }, {}], ['danach', { q24_phoenix: true, q24_ende: true, schnee24_da: true }, { done: fertig.concat('Q24') }]].forEach(([w, x, o]) => { const z = [zahl(H, 'grosse_halle', Object.assign({}, basis, x), o), zahl(I, 'innenhof', Object.assign({}, basis, x), o)]; ok(z.every(y => Object.values(y).every(k => k === 1)), 'Q24 ' + w + ': jede Figur höchstens einmal je Ort'); });
+  ok(Object.keys(zahl(H, 'grosse_halle', Object.assign({ q24_fest: true }, basis), {})).length >= 11, 'Q24 Fest: die Halle ist voll');
+  { const c = cx(Object.assign({ q24_fest: true, q24_phoenix: true, q24_fest_da: true }, basis), 'grosse_halle'), zu = H.npcs.filter(x => C.condsOk(x.if, c)).filter(x => ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !C.blockedAt(H, x.x + dx, x.y + dy, c) && !H.npcs.some(y => y !== x && C.condsOk(y.if, c) && y.x === x.x + dx && y.y === x.y + dy) && ((x.x + dx === 11 && x.y + dy === 14) || C.findPath(H, { x: 11, y: 14 }, { x: x.x + dx, y: x.y + dy }, c))));
+    ok(zu.length <= 1 && zu.every(x => x.char === 'oskar'), 'Q24 Fest: alle Figuren zu Fuß erreichbar (' + zu.map(x => x.char).join() + ')'); }
+  ok(H.objects.filter(o => o.type === 'hausflamme' && /:an$/.test(o.v) && o.if.indexOf('flag:q24_phoenix') >= 0).length === 4, 'Q24: Die vier Hausflammen brennen wieder');
+  ok(N.secrets.length >= 2 && N.secrets.some(s => s.found.glut), 'Q24: Heiligtum hat Glutsplitter und Geheimnis');
+  // Gravur, Abspann, Nacht, Rückblick
+  const g = D.welt.gravur; ok(typeof g.text === 'string' && g.text.length <= 180 && g.leer, 'Q24 Gravur: Text passt auf den Deckel'); if (!g.text) console.log('  Hinweis: Q24 – Jörns Satz für die Spieluhr fehlt noch (data/welt.json → gravur.text)');
+  ok(D.szenen.q24_spieluhr_szene.some(x => x.gravur) && D.szenen.haken_24[0].abspann && D.welt.abspann.indexOf('~') >= 0, 'Q24: Gravur in der Spieluhr-Szene, Abspann mit Wasserzeichen');
+  ok(D.welt.naechte[0].szene === 'nacht_q24' && D.welt.rueckblicke.haken_24 && Q.haken === 'haken_24' && L.zeilen[23] === 'und die längste Nacht wird Licht.' && L.zeilen.length === 24, 'Q24: Nachtszene vorn, Haken mit Rückblick, Liedzeile 24');
+  const alt = C.newSave(); alt.flags = { q23_heim: true, goldschnee: true, funke23_da: true }; alt.done = ['Q23']; alt.tag = 23; alt.glut = ['heiligtumsvorhof'];
+  const neu = C.migrateSave(JSON.parse(JSON.stringify(alt))).save || C.migrateSave(JSON.parse(JSON.stringify(alt))); ok(neu.flags.goldschnee && neu.done.indexOf('Q23') >= 0 && neu.glut.indexOf('heiligtumsvorhof') >= 0 && neu.tag === 23, 'Q24: Spielstand von Tag 23 übersteht das Update');
+}
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);
