@@ -172,6 +172,17 @@
    "talk": [
     {
      "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_moosbrunn"
+     ],
+     "dialog": "n14_moosbrunn",
+     "set": [
+      "n14_moosbrunn"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
       "day>=19",
       "!flag:n12_auftrag",
       "!quest:Q11"

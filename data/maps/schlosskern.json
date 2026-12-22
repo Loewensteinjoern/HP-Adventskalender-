@@ -523,6 +523,17 @@
    "talk": [
     {
      "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_knarz"
+     ],
+     "dialog": "n14_knarz",
+     "set": [
+      "n14_knarz"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
       "quest:Q14",
       "!flag:q14_knarz_schraubendreher"
      ],

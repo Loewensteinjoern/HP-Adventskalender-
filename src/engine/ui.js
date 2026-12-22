@@ -355,6 +355,7 @@ const UI = {
     if (M.type === 'liedtau') return this.liedtau(G, M, time);
     if (M.type === 'glutball') return this.glutball(G, M, time);
     if (M.type === 'finallied') return this.finallied(G, M, time);
+    if (M.type === 'pakete') return this.pakete(G, M, time);
     if (M.type === 'phoenixruf') return this.phoenixruf(G, M, time);
     if (M.type === 'drachenflug') return this.drachenflug(G, M, time);
     if (M.type === 'schollen') return this.schollen(G, M, time);

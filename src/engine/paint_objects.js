@@ -327,6 +327,13 @@ const PAINT_OBJ = {
     p.r(52, 8, 8, 4, '#c8282a'); p.r(52, 8, 8, 1, '#f4ead8');
   },
   // Nikolaus-Kiste: eine Holzkiste, aus der bunte Päckchen herausschauen
+  // Finns Päckchen (N14) am Boden; v 'eins' = nur noch das siebte, blaue
+  paeckchen(p, f, R, W, H, v) {
+    const g = (x, y, w, h, c, b) => { p.r(x - 1, y - 1, w + 2, h + 2, '#1a1016'); p.r(x, y, w, h, c); p.r(x, y, w, 1, shade(c, 0.3)); p.r(x + (w >> 1) - 1, y, 2, h, b); p.r(x, y + (h >> 1), w, 2, b); p.r(x + (w >> 1) - 3, y - 2, 2, 2, b); p.r(x + (w >> 1) + 1, y - 2, 2, 2, b); };
+    p.ell(16, 29, 14, 3, 'rgba(0,0,0,0.3)');
+    if (v === 'eins') return g(9, 16, 14, 12, '#2f62b4', '#ffd36a');
+    g(3, 10, 11, 9, '#7a4a9a', '#ffd36a'); g(16, 8, 13, 11, '#3a7a3a', '#f4ead8'); g(1, 19, 9, 9, '#c8322a', '#ffd36a'); g(12, 18, 10, 10, '#d8a838', '#b8322a'); g(23, 20, 8, 8, '#f4ead8', '#3a7a3a');
+  },
   geschenkkiste(p) {
     p.r(2, 28, 28, 18, '#7a4a2a'); p.r(2, 28, 28, 2, '#9a623a'); p.r(2, 44, 28, 2, '#4a2c18');
     p.r(2, 28, 2, 18, '#5e3820'); p.r(28, 28, 2, 18, '#5e3820');

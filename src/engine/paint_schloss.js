@@ -723,7 +723,7 @@ Object.assign(PAINT_OBJ, {
   },
   // Ein Schmuckstück am Baum. v = Tag (1–24) oder Nebenquest-Schmuck; deutlich erkennbar (ca. 8 Pixel)
   baumschmuck(p, f, R, W, H, v) {
-    const n = +v, slot = { stern: [32, 4], schneemann: [17, 120], zimtstern: [47, 116] };
+    const n = +v, slot = { stern: [32, 4], schneemann: [17, 120], zimtstern: [47, 116], paeckchen: [32, 123] };
     let x, y;
     if (slot[v]) [x, y] = slot[v];
     else { const k = (n - 1) % 24, row = Math.floor(k / 4), col = k % 4, yy = 34 + row * 17, hw = Math.min(26, 6 + (yy - 10) * 0.22); y = yy + (col % 2) * 5; x = Math.round(32 + (((col + row) % 4) / 3 - 0.5) * hw * 1.6); }
@@ -735,6 +735,7 @@ Object.assign(PAINT_OBJ, {
     if (art === 'gloeckchen') { p.r(x, y - 6, 1, 2, '#c8282a'); p.r(x - 1, y - 4, 3, 1, '#a88a3a'); p.r(x - 2, y - 3, 5, 3, '#e8c050'); p.r(x - 3, y, 7, 2, '#e8c050'); p.r(x - 4, y + 2, 9, 1, '#c8a040'); p.px(x, y + 3, '#8a6a2a'); p.px(x - 1, y - 2, glanz); }
     if (art === 'schneemann') { p.circ(x, y + 4, 4, '#ffffff'); p.circ(x, y - 2, 3, '#f4f8ff'); p.px(x - 1, y - 3, '#1a1a1a'); p.px(x + 1, y - 3, '#1a1a1a'); p.r(x, y - 2, 2, 1, '#e8762a'); p.r(x - 3, y + 1, 7, 1, '#b8322a'); p.r(x - 2, y - 6, 5, 2, '#2a2a34'); }
     if (art === 'zimtstern') { p.r(x - 4, y, 9, 3, '#a0602a'); p.r(x - 1, y - 4, 3, 10, '#a0602a'); p.r(x - 3, y - 2, 7, 6, '#a0602a'); p.r(x - 2, y - 1, 5, 3, '#fff8e8'); p.px(x, y - 6, '#c8282a'); }
+    if (art === 'paeckchen') { p.r(x - 4, y - 3, 9, 8, '#2f62b4'); p.r(x - 4, y - 3, 9, 1, '#5a8ad8'); p.r(x, y - 3, 1, 8, '#ffd36a'); p.r(x - 4, y, 9, 1, '#ffd36a'); p.r(x - 3, y - 5, 3, 2, '#ffd36a'); p.r(x + 1, y - 5, 3, 2, '#ffd36a'); p.px(x, y - 7, '#c8c0a0'); }
     if (art === 'stern') { p.r(x - 1, y - 4, 3, 10, '#ffd36a'); p.r(x - 5, y - 1, 11, 3, '#ffd36a'); p.r(x - 3, y - 3, 7, 7, '#ffd36a'); p.px(x, y, '#ffffff'); p.px(x - 1, y - 1, glanz); }
   },
   // Eingefrorener Zimtstern (N04): kleiner Eisblock mit Stern darin

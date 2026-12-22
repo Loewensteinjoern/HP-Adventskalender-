@@ -12241,5 +12241,197 @@
    "",
    "Ein Schneemann mit einer Krone aus Eiszapfen. Auf dem Schildchen steht: „Gebaut von Raureif. Bitte jedes Jahr wieder.“"
   ]
+ ],
+ "n14_auftrag": [
+  [
+   "finn",
+   "Charly! Du kommst genau richtig. Ich hab für alle Freunde Weihnachtspäckchen gepackt. Alle zusammen haben etwas hineingetan."
+  ],
+  [
+   "finn",
+   "Und dann hat Kater Zimt die Namensschildchen geklaut. Alle! Er hat sie … na ja. Zerkaut."
+  ],
+  [
+   "joern",
+   "Du könntest die Päckchen einfach aufmachen."
+  ],
+  [
+   "finn",
+   "Ich hab zwei Stunden an den Schleifen gebunden, Jörn. ZWEI STUNDEN."
+  ],
+  [
+   "finn",
+   "Ich hab sie aber gewogen und mir was dazu notiert. Damals fand ich das witzig. Jetzt versteh ich meinen eigenen Zettel nicht."
+  ],
+  [
+   "",
+   "Finn hält Charly einen Zettel mit Marmeladenfleck hin."
+  ]
+ ],
+ "n14_abbruch": [
+  [
+   "finn",
+   "Lass dir Zeit. Die Päckchen laufen nicht weg. Der Kater leider auch nicht."
+  ]
+ ],
+ "n14_sortiert": [
+  [
+   "finn",
+   "Ida, Knarz, Oskar, Pendel, Grete und Moosbrunn! Du bist unglaublich."
+  ],
+  [
+   "finn",
+   "Bringst du sie ihnen? Ich muss hier sitzen bleiben. Zimt schaut schon wieder so."
+  ],
+  [
+   "diego",
+   "*schnüffel*"
+  ],
+  [
+   "joern",
+   "Nein, Diego. Da ist nichts für dich drin. Glaube ich."
+  ]
+ ],
+ "n14_warten": [
+  [
+   "finn",
+   "Ida, Knarz, Oskar, Pendel, Grete, Moosbrunn. Wer noch fehlt, steht in deinem Questlog. Ich halte so lange den Kater in Schach."
+  ]
+ ],
+ "n14_ida": [
+  [
+   "charly",
+   "Frohe Weihnachten, Ida. Von uns allen."
+  ],
+  [
+   "ida",
+   "Oh! Ein Lesezeichen aus Messing. Mit einer Gravur: „Katzensicher“."
+  ],
+  [
+   "ida",
+   "Riecht es nach Zimt? Nein? Dann hat es wirklich jemand durchdacht."
+  ]
+ ],
+ "n14_knarz": [
+  [
+   "charly",
+   "Für Sie, Herr Knarz. Frohe Weihnachten."
+  ],
+  [
+   "knarz",
+   "Für mich? Hmpf. Was ist da dran, eine Glocke? Ein Schlüsselbund mit einer … Glocke."
+  ],
+  [
+   "",
+   "Knarz schüttelt ihn. Es klingelt durch den ganzen Schlosskern."
+  ],
+  [
+   "knarz",
+   "Den verliere ich nie wieder. Leider wissen jetzt auch alle, wann ich komme. Hmpf. Danke, Kind."
+  ]
+ ],
+ "n14_oskar": [
+  [
+   "charly",
+   "Oskar, Post vom Weihnachtsmann!"
+  ],
+  [
+   "oskar",
+   "Karotten? Lauter Karotten! Und Kohlestücke! Das sind … das sind NASEN! Und Augen!"
+  ],
+  [
+   "oskar",
+   "Ich kann eine ganze Schneemannfamilie bauen! Mit Hund!"
+  ]
+ ],
+ "n14_pendel": [
+  [
+   "charly",
+   "Frohe Weihnachten, Professor Pendel."
+  ],
+  [
+   "pendel",
+   "Eine Eieruhr. In Form eines Eies. Wie überaus folgerichtig."
+  ],
+  [
+   "pendel",
+   "Sie geht drei Sekunden nach. Ich werde sie lieben und nie reparieren."
+  ]
+ ],
+ "n14_grete": [
+  [
+   "charly",
+   "Frohe Weihnachten, Grete. Das ist von allen im Schloss."
+  ],
+  [
+   "grete",
+   "Na so was, ein Ausstecher! Und was für ein großer. Ist das ein Phönix?"
+  ],
+  [
+   "grete",
+   "Oder ein Huhn. Aber ein sehr edles Huhn. Der kommt gleich heute Abend in den Teig!"
+  ]
+ ],
+ "n14_moosbrunn": [
+  [
+   "charly",
+   "Frohe Weihnachten! Es ist ein bisschen schwer."
+  ],
+  [
+   "moosbrunn",
+   "Eine Decke. So dick wie ein Dachs im Dezember. Und hier in der Ecke ist eine Pfote eingestickt."
+  ],
+  [
+   "moosbrunn",
+   "Mailos Pfote. Hrm. Mir ist nur was ins Auge geflogen. Danke, Charly. Von uns beiden."
+  ]
+ ],
+ "n14_fertig": [
+  [
+   "charly",
+   "Alle sechs sind verteilt, Finn. Knarz hat sogar gelächelt. Ungefähr."
+  ],
+  [
+   "finn",
+   "Knarz? Gelächelt? Das glaubt mir keiner!"
+  ],
+  [
+   "finn",
+   "Dann ist nur noch eins übrig. Das siebte."
+  ],
+  [
+   "charly",
+   "Es gibt ein siebtes? Für wen ist das denn?"
+  ],
+  [
+   "finn",
+   "Bei dem brauchte ich nie ein Schildchen."
+  ],
+  [
+   "",
+   "Charly zieht an der Schleife. Darin liegt ein langer, sehr bunter Schal."
+  ],
+  [
+   "finn",
+   "Jeder hat eine Reihe gestrickt. Die ordentliche ist von Ida, die mit dem Knoten von Oskar. In der von Knarz ist Draht."
+  ],
+  [
+   "joern",
+   "Und die, die nach Hund riecht, haben Moosbrunn und Mailo gemacht. Ich habe die schiefe. Die ist mit Absicht schief."
+  ],
+  [
+   "",
+   "In den Schal gewickelt glüht ein kleiner Splitter, und an der Schleife hängt ein winziges Päckchen für den großen Baum."
+  ],
+  [
+   "charly",
+   "Das ist der schönste Schal, den ich je gesehen habe."
+  ]
+ ],
+ "n14_danke": [
+  [
+   "finn",
+   "Der Schal steht dir! Zimt hat übrigens auch ein Päckchen bekommen. Er sitzt seitdem im Karton."
+  ]
  ]
 }

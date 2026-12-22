@@ -1651,6 +1651,15 @@
    "if": [
     "flag:q24_fest"
    ]
+  },
+  {
+   "type": "baumschmuck",
+   "x": 13,
+   "y": 12,
+   "v": "paeckchen",
+   "if": [
+    "flag:schmuck_paeckchen"
+   ]
   }
  ],
  "npcs": [

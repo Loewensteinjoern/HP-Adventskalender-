@@ -316,6 +316,17 @@
    "talk": [
     {
      "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_pendel"
+     ],
+     "dialog": "n14_pendel",
+     "set": [
+      "n14_pendel"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
       "quest:Q03",
       "flag:q03_erinnert",
       "!flag:q03_clavis"

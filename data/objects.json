@@ -1951,5 +1951,12 @@
    "r": 130,
    "col": "255,210,120"
   }
+ },
+ "paeckchen": {
+  "paint": "paeckchen",
+  "w": 1,
+  "h": 1,
+  "up": 0,
+  "solid": true
  }
 }

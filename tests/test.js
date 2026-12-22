@@ -827,6 +827,23 @@ ok(D.szenen.tor_1 && D.welt.rueckblicke.tor_1 && D.szenen.tor_1.filter(s => s.fx
   const neu = C.migrateSave(JSON.parse(JSON.stringify(alt))).save || C.migrateSave(JSON.parse(JSON.stringify(alt))); ok(neu.flags.goldschnee && neu.done.indexOf('Q23') >= 0 && neu.glut.indexOf('heiligtumsvorhof') >= 0 && neu.tag === 23, 'Q24: Spielstand von Tag 23 übersteht das Update');
 }
 
+// --- N14 Weihnachtsgeschenke für alle ---
+{ const P = D.puzzles.n14_pakete, lot = P.pakete.map(x => x.lot), orte = { ida: 'bibliothek', knarz: 'schlosskern', oskar: 'innenhof', pendel: 'uhrenturm', grete: 'teestube', moosbrunn: 'wildhuetterhuette' };
+  const perm = a => a.length < 2 ? [a] : a.flatMap((x, i) => perm(a.slice(0, i).concat(a.slice(i + 1))).map(r => [x].concat(r)));
+  const ganz = x => Math.abs(x - Math.round(x)) < 1e-9, dreieck = x => ganz((Math.sqrt(8 * x + 1) - 1) / 2);
+  const regeln = [g => ganz(Math.sqrt(g.ida)), g => ganz(Math.cbrt(g.moosbrunn)), g => g.oskar + g.pendel === g.grete, g => dreieck(g.pendel)];
+  const alle = perm(lot).map(p => ({ ida: p[0], knarz: p[1], oskar: p[2], pendel: p[3], grete: p[4], moosbrunn: p[5] })), loes = R => alle.filter(g => R.every(r => r(g)));
+  const L = loes(regeln); ok(alle.length === 720 && L.length === 1 && P.pakete.every(x => L[0][x.fuer] === x.lot), 'N14 Päckchen: genau eine von 720 Verteilungen passt zu Finns Zettel');
+  ok(regeln.every((r, i) => loes(regeln.filter((x, k) => k !== i)).length > 1), 'N14 Päckchen: jeder Hinweis wird gebraucht');
+  const ziel = P.pakete.map(x => P.personen.findIndex(q => q.id === x.fuer)), w = C.paketNeu(P); ok(C.paketPruefen(P, w) === 'offen' && C.paketPruefen(P, ziel) === 'richtig' && C.paketPruefen(P, [ziel[1], ziel[0]].concat(ziel.slice(2))) === 'falsch' && C.paketPruefen(P, ziel.map(() => 0)) === 'offen', 'N14 Päckchen: leer, doppelt, falsch und richtig werden unterschieden');
+  C.paketDreh(P, w, 0, 1); const e = w[0]; for (let i = 0; i < 7; i++) C.paketDreh(P, w, 0, 1); ok(e === 0 && w[0] === 0 && C.paketDreh(P, [-1], 0, -1)[0] === 5, 'N14 Päckchen: Namen drehen im Kreis, „?“ gehört dazu');
+  const fertig = Object.keys(D.quests).filter(q => D.quests[q].day < 23), cx = (day, flags, map, done) => ({ flags, day, done: done || fertig, followers: [], glut: 0, map });
+  const finn = D.maps.gemeinschaftsraum.npcs.find(n => n.char === 'finn'); ok((C.pickTalk(finn.talk, cx(22, {}, 'gemeinschaftsraum')) || {}).dialog !== 'n14_auftrag' && C.pickTalk(finn.talk, cx(23, {}, 'gemeinschaftsraum')).dialog === 'n14_auftrag', 'N14: beginnt erst an Tag 23');
+  const auf = { n14_auftrag: true, n14_sortiert: true };
+  [[23, fertig, {}], [24, fertig.concat('Q23'), {}], [24, fertig.concat('Q23', 'Q24'), { q24_ende: true }]].forEach(([d, done, x]) => ok(Object.keys(orte).every(c => D.maps[orte[c]].npcs.some(n => { const k = cx(d, Object.assign({}, auf, x), orte[c], done); return n.char === c && C.condsOk(n.if, k) && (C.pickTalk(n.talk, k) || {}).dialog === 'n14_' + c; })), 'N14: Tag ' + d + (x.q24_ende ? ' (nach dem Fest)' : '') + ': alle sechs Freunde sind da und nehmen ihr Päckchen'));
+  const m = D.maps.innenhof.npcs.find(n => n.char === 'moosbrunn'); ok(C.pickTalk(m.talk, cx(24, Object.assign({ n14_moosbrunn: true }, auf), 'innenhof')).dialog !== 'n14_moosbrunn', 'N14: Moosbrunn nimmt sein Päckchen nur einmal, danach pfeift er Glutball an');
+  const voll = Object.assign({}, auf); Object.keys(orte).forEach(c => { voll['n14_' + c] = true; }); const z = C.pickTalk(finn.talk, cx(23, voll, 'gemeinschaftsraum')); ok(z.dialog === 'n14_fertig' && z.glut === 'geschenke' && z.schmuck === 'paeckchen', 'N14: Belohnung Schal, Glutsplitter und Baumschmuck'); }
+
 console.log((fails ? '✗ ' + fails + ' von ' : '✓ alle ') + count + ' Tests' + (fails ? ' fehlgeschlagen' : ' bestanden'));
 v.warnings.forEach(w => console.log('  Hinweis: ' + w));
 process.exit(fails ? 1 : 0);

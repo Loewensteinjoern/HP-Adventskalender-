@@ -1,12 +1,18 @@
 # STATUS
 
+## Stand (22.12.2026, abends) – Nebenaufgabe N14 „Weihnachtsgeschenke für alle“ (ab Tag 23)
+- **N14 fertig, Version 0.29** (Wunsch Jörn: für den 23.). Kater Zimt hat Finns Namensschildchen zerkaut → **Päckchen-Rätsel** (`n14_pakete`, neues Minispiel `pakete`: Kern `src/core/pakete.js`, Engine `src/engine/paketspiel.js`): sechs Gewichte, vier Hinweise, genau eine von 720 Verteilungen passt, Tipp erst nach einem Fehler → **sechs Päckchen verteilen**: Ida (Bibliothek), Knarz (Schlosskern), Oskar (Innenhof), Pendel (Uhrenturm), Grete (Teestube), Moosbrunn (Wildhüterhütte, ab Tag 24 auch im Innenhof) → zurück zu Finn: das **siebte Päckchen** ist für Charly (Schal, an dem alle gestrickt haben), Glutsplitter `geschenke`, Baumschmuck `paeckchen`.
+- Bleibt auch an Tag 24 und nach dem Fest spielbar. Damit sind alle Nebenaufgaben aus dem Fahrplan gebaut (N05 hat weiter nur 4 von 12 Körnern).
+- **Tests:** 450 Kern-Tests, neuer Rauchtest `tests/smoke_n14.js` (Rätsel leer/falsch/Abbruch/richtig, sechs Wege zu Fuß, Belohnung).
+- **Offen:** Jörns Satz für die Spieluhr (`data/welt.json`, `gravur.text`).
+
 ## Stand (22.12.2026, später) – Q24 „Die Reise zum Winterphönix“ gebaut
 - **Q24 (Tag 24) fertig, Version 0.28.** Gebaut ohne Hilfs-Agenten. **Einzige Lücke: Jörns Satz für die Spieluhr** → `data/welt.json`, `gravur.text` (höchstens 180 Zeichen, `\n` = neue Zeile). Solange er leer ist, steht dort „Für Charly / Weihnachten 2026“ (`gravur.leer`). Der Satz ist im öffentlichen Repo lesbar.
 - **Ablauf:** Morgenfilm `morgen_24` → **Innenhof:** Moosbrunn (9,7) pfeift Glutball an → **Vorhof des Heiligtums:** Raureif und das innere Tor (`q24_tor`, sechs Zahlenschlösser: 9, 12, 32, 30, 364, 24) → **Phönixheiligtum** (neue Karte `heiligtum`): Funke ins Nest, ganzes Lied Strophe für Strophe (`q24_lied`), Phoenix Hiemis im hellsten Moment (`q24_phoenix`) → **Fest in der Großen Halle**, fünf Stationen (Pit, Grete, Mailo, Lotte, Raureif/Oskar) → **Spieluhr mit Gravur** → heim. Nacht `nacht_q24` mit Zeile 24, Haken `haken_24` = **Abspann mit Wasserzeichen**, danach Raureifs Schneemann mit Krone im Innenhof.
 - **Glutball (Wunsch Jörn, 22.12.):** Mannschaftsspiel zweimal drei Flieger, Bernfuchs (Charly, Jörn, Finn im Tor) gegen Schulauswahl in Blau (Lotte, Mats, Juna im Tor). Drei Drittel (45/45/50 s): ein Ball, zwei Bälle, zwei Bälle davon einer golden (zählt doppelt). A Wurf (▲▼ Ecke) bzw. abluchsen, B Pass bzw. „Hier!“. Verloren = nur dieses Drittel noch einmal, die Schulauswahl wird dabei müder. Kern `src/core/glutball.js`, Engine `src/engine/glutballspiel.js`, Werte in `q24_glutball`. Nach Tag 24 bei Moosbrunn beliebig oft.
 - **Weitere neue Module:** `src/core/finale.js`, `src/engine/finalespiel.js` (Lied, Ruf), `src/engine/abspann.js` (Gravur, Abspann; Zeilen in `welt.abspann`), `src/engine/paint_heiligtum.js`. Neue Szenenschritte `gravur` und `abspann`. Musik `heiligtum`, `finale`, `glutball`.
 - **Tests:** 440 Kern-Tests (Torlösungen unabhängig nachgerechnet, Glutball je Drittel simuliert: klug ≥ 90 %, untätig ≤ 20 %, Lied, Ruf, Fest zu Fuß erreichbar, unterbrochene Szenen, alter Spielstand). Neuer Rauchtest `tests/smoke_woche4e.js` spielt Q24 zu Fuß; er läuft auch in zwei Hälften nebeneinander (`node tests/smoke_woche4e.js - 1` bzw. `- 2`). Alle 22 Rauchtests grün (in Paketen zu drei bis vier nebeneinander, der Gesamtlauf dauert so rund 35 Minuten).
-- **Offen:** Jörns Satz; Freigabe für `main` (**muss vor dem 24.12. 0:00 dort sein**). Nebenaufgabe Woche 4 („Weihnachtsgeschenke verteilen“) fehlt weiterhin.
+- **Auf `main` veröffentlicht** (22.12., Freigabe Jörn). **Offen:** Jörns Satz.
 - **Nächster Schritt:** Satz einsetzen, Rückmeldung zu Glutball einarbeiten, nach Freigabe auf `main`.
 
 ## Stand (22.12.2026) – Q23 „Das Herz des Winters“ gebaut

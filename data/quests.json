@@ -1053,5 +1053,35 @@
    }
   ],
   "haken": "haken_24"
+ },
+ "N14": {
+  "day": 23,
+  "neben": true,
+  "title": "Weihnachtsgeschenke für alle",
+  "steps": [
+   {
+    "flag": "n14_auftrag",
+    "text": "Finn im Gemeinschaftsraum sitzt ratlos vor einem Berg Päckchen."
+   },
+   {
+    "flag": "n14_sortiert",
+    "text": "Finde heraus, welches Päckchen wem gehört. Sprich Finn noch einmal an."
+   },
+   {
+    "flags": [
+     "n14_ida",
+     "n14_knarz",
+     "n14_oskar",
+     "n14_pendel",
+     "n14_grete",
+     "n14_moosbrunn"
+    ],
+    "text": "Verteile die Päckchen ({n}/6): Ida (Bibliothek), Knarz (Schlosskern), Oskar (Innenhof), Pendel (Uhrenturm), Grete (Teestube in Schneeweiler) und Moosbrunn (Wildhüterhütte)."
+   },
+   {
+    "flag": "n14_fertig",
+    "text": "Alle Päckchen sind verteilt. Erzähl es Finn im Gemeinschaftsraum."
+   }
+  ]
  }
 }

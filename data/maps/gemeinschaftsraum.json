@@ -639,6 +639,26 @@
    "if": [
     "flag:q21_eiskrone"
    ]
+  },
+  {
+   "type": "paeckchen",
+   "x": 6,
+   "y": 6,
+   "v": "alle",
+   "if": [
+    "day>=23",
+    "!flag:n14_sortiert"
+   ]
+  },
+  {
+   "type": "paeckchen",
+   "x": 6,
+   "y": 6,
+   "v": "eins",
+   "if": [
+    "flag:n14_sortiert",
+    "!flag:n14_fertig"
+   ]
   }
  ],
  "npcs": [
@@ -756,6 +776,51 @@
    "talk": [
     {
      "if": [
+      "day>=23",
+      "!flag:n14_auftrag"
+     ],
+     "dialog": "n14_auftrag",
+     "set": [
+      "n14_auftrag"
+     ]
+    },
+    {
+     "if": [
+      "flag:n14_auftrag",
+      "!flag:n14_sortiert"
+     ],
+     "minigame": {
+      "type": "pakete",
+      "raetsel": "n14_pakete"
+     },
+     "win": {
+      "dialog": "n14_sortiert",
+      "set": [
+       "n14_sortiert"
+      ],
+      "sound": "fund"
+     }
+    },
+    {
+     "if": [
+      "flag:n14_ida",
+      "flag:n14_knarz",
+      "flag:n14_oskar",
+      "flag:n14_pendel",
+      "flag:n14_grete",
+      "flag:n14_moosbrunn",
+      "!flag:n14_fertig"
+     ],
+     "dialog": "n14_fertig",
+     "set": [
+      "n14_fertig"
+     ],
+     "glut": "geschenke",
+     "schmuck": "paeckchen",
+     "sound": "fund"
+    },
+    {
+     "if": [
       "quest:Q14",
       "!flag:q14_finn_hinweis",
       "flag:q14_angekuendigt"
@@ -804,6 +869,19 @@
       "!flag:finn_fertig"
      ],
      "dialog": "finn_warten"
+    },
+    {
+     "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_fertig"
+     ],
+     "dialog": "n14_warten"
+    },
+    {
+     "if": [
+      "flag:n14_fertig"
+     ],
+     "dialog": "n14_danke"
     },
     {
      "if": [

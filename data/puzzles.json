@@ -3127,5 +3127,94 @@
    "Für den Winter.",
    "Phoenix Hiemis!"
   ]
+ },
+ "n14_pakete": {
+  "type": "pakete",
+  "titel": "Päckchen ohne Schildchen",
+  "abbruch": "n14_abbruch",
+  "hinweise": [
+   "Ida: Die Quadratwurzel des Gewichts ist eine ganze Zahl.",
+   "Moosbrunn: Die dritte Wurzel des Gewichts ist eine ganze Zahl.",
+   "Oskars und Pendels Päckchen wiegen zusammen genau so viel wie Gretes.",
+   "Pendel: Das Gewicht lässt sich als 1 + 2 + 3 + … + n schreiben.",
+   "Knarz: (Hier klebt Marmelade.)"
+  ],
+  "tipp": "Fang mit Grete an. Welche zwei Päckchen ergeben zusammen ein drittes?",
+  "personen": [
+   {
+    "id": "grete",
+    "name": "Grete"
+   },
+   {
+    "id": "ida",
+    "name": "Ida"
+   },
+   {
+    "id": "knarz",
+    "name": "Knarz"
+   },
+   {
+    "id": "moosbrunn",
+    "name": "Moosbrunn"
+   },
+   {
+    "id": "oskar",
+    "name": "Oskar"
+   },
+   {
+    "id": "pendel",
+    "name": "Pendel"
+   }
+  ],
+  "pakete": [
+   {
+    "lot": 27,
+    "fuer": "oskar",
+    "farbe": "#d8843a",
+    "band": "#3a7a3a",
+    "b": 36,
+    "h": 42
+   },
+   {
+    "lot": 64,
+    "fuer": "moosbrunn",
+    "farbe": "#3a7a3a",
+    "band": "#f4ead8",
+    "b": 60,
+    "h": 56
+   },
+   {
+    "lot": 16,
+    "fuer": "ida",
+    "farbe": "#c8322a",
+    "band": "#ffd36a",
+    "b": 44,
+    "h": 26
+   },
+   {
+    "lot": 48,
+    "fuer": "grete",
+    "farbe": "#d8a838",
+    "band": "#b8322a",
+    "b": 56,
+    "h": 38
+   },
+   {
+    "lot": 21,
+    "fuer": "pendel",
+    "farbe": "#7a4a9a",
+    "band": "#ffd36a",
+    "b": 30,
+    "h": 38
+   },
+   {
+    "lot": 34,
+    "fuer": "knarz",
+    "farbe": "#8a92a4",
+    "band": "#c8322a",
+    "b": 40,
+    "h": 48
+   }
+  ]
  }
 }

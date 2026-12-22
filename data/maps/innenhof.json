@@ -688,6 +688,17 @@
    "talk": [
     {
      "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_oskar"
+     ],
+     "dialog": "n14_oskar",
+     "set": [
+      "n14_oskar"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
       "day>=2",
       "!flag:oskar_auftrag"
      ],
@@ -841,6 +852,17 @@
     "!flag:q24_fest"
    ],
    "talk": [
+    {
+     "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_moosbrunn"
+     ],
+     "dialog": "n14_moosbrunn",
+     "set": [
+      "n14_moosbrunn"
+     ],
+     "sound": "fund"
+    },
     {
      "if": [
       "quest:Q24",

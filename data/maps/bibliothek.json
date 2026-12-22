@@ -367,6 +367,17 @@
    "talk": [
     {
      "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_ida"
+     ],
+     "dialog": "n14_ida",
+     "set": [
+      "n14_ida"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
       "day>=3",
       "!flag:ida_auftrag"
      ],

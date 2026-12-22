@@ -77,7 +77,7 @@ Nebenquest-Ideen (Auswahl, Feinschliff in Story-Bibel V2):
 | 2 | Junas Sternkarte vervollständigen | Sternwarte |
 | 3 | Lebkuchen-Rezept für das Fest | Küche, Schneeweiler |
 | 3 | Eisstock am Spiegelsee mit Mailo | Spiegelsee |
-| 4 | Weihnachtsgeschenke für alle Freunde verteilen | ganzes Schloss |
+| 4 | Weihnachtsgeschenke für alle Freunde verteilen ✓ | ganzes Schloss |
 
 ---
 

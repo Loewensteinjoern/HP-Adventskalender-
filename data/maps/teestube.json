@@ -131,6 +131,17 @@
    "talk": [
     {
      "if": [
+      "flag:n14_sortiert",
+      "!flag:n14_grete"
+     ],
+     "dialog": "n14_grete",
+     "set": [
+      "n14_grete"
+     ],
+     "sound": "fund"
+    },
+    {
+     "if": [
       "quest:Q18",
       "!flag:q18_grete"
      ],
