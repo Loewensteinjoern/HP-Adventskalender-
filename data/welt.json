@@ -1,5 +1,5 @@
 {
- "version": "0.29 · Woche 4 (Geschenke)",
+ "version": "0.30 · Woche 4 (Spieluhr)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -639,7 +639,7 @@
   "licht": "q15_luxa"
  },
  "gravur": {
-  "text": "",
+  "text": "Liebe Charly,\nich liebe dich unendlich doll und kann es gar nicht erwarten, bald mit dir zusammen die nächsten 24 Türchen für unsere kleine Familie zu gestalten.\nJ.",
   "leer": "Für Charly\nWeihnachten 2026"
  },
  "abspann": [
