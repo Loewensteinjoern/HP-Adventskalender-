@@ -1,5 +1,12 @@
 # STATUS
 
+## 23.12. (spät) – Version 0.31: Wünsche von Jörn zum Finale
+- **Skarn singt mit:** ab der fünften Strophe (dort steht sein Name), großer Kopf rechts neben dem Chor. Mailo jault ab Strophe 4 neben Diego.
+- **Skarn beim Fest:** Er ist im Innenhof gelandet und steckt den Kopf durchs Fenster der Großen Halle (oben links). Gespräch = sechste Fest-Station (`q24_f_skarn`). Im Innenhof liegt sein Körper, nach dem Fest liegt er dort ganz.
+- **Mailo läuft den ganzen Tag 24 mit:** ab dem Morgenfilm; wer den Tag schon begonnen hat, bekommt ihn unterwegs dazu (`q24_mailo_mit`). Beim Fest verlässt er die Gruppe und trägt die Hamster.
+- **Abkürzung:** nur mit `?testtag=24`: fünfmal A am Kamin im Gemeinschaftsraum springt direkt zum gesungenen Lied. Im echten Spiel absichtlich nicht aktiv.
+- **Abspann:** Skarn stapft am Ende des Zuges mit.
+
 ## Stand (23.12.2026) – Jörns Satz für die Spieluhr eingesetzt
 - **Version 0.30, auf `main`.** Gravur steht in `data/welt.json`, `gravur.text` (164 Zeichen, Anrede und „J.“ in eigenen Zeilen, ein Komma ergänzt). Alle 24 Türchen sind damit vollständig.
 - **Nächster Schritt:** Rückmeldungen von Jörn (vor allem Glutball auf dem iPad), sonst nur noch Fehler beheben.

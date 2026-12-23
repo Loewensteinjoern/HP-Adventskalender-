@@ -102,6 +102,7 @@ const G = {
     return !q || s.done.indexOf(q.id) >= 0;
   },
   tagEndeFrage() {
+    if (this.liedAbkuerzung()) return;
     const s = this.save;
     if (s.tagEnde) return DLG.show([[this.helfer() || '', 'Für heute ist Schluss. ' + this.naechstesTuerchen()]], () => this.next());
     if (!this.tagesAufgabeFertig()) return this.say(s.tag === 0 ? 'kamin_prolog_noch' : this.helferDialog('kamin_noch'));
@@ -785,8 +786,9 @@ const G = {
     (t.set || []).forEach(f => { s.flags[f] = true; });
     (t.unset || []).forEach(f => { delete s.flags[f]; });
     if (t.join && s.followers.indexOf(t.join) < 0) {
+      // dort loslaufen, wo die Figur gerade wirklich steht (nicht an einem Platz von einem anderen Tag)
+      const alle = (DATA.maps[this.mapId].npcs || []).filter(n => n.char === t.join), n = alle.find(n => condsOk(n.if, this.ctx())) || alle[0];
       s.followers.push(t.join);
-      const m = DATA.maps[this.mapId], n = (m.npcs || []).find(n => n.char === t.join);
       const last = this.followers[this.followers.length - 1] || this.player;
       const at = n || last;
       this.followers.push({ char: t.join, x: at.x, y: at.y, fx: at.x, fy: at.y, dir: 'down', t: 1, moving: false, par: 0, pose: null });

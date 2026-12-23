@@ -112,9 +112,30 @@ Object.assign(PAINT_OBJ, {
     p.ell(32, 17, 16, 9, f ? 'rgba(220,240,255,0.35)' : 'rgba(220,240,255,0.2)');
     p.r(28, 12, 8, 12, 'rgba(240,250,255,0.35)'); p.r(27, 9, 10, 3, 'rgba(240,250,255,0.4)');
   },
+  // Skarn schaut von draußen durchs offene Hallenfenster (Q24): Hals über die Fensterbank, Kopf mit Schnee auf der Nase (64×64)
+  skarn_fenster(p, f, R, W, H, v) {
+    const S = '#8ab8dc', SH = '#cfe8fa', SD = '#4a7aa4', K = '#16263e', b = f === 1 || f === 2 ? 1 : 0, zu = f === 3;
+    if (v !== 'chor') {
+    p.ell(32, 14, 26, 12, '#4a3a2e'); p.r(6, 14, 52, 46, '#4a3a2e'); p.ell(32, 15, 22, 10, '#16204a'); p.vgrad(10, 15, 44, 40, '#16204a', '#3a5a9a', 5);
+    for (let i = 0; i < 12; i++) p.px(11 + ((i * 29 + f * 2) % 42), 8 + ((i * 17 + f * 4) % 40), '#ffd36a');
+    p.r(1, 14, 8, 40, '#6a543e'); p.r(3, 17, 4, 34, '#5a86b4'); p.r(55, 14, 8, 40, '#6a543e'); p.r(57, 17, 4, 34, '#5a86b4');   // aufgeklappte Flügel des Fensters
+    p.r(4, 56, 56, 5, '#8a7a6a'); p.r(4, 56, 56, 1, '#b0a090'); p.r(6, 54, 52, 3, '#eef4ff');
+    }
+    p.r(17, 26, 30, 38, K); p.r(18, 26, 28, 38, S); p.r(18, 26, 4, 38, SH); p.r(42, 26, 4, 38, SD);                         // Hals
+    const y = 16 + b;
+    [[17, 1], [41, -1]].forEach(([x, d]) => { p.r(x - 1, y - 11, 8, 14, K); p.r(x, y - 9, 6, 12, SH); p.r(x + (d > 0 ? 0 : 3), y - 13, 3, 6, K); p.r(x + (d > 0 ? 1 : 3), y - 12, 2, 5, '#ffffff'); });
+    p.r(11, y, 42, 26, K); p.r(12, y + 1, 40, 24, S); p.r(12, y + 1, 40, 4, SH); p.r(12, y + 21, 40, 4, SD);                // Kopf
+    p.r(7, y + 7, 6, 9, K); p.r(8, y + 8, 5, 7, SH); p.r(51, y + 7, 6, 9, K); p.r(51, y + 8, 5, 7, SH);                     // Ohrflossen
+    if (zu) { p.r(17, y + 12, 9, 2, K); p.r(38, y + 12, 9, 2, K); } else [17, 38].forEach(x => { p.r(x, y + 8, 9, 8, '#fff6dc'); p.r(x + 3, y + 9, 4, 7, '#e8a030'); p.r(x + 4, y + 10, 2, 5, K); p.px(x + 3, y + 9, '#ffffff'); });
+    p.r(15, y + 19, 34, 20, K); p.r(16, y + 20, 32, 18, '#a4ccec'); p.r(16, y + 20, 32, 3, SH); p.r(16, y + 34, 32, 4, SD);  // Schnauze
+    p.r(22, y + 26, 4, 3, K); p.r(38, y + 26, 4, 3, K); p.r(20, y + 32, 24, 1, K); p.r(18, y + 31, 2, 1, K); p.r(44, y + 31, 2, 1, K);
+    p.r(23, y + 18, 18, 3, '#ffe08a'); p.r(26, y + 16, 11, 2, '#fff2c0');                                                    // goldener Schnee
+    if (v === 'chor' && b) { p.r(25, y + 31, 14, 5, K); p.r(27, y + 33, 10, 2, '#b8506a'); }                               // singt
+    else if (b) { p.circ(20, y + 40, 2, 'rgba(230,245,255,0.6)'); p.circ(45, y + 41, 2, 'rgba(230,245,255,0.6)'); }
+  },
   // Der Eisdrache Skarn, zusammengerollt; zu: drei Eisketten führen zum Thron. v = 'frei': ohne Ketten, Kopf erhoben (96×104)
   skarn(p, f, R, W, H, v) {
-    const frei = v === 'frei' || v === 'kampf', b = f % 2, y0 = H - 64;
+    const frei = v === 'frei' || v === 'kampf' || v === 'fenster', b = f % 2, y0 = H - 64;
     const S = '#8ab8dc', SH = '#cfe8fa', SD = '#4a7aa4', SK = '#2c4c70';
     p.ell(48, H - 4, 44, 6, 'rgba(0,0,0,0.35)');
     // Schwanz und Körper
@@ -124,6 +145,8 @@ Object.assign(PAINT_OBJ, {
     // Flügel (angelegt oder gespreizt)
     if (frei) { for (let i = 0; i < 4; i++) p.line(46, H - 36, 8 + i * 6, y0 - 6 + i * 4 - b * 2, SK); p.r(10, y0 + 2 - b * 2, 30, 14, 'rgba(138,184,220,0.8)'); }
     else { p.ell(52, H - 34, 18, 8, SD); p.line(36, H - 36, 66, H - 40, SK); }
+    // Kopf steckt im Hallenfenster (Q24): nur der lange Hals reicht nach oben aus dem Bild
+    if (v === 'fenster') { for (let y = 0; y < H - 30; y++) { const x = 60 - Math.round(Math.sin(y / (H - 30) * 1.5) * 14); p.r(x, y, 13, 1, S); p.r(x, y, 3, 1, SH); p.r(x + 11, y, 2, 1, SD); if (y % 9 === 4) p.r(x - 2, y, 3, 4, SH); } return; }
     // Hals und Kopf
     const kx = frei ? 14 : 16, ky = frei ? y0 - 2 - b : y0 + 22 + b;
     p.r(kx + 10, ky + 10, 12, frei ? 34 : 14, S);

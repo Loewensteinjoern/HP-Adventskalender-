@@ -33,6 +33,9 @@
     {
      "dialog": "fenster_halle"
     }
+   ],
+   "if": [
+    "!flag:q24_fest"
    ]
   },
   {
@@ -1659,6 +1662,30 @@
    "v": "paeckchen",
    "if": [
     "flag:schmuck_paeckchen"
+   ]
+  },
+  {
+   "type": "skarn_fenster",
+   "x": 6,
+   "y": 1,
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "if": [
+      "quest:Q24",
+      "!flag:q24_f_skarn"
+     ],
+     "dialog": "q24_f_skarn",
+     "set": [
+      "q24_f_skarn"
+     ],
+     "sound": "spur"
+    },
+    {
+     "dialog": "q24_f_skarn_nochmal"
+    }
    ]
   }
  ],

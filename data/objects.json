@@ -1958,5 +1958,21 @@
   "h": 1,
   "up": 0,
   "solid": true
+ },
+ "skarn_fenster": {
+  "paint": "skarn_fenster",
+  "w": 2,
+  "h": 2,
+  "up": 0,
+  "solid": true,
+  "wall": true,
+  "frames": 4,
+  "fps": 2,
+  "light": {
+   "x": 32,
+   "y": 44,
+   "r": 60,
+   "col": "150,200,255"
+  }
  }
 }

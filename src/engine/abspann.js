@@ -61,8 +61,11 @@ Object.assign(SZ, {
     for (let i = 1; i < 26; i++) { const b = a - i * 0.022, k = 1 - i / 26; p.r(W / 2 + Math.cos(b) * 190 + 23, 62 + Math.sin(b * 2) * 26 + 16 + (i % 3), 3, 3, 'rgba(255,' + (150 + Math.round(k * 80)) + ',80,' + (k * 0.6).toFixed(2) + ')'); }
     phoenixForm(p, Math.round(px), Math.round(py), 2, Math.sin(time * 7) > 0 ? 1 : 0);
     // Wer mitgespielt hat, spaziert unten durch den Schnee
-    const zug = ['raureif_frei', 'charly', 'joern', 'diego', 'mailo', 'pit', 'lotte'], breit = W + zug.length * 44;
-    zug.forEach((ch, i) => { const x = ((time * 22 - i * 44) % breit + breit) % breit - 44, fr = [0, 1, 0, 2][Math.floor(time * 6 + i) % 4]; p.ell(x + 16, 347, 11, 3, 'rgba(40,60,100,0.25)'); c.drawImage(SPR.get(ch, 'right', fr), Math.round(x), 348 - 40 + (ch === 'diego' || ch === 'mailo' ? 8 : 0)); });
+    const zug = ['raureif_frei', 'charly', 'joern', 'diego', 'mailo', 'pit', 'lotte'], breit = W + zug.length * 44 + 110, platz = n => ((time * 22 - n * 44) % breit + breit) % breit - 100;
+    zug.forEach((ch, i) => { const x = platz(i), fr = [0, 1, 0, 2][Math.floor(time * 6 + i) % 4]; p.ell(x + 16, 347, 11, 3, 'rgba(40,60,100,0.25)'); c.drawImage(SPR.get(ch, 'right', fr), Math.round(x), 348 - 40 + (ch === 'diego' || ch === 'mailo' ? 8 : 0)); });
+    // Ganz am Ende stapft Skarn hinterher (schaut im Bild nach links, darum gespiegelt)
+    if (!this.skarnZug) this.skarnZug = [0, 1].map(fr => { const b = mkCanvas(96, 104); PAINT_OBJ.skarn(Pen(b.getContext('2d')), fr, srand(5), 96, 104, 'frei'); outline(b, '#16263e'); return b; });
+    { const x = Math.round(platz(zug.length + 1.4)), fr = Math.floor(time * 2) % 2; c.save(); c.translate(x + 96, 250 - fr * 2); c.scale(-1, 1); c.drawImage(this.skarnZug[fr], 0, 0); c.restore(); }
     for (let i = 0; i < 70; i++) { const x = (((i * 89 + Math.sin(time * 0.5 + i) * 18) % W) + W) % W, y = (i * 53 + time * (18 + (i % 5) * 7)) % H; p.r(x, y, i % 4 ? 1 : 2, i % 4 ? 1 : 2, i % 3 ? '#ffd36a' : '#fff2b0'); }
     // Text läuft durch die Bildmitte, oben und unten weich ausgeblendet
     const alpha0 = c.globalAlpha;

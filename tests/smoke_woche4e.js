@@ -82,6 +82,7 @@ const SHOTS = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : nul
   const npcs = () => page.evaluate(() => window.__npcs());
 
   await startClean(24); await ruhe();
+  if (!(await st()).followers.some(f => f.char === 'mailo')) errors.push('Q24: Mailo läuft nicht von Anfang an mit');
   if (TEIL.indexOf('1') >= 0) {
     if ((await tag()).tag !== 24) errors.push('Testsprung: Tag 24 erwartet');
     await expect('q24_auftakt', 'Q24: Morgenfilm läuft nicht');
@@ -152,7 +153,7 @@ const SHOTS = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : nul
       if (s === 0) await shot('q24q_strophe');
     }
     for (let i = 0; i < 60 && ((await mini() || { finallied: {} }).finallied || {}).phase !== 'singen'; i++) await wait(120);
-    await wait(3500); await shot('q24r_singen'); for (let i = 0; i < 60 && (await st()).mode === 'mini'; i++) { if (i === 8) await shot('q24s_alle_singen'); await key('Enter', 1, 500); }
+    await wait(3500); await shot('q24r_singen'); for (let i = 0; i < 60 && (await st()).mode === 'mini'; i++) { if (i === 8) await shot('q24s_alle_singen'); if (i === 6) await shot('q24s_skarn_singt'); await key('Enter', 1, 500); }
     await ruhe(); await expect('q24_lied', 'Q24: Lied nicht gesungen'); await shot('q24t_nest_hell');
 
     // Phoenix Hiemis: falscher Zauber, daneben, dann im hellsten Moment
@@ -165,9 +166,10 @@ const SHOTS = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : nul
     if ((await st()).map !== 'grosse_halle') errors.push('Q24: Fest nicht in der Großen Halle (' + (await st()).map + ')'); await shot('q24x_fest');
     const gaeste = await npcs(); ['pit', 'grete', 'mailo_reiter', 'lotte', 'raureif_frei', 'sternwald', 'juna', 'finn', 'oskar', 'mats'].forEach(c => { if (gaeste.filter(x => x === c).length !== 1) errors.push('Q24 Fest: ' + c + ' ist nicht genau einmal da (' + gaeste.join() + ')'); });
 
-    // Fünf Stationen zu Fuß
-    for (const [x, y, d, f] of [[9, 8, 'ArrowUp', 'pit'], [13, 14, 'ArrowRight', 'grete'], [8, 10, 'ArrowUp', 'mailo'], [12, 7, 'ArrowRight', 'lotte']]) {
-      await walk(x, y); await key(d, 1, 300); await key('Enter', 1, 250); await drain(); await expect('q24_f_' + f, 'Q24 Fest: Station ' + f + ' geht nicht');
+    if ((await st()).followers.some(f => f.char === 'mailo')) errors.push('Q24 Fest: Mailo läuft doppelt herum');
+    // Sechs Stationen zu Fuß
+    for (const [x, y, d, f] of [[9, 8, 'ArrowUp', 'pit'], [13, 14, 'ArrowRight', 'grete'], [8, 10, 'ArrowUp', 'mailo'], [12, 7, 'ArrowRight', 'lotte'], [6, 3, 'ArrowUp', 'skarn']]) {
+      await walk(x, y); await key(d, 1, 300); await key('Enter', 1, 250); if (f === 'skarn') await shot('q24y_skarn'); await drain(); await expect('q24_f_' + f, 'Q24 Fest: Station ' + f + ' geht nicht');
     }
     await expectNot('q24_gravur', 'Q24: Spieluhr kommt zu früh');
     await walk(10, 14); await key('ArrowLeft', 1, 300); await shot('q24y_raureif'); await key('Enter', 1, 250);
@@ -199,5 +201,5 @@ const SHOTS = process.argv[2] && process.argv[2] !== '-' ? process.argv[2] : nul
 
   await browser.close();
   if (errors.length) { console.error('Q24-TEST FEHLER:\n- ' + errors.join('\n- ')); process.exit(1); }
-  console.log('Q24-Test ok (Teil ' + TEIL.split('').join(' und ') + '): Morgenfilm, Glutball (drei Drittel), Weg, Tor (sechs Aufgaben), Nest, ganzes Lied, Phoenix Hiemis, Fest mit fünf Stationen, Gravur, Nacht, Zeile 24, Abspann, Morgen danach.');
+  console.log('Q24-Test ok (Teil ' + TEIL.split('').join(' und ') + '): Morgenfilm, Glutball (drei Drittel), Weg, Tor (sechs Aufgaben), Nest, ganzes Lied, Phoenix Hiemis, Fest mit sechs Stationen, Gravur, Nacht, Zeile 24, Abspann, Morgen danach.');
 })().catch(e => { console.error(e); process.exit(1); });

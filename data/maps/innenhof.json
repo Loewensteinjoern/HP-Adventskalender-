@@ -475,6 +475,35 @@
      "dialog": "q24_schneemann"
     }
    ]
+  },
+  {
+   "type": "skarn",
+   "v": "fenster",
+   "x": 14,
+   "y": 3,
+   "if": [
+    "flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_skarn_hof_fest"
+    }
+   ]
+  },
+  {
+   "type": "skarn",
+   "v": "frei",
+   "x": 14,
+   "y": 3,
+   "if": [
+    "flag:q24_phoenix",
+    "!flag:q24_fest"
+   ],
+   "talk": [
+    {
+     "dialog": "q24_skarn_hof"
+    }
+   ]
   }
  ],
  "secrets": [

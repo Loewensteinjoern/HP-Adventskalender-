@@ -1,10 +1,13 @@
 // ===== Q24: Das ganze Lied und Phoenix Hiemis – Darstellung und Steuerung. Regeln: src/core/finale.js =====
+// Wer in welcher Strophe dazukommt: Skarn in der fünften, dort steht sein Name im Lied
+const LIED_CHOR = [['charly'], ['joern'], ['raureif_frei'], ['diego', 'mailo'], ['skarn'], ['pit', 'lotte']];
 Object.assign(G, {
   // --- Das ganze Phönixlied ---
   finalliedStart(cfg, onWin) {
     const P = DATA.puzzles[cfg.raetsel];
     this.mini = { cfg, onWin, type: 'finallied', raetsel: P, round: clamp(this.save.flags.q24_strophe || 0, 0, 5), sel: 0, fehl: 0, phase: 'wahl', t: 0 };
     this.mini.S = finalNeu(DATA.lied, P, this.mini.round, Math.random); this.mode = 'mini'; AU.melodie(DATA.lied.melodie[0], DATA.lied.takt);
+    if (cfg.singen) { this.mini.phase = 'singen'; this.mini.zeile = -1; }
   },
   updateFinallied(dt) {
     const M = this.mini, P = M.raetsel, L = DATA.lied, S = M.S; M.t += dt;
@@ -38,6 +41,19 @@ Object.assign(G, {
     if (r === 'falsch') { M.fehl++; M.phase = 'bruch'; M.bis = zeile; AU.sfx('jaul'); return; }
     AU.melodie(L.melodie[zeile], L.takt); M.sel = 0; if (r === 'strophe') M.phase = 'strophe';
   },
+  // Nur im Testmodus an Tag 24 (Wunsch Jörn): fünfmal A am Kamin springt direkt zum gesungenen Lied
+  liedAbkuerzung() {
+    const s = this.save; if (this.testDay !== 24 || s.tag !== 24 || (this.tagesAufgabeFertig() && !s.tagEnde)) return false;
+    this.kaminTipp = (this.kaminTipp || 0) + 1; const rest = 5 - this.kaminTipp;
+    if (rest > 0) { this.banner('Test-Abkürzung zum Lied: noch ' + rest + '-mal A'); AU.sfx('blip'); this.next(); return true; }
+    this.kaminTipp = 0;
+    Object.keys(s.flags).forEach(f => { if (/^q24_/.test(f)) delete s.flags[f]; }); delete s.flags.schnee24_da;
+    ['q24_auftakt', 'q24_mailo', 'q24_innenhof', 'q24_glutball', 'q24_vorhof', 'q24_innentor', 'q24_funke_nest', 'q24_nest'].forEach(f => { s.flags[f] = true; });
+    s.done = s.done.filter(q => q !== 'Q24'); s.tagEnde = false; s.followers = ['joern', 'diego', 'mailo'];
+    this.enterMap('heiligtum', 8, 6, 'up'); this.persist();
+    const t = DATA.maps.heiligtum.objects.find(o => o.type === 'heiligtumsnest' && o.v === 'funke').talk[0];
+    this.startMini(Object.assign({ singen: true }, t.minigame), () => this.runTalk(t.win)); return true;
+  },
   // --- Phoenix Hiemis ---
   phoenixrufStart(cfg, onWin) {
     this.mini = { cfg, onWin, type: 'phoenixruf', raetsel: DATA.puzzles[cfg.raetsel], round: 0, phase: 'atem', t: -0.8, fehl: 0, msg: null };
@@ -70,7 +86,10 @@ Object.assign(UI, {
       for (let i = 0; i < 4; i++) { const k = s * 4 + i, an = M.phase === 'fertig' ? true : k < z || (k === z && M.zeile >= 0), jetzt = M.phase === 'singen' && k === z && M.zeile >= 0; text(liedZeile(k + 1), 140 + i * 38, jetzt ? '#ffd36a' : an ? '#fff2d8' : '#8a7aa0', jetzt, 20); }
       for (let i = 0; i < 6; i++) p.circ(W / 2 - 50 + i * 20, 296, 4, i < s || M.phase === 'fertig' ? '#ffd36a' : i === s ? '#ff9a3a' : '#4a3a60');
       // Wer singt mit? Je Strophe eine Stimme mehr
-      ['charly', 'joern', 'raureif_frei', 'diego', 'pit', 'lotte'].slice(0, s + 1).forEach((ch, i, a) => c.drawImage(SPR.get(ch, 'down', 0), Math.round(W / 2 - a.length * 20 + i * 40 + 4), 314 + (ch === 'diego' ? 8 : 0) + Math.round(Math.sin(time * 5 + i) * 1.5)));
+// Skarn ist größer als alle anderen: sein Kopf ragt rechts neben dem Chor herein
+      const chor = LIED_CHOR.slice(0, s + 1).reduce((a, g) => a.concat(g), []), klein = chor.filter(ch => ch !== 'skarn'), mitS = klein.length < chor.length, x0 = Math.round(W / 2 - (klein.length * 40 + (mitS ? 72 : 0)) / 2);
+      klein.forEach((ch, i) => c.drawImage(SPR.get(ch, 'down', 0), x0 + i * 40 + 4, 314 + (ch === 'diego' || ch === 'mailo' ? 8 : 0) + Math.round(Math.sin(time * 5 + i) * 1.5)));
+      if (mitS) { if (!this.skarnChor) this.skarnChor = [0, 1].map(f => { const b = mkCanvas(64, 64); PAINT_OBJ.skarn_fenster(Pen(b.getContext('2d')), f, srand(1), 64, 64, 'chor'); return b; }); c.drawImage(this.skarnChor[Math.floor(time * 1.6) % 2], x0 + klein.length * 40 + 6, 298); }
       return this.schmalleiste(M.phase === 'fertig' ? 'Das ganze Lied. Zum ersten Mal seit dreihundert Wintern.' : (P.stimmen[s] || '') + '  ·  A: Strophe weiter', '#ffe6b0');
     }
     R.text(P.titel, 24, 32, { size: 17, weight: 700, serif: true, color: '#ffd36a' }); R.text('Strophe ' + (M.round + 1) + ' von 6', W - 24, 32, { size: 13, weight: 700, align: 'right', color: '#f4ead8' });

@@ -1,5 +1,5 @@
 {
- "version": "0.30 · Woche 4 (Spieluhr)",
+ "version": "0.31 · Woche 4 (Skarn singt mit)",
  "start": {
   "map": "gemeinschaftsraum",
   "x": 13,
@@ -435,6 +435,7 @@
     "flag:q24_f_mailo",
     "flag:q24_f_lotte",
     "flag:q24_f_raureif",
+    "flag:q24_f_skarn",
     "!flag:q24_gravur"
    ]
   },
@@ -444,6 +445,15 @@
     "quest:Q24",
     "flag:q24_gravur",
     "!flag:q24_heim"
+   ]
+  },
+  {
+   "szene": "q24_mailo_mit",
+   "if": [
+    "quest:Q24",
+    "flag:q24_auftakt",
+    "!flag:q24_mailo",
+    "!flag:q24_phoenix"
    ]
   }
  ],

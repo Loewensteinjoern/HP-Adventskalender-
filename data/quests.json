@@ -1043,9 +1043,10 @@
      "q24_f_grete",
      "q24_f_mailo",
      "q24_f_lotte",
-     "q24_f_raureif"
+     "q24_f_raureif",
+     "q24_f_skarn"
     ],
-    "text": "Weihnachtsfest in der Großen Halle! Geh herum und feiere mit deinen Freunden."
+    "text": "Weihnachtsfest in der Großen Halle! Geh herum und feiere mit deinen Freunden ({n}/6). Skarn schaut oben links durchs Fenster."
    },
    {
     "flag": "q24_heim",

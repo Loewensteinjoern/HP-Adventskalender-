@@ -12433,5 +12433,91 @@
    "finn",
    "Der Schal steht dir! Zimt hat übrigens auch ein Päckchen bekommen. Er sitzt seitdem im Karton."
   ]
+ ],
+ "morgen_24_mailo": [
+  [
+   "",
+   "Aus dem Korb am Kamin kommt ein tiefer Seufzer. Mailo steht auf, streckt erst die eine Pfote, dann die andere, und stellt sich neben Diego."
+  ],
+  [
+   "joern",
+   "Du kommst mit? Den ganzen Tag?"
+  ],
+  [
+   "mailo",
+   "*Wuff.*"
+  ],
+  [
+   "charly",
+   "Heute gehen wir alle zusammen."
+  ]
+ ],
+ "q24_mailo_mit": [
+  [
+   "",
+   "Tapp, tapp, tapp. Mailo kommt hinterhergetrabt und stellt sich neben Diego. Heute will er überall dabei sein."
+  ],
+  [
+   "charly",
+   "Dann komm, alter Bär. Heute gehen wir alle zusammen."
+  ]
+ ],
+ "q24_fest_skarn": [
+  [
+   "",
+   "KLONK. Ein Fenster der Halle schwingt auf, und ein großer blauer Kopf schiebt sich herein. Auf seiner Nase liegt goldener Schnee."
+  ],
+  [
+   "skarn",
+   "Ich bin im Innenhof gelandet, Menschenkind. Eure Tür ist zu klein. Euer Fenster auch. Aber für den Kopf reicht es."
+  ],
+  [
+   "diego",
+   "*bringt ihm feierlich eine Serviette*"
+  ]
+ ],
+ "q24_f_skarn": [
+  [
+   "skarn",
+   "Ich habe das Lied gehört. Durch Schnee und Stein. Mein Name war darin. Da bin ich gelandet und habe mitgesungen."
+  ],
+  [
+   "charly",
+   "Das warst du! Die ganz, ganz tiefe Stimme."
+  ],
+  [
+   "skarn",
+   "Dreihundert Winter habe ich gewacht, weil ich es geschworen hatte. Heute muss ich nicht mehr wachen. Heute darf ich zuhören."
+  ],
+  [
+   "joern",
+   "Bleibst du noch? Der Innenhof ist groß."
+  ],
+  [
+   "skarn",
+   "Bis der Schnee schmilzt. Dann komme ich wieder, wenn er fällt. Danke, Charly. … Ist das Lebkuchen?"
+  ]
+ ],
+ "q24_f_skarn_nochmal": [
+  [
+   "skarn",
+   "Es ist warm hier drin. Ich mag es. Sagt es keinem Eisdrachen."
+  ]
+ ],
+ "q24_skarn_hof_fest": [
+  [
+   "",
+   "Von hier sieht man nur Skarns Rücken, zwei Flügel und einen sehr zufrieden wedelnden Schwanz. Der Rest von ihm feiert drinnen."
+  ]
+ ],
+ "q24_skarn_hof": [
+  [
+   "skarn",
+   "Ich wache nicht mehr, Menschenkind. Ich liege nur hier. Das ist etwas ganz anderes."
+  ],
+  [
+   "diego",
+   "*legt sich zufrieden zwischen Skarns Krallen*"
+  ]
  ]
 }

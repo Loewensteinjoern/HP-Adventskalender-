@@ -10095,9 +10095,20 @@
    "sag": "morgen_24_c"
   },
   {
+   "pose": {
+    "char": "mailo",
+    "pose": null
+   }
+  },
+  {
+   "sag": "morgen_24_mailo"
+  },
+  {
    "aktion": {
+    "join": "mailo",
     "set": [
-     "q24_auftakt"
+     "q24_auftakt",
+     "q24_mailo"
     ]
    }
   },
@@ -10520,6 +10531,7 @@
   },
   {
    "aktion": {
+    "leave": "mailo",
     "set": [
      "q24_fest",
      "q24_nest_leer"
@@ -10561,6 +10573,28 @@
   },
   {
    "sag": "q24_fest_a"
+  },
+  {
+   "kamera": [
+    8,
+    4
+   ],
+   "zeit": 1.2
+  },
+  {
+   "ton": "stein"
+  },
+  {
+   "fx": {
+    "art": "schnee",
+    "x": 6,
+    "y": 2,
+    "w": 2,
+    "zeit": 2
+   }
+  },
+  {
+   "sag": "q24_fest_skarn"
   },
   {
    "kamera": [
@@ -10795,6 +10829,28 @@
   },
   {
    "ort": null
+  },
+  {
+   "balken": false
+  }
+ ],
+ "q24_mailo_mit": [
+  {
+   "balken": true
+  },
+  {
+   "aktion": {
+    "join": "mailo",
+    "set": [
+     "q24_mailo"
+    ]
+   }
+  },
+  {
+   "ton": "wuff"
+  },
+  {
+   "sag": "q24_mailo_mit"
   },
   {
    "balken": false
